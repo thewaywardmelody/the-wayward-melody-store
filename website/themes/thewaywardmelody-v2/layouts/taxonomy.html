@@ -1,0 +1,16 @@
+{{ define "main" }}
+<div class="page-header">
+    <p class="eyebrow">Browse</p>
+    <h1>{{ .Title }}</h1>
+</div>
+{{ with .Content }}
+<div class="section limit-width-l block-align-center">
+    {{ . }}
+</div>
+{{ end }}
+<ul class="plain-list">
+    {{ range .Pages }}
+    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="text-color-light-x">({{ len .Pages }})</span></li>
+    {{ end }}
+</ul>
+{{ end }}

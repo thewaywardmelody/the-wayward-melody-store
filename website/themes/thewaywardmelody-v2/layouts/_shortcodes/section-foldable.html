@@ -1,0 +1,10 @@
+{{ $header := or (.Get "header") "Section" }}
+{{ $id := printf "foldable-%d" .Ordinal }}
+<div class="section-foldable" data-folded="false">
+    <button class="section-foldable-header" type="button" aria-expanded="true" aria-controls="{{ $id }}">
+        {{ $header }}
+    </button>
+    <div class="section-foldable-content" id="{{ $id }}">
+        {{ .InnerDeindent | markdownify }}
+    </div>
+</div>

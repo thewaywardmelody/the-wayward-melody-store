@@ -1,0 +1,495 @@
+// Loaded only on the draft style tile. The three directions are token
+// variants for review, not three themes: once the owner chooses, the winning
+// values move into _tokens.scss and this file is reduced to tile layout.
+@use "layers";
+@use "tokens" as *;
+
+@layer styleguide {
+  .styleguide {
+    max-width: 1180px;
+    margin-inline: auto;
+  }
+
+  .styleguide-intro {
+    padding: var(--space-xl) var(--space-m);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-m);
+    background-color: var(--surface-raised);
+  }
+
+  .styleguide-intro h1 {
+    margin-bottom: var(--space-xs);
+  }
+
+  .styleguide-note {
+    max-width: 65ch;
+    color: var(--text-muted);
+    font-size: var(--text-s);
+  }
+
+  .direction-switcher {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-top: var(--space-m);
+    padding: 0;
+    list-style: none;
+  }
+
+  .direction-switcher a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-xs) var(--space-s);
+    border: 1px solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+  }
+
+  .direction-switcher a:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .direction-switcher a[aria-current="page"] {
+    background-color: var(--accent);
+    border-color: var(--accent);
+    color: var(--text-on-accent);
+  }
+
+  .direction-switcher a[data-chosen="true"] {
+    background-color: var(--action);
+    border-color: var(--action);
+    color: var(--action-text);
+  }
+
+  .direction-switcher a[data-chosen="true"]::after {
+    content: " ✓";
+  }
+
+  .styleguide-section {
+    margin-top: var(--section-space);
+    padding-top: var(--space-xl);
+    border-top: 1px solid var(--border);
+  }
+
+  .styleguide-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    gap: var(--space-m);
+  }
+
+  .styleguide-row {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+  }
+
+  .swatch-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(7rem, 1fr));
+    gap: var(--space-s);
+    margin-bottom: var(--space-l);
+    padding: 0;
+    list-style: none;
+  }
+
+  .swatch {
+    display: grid;
+    gap: var(--space-xxs);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    color: var(--text-muted);
+  }
+
+  .swatch-color {
+    display: block;
+    height: 4rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-s);
+  }
+
+  .swatch-ink-950 {
+    background-color: var(--ink-950);
+  }
+
+  .swatch-ink-900 {
+    background-color: var(--ink-900);
+  }
+
+  .swatch-ink-800 {
+    background-color: var(--ink-800);
+  }
+
+  .swatch-ink-700 {
+    background-color: var(--ink-700);
+  }
+
+  .swatch-parchment-50 {
+    background-color: var(--parchment-50);
+  }
+
+  .swatch-parchment-100 {
+    background-color: var(--parchment-100);
+  }
+
+  .swatch-parchment-200 {
+    background-color: var(--parchment-200);
+  }
+
+  .swatch-gold-300 {
+    background-color: var(--gold-300);
+  }
+
+  .swatch-gold-400 {
+    background-color: var(--gold-400);
+  }
+
+  .swatch-gold-500 {
+    background-color: var(--gold-500);
+  }
+
+  .faction-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(15rem, 1fr));
+    gap: var(--space-m);
+  }
+
+  .faction-panel,
+  .mode-panel {
+    padding: var(--space-m);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-m);
+    background-color: var(--surface);
+    color: var(--text);
+  }
+
+  .level-sample {
+    padding: var(--space-m);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-m);
+    background-color: var(--surface);
+    color: var(--text);
+  }
+
+  .level-sample .styleguide-row {
+    margin-top: var(--space-s);
+  }
+
+  .direction-compare-card-chosen {
+    border-color: var(--action);
+    box-shadow: inset 0 0 0 1px var(--action);
+  }
+
+  .faction-panel-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-xs);
+    margin-bottom: var(--space-s);
+  }
+
+  .faction-panel-name {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xxs);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+  }
+
+  .faction-panel-mode {
+    font-family: var(--font-accent);
+    font-size: 0.7rem;
+    letter-spacing: 0.07em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .faction-swatches {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: var(--space-xxs);
+    margin: 0 0 var(--space-s);
+    padding: 0;
+    list-style: none;
+  }
+
+  .faction-swatch {
+    display: grid;
+    gap: 0.1rem;
+    font-family: var(--font-accent);
+    font-size: 0.65rem;
+    color: var(--text-muted);
+  }
+
+  .faction-swatch i {
+    display: block;
+    height: 1.75rem;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-xs);
+  }
+
+  .faction-swatch-surface i {
+    background-color: var(--surface);
+  }
+
+  .faction-swatch-raised i {
+    background-color: var(--surface-raised);
+  }
+
+  .faction-swatch-sunken i {
+    background-color: var(--surface-sunken);
+  }
+
+  .faction-swatch-accent i {
+    background-color: var(--accent);
+  }
+
+  .faction-swatch-contrast i {
+    background-color: var(--accent-contrast);
+  }
+
+  .faction-swatch-border i {
+    background-color: var(--border);
+  }
+
+  .faction-swatch-star i {
+    background-color: var(--star);
+  }
+
+  .faction-swatch-text i {
+    background-color: var(--text);
+  }
+
+  .faction-text {
+    margin: 0 0 var(--space-s);
+    font-size: var(--text-s);
+  }
+
+  .faction-muted {
+    color: var(--text-muted);
+  }
+
+  .contrast-pairs {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr));
+    gap: var(--space-s);
+  }
+
+  .contrast-pair {
+    padding: var(--space-s);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-s);
+    background-color: var(--surface);
+    color: var(--text);
+    font-size: var(--text-s);
+  }
+
+  .contrast-pair-muted {
+    color: var(--text-muted);
+  }
+
+  .contrast-pair-accent {
+    color: var(--accent);
+  }
+
+  .contrast-pair-accent-fill {
+    background-color: var(--action);
+    color: var(--action-text);
+  }
+
+  .specimen-sizes {
+    display: grid;
+    gap: var(--space-s);
+    margin-bottom: var(--space-l);
+  }
+
+  .specimen-h1,
+  .specimen-h2,
+  .specimen-h3 {
+    margin: 0;
+    font-family: var(--font-heading);
+    font-weight: normal;
+    line-height: var(--leading-display);
+  }
+
+  .specimen-h1 {
+    font-size: var(--text-xxl);
+  }
+
+  .specimen-h2 {
+    font-size: var(--text-xl);
+  }
+
+  .specimen-h3 {
+    font-size: var(--text-l);
+  }
+
+  .specimen-h4 {
+    margin: 0;
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .glyph-test {
+    font-family: var(--font-heading);
+    font-size: var(--text-l);
+    line-height: 1.5;
+    overflow-wrap: anywhere;
+    margin-bottom: var(--space-s);
+  }
+
+  .prose-specimen {
+    max-width: 65ch;
+    font-family: var(--font-body);
+  }
+
+  .prose-specimen a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .label-specimen {
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .grain-sample {
+    position: relative;
+    height: 6rem;
+    overflow: hidden;
+    border: 1px solid var(--border);
+    border-radius: var(--radius-s);
+    background-color: var(--surface-sunken);
+  }
+
+  .grain-sample::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: url("/css/bg_texture.webp");
+    background-size: 512px;
+    opacity: var(--texture-opacity);
+    mix-blend-mode: overlay;
+  }
+
+  .folded-sample {
+    margin-top: var(--space-m);
+  }
+
+  .motion-demo {
+    display: grid;
+    gap: var(--space-s);
+    justify-items: start;
+  }
+
+  .motion-enter-sample {
+    padding: var(--space-s) var(--space-m);
+    border: 1px solid var(--border);
+    border-radius: var(--radius-s);
+    background-color: var(--surface-sunken);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+  }
+
+  .mobile-notes {
+    display: grid;
+    gap: var(--space-xs);
+    max-width: 65ch;
+    padding-left: 1.25em;
+  }
+
+  .direction-compare {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: var(--space-m);
+  }
+
+  .direction-compare-card {
+    padding: var(--space-m);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-m);
+    background-color: var(--surface-raised);
+  }
+
+  // B is the base in _tokens.scss. A and C remain tile-only overrides so the
+  // alternatives stay reviewable without maintaining three themes.
+  :root[data-direction="a"] {
+    --dark-surface-l: 17.5%;
+    --dark-surface-chroma: 0.025;
+    --dark-raised-l: 23%;
+    --dark-raised-chroma: 0.03;
+    --dark-sunken-l: 13%;
+    --dark-sunken-chroma: 0.02;
+    --light-surface-l: 96.5%;
+    --light-surface-chroma: 0.018;
+    --light-raised-l: 93%;
+    --light-raised-chroma: 0.025;
+    --light-sunken-l: 90%;
+    --light-sunken-chroma: 0.03;
+    --muted-hue: 85;
+    --accent-chroma: 0.13;
+    --accent-l-dark: 86%;
+    --accent-l-light: 44%;
+    --radius-xs: 0.4rem;
+    --radius-s: 0.66rem;
+    --radius-m: 1rem;
+    --radius-l: 1.75rem;
+    --border-width: 1px;
+    --texture-opacity: 0.35;
+    --display-tracking: 0.005em;
+    --section-space: var(--space-xxxl);
+    --text-l: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+    --text-xl: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+    --text-xxl: clamp(2.75rem, 2rem + 4vw, 5rem);
+    --leading-body: 1.6;
+  }
+
+  // C — Modern Academy: neutral ink and cream, restrained accents, tighter
+  // corners, no ornament or grain.
+  :root[data-direction="c"] {
+    --dark-surface-l: 16%;
+    --dark-surface-chroma: 0.008;
+    --dark-raised-l: 21%;
+    --dark-raised-chroma: 0.012;
+    --dark-sunken-l: 12%;
+    --dark-sunken-chroma: 0.008;
+    --light-surface-l: 97.5%;
+    --light-surface-chroma: 0.006;
+    --light-raised-l: 94%;
+    --light-raised-chroma: 0.008;
+    --light-sunken-l: 91%;
+    --light-sunken-chroma: 0.01;
+    --muted-hue: 285;
+    --accent-chroma: 0.1;
+    --accent-l-light: 44%;
+    --leading-body: 1.6;
+    --radius-xs: 0.25rem;
+    --radius-s: 0.35rem;
+    --radius-m: 0.5rem;
+    --radius-l: 0.75rem;
+    --border-width: 1px;
+    --texture-opacity: 0;
+    --display-tracking: 0.015em;
+    --text-xxl: clamp(2.5rem, 2rem + 3vw, 4rem);
+    --text-xl: clamp(1.75rem, 1.5rem + 1.5vw, 2.75rem);
+    --section-space: var(--space-xxl);
+  }
+
+  :root[data-direction="c"] .heading-decorations::before,
+  :root[data-direction="c"] .heading-decorations::after {
+    display: none;
+  }
+}

@@ -1,0 +1,5 @@
+{{ with resources.Get "js/index.ts" }}
+    {{ $opts := dict "minify" true "targetPath" "js/index.js" "target" "es2019" }}
+    {{ $js := . | js.Build $opts | fingerprint }}
+    <script defer src="{{ $js.RelPermalink }}"></script>
+{{ end }}

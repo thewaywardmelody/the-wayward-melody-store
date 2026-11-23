@@ -78,6 +78,15 @@ Everything the owner must create, supply or approve before V2 can ship without a
 | `philosophy-summary` | Philosophy | A short top summary for scanning/GEO (existing copy may be reused). | Approve | Open |
 | `alt-text-*` | New images | Alt text for every owner-supplied meaningful image. Agents can draft, owner confirms. | Approve | Open |
 
+## Internal component placeholders (not owner requests)
+
+These are deliberate shells inside the V2 theme while the owning milestone is unfinished. They are not requests for the owner to create art; the later milestone replaces them.
+
+| ID | Type | Where | Brief | Status |
+| --- | --- | --- | --- | --- |
+| `staff-banner-shell` | Component | `views/staff-banner.html`, style tile | Static decorative staff behind the title. Replaced by the generated staff engine in M04. | Draft (M04) |
+| `character-shell` | Component | Style tile (`/dev/styleguide/`) | Neutral dashed block with a star, no image. Replaced by the M05 character registry. | Draft (M05) |
+
 ## Image briefs in one paragraph
 
 If you only read one thing:

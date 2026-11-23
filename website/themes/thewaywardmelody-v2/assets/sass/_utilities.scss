@@ -1,0 +1,759 @@
+@use "sass:math";
+@use "tokens" as *;
+
+$spaces: (
+  xxxs: var(--space-xxxs),
+  xxs: var(--space-xxs),
+  xs: var(--space-xs),
+  s: var(--space-s),
+  m: var(--space-m),
+  l: var(--space-l),
+  xl: var(--space-xl),
+  xxl: var(--space-xxl),
+  xxxl: var(--space-xxxl),
+);
+
+$font-sizes: (
+  s: var(--size-s),
+  m: var(--size-m),
+  l: var(--size-l),
+  xl: var(--size-xl),
+  xxl: var(--size-xxl),
+  xxxl: var(--size-xxxl),
+);
+
+$radii: (
+  xs: var(--radius-xs),
+  s: var(--radius-s),
+  m: var(--radius-m),
+  l: var(--radius-l),
+  pill: var(--radius-pill),
+);
+
+$heights: (
+  xs: var(--height-xs),
+  s: var(--height-s),
+  m: var(--height-m),
+  ml: var(--height-ml),
+  l: var(--height-l),
+  xl: var(--height-xl),
+);
+
+@layer utilities {
+  // Type
+  .font-body {
+    font-family: var(--font-body);
+  }
+
+  .font-heading {
+    font-family: var(--font-heading);
+    font-weight: normal;
+  }
+
+  .font-accent {
+    font-family: var(--font-accent);
+    font-weight: 700;
+  }
+
+  .font-code {
+    font-family: var(--font-code);
+  }
+
+  @each $name, $value in $font-sizes {
+    .font-size-#{$name} {
+      font-size: $value;
+    }
+  }
+
+  .text-style-italic {
+    font-style: italic;
+  }
+
+  .text-uppercase {
+    text-transform: uppercase;
+  }
+
+  .text-weight-bold {
+    font-weight: 700;
+  }
+
+  .text-weight-normal {
+    font-weight: 400;
+  }
+
+  .align-center {
+    text-align: center;
+  }
+
+  .align-left {
+    text-align: left;
+  }
+
+  .align-right {
+    text-align: right;
+  }
+
+  .line-height-s {
+    line-height: 1;
+  }
+
+  .font-size-minimum-forced {
+    @media all and (max-width: $viewport-m) {
+      font-size: max(1em, 16px);
+    }
+  }
+
+  .text-shadow {
+    text-shadow: calc(var(--space-xxs) * -1) var(--space-xxs) var(--surface-raised);
+  }
+
+  .text-shadow-dark {
+    text-shadow: calc(var(--space-xxxs) * -1) var(--space-xxxs) var(--surface);
+  }
+
+  html.light-mode .text-shadow {
+    text-shadow: calc(var(--space-xxxs) * -1) var(--space-xxxs) var(--border);
+  }
+
+  // Colour
+  .text-color-light-xx {
+    color: var(--text);
+  }
+
+  .text-color-light-x {
+    color: var(--text-muted);
+  }
+
+  .text-color-mid {
+    color: var(--border-strong);
+  }
+
+  .text-color-accent {
+    color: var(--accent);
+  }
+
+  .text-color-accent-contrast {
+    color: var(--accent-contrast);
+  }
+
+  .text-color-dark-x {
+    color: var(--surface-raised);
+  }
+
+  .text-color-dark-xx {
+    color: var(--surface);
+  }
+
+  .text-color-star {
+    color: var(--star);
+  }
+
+  .bg-color-dark-xx {
+    background-color: var(--surface);
+  }
+
+  .bg-color-dark-x {
+    background-color: var(--surface-raised);
+  }
+
+  .bg-color-accent {
+    background-color: var(--accent);
+  }
+
+  .bg-color-accent-contrast {
+    background-color: var(--accent-contrast);
+  }
+
+  .bg-color-mid {
+    background-color: var(--border-strong);
+  }
+
+  .bg-color-light-xx {
+    background-color: var(--text);
+  }
+
+  .bg-color-transparent {
+    background-color: transparent;
+  }
+
+  // Spacing
+  @each $name, $value in $spaces {
+    .padding-#{$name} {
+      padding: $value;
+    }
+
+    .padding-horizontal-#{$name} {
+      padding-left: $value;
+      padding-right: $value;
+    }
+
+    .padding-vertical-#{$name} {
+      padding-top: $value;
+      padding-bottom: $value;
+    }
+
+    .padding-top-#{$name} {
+      padding-top: $value;
+    }
+
+    .padding-bottom-#{$name} {
+      padding-bottom: $value;
+    }
+
+    .padding-left-#{$name} {
+      padding-left: $value;
+    }
+
+    .padding-right-#{$name} {
+      padding-right: $value;
+    }
+
+    .margin-#{$name} {
+      margin: $value;
+    }
+
+    .margin-horizontal-#{$name} {
+      margin-left: $value;
+      margin-right: $value;
+    }
+
+    .margin-vertical-#{$name} {
+      margin-top: $value;
+      margin-bottom: $value;
+    }
+
+    .margin-top-#{$name} {
+      margin-top: $value;
+    }
+
+    .margin-bottom-#{$name} {
+      margin-bottom: $value;
+    }
+
+    .margin-left-#{$name} {
+      margin-left: $value;
+    }
+
+    .margin-right-#{$name} {
+      margin-right: $value;
+    }
+
+    .gap-#{$name} {
+      gap: $value;
+    }
+
+    .gap-horizontal-#{$name} {
+      column-gap: $value;
+    }
+
+    .gap-vertical-#{$name} {
+      row-gap: $value;
+    }
+  }
+
+  .margin-none {
+    margin: 0;
+  }
+
+  .padding-none {
+    padding: 0;
+  }
+
+  // Shape
+  @each $name, $value in $radii {
+    .rounded-#{$name} {
+      border-radius: $value;
+    }
+  }
+
+  // Sizing
+  @each $name, $value in $heights {
+    .height-#{$name} {
+      height: $value;
+    }
+  }
+
+  .maximize-width {
+    width: 100%;
+  }
+
+  .limit-width-xs {
+    max-width: 160px;
+  }
+
+  .limit-width-s {
+    max-width: 380px;
+  }
+
+  .limit-width-m {
+    max-width: 640px;
+  }
+
+  .limit-width-l {
+    max-width: 960px;
+  }
+
+  .limit-width-xl {
+    max-width: 1280px;
+  }
+
+  // Flex and layout
+  .flex {
+    display: flex;
+    min-width: 0;
+    min-height: 0;
+  }
+
+  .flex-wrap {
+    flex-wrap: wrap;
+  }
+
+  .flex-nowrap {
+    flex-wrap: nowrap;
+  }
+
+  .flex-center {
+    justify-content: center;
+    align-content: center;
+    align-items: center;
+  }
+
+  .flex-center-horizontal {
+    justify-content: center;
+  }
+
+  .flex-center-vertical {
+    align-items: center;
+  }
+
+  .flex-nocenter {
+    justify-content: start;
+    align-items: start;
+  }
+
+  .flex-equal-size {
+    align-items: stretch;
+  }
+
+  .flex-vertical-list > li {
+    width: 100%;
+  }
+
+  .flex-vertical-list > li > a {
+    width: 100%;
+  }
+
+  .display-block {
+    display: block;
+  }
+
+  .display-flex {
+    display: flex;
+  }
+
+  .display-none {
+    display: none;
+  }
+
+  .opacity-half {
+    opacity: 0.5;
+  }
+
+  .position-absolute {
+    position: absolute;
+  }
+
+  .position-relative {
+    position: relative;
+  }
+
+  .move-to-back {
+    z-index: -1;
+  }
+
+  .padding-absolute-s {
+    left: var(--space-s);
+    right: var(--space-s);
+    top: var(--space-s);
+    bottom: var(--space-s);
+  }
+
+  .anchor-top-right {
+    right: 0;
+    top: 0;
+  }
+
+  .anchor-center-left {
+    top: 0;
+    bottom: 0;
+    left: 0;
+  }
+
+  .anchor-center-right {
+    top: 0;
+    bottom: 0;
+    right: 0;
+  }
+
+  .float-left {
+    float: left;
+  }
+
+  .float-right {
+    float: right;
+  }
+
+  // Lists and text details
+  .remove-list-styling {
+    margin: 0;
+    padding: 0;
+    list-style-type: none;
+  }
+
+  .remove-list-styling li {
+    list-style-type: none;
+  }
+
+  ul.list-items-spaced li {
+    margin-top: 1em;
+    margin-bottom: 1em;
+  }
+
+  .list-reduced-offset {
+    padding-left: 1em;
+  }
+
+  .remove-link-styles {
+    text-decoration: none;
+  }
+
+  .underline {
+    text-decoration: underline;
+  }
+
+  .no-select {
+    user-select: none;
+  }
+
+  .preserve-whitespace {
+    white-space: pre-wrap;
+  }
+
+  .blend-overlay {
+    mix-blend-mode: overlay;
+  }
+
+  .collapse-paragraph-margin p:first-child {
+    margin-top: 0;
+  }
+
+  .collapse-paragraph-margin p:last-child {
+    margin-bottom: 0;
+  }
+
+  // Hover and transition helpers
+  .transition-m {
+    transition: color var(--duration-m) var(--ease-out), background-color var(--duration-m) var(--ease-out),
+      filter var(--duration-m) var(--ease-out), transform var(--duration-m) var(--ease-out);
+  }
+
+  .hover_italic:hover {
+    color: var(--accent);
+    font-style: italic;
+  }
+
+  .hover_popup:hover {
+    transform: scale(1.035);
+    filter: drop-shadow(0 0 var(--space-xxs) var(--surface));
+  }
+
+  .hover_pointer {
+    cursor: pointer;
+  }
+
+  .hover_underline:hover {
+    text-decoration: underline;
+  }
+
+  .hover_brighten:hover {
+    filter: brightness(130%);
+  }
+
+  .hover_opaque:hover {
+    opacity: 1;
+  }
+
+  .hover_sidearrows::before {
+    content: "« ";
+    visibility: hidden;
+  }
+
+  .hover_sidearrows::after {
+    content: " »";
+    visibility: hidden;
+  }
+
+  .hover_sidearrows:hover {
+    color: var(--accent);
+    text-decoration: underline;
+  }
+
+  .hover_sidearrows:hover::before,
+  .hover_sidearrows:hover::after {
+    visibility: visible;
+  }
+
+  .glow {
+    filter: drop-shadow(0 0 0.33em var(--star));
+  }
+
+  .hover_glow:hover {
+    filter: drop-shadow(0 0 0.33em var(--star));
+  }
+
+  // Paper borders
+  .border-image-m {
+    border-image-slice: 42 42 42 42;
+    border-image-width: 1.5em;
+    border-image-outset: 0.4em;
+    border-image-repeat: round round;
+    border-style: solid;
+  }
+
+  .border-image-white {
+    border-image-source: url("/css/border_pattern_white.webp");
+  }
+
+  .border-image-black {
+    border-image-source: url("/css/border_pattern_black.webp");
+  }
+
+  // Icons
+  $faction-icons: (
+    "info": 0,
+    "explorers": 1,
+    "sneakpeeks": 2,
+    "teachers": 3,
+    "quizmasters": 4,
+    "puzzlepages": 5,
+    "runaways": 6,
+    "gamiverses": 7,
+    "magimerchants": 8,
+  );
+
+  @each $name, $offset in $faction-icons {
+    .faction-icon-#{$name} {
+      background-image: url("/css/icons-factions.svg");
+      background-position-x: ($offset % 8) * -1em;
+      background-position-y: math.floor(math.div($offset, 8)) * -1em;
+    }
+  }
+
+  $subject-icons: (
+    "language": 0,
+    "mathematics": 1,
+    "science": 2,
+    "skills": 3,
+    "social": 4,
+    "world": 5,
+  );
+
+  @each $name, $offset in $subject-icons {
+    .subject-icon-#{$name} {
+      background-image: url("/css/icons-subjects.svg");
+      background-position-x: ($offset % 8) * -1em;
+      background-position-y: math.floor(math.div($offset, 8)) * -1em;
+    }
+
+    .subject-icon-big-#{$name} {
+      background-image: url("/css/icons-subjects.svg");
+      background-position-x: ($offset % 8) * -128px;
+      background-position-y: math.floor(math.div($offset, 8)) * -128px;
+    }
+  }
+
+  $charm-icons: (
+    "activity-aid": 0,
+    "board-game": 1,
+    "boardgame-book": 2,
+    "busy-book": 3,
+    "educational-puzzle": 4,
+    "escape-calendar": 5,
+    "hybrid-game": 6,
+    "lesson-material": 7,
+    "logic-puzzle": 8,
+    "musical-album": 9,
+    "murder-mystery": 10,
+    "novel": 11,
+    "novella-interactiva": 12,
+    "one-button-game": 13,
+    "one-paper-game": 14,
+    "printable-escape-kit": 15,
+    "digital-escape-kit": 16,
+    "puzzle-game": 17,
+    "puzzle-pack": 18,
+    "trivia-kit": 19,
+    "video-game": 20,
+    "classroom-game": 21,
+    "peerful-game": 22,
+    "quiz-adventure": 23,
+  );
+
+  @each $name, $offset in $charm-icons {
+    .charm-icon-#{$name} {
+      background-image: url("/css/icons-charms.svg");
+      background-position-x: ($offset % 8) * -1em;
+      background-position-y: math.floor(math.div($offset, 8)) * -1em;
+    }
+
+    .charm-icon-big-#{$name} {
+      background-image: url("/css/icons-charms.svg");
+      background-position-x: ($offset % 8) * -128px;
+      background-position-y: math.floor(math.div($offset, 8)) * -128px;
+    }
+  }
+
+  $metadata-icons: (
+    "cart": 0,
+    "account": 1,
+    "price": 2,
+    "categories": 3,
+    "duration": 4,
+    "age": 5,
+    "difficulty": 6,
+    "setup": 7,
+    "prior-wisdom": 8,
+    "color": 9,
+    "mature": 10,
+    "textless": 11,
+    "parallel-play": 12,
+    "double-sided-allowed": 13,
+    "double-sided-required": 14,
+    "guardian-required": 15,
+    "guardian-cant-play": 16,
+    "hybrid": 17,
+    "paper-fixed": 18,
+    "linear": 19,
+    "requirements": 20,
+    "indoors": 21,
+    "outdoors": 22,
+    "language": 23,
+    "player-count": 24,
+    "single-use": 25,
+    "level": 26,
+    "search": 27,
+    "subject": 28,
+    "brand": 29,
+    "customizable": 30,
+    "interactive-media": 31,
+    "multiplayer-mode": 32,
+    "activity-structure": 33,
+    "spell": 34,
+    "charm": 35,
+    "dark-light-mode": 36,
+  );
+
+  .icon {
+    display: inline-block;
+    width: 1em;
+    height: 1em;
+    margin-left: 0.15em;
+    margin-right: 0.15em;
+    background-size: 800%;
+    filter: invert(1);
+  }
+
+  .icon-big {
+    display: inline-block;
+    width: 128px;
+    height: 128px;
+    margin: 0;
+    background-size: 800%;
+    filter: invert(1);
+  }
+
+  .icon-black {
+    filter: none;
+  }
+
+  html.light-mode .icon,
+  html.light-mode .icon-big,
+  .mode-light .icon,
+  .mode-light .icon-big {
+    filter: none;
+  }
+
+  .mode-dark .icon,
+  .mode-dark .icon-big,
+  html.dark-mode .icon,
+  html.dark-mode .icon-big {
+    filter: invert(1);
+  }
+
+  .mode-dark .icon-black,
+  html.dark-mode .icon-black {
+    filter: none;
+  }
+
+  @each $name, $offset in $metadata-icons {
+    .metadata-icon-#{$name} {
+      background-image: url("/css/icons.svg");
+      background-position-x: ($offset % 8) * -1em;
+      background-position-y: math.floor(math.div($offset, 8)) * -1em;
+    }
+  }
+
+  // Responsive visibility
+  .show-s {
+    display: none;
+  }
+
+  .show-m {
+    display: none;
+  }
+
+  @media all and (max-width: $viewport-m) {
+    .hide-m {
+      display: none;
+    }
+
+    .show-m {
+      display: block;
+    }
+
+    .flex-wrap-below-m {
+      flex-wrap: wrap;
+    }
+
+    .maximize-width-below-m {
+      width: 100%;
+    }
+
+    .font-size-xxl {
+      font-size: var(--size-xl);
+    }
+
+    .margin-vertical-m-below-m {
+      margin-top: var(--space-m);
+      margin-bottom: var(--space-m);
+    }
+  }
+
+  @media all and (max-width: $viewport-s) {
+    .hide-s {
+      display: none;
+    }
+
+    .show-s {
+      display: block;
+    }
+
+    .flex-wrap-below-s {
+      flex-wrap: wrap;
+    }
+
+    .font-size-xxl {
+      font-size: var(--size-l);
+    }
+  }
+}

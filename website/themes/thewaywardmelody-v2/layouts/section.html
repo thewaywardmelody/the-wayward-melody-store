@@ -1,0 +1,20 @@
+{{ define "main" }}
+<div class="page-header">
+    <p class="eyebrow">{{ .Section | humanize }}</p>
+    <h1>{{ .Title }}</h1>
+</div>
+{{ with .Content }}
+<div class="text-reader">
+    {{ . }}
+</div>
+{{ end }}
+{{ with .RegularPagesRecursive }}
+<nav class="section" aria-label="Pages in this section">
+    <ul class="plain-list">
+        {{ range . }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+        {{ end }}
+    </ul>
+</nav>
+{{ end }}
+{{ end }}

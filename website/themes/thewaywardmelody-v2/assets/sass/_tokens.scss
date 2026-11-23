@@ -1,0 +1,147 @@
+// Design primitives. Only this file, _themes.scss and styleguide.scss contain
+// raw colour values; everything else uses the semantic tokens below.
+
+$font-family-heading: "Astral Flourish", Georgia, "Times New Roman", serif;
+$font-family-body: Lora, Georgia, serif;
+$font-family-accent: "Signika Negative", "Trebuchet MS", sans-serif;
+$font-family-code: "IBM Plex Mono", monospace;
+
+$viewport-xs: 160px;
+$viewport-s: 380px;
+$viewport-m: 640px;
+$viewport-l: 960px;
+$viewport-xl: 1280px;
+
+// Level identity hues, drawn from the Faction palette so the badges feel like
+// part of the same family: Teachers 80 → Quizmasters 40 → Runaways 0 →
+// Puzzlepages 320 → General 280 → Explorers 240. All six share one
+// lightness/chroma recipe; the hue and the sheen carry the identity.
+$level-hue: (
+  1: 80,
+  2: 40,
+  3: 0,
+  4: 320,
+  5: 280,
+  6: 240,
+);
+
+@layer tokens {
+  :root {
+    // Base palette
+    --ink-950: oklch(14% 0.025 55);
+    --ink-900: oklch(18% 0.03 55);
+    --ink-800: oklch(23% 0.035 55);
+    --ink-700: oklch(30% 0.04 55);
+    --parchment-50: oklch(97% 0.015 85);
+    --parchment-100: oklch(94% 0.02 85);
+    --parchment-200: oklch(89% 0.03 85);
+    --gold-300: oklch(86% 0.12 85);
+    --gold-400: oklch(80% 0.15 85);
+    --gold-500: oklch(68% 0.15 85);
+
+    // Faction hue defaults; .theme-* classes override these. Surfaces use a
+    // separate hue so neutral pages can stay warm ink/parchment while their
+    // links and badges keep the General purple accent.
+    --hue: 280;
+    --hue-contrast: 220;
+    --surface-hue: 60;
+
+    // Families
+    --font-heading: #{$font-family-heading};
+    --font-body: #{$font-family-body};
+    --font-accent: #{$font-family-accent};
+    --font-code: #{$font-family-code};
+
+    // Spacing scale
+    --space-xxxs: 0.1rem;
+    --space-xxs: 0.15rem;
+    --space-xs: 0.4rem;
+    --space-s: 0.66rem;
+    --space-m: 1rem;
+    --space-l: 2rem;
+    --space-xl: 3.33rem;
+    --space-xxl: 5rem;
+    --space-xxxl: 8rem;
+
+    // V1 size names, kept so ported templates keep working.
+    --size-xxxs: 0.1rem;
+    --size-xxs: 0.15rem;
+    --size-xs: 0.4rem;
+    --size-s: 0.66rem;
+    --size-m: 1rem;
+    --size-l: 2rem;
+    --size-xl: 3.33rem;
+    --size-xxl: 5rem;
+    --size-xxxl: 8rem;
+
+    // Type
+    --text-s: 0.875rem;
+    --text-base: clamp(1rem, 0.95rem + 0.35vw, 1.125rem);
+    --text-l: clamp(1.55rem, 1.3rem + 1.05vw, 2.15rem);
+    --text-xl: clamp(2.1rem, 1.55rem + 2.2vw, 3.5rem);
+    --text-xxl: clamp(3rem, 2.1rem + 4.5vw, 5.5rem);
+    --leading-body: 1.65;
+    --leading-display: 1.12;
+    --measure: 65ch;
+
+    // Shape
+    --radius-xs: 0.5rem;
+    --radius-s: 0.85rem;
+    --radius-m: 1.35rem;
+    --radius-l: 2rem;
+    --radius-pill: 999px;
+    --border-width: 2px;
+
+    // Height utilities, ten times the spacing scale (V1 compatibility).
+    --height-xs: 4rem;
+    --height-s: 6.6rem;
+    --height-m: 10rem;
+    --height-ml: 15rem;
+    --height-l: 20rem;
+    --height-xl: 33.3rem;
+
+    // Motion
+    --duration-s: 0.1s;
+    --duration-m: 0.2s;
+    --duration-l: 0.3s;
+    --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+    --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
+
+    // Direction knobs. B — Storybook Parchment is the committed default. The
+    // style tile keeps A and C as overrides so the alternatives stay reviewable
+    // without building three themes.
+    --dark-surface-l: 20%;
+    --dark-surface-chroma: 0.04;
+    --dark-raised-l: 26%;
+    --dark-raised-chroma: 0.055;
+    --dark-sunken-l: 15%;
+    --dark-sunken-chroma: 0.032;
+    --light-surface-l: 95%;
+    --light-surface-chroma: 0.03;
+    --light-raised-l: 90%;
+    --light-raised-chroma: 0.055;
+    --light-sunken-l: 85%;
+    --light-sunken-chroma: 0.065;
+    --muted-hue: 80;
+    --accent-chroma: 0.175;
+    --accent-l-dark: 86%;
+    --accent-l-light: 45%;
+    --texture-opacity: 0.6;
+    --display-tracking: 0.005em;
+    --section-space: calc(var(--space-xxxl) * 1.15);
+    --text-on-star: oklch(16% 0.02 55);
+
+    // Shared action sheen/shadows and level-badge relief. Keeping these here
+    // means components never contain a raw colour.
+    --action-sheen: rgba(255, 255, 255, 0.16);
+    --action-rim: rgba(255, 255, 255, 0.28);
+    --action-shadow: rgba(45, 25, 10, 0.22);
+    --action-hover-rim: rgba(255, 255, 255, 0.22);
+    --action-hover-shadow: rgba(45, 20, 10, 0.28);
+    --level-rim: rgba(255, 255, 255, 0.55);
+    --level-inset: rgba(0, 0, 0, 0.12);
+    --level-shadow: rgba(35, 20, 10, 0.2);
+    --level-glow: rgba(255, 203, 112, 0.18);
+    --level-text-shadow: rgba(255, 255, 255, 0.2);
+  }
+}

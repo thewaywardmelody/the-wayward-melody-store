@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Not started |
+| Status | Done — direction B (Storybook Parchment) signed off |
 | Depends on | 01 |
 | Blocks | 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14 |
 | Owner decisions | D2 design direction (style tile approval) |
@@ -350,16 +350,16 @@ Check:
 
 ## 12. Acceptance criteria
 
-- [ ] The V2 theme directory exists and builds with the config overlay.
-- [ ] The default `hugo` build is unchanged and still uses the old theme.
-- [ ] Astral Flourish is used for display headings and the glyph test passes, or the fallback is documented.
-- [ ] The token architecture is documented in `STYLES.md` and implemented with no raw colours in components.
-- [ ] All nine Faction themes work in dark and light mode.
-- [ ] The style tile renders at 360/768/1440 with no overflow.
-- [ ] The owner has selected direction A, B or C and signed ADR 0002.
-- [ ] The style tile is excluded from production and marked `noindex`.
-- [ ] No new dependency was added.
-- [ ] No content, SEO, store or live-theme behaviour changed.
+- [x] The V2 theme directory exists and builds with the config overlay.
+- [x] The default `hugo` build is unchanged and still uses the old theme.
+- [x] Astral Flourish is used for display headings and the glyph test passes, or the fallback is documented.
+- [x] The token architecture is documented in `STYLES.md` and implemented with no raw colours in components.
+- [x] All nine Faction themes work in dark and light mode.
+- [x] The style tile renders at 360/768/1440 with no overflow.
+- [x] The owner has selected direction A, B or C and signed ADR 0002 (B, 2026-11-23).
+- [x] The style tile is excluded from production and marked `noindex`.
+- [x] No new dependency was added.
+- [x] No content, SEO, store or live-theme behaviour changed.
 
 ## 13. Risks and rollback
 
@@ -382,3 +382,33 @@ Check:
 - Placeholders added:
 - Next milestone ready? yes/no
 ```
+
+## 15. Handoff — M02
+
+- **Files added:** `website/hugo.v2.toml`; the complete `website/themes/thewaywardmelody-v2/` theme (`theme.toml`; `assets/sass/` with `_layers`, `_tokens`, `_themes`, `_reset`, `_base`, `_layout`, `_components`, `_utilities`, `_motion`, `_print`, `main`, `styleguide`; `assets/js/index.ts`, `lightDarkMode.ts`, `styleguide.ts`; base and shell layouts; `_shortcodes/` for the nine shortcodes used by content; `_partials/views/staff-*`, `metadata-*`, `double-view`; copied fonts, icon sprites, textures and logos); `website/content/dev/styleguide/index.md`; `docs/adr/0002-design-direction.md`.
+- **Files changed:** `ROADMAP.md`, `roadmap/shared-contract.md` (D2 status), `docs/adr/README.md`, `docs/agents/30-code-conventions.md` (layer file), `docs/agents/60-decisions-and-adrs.md` (D2 status), `STYLES.md` (colour, type, spacing and component rules), `docs/editorial/prose-log.md` (two shell-label rows), `docs/placeholders.md` (two internal shells).
+- **Files deleted:** none.
+- **Owner decisions/ADRs:** D2 is decided: **B — Storybook Parchment**, recorded as **Accepted** in ADR 0002 on 2026-11-23. B is the theme default; A/C remain query-param comparisons on the tile.
+- **Owner review changes:** B committed as default; warm neutral surfaces with Faction-tinted raised/sunken surfaces; accent chroma restored to `0.175`; gold actions that turn red velvet on hover; level badges rebuilt from six existing Faction hues with a sheen and glow; heading curls cropped to the visible band and centred; heading rhythm opened up.
+- **Review locally:** `cd website && hugo server --config hugo.toml,hugo.v2.toml --buildDrafts`, then open `/dev/styleguide/` (append `?direction=b` or `?direction=c`). The tile is `noindex` and absent from production builds.
+- **Checks run and results:**
+  - Live theme: `hugo --gc --minify` → exit 0, 966 pages, unchanged; `hugo.toml` still selects `thewaywardmelody`.
+  - V2 development build: `hugo --config hugo.toml,hugo.v2.toml --environment development --gc --minify --buildDrafts` → exit 0, 1,077 pages, no warnings.
+  - V2 production build: `hugo --config hugo.toml,hugo.v2.toml --gc --minify --panicOnWarning` → exit 0, 965 pages (/dev absent), no warnings. The one-page difference is the intentionally omitted home CSV (M09).
+  - Tile: HTTP 200, `noindex, nofollow`, one `<h1>`, 18 faction panels.
+  - Fonts: Astral, Lora and Signika load 200. The shipped WOFF2 cmap has 816 codepoints and covers all 77 required glyph-test characters; no fallback needed.
+  - Contrast (linear-light WCAG, 9 factions × dark/light): text 14.97–15.79:1; muted 8.53–9.76:1; accents 5.27–12.82:1; level badges 5.70–5.85:1. Light action 4.98:1 and hover 6.54:1; dark action 7.95:1 and hover 5.0:1. All pass 4.5:1 text / 3:1 UI.
+  - Widths 360/768/1440: no horizontal page scroll; 16.46 px body text at 360 and a 49.8 px display h1 at 360. The only elements extending past the viewport are inside the scrollable nav row and clipped staff SVG.
+  - Theme toggle: switches without reload in both directions; `html` class, `localStorage`, `aria-pressed` and label stay in sync; the pre-paint script precedes the main stylesheet in production head order. Light mode: text 15.66:1, accent 6.84:1.
+  - Directions: B is the base/default (2px borders, 1.35rem cards, 9.2rem section rhythm, 0.6 grain); A resolves to 1px/1rem/8rem/0.35 grain; C resolves to 1px/0.5rem/5rem/no grain/no ornaments. B is the no-JS default.
+  - Heading geometry: ornaments use the asset's visible 1.2 × 0.62 em band at `top: -0.05em`; h2 top/bottom 3.33/1 rem, h3 2/0.66 rem, prose h2 5 rem.
+  - Keyboard: first Tab reaches the visible skip link; Enter moves focus to `<main id="main" tabindex="-1">`.
+  - Content integration: charm term page renders 3 double-view nodes and 9 foldable nodes; free-resources renders 6 staff-banner nodes; no unresolved shortcode text.
+  - Internal shell links (12) and sample pages (3) return 200.
+  - Budgets: main CSS 9.4 KB gzip, tile CSS 2.7 KB gzip, JS 0.6 KB gzip.
+- **Checks not run and why:** no screen reader available; no Axe/Lighthouse (M11/M12); Pagefind not exercised because V2's search shell does not load it yet (M07). Visual review was done on the running tile in Chromium, including light/dark and 360 px; it is not a substitute for a screen-reader pass.
+- **Known issues/limitations:** foldable toggle behaviour is deliberately deferred to M03/M12, so foldable headers are real expanded buttons but do not collapse yet; the light action's hover intentionally switches to cream text while dark keeps ink, so both states must be re-checked in M03; Snipcart requests `l10n/en-us.json` (404) and falls back to `en.json`, and its default CSS pulls `fonts.bunny.net` — both are existing V1 store behaviour, not introduced here; the V2 preview omits the home CSV until M09.
+- **Placeholders added:** `staff-banner-shell` (replaced in M04) and `character-shell` (replaced in M05), both internal shells, not owner asset requests.
+- **Prose changes:** no live-site prose changed. New V2 shell microcopy (skip link, footer headings) is logged as pending; the style tile's review copy is dev-only, noindex and excluded from production.
+- **Follow-ups (not done here):** delete the tile and A/C overrides after cutover; M03 ports parity and foldable JS; M04 replaces the static staff; M05 wires the real characters; M07/M09 restore search and the CSV.
+- **Next milestone ready?** Yes — D2 is recorded and M02 is Done; M03 can start.

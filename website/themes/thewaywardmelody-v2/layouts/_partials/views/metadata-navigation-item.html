@@ -1,0 +1,30 @@
+{{- $context := .context -}}
+{{- $key := .key -}}
+{{- $section := $context.Section -}}
+{{- $is_product := eq $context.Type "product" -}}
+{{- $all_terms_filtered := slice -}}
+{{- if not $is_product -}}
+{{- $all_terms := (where (index $context.Site.Taxonomies $key) "Section" $section) -}}
+{{- range $term, $pages := $all_terms -}}
+{{- $all_terms_filtered = $all_terms_filtered | append $term -}}
+{{- end -}}
+{{- $all_terms_filtered = $all_terms_filtered | first 20 -}}
+{{- end -}}
+{{- if $is_product -}}
+{{- $all_terms_filtered = or (index $context.Params $key) slice -}}
+{{- if not (reflect.IsSlice $all_terms_filtered) -}}{{- $all_terms_filtered = slice $all_terms_filtered -}}{{- end -}}
+{{- end -}}
+{{- if gt (len $all_terms_filtered) 0 -}}
+{{- $data := partial "func/get-taxonomy-data.html" . -}}
+<li class="flex flex-wrap flex-center gap-xs padding-xs line-height-s" title="{{ $data.desc }}">
+{{- if not .hide_icon -}}
+<div class="icon metadata-icon-{{ $key }}" aria-hidden="true"></div>
+{{- end -}}
+{{- if not .hide_label -}}
+<div class="text-style-italic font-size-s">{{ $data.key_readable }}?</div>
+{{- end -}}
+{{- range $pages := $all_terms_filtered -}}
+{{- partial "views/metadata-item" (dict "context" $context "key" $key "value" $pages "value_only" true "url_params" "") -}}
+{{- end -}}
+</li>
+{{- end -}}

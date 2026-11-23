@@ -1,0 +1,31 @@
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <script>
+    try {
+        document.documentElement.classList.add(
+            localStorage.getItem("light-mode") === "true" ? "light-mode" : "dark-mode"
+        );
+    } catch (error) {
+        document.documentElement.classList.add("dark-mode");
+    }
+    </script>
+    <title>{{ partial "func/get-title.html" . }}</title>
+    <meta name="description" content="Online store selling educational material, puzzles, games, stories, escape rooms, quizzes, and more.">
+    <link rel="canonical" href="{{ .Permalink }}">
+    <link rel="shortcut icon" type="image/x-icon" href="/css/logos/twwm_favicon_minimal_colored.ico">
+    {{ if or .Draft (eq .Type "styleguide") (hasPrefix .RelPermalink "/dev/") }}<meta name="robots" content="noindex, nofollow">{{ end }}
+    <link rel="preload" href="/css/fonts/AstralFlourish.woff2" as="font" type="font/woff2" crossorigin>
+    {{ with resources.Get "sass/main.scss" }}
+        {{ $style := . | css.Sass (dict "transpiler" "dartsass" "targetPath" "css/main.css" "outputStyle" "compressed") | fingerprint }}
+        <link rel="stylesheet" href="{{ $style.RelPermalink }}">
+    {{ end }}
+    {{ if eq .Type "styleguide" }}
+        {{ with resources.Get "sass/styleguide.scss" }}
+            {{ $tile := . | css.Sass (dict "transpiler" "dartsass" "targetPath" "css/styleguide.css" "outputStyle" "compressed") | fingerprint }}
+            <link rel="stylesheet" href="{{ $tile.RelPermalink }}">
+        {{ end }}
+    {{ end }}
+    <link rel="preconnect" href="https://app.snipcart.com">
+    <link rel="preconnect" href="https://cdn.snipcart.com">
+</head>

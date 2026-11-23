@@ -1,0 +1,3 @@
+// Layer order must be declared before any @layer block in the bundle.
+// Keeping it in its own module lets main.scss use it first, ahead of tokens.
+@layer reset, tokens, base, layout, components, utilities, motion, overrides;

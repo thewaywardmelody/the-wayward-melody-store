@@ -1,0 +1,3 @@
+{{- $class := or (.Get "class") "" -}}
+{{- $title := or (.Get "title") .Page.Title -}}
+{{ partial "views/staff-banner.html" (dict "context" .Page "title" $title "class" $class "compact" true) }}

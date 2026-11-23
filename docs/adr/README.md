@@ -17,12 +17,12 @@ The process and triggers are in [docs/agents/60-decisions-and-adrs.md](../agents
 | ADR | Title | Status | Date | Owner gate |
 | --- | --- | --- | --- | --- |
 | [0001](0001-frontend-stack.md) | Vanilla TypeScript + Web Components | Accepted | 2026-11-23 | D1 (M01) |
+| [0002](0002-design-direction.md) | Design direction and style tile | Accepted | 2026-11-23 | D2 (M02) |
 | [0003](0003-character-cast.md) | Approved character cast and roles | Accepted | 2026-11-23 | D3 (M01) |
 | [0004](0004-tooling.md) | Pinned Pagefind, link checker, Lighthouse/axe | Accepted | 2026-11-23 | D4 (M01) |
 | [0005](0005-store-timing.md) | Store stays closed during the build (interim) | Accepted | 2026-11-23 | D5 (M01) |
-| 0002 | Design direction and style tile | Planned — M02 | — | D2 (M02) |
 
-The plan's expected decisions (D1–D5) are listed in the [decision log](../agents/60-decisions-and-adrs.md#6-decision-log). ADR 0002 is intentionally not written yet: M02 records it together with the approved style tile. Do not pre-fill an ADR with a decision the owner has not made; create it as **Proposed** with options and a recommendation.
+The plan's expected decisions (D1–D5) are listed in the [decision log](../agents/60-decisions-and-adrs.md#6-decision-log). ADR 0002 records the owner's choice of **B — Storybook Parchment**. Do not pre-fill an ADR with a decision the owner has not made; create it as **Proposed** with options and a recommendation.
 
 ## Rules
 

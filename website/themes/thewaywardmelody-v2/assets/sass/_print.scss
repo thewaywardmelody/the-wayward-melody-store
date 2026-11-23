@@ -1,0 +1,56 @@
+@layer overrides {
+  @media print {
+    body {
+      background: Canvas;
+      color: CanvasText;
+    }
+
+    body.background-texture::before {
+      display: none;
+    }
+
+    .site-header,
+    .site-footer,
+    .skip-link,
+    .staff-banner-svg,
+    .no-print {
+      display: none;
+    }
+
+    .page {
+      max-width: none;
+      padding: 0;
+    }
+
+    .text-reader {
+      max-width: none;
+    }
+
+    a {
+      color: CanvasText;
+      text-decoration: underline;
+    }
+
+    .card,
+    .product-summary,
+    .section-foldable,
+    .metadata-item,
+    .badge {
+      border: 1px solid CanvasText;
+      box-shadow: none;
+    }
+
+    .card,
+    .product-summary,
+    .section-foldable {
+      break-inside: avoid;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      break-after: avoid;
+    }
+  }
+}

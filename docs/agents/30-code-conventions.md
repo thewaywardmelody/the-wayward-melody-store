@@ -149,7 +149,7 @@ _print.scss
 
 - One entry point per theme.
 - `@use` (not `@import`).
-- Declare `@layer` order once in `main.scss`.
+- Declare `@layer` order once in `_layers.scss`, imported before any layer block. Sass emits imported module CSS before `main.scss`'s own rules, so the statement cannot sit at the end of the entry point.
 - Components use semantic tokens; no raw colours.
 - Do not ship V1 and V2 CSS together.
 

@@ -427,7 +427,7 @@ These are the owner's calls. Do not guess.
 | ID | Decision | Status | Recorded in |
 | --- | --- | --- | --- |
 | D1 | Frontend stack: stay vanilla TypeScript + Web Components, or adopt Svelte/Solid islands | Accepted — vanilla TypeScript + Web Components (M01) | ADR 0001 |
-| D2 | Final V2 visual direction and style tile | Brief approved in M01; tile pending (M02) | ADR 0002 |
+| D2 | Final V2 visual direction and style tile | **Decided:** B — Storybook Parchment (signed off in M02) | ADR 0002 (Accepted) |
 | D3 | Character names, roles and canon | Accepted — proposed cast approved (M01) | ADR 0003 |
 | D4 | Any new tooling: Pagefind pin, image optimizer, font subsetting, link checker, Lighthouse | Accepted — Pagefind 1.6.0 pin, Bun link checker, Lighthouse/axe; no fonts/analytics (M01) | ADR 0004 |
 | D5 | Store reopening date, Snipcart test mode and production cutover | Interim: closed, no date; final decision M13/M14 | ADR 0005 |

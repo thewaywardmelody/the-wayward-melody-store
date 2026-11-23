@@ -74,7 +74,7 @@ These are the decisions the plan expects. An unanswered decision stays **Open**;
 | ID | Decision | Status | Owner gate | Recorded in |
 | --- | --- | --- | --- | --- |
 | D1 | Frontend stack: vanilla TypeScript + Web Components vs Svelte/Solid islands | Accepted — vanilla TS + Web Components | M01 | [ADR 0001](../adr/0001-frontend-stack.md) |
-| D2 | V2 visual direction and style tile | Brief approved; tile pending | M02 | ADR 0002 (M02) |
+| D2 | V2 visual direction and style tile | **Decided:** B — Storybook Parchment | M02 | ADR 0002 (Accepted) |
 | D3 | Character names, roles and canon | Accepted — eight proposed names/roles | M05 | [ADR 0003](../adr/0003-character-cast.md) |
 | D4 | New tooling (Pagefind pin, image optimizer, font subsetting, link checker, Lighthouse) | Accepted — Pagefind pin, link checker, Lighthouse/axe | M01 | [ADR 0004](../adr/0004-tooling.md) |
 | D5 | Store reopening, Snipcart test mode and cutover | Accepted interim — closed, no date | M13/M14 | [ADR 0005](../adr/0005-store-timing.md) |

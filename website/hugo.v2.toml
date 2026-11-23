@@ -1,0 +1,11 @@
+# V2 preview overlay. Use with: hugo --config hugo.toml,hugo.v2.toml
+# The production theme in hugo.toml changes only at the M14 cutover.
+theme = "thewaywardmelody-v2"
+
+[params]
+  themeVersion = "v2"
+
+# The V2 preview does not generate the Google Merchant Center feed yet (M09).
+# The live config keeps its html+csv outputs until the M14 cutover.
+[outputs]
+  home = ["html"]

@@ -1,0 +1,10 @@
+{{ $context := .context }}
+{{ $title := or .title $context.Title }}
+{{ $compact := or .compact false }}
+{{ $extra_class := or .class "" }}
+<div class="staff-banner{{ if $compact }} staff-banner-compact{{ end }}{{ with $extra_class }} {{ . }}{{ end }}" data-staff-banner data-placeholder="staff-banner-shell">
+    {{ partial "views/staff-lines.html" . }}
+    <div class="staff-banner-content">
+        <h2 class="staff-banner-title">{{ $title }}</h2>
+    </div>
+</div>

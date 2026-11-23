@@ -79,8 +79,12 @@ Templates and components use these names:
 | `--text` | Primary text |
 | `--text-muted` | Secondary text, captions, metadata |
 | `--text-on-accent` | Text on an accent fill |
-| `--accent` | Faction accent |
-| `--accent-contrast` | Paired accent for highlights, buttons, links |
+| `--accent` | Faction accent (links, active state, small highlights) |
+| `--accent-contrast` | Paired Faction accent for highlights and chips |
+| `--action` | Primary action fill (warm gold) |
+| `--action-hover` | Primary action hover (red velvet) |
+| `--action-text` | Text on the primary action |
+| `--action-hover-text` | Text on the primary action while hovered |
 | `--border` | Decorative and structural borders |
 | `--focus` | Focus ring |
 | `--shadow` | Elevation shadow |
@@ -125,33 +129,37 @@ Every Faction owns a hue. The hue is the identity; the exact lightness and chrom
 | `.theme-gamiverses` | Gamiverses | 200 |
 | `.theme-magimerchants` | Magimerchants | 120 |
 
-The current V1 implementation derives all seven colours from the hue with `oklch()`:
+V2 separates **surface hue** (`SH`) from **accent hue** (`H`). SH is the Faction hue, except General/Info/dev use a warm 60 so neutral pages stay ink-and-parchment. H is the Faction hue above; `H+60` is the paired contrast accent. This keeps the page atmosphere and the Faction's link colour related but independent.
 
 **Dark mode**
 
 | Token | Value |
 | --- | --- |
-| light-xx | `oklch(90% 0.02 H)` |
-| light-x | `oklch(75% 0.05 H)` |
-| accent | `oklch(90% 0.175 H)` |
-| accent-contrast | `oklch(90% 0.175 H+60)` |
-| mid | `oklch(60% 0.075 H)` |
-| dark-x | `oklch(35% 0.05 H)` |
-| dark-xx | `oklch(15% 0.02 H)` |
+| surface | `oklch(20% 0.04 SH)` |
+| surface-raised | `oklch(26% 0.055 SH)` |
+| surface-sunken | `oklch(15% 0.032 SH)` |
+| text | `--parchment-100` |
+| text-muted | `oklch(80% 0.05 80)` |
+| accent | `oklch(86% 0.175 H)` |
+| accent-contrast | `oklch(86% 0.175 H+60)` |
+| border | `oklch(36% 0.07 SH)` |
+| border-strong | `oklch(56% 0.095 SH)` |
 
 **Light mode**
 
 | Token | Value |
 | --- | --- |
-| dark-xx | `oklch(90% 0.02 H)` |
-| dark-x | `oklch(75% 0.05 H)` |
-| accent | `oklch(50% 0.175 H)` |
-| accent-contrast | `oklch(50% 0.175 H+60)` |
-| mid | `oklch(80% 0.075 H)` |
-| light-x | `oklch(35% 0.05 H)` |
-| light-xx | `oklch(15% 0.02 H)` |
+| surface | `oklch(95% 0.03 SH)` |
+| surface-raised | `oklch(90% 0.055 SH)` |
+| surface-sunken | `oklch(85% 0.065 SH)` |
+| text | `oklch(20% 0.04 SH)` |
+| text-muted | `oklch(38% 0.05 SH)` |
+| accent | `oklch(45% 0.175 H)` |
+| accent-contrast | `oklch(45% 0.175 H+60)` |
+| border | `oklch(78% 0.05 SH)` |
+| border-strong | `oklch(58% 0.085 SH)` |
 
-V2 may adjust the lightness/chroma curves for a warmer ink-and-parchment feel, but the hue map and the light/dark symmetry must stay. Every Faction must remain distinguishable from its neighbours, and every pair must pass contrast.
+The `0.175` accent chroma restores V1's saturation, so the nine Factions are visibly distinct again. Surfaces keep the Faction tint instead of collapsing to one neutral. Every Faction/mode pair is contrast-tested in M02; later components must re-check.
 
 ### 3.2 V2 base palette
 
@@ -159,10 +167,10 @@ Use these as the starting point, then tune on the style tile:
 
 | Primitive | Value | Use |
 | --- | --- | --- |
-| Ink 950 | `oklch(14% 0.025 285)` | Darkest background |
-| Ink 900 | `oklch(18% 0.03 285)` | Dark surface |
-| Ink 800 | `oklch(23% 0.035 285)` | Raised dark surface |
-| Ink 700 | `oklch(30% 0.04 285)` | Borders, wells |
+| Ink 950 | `oklch(14% 0.025 55)` | Darkest background |
+| Ink 900 | `oklch(18% 0.03 55)` | Dark surface |
+| Ink 800 | `oklch(23% 0.035 55)` | Raised dark surface |
+| Ink 700 | `oklch(30% 0.04 55)` | Borders, wells |
 | Parchment 50 | `oklch(97% 0.015 85)` | Light surface |
 | Parchment 100 | `oklch(94% 0.02 85)` | Light raised surface |
 | Parchment 200 | `oklch(89% 0.03 85)` | Light borders |
@@ -170,20 +178,22 @@ Use these as the starting point, then tune on the style tile:
 | Gold 400 | `oklch(80% 0.15 85)` | Primary accent in dark mode |
 | Gold 500 | `oklch(68% 0.15 85)` | Primary accent in light mode |
 
-The base palette is deliberately quiet. The Faction accent provides the colour; gold is reserved for stars, the primary button and key emphasis. Do not paint whole sections gold.
+The ink/parchment base stays warm and low-chroma. The Faction accents and the gold action provide the colour; gold is reserved for stars, the primary action and key emphasis. Do not paint whole sections gold.
 
 ### 3.3 Level colours
 
-Levels keep their existing identity colours:
+Levels share one recipe and walk the existing Faction hues, low to high:
 
-| Level | Background | Text |
+| Level | Hue | Borrowed from |
 | --- | --- | --- |
-| 1 | `oklch(70% 0.162 144.03)` | `oklch(50% 0.162 144.03)` |
-| 2 | `oklch(73.24% 0.127291 211.374)` | `oklch(50% 0.127291 211.374)` |
-| 3 | `oklch(70% 0.18 320)` | `oklch(50% 0.18 320)` |
-| 4 | `oklch(71.38% 0.1795 27.62)` | `oklch(50% 0.1795 27.62)` |
-| 5 | `oklch(75% 0.18 75)` | `oklch(50% 0.1552 75)` |
-| 6 | `oklch(71.38% 0.1795 275)` | `oklch(50% 0.1795 275)` |
+| 1 | 80 | Teachers |
+| 2 | 40 | Quizmasters |
+| 3 | 0 | Runaways |
+| 4 | 320 | Puzzlepages |
+| 5 | 280 | General |
+| 6 | 240 | Explorers |
+
+Background `oklch(72% 0.14 H)`, text `oklch(28% 0.085 H)`, measured 5.70–5.85:1. A top-left gradient, a radial highlight, an inset rim and a warm outer glow give the badge its sheen without changing the hue. The hues live in `$level-hue` so the badge and the level band cannot drift.
 
 Level badges must always include the number, not just the colour.
 
@@ -192,7 +202,7 @@ Level badges must always include the number, not just the colour.
 - Never use a raw colour in a component. Use a semantic token.
 - Never rely on colour alone: pair Faction colour with its icon and name, and level colour with "LEVEL n".
 - Body text contrast ≥ 4.5:1; large text and UI boundaries ≥ 3:1. Test every Faction in both modes.
-- The accent is for links, buttons, active state and small highlights. Do not fill large text blocks with it.
+- The accent is for links, active state and small highlights. **Primary buttons use `--action`**, not the Faction accent; hover uses `--action-hover` with `--action-hover-text`. Do not fill large text blocks with either.
 - Do not introduce a new colour family without an ADR and an owner-approved style tile.
 - The light theme is parchment, not pure white. The dark theme is ink, not pure black.
 
@@ -234,10 +244,15 @@ Body size is fluid: `calc(12px + 0.390625vw)`, with a forced minimum of 16px on 
 ```
 --text-base: clamp(1rem, 0.95rem + 0.35vw, 1.125rem);
 --text-s: 0.875rem;
---text-l: clamp(1.5rem, 1.25rem + 1vw, 2rem);
---text-xl: clamp(2rem, 1.5rem + 2vw, 3.25rem);
---text-xxl: clamp(2.75rem, 2rem + 4vw, 5rem);
+--text-l: clamp(1.55rem, 1.3rem + 1.05vw, 2.15rem);
+--text-xl: clamp(2.1rem, 1.55rem + 2.2vw, 3.5rem);
+--text-xxl: clamp(3rem, 2.1rem + 4.5vw, 5.5rem);
+--leading-body: 1.65;
 ```
+
+Heading rhythm: h1 bottom 1rem; h2 top 3.33rem / bottom 1rem; h3 top 2rem / bottom 0.66rem; h4 top 1rem / bottom 0.4rem. A heading that is the first child loses its top margin. Prose h2 top 5rem, h3 3.33rem, h4 2rem.
+
+Heading ornaments use a 1.2em × 0.62em box showing the bottom band of the square asset, then `top: -0.05em`. This centres the visible curl, not the transparent canvas. Do not re-add a square box.
 
 Rules:
 
@@ -273,9 +288,9 @@ Heights in the current utility set are ten times the spacing scale (`height-xs` 
 
 Shape rules:
 
-- Radii are soft and friendly: small controls 0.4rem, cards 0.66–1rem, large panels 1.5–2rem.
-- Borders are 1px hairlines in `--border`; decorative borders use the existing `border_pattern_*.webp` with `border-image`.
-- Shadows are subtle and warm, never pure black. Prefer a border + slight elevation over a large shadow.
+- B radii: `xs 0.5rem`, `s 0.85rem`, `m 1.35rem`, `l 2rem`; pills stay 999px. These are softer than A/C on purpose.
+- B borders are 2px. Structural borders use `--border`; controls use `--border-strong`. Decorative borders still use `border_pattern_*.webp` with `border-image`.
+- Shadows are subtle and warm (`hue 55`), never pure black. Prefer a border + slight elevation over a large shadow.
 - Do not use perfect circles for cards; reserve circles for icons, badges and character heads.
 
 ---
@@ -299,7 +314,7 @@ Shape rules:
 ### 6.2 Section rhythm
 
 - A page section starts with a full-bleed header (staff banner) or a plain `<h2>` with `heading-decorations`.
-- Section vertical rhythm: `margin-top: var(--space-xxxl)` between major sections, `var(--space-xl)` inside a section.
+- Section vertical rhythm: `margin-top: var(--section-space)` between major sections (8rem in A/C, 9.2rem in B), `var(--space-xl)` inside a section. Headings carry their own top space (h2 3.33rem, h3 2rem) so a heading never sits tighter to what precedes it than to what follows.
 - Alternate surfaces at most twice per page. A page of alternating dark/light bands is noise.
 - Do not put a card inside a card inside a card. One raised surface per idea.
 - Full-bleed elements are allowed for headers, the home hero and the footer. Content stays inside a container.
@@ -452,6 +467,14 @@ Used for product details and comparisons. `thead` with `scope="col"`, zebra rows
 ### 8.11 Carousel / lightbox
 
 Product galleries use a real list of media, previous/next `<button>`s with labels, thumbnails as buttons, keyboard arrow support, swipe on touch, and a dialog for the enlarged image. The first image is a normal `<img>` in the HTML for SEO, no-JS and Snipcart. Video uses `controls`, `playsinline`, `preload="none"` and a poster; no autoplay, no sound by default.
+
+### 8.12 Callouts and double-view
+
+Ported from V1 for taxonomy and article content:
+
+- `.callout` with `.callout-example`, `.callout-remark` or `.callout-update`, plus `.callout-label` and `.callout-body`. Tokens only; no new colours.
+- `.double-view` / `.double-view-item`: two equal columns that stack below 640 px.
+- `.staff-banner-compact`: the 12 rem in-article variant of the staff banner shell.
 
 ---
 

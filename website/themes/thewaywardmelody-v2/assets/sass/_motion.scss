@@ -1,0 +1,54 @@
+@use "tokens" as *;
+
+@layer motion {
+  @keyframes rise-in {
+    from {
+      opacity: 0;
+      transform: translateY(var(--space-m));
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  @keyframes fade-in {
+    from {
+      opacity: 0;
+    }
+
+    to {
+      opacity: 1;
+    }
+  }
+
+  .motion-enter {
+    animation: rise-in var(--duration-l) var(--ease-out) both;
+  }
+
+  .motion-fade {
+    animation: fade-in var(--duration-l) var(--ease-out) both;
+  }
+}
+
+// The overrides layer comes last so these win without !important.
+@layer overrides {
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms;
+      animation-iteration-count: 1;
+      transition-duration: 0.01ms;
+      scroll-behavior: auto;
+    }
+
+    .motion-enter,
+    .motion-fade {
+      animation: none;
+      opacity: 1;
+      transform: none;
+    }
+  }
+}

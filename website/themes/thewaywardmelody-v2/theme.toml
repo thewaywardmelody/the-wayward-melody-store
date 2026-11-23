@@ -1,0 +1,6 @@
+name = "The Wayward Melody V2"
+description = "Cozy Astral theme for The Wayward Melody."
+min_version = "0.153.0"
+
+[author]
+  name = "Tiamo Pastoor"

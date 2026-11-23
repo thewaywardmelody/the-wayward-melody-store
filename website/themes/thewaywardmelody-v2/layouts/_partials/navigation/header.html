@@ -1,0 +1,26 @@
+<header class="site-header">
+    <div class="site-header-inner">
+        <a class="site-brand" href="{{ site.Home.RelPermalink }}" aria-label="The Wayward Melody — home">
+            <img src="/css/logos/twwm_favicon_minimal.png" width="40" height="40" alt="">
+            <span class="site-brand-name">The Wayward Melody</span>
+        </a>
+
+        <nav class="site-nav" aria-label="Main">
+            <ul>
+                <li><a href="{{ site.Home.RelPermalink }}"{{ if .IsHome }} aria-current="page"{{ end }}>Home</a></li>
+                <li><a href="/info/curriculum/">Full Curriculum</a></li>
+                <li><a href="/info/free-resources/">Free Resources</a></li>
+                <li><a href="/info/library/">Library</a></li>
+                <li><a href="/info/the-helpful-hat/">Help! What should I choose?</a></li>
+                <li><a href="/info/search/">Search</a></li>
+            </ul>
+        </nav>
+
+        <div class="site-actions">
+            <a href="#" class="snipcart-checkout site-cart" title="Open the shopping cart">
+                <span class="icon metadata-icon-cart" aria-hidden="true"></span>
+                Cart (<span class="snipcart-items-count">0</span>)
+            </a>
+        </div>
+    </div>
+</header>
