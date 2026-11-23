@@ -1,0 +1,15 @@
+{{/*
+    Accessible foldable. The header is a real button; the content is expanded
+    without JavaScript and collapsed by the module on load (V1 folded these by
+    default too). `content` must already be HTML.
+*/}}
+{{ $id := .id }}
+{{ $header := or .header "Section" }}
+<div class="section-foldable" data-foldable data-folded="{{ or .folded true }}">
+    <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="{{ $id }}">
+        {{ $header }}
+    </button>
+    <div class="section-foldable-content" id="{{ $id }}" data-foldable-content>
+        {{ .content }}
+    </div>
+</div>

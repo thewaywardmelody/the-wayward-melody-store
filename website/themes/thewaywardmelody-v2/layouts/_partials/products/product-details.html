@@ -1,0 +1,200 @@
+{{ $data_curriculum := partial "func/get-curriculum-data.html" . }}
+{{ $params := .Params }}
+{{ $foldable_id := or .Params.id "product" }}
+
+<div class="product-details">
+    <ul class="product-promises plain-list font-size-s">
+        <li>✔️ Pay once, use forever, however.</li>
+        <li>✔️ No hidden costs or data tracking.</li>
+        <li>✔️ No sign-up required.</li>
+        <li>✔️ No difficult licenses or restrictions.</li>
+        <li>✔️ Instantly arrives in your inbox. (Check spam folder!)</li>
+        <li>✔️ Fun and effective!</li>
+    </ul>
+
+    {{ $contents := or $params.contents slice }}
+    {{ if gt (len $contents) 0 }}
+    <div class="section-foldable" data-foldable data-folded="true">
+        <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="contents-{{ $foldable_id }}">Product Contents</button>
+        <div class="section-foldable-content" id="contents-{{ $foldable_id }}" data-foldable-content>
+            <ul class="list-reduced-offset font-size-s">
+                {{ range $contents }}
+                    <li>{{ . | markdownify }}</li>
+                {{ end }}
+            </ul>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ $languages := or .Params.language (slice "en") }}
+    {{ if not (reflect.IsSlice $languages) }}{{ $languages = slice $languages }}{{ end }}
+    {{ if gt (len $languages) 1 }}
+    <div class="section-foldable" data-foldable data-folded="true">
+        <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="languages-{{ $foldable_id }}">Languages Supported</button>
+        <div class="section-foldable-content" id="languages-{{ $foldable_id }}" data-foldable-content>
+            <p class="font-size-s">This resource supports multiple languages:</p>
+            <ul class="list-reduced-offset font-size-s">
+                {{ range $languages }}
+                    {{ $language_name := index $.Site.Data.languages . }}
+                    <li>{{ $language_name }} (<code>{{ . }}</code>)</li>
+                {{ end }}
+            </ul>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ $details := or $params.details dict }}
+    {{ $important_metadata := slice "language" "age" "duration" "player-count" "subject" "textless" "color" "multiplayer-mode" "activity-structure" "interactive-media" "level" "categories" }}
+    {{ range $key := $important_metadata }}
+        {{ $page_metadata := index $params $key }}
+        {{ if $page_metadata }}
+            {{ if reflect.IsSlice $page_metadata }}
+                {{ $page_metadata = delimit $page_metadata ", " }}
+            {{ end }}
+            {{ $details = $details | merge (dict $key $page_metadata) }}
+        {{ end }}
+    {{ end }}
+    {{ if gt (len $details) 0 }}
+    <div class="section-foldable" data-foldable data-folded="true">
+        <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="details-{{ $foldable_id }}">Fine Details</button>
+        <div class="section-foldable-content" id="details-{{ $foldable_id }}" data-foldable-content>
+            <div class="table-scroll">
+            <table>
+                <thead><tr><th scope="col">Detail</th><th scope="col">Value</th></tr></thead>
+                <tbody>
+                {{ range $k,$v := $details }}
+                    {{ $title := "" }}
+                    {{ $metadata_details := index $.Site.Data.metadata $k }}
+                    {{ $detail_label := $k }}
+                    {{ if $metadata_details }}
+                        {{ $title = index $metadata_details "desc" }}
+                        {{ $detail_label = or (index $metadata_details "name") ($k | humanize) }}
+                    {{ end }}
+                    <tr title="{{ $title }}"><td><b>{{ $detail_label }}</b></td><td>{{ $v | markdownify }}</td></tr>
+                {{ end }}
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ $first_subject := index (partial "func/get-subject.html" .) "single" }}
+    {{ if $first_subject }}
+        {{ $subject_url := printf "/subject/%s/" $first_subject }}
+        {{ $subject_page := .Site.GetPage $subject_url }}
+        {{ if $subject_page }}
+        <div class="section-foldable" data-foldable data-folded="true">
+            <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="subject-{{ $foldable_id }}">Subject: {{ $first_subject | humanize }}</button>
+            <div class="section-foldable-content" id="subject-{{ $foldable_id }}" data-foldable-content>
+                <p class="align-center">
+                    <img src="/media/subjects/subject-{{ $first_subject }}.webp" loading="lazy" decoding="async" width="128" height="128" alt="Subject icon for {{ $first_subject }}" title="Subject icon for {{ $first_subject }}">
+                </p>
+                <p class="font-size-s">The curriculum is split into six main subjects that align with your typical school subjects.</p>
+                <p class="font-size-s">This resource is part of the <a href="{{ $subject_url }}">{{ $first_subject | humanize }}</a> subject. Below is a summary:</p>
+                <p class="font-size-s text-style-italic">{{ $subject_page.Params.summary | markdownify }}</p>
+            </div>
+        </div>
+        {{ end }}
+    {{ end }}
+
+    {{ $same_spell_pages := $data_curriculum.shares }}
+    {{ $has_connections := gt (len $same_spell_pages) 0 }}
+    {{ $section := .Section }}
+    <div class="section-foldable" data-foldable data-folded="true">
+        <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="faction-{{ $foldable_id }}">Faction: {{ $section | humanize }}</button>
+        <div class="section-foldable-content" id="faction-{{ $foldable_id }}" data-foldable-content>
+            <p class="align-center">
+                <img src="/media/factions/faction_{{ $section }}.webp" loading="lazy" decoding="async" width="128" height="128" alt="Faction icon for {{ $section }}" title="Faction icon for {{ $section }}">
+            </p>
+            <p class="font-size-s">This resource is part of the <a href="/{{ $section }}/">{{ $section | humanize }}</a> Faction.</p>
+            <p class="font-size-s">But that's just <em>one</em> way to teach and explore its topic(s)!</p>
+            <p class="font-size-s">You can always move to a <strong>different Faction</strong> to find a more effective way to teach the same topic.</p>
+            <p class="font-size-s"><strong>Played a quiz? Try a game! Played a game? Try an escape room! And so on.</strong></p>
+            {{ if $has_connections }}
+            <p class="font-size-s">For example,</p>
+            <nav data-pagefind-weight="1">
+                <ul class="list-reduced-offset font-size-s">
+                    {{ range $same_spell_pages }}
+                        <li>{{ partial "views/faction-icon.html" (dict "context" .) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+                    {{ end }}
+                </ul>
+            </nav>
+            {{ end }}
+        </div>
+    </div>
+
+    {{ $charm := .Params.charm }}
+    {{ $charm_url := printf "/charm/%s" $charm }}
+    {{ $charm_page := .GetPage $charm_url }}
+    {{ if and $charm_page $charm_page.Params.summary }}
+    <div class="section-foldable" data-foldable data-folded="true">
+        <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="charm-{{ $foldable_id }}">Charm: {{ $charm_page.Title }}</button>
+        <div class="section-foldable-content" id="charm-{{ $foldable_id }}" data-foldable-content>
+            <p class="align-center">
+                <span class="icon-big charm-icon-big-{{ $charm }}" aria-hidden="true"></span>
+            </p>
+            <p class="font-size-s">This product is part of the <a href="{{ $charm_page.RelPermalink }}">{{ $charm_page.Title }}</a> charm.</p>
+            <p class="font-size-s">Visit its main page to learn more about what that means. Below is a summary:</p>
+            <div class="font-size-s text-style-italic">{{ $charm_page.Params.summary | markdownify }}</div>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ $spell := $data_curriculum.same_spell }}
+    {{ $spell_data := index .Site.Data.spells $spell }}
+    {{ $has_multiple_spells := gt (len $data_curriculum.same_spells) 1 }}
+    {{ if $spell_data }}
+    <div class="section-foldable" data-foldable data-folded="true">
+        <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="spell-{{ $foldable_id }}">Spell: {{ $spell_data.label }}</button>
+        <div class="section-foldable-content" id="spell-{{ $foldable_id }}" data-foldable-content>
+            <p class="font-size-s">This resource is part of the <a href="/spell/{{ $spell }}">{{ $spell_data.label }}</a> topic (or "spell").</p>
+            <p class="font-size-s text-style-italic">{{ $spell_data.text | markdownify }}</p>
+            {{ if $has_multiple_spells }}
+                <p class="font-size-s">This resource also covers other topics. To keep things simple, the curriculum always considers the first topic listed to be the most important.</p>
+            {{ end }}
+            <p class="font-size-s">Use the buttons below to navigate to the previous or next topic in the curriculum.</p>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ $prev_spell := $data_curriculum.previous_spell }}
+    {{ if $prev_spell }}
+        {{ $prev_spell_data := index .Site.Data.spells $prev_spell }}
+        {{ $url := partial "func/get-spell-matching-faction.html" (dict "context" . "spell" $prev_spell) }}
+        <a href="{{ $url }}" class="button button-secondary button-size-m">&laquo; {{ $prev_spell_data.label }}</a>
+    {{ end }}
+
+    {{ $next_spell := $data_curriculum.next_spell }}
+    {{ if $next_spell }}
+        {{ $next_spell_data := index .Site.Data.spells $next_spell }}
+        {{ $url := partial "func/get-spell-matching-faction.html" (dict "context" . "spell" $next_spell) }}
+        <a href="{{ $url }}" class="button button-secondary button-size-m">{{ $next_spell_data.label }} &raquo;</a>
+    {{ end }}
+
+    {{ $external := or .Params.external slice }}
+    {{ if .Params.source }}
+        {{ $external = $external | append (dict "name" "Source Code" "url" .Params.source "desc" "The full source code and raw assets for this product, available for free and to use as you wish!") }}
+    {{ end }}
+    {{ if gt (len $external) 0 }}
+    <div class="section-foldable" data-foldable data-folded="true">
+        <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="external-{{ $foldable_id }}">External Enchantments</button>
+        <div class="section-foldable-content" id="external-{{ $foldable_id }}" data-foldable-content>
+            <p class="font-size-s">We try to share the love and improve education, not be greedy goblins. That's why we <b>share source files</b> and <b>link related work of others</b> when possible. Check out the list below of what went into this project or what inspired it. If possible, support those people too!</p>
+            <div class="table-scroll">
+            <table>
+                <thead><tr><th scope="col">Link</th><th scope="col">Explanation</th></tr></thead>
+                <tbody>
+                {{ range $external }}
+                    {{ $name := or .name "Unnamed" }}
+                    {{ $url := or .url "#" }}
+                    {{ $desc := or .desc "No description provided." }}
+                    <tr><td><a href="{{ $url }}">{{ $name }}</a></td><td>{{ $desc | markdownify }}</td></tr>
+                {{ end }}
+                </tbody>
+            </table>
+            </div>
+        </div>
+    </div>
+    {{ end }}
+</div>

@@ -1,0 +1,10 @@
+{{ $all_subjects := .Site.Taxonomies.subject }}
+<ul class="subject-list">
+    {{ range $k, $v := $all_subjects }}
+        {{ $url := printf "/subject/%s/" $k }}
+        <li class="subject-list-item"><a href="{{ $url }}">
+            <span class="icon subject-icon-{{ $k }}" aria-hidden="true"></span>
+            <span>{{ $k | humanize }}</span>
+        </a></li>
+    {{ end }}
+</ul>

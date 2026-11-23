@@ -22,7 +22,7 @@ Start with the [shared contract](roadmap/shared-contract.md). Every milestone as
 | --- | --- | --- | --- |
 | 01 | [Foundations, Guardrails & Decisions](roadmap/milestone-01-foundations.md) | — | Done |
 | 02 | [Design System & Theme Shell](roadmap/milestone-02-design-system.md) | 01 | Done — direction B (Storybook Parchment) |
-| 03 | [Theme Feature Parity](roadmap/milestone-03-theme-parity.md) | 02 | Not started |
+| 03 | [Theme Feature Parity](roadmap/milestone-03-theme-parity.md) | 02 | Done — `/index.csv` → M09 |
 
 ### Phase 2 — The Version 2 Experience
 

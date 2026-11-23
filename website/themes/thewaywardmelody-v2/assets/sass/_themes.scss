@@ -25,6 +25,7 @@
   --staff-note: var(--gold-400);
   --staff-glow: oklch(86% 0.12 85 / 0.45);
   --shadow: 0 1px 2px oklch(8% 0.02 55 / 0.65), 0 16px 40px oklch(8% 0.02 55 / 0.35);
+  --overlay: oklch(6% 0.02 55 / 0.82);
 
   // Compatibility aliases for templates ported from V1 (STYLES.md §2.3).
   --color-light-xx: var(--text);
@@ -58,6 +59,7 @@
   --staff-note: var(--gold-500);
   --staff-glow: oklch(68% 0.15 85 / 0.3);
   --shadow: 0 1px 2px oklch(40% 0.03 85 / 0.18), 0 16px 40px oklch(40% 0.03 85 / 0.12);
+  --overlay: oklch(20% 0.03 55 / 0.72);
 
   --color-light-xx: var(--text);
   --color-light-x: var(--text-muted);

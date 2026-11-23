@@ -16,15 +16,15 @@
 {{- end -}}
 {{- if gt (len $all_terms_filtered) 0 -}}
 {{- $data := partial "func/get-taxonomy-data.html" . -}}
-<li class="flex flex-wrap flex-center gap-xs padding-xs line-height-s" title="{{ $data.desc }}">
+<li class="metadata-navigation-row" title="{{ $data.desc }}">
 {{- if not .hide_icon -}}
-<div class="icon metadata-icon-{{ $key }}" aria-hidden="true"></div>
+<span class="icon metadata-icon-{{ $key }}" aria-hidden="true"></span>
 {{- end -}}
 {{- if not .hide_label -}}
-<div class="text-style-italic font-size-s">{{ $data.key_readable }}?</div>
+<span class="metadata-label">{{ $data.key_readable }}?</span>
 {{- end -}}
 {{- range $pages := $all_terms_filtered -}}
-{{- partial "views/metadata-item" (dict "context" $context "key" $key "value" $pages "value_only" true "url_params" "") -}}
+{{- partial "views/metadata-item.html" (dict "context" $context "key" $key "value" $pages "value_only" true "url_params" "") -}}
 {{- end -}}
 </li>
 {{- end -}}

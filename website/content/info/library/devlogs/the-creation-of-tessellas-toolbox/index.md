@@ -160,7 +160,7 @@ So far, I had already written a few _fairy tales_ (for "Explorers") about topics
 
 And that's how, over time, I both overcame my hesitation + made some solid products, as well as found a way to tie it all together and introduce a creative fun character into my stories. Because yes, that's how creativity works ;) Tessella was mostly chosen because it just _sounded_ right. I had already finished these products and only came up with the name _later_. And I only happened to make the connection with my fairy tales/stories _because_ I had planned to start writing _The Shapesquare Stories_ the next morning.
 
-# Conclusion
+## Conclusion
 
 So there you have it. My considerations about _why_ to make the things you make. In this case,
 

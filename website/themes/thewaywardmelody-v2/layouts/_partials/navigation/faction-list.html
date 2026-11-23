@@ -1,0 +1,32 @@
+{{- $all_factions := .context.Site.Sections -}}
+{{- $show_home := or .show_home false -}}
+{{- $show_all := or .show_all false -}}
+{{- $make_responsive := or .responsive false -}}
+{{- $show_class := cond $make_responsive "show-m" "" -}}
+{{- $hide_class := cond $make_responsive "hide-m" "" -}}
+{{- $class_extra := or .class "" -}}
+<nav aria-label="Factions">
+    <ul class="faction-list remove-list-styling {{ $class_extra }}">
+        {{ if and $show_home (not .context.IsHome) }}
+        <li>
+            <a href="/" class="theme-general navigation-link">
+                <span class="icon {{ $show_class }}" aria-hidden="true"></span>
+                <span class="{{ $hide_class }}">Home</span>
+            </a>
+        </li>
+        {{ end }}
+        {{ range $all_factions }}
+            {{- $page := . -}}
+            {{- $faction_name := $page.Title | lower -}}
+            {{- $should_show := and (or $show_all (not $page.Params.special)) (ne $page.Section "dev") -}}
+            {{- if $should_show -}}
+            <li>
+                <a href="{{ $page.RelPermalink }}" class="theme-{{ $faction_name }} navigation-link" aria-label="Link to {{ $faction_name }} faction." title="Link to {{ $faction_name }} faction.">
+                    <span class="icon faction-icon-{{ $faction_name }} {{ $show_class }}" aria-hidden="true"></span>
+                    <span class="{{ $hide_class }}">{{ $page.Title }}</span>
+                </a>
+            </li>
+            {{- end -}}
+        {{ end }}
+    </ul>
+</nav>

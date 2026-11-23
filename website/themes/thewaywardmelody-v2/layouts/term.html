@@ -1,16 +1,138 @@
 {{ define "main" }}
-<div class="page-header">
-    <p class="eyebrow">{{ .Data.Plural | humanize }}</p>
-    <h1>{{ .Title }}</h1>
-</div>
+
+{{ $key := .Data.Plural }}
+{{ $value := .Data.Term }}
+{{ $is_level := eq $key "level" }}
+{{ $level_data := dict }}
+{{ $is_spell := eq $key "spell" }}
+{{ $spell_data := dict }}
+{{ $is_subject := eq $key "subject" }}
+{{ $is_charm := eq $key "charm" }}
+
+{{ $title := .Title }}
+{{ if $is_spell }}
+    {{ $spell_data = index $.Site.Data.spells $value }}
+    {{ if $spell_data }}
+        {{ $title = $spell_data.label }}
+    {{ end }}
+{{ end }}
+
+{{ if $is_level }}
+    {{ $level_index := (int $value) }}
+    {{ $level_data = index $.Site.Data.levels.levels $level_index }}
+    {{ if $level_data }}
+        {{ $title = printf "%s. %s" (string $level_index) $level_data.label }}
+    {{ end }}
+{{ end }}
+
+<header>
+{{ partial "views/banner-image.html" (dict "context" . "title" $title) }}
+</header>
+
+{{ if or $is_subject $is_charm }}
+    {{ $type := cond $is_subject "subject" "charm" }}
+    {{ $icon_class := printf "%s-icon-%s" $type $value }}
+    {{ partial "views/taxonomy-icon-line.html" (dict "class" $icon_class) }}
+{{ end }}
+
 {{ with .Content }}
-<div class="section limit-width-l block-align-center">
+<div class="text-reader section">
     {{ . }}
 </div>
 {{ end }}
-<ul class="plain-list">
-    {{ range .Pages }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
+
+{{ if $is_spell }}
+{{ $all_pages := partial "func/get-all-with-spell.html" (dict "context" . "spell" $value) }}
+{{ $title_product_list := "Teaching Resources" }}
+<section class="section">
+    {{ if $spell_data }}
+        <p class="text-reader align-center">Interested in teaching <strong>&ldquo;{{ $title }}&rdquo;</strong>? Find all resources and learning objectives here. <strong>Overwhelmed?</strong> Use <a href="/info/the-helpful-hat/?query={{ $spell_data.label | urlquery }}#your-lesson-plan">The Helpful Hat</a> to select which resources to use. <strong>Wrong topic?</strong> Return to the <a href="/info/curriculum/#{{ $value }}">Curriculum</a>.</p>
+    {{ else }}
+        {{ $title_product_list = "Resources" }}
+        <p class="text-reader align-center">Looking to explore the topic of <strong>&ldquo;{{ $title }}&rdquo;</strong>? This page shows an overview of all possible products, categorized by type!</p>
     {{ end }}
-</ul>
+    <div class="double-view">
+        <div class="double-view-item">
+            <h2 class="heading-decorations">Description</h2>
+            {{ if $spell_data }}
+                <p>{{ $spell_data.text | markdownify }}</p>
+            {{ else }}
+                <p class="text-style-italic">This topic has no custom description.</p>
+            {{ end }}
+        </div>
+        <div class="double-view-item">
+            <h2 class="heading-decorations">Objectives</h2>
+            {{ if $spell_data }}
+                <p>The learning objectives in this topic are defined as follows.</p>
+                <ul>
+                    {{ range $spell_data.skills }}
+                    <li>{{ . | markdownify }}</li>
+                    {{ end }}
+                </ul>
+            {{ else }}
+                <p class="text-style-italic">This topic has no learning objectives set.</p>
+            {{ end }}
+        </div>
+    </div>
+</section>
+
+<section>
+{{ partial "views/banner-image.html" (dict "context" . "title" $title_product_list "level" 2) }}
+
+{{ range $index, $faction := $.Site.Data.curriculum.factions }}
+    {{ $pages := where $all_pages "Section" "eq" $faction }}
+    {{ $num_pages := len $pages }}
+
+    <h2><a class="hover_underline" href="/{{ $faction }}/">{{ $faction | humanize }} ({{ $num_pages }})</a></h2>
+
+    {{ if eq $num_pages 0 }}
+        <p class="text-style-italic align-center">No resources of this type within this topic (yet) :(</p>
+    {{ end }}
+
+    <ul class="product-list remove-list-styling">
+        {{ range $pages }}
+            <li>{{ partial "products/product-summary.html" . }}</li>
+        {{ end }}
+    </ul>
+{{ end }}
+</section>
+
+{{ end }}
+
+{{ if not $is_spell }}
+
+    {{ if $is_level }}
+    <div class="text-reader section">
+        <p class="align-center">Check the <strong>details</strong> to see how our levels map to the curriculae of major systems of education around the world. Check the <a href="/info/curriculum">Curriculum</a> for <strong>all levels</strong>.</p>
+
+        <div class="double-view">
+            <div class="double-view-item">
+                <h2 class="heading-decorations">Details</h2>
+                <ul>
+                    <li><b>Ages (Average):</b> {{ $level_data.ages | markdownify }}</li>
+                    {{ range $key, $value := $level_data.curriculae }}
+                        <li><b>{{ $key }}</b>: {{ $value | markdownify }}</li>
+                    {{ end }}
+                </ul>
+            </div>
+            <div class="double-view-item">
+                <h2 class="heading-decorations">Description</h2>
+                <p>{{ $level_data.text | markdownify }}</p>
+            </div>
+        </div>
+    </div>
+    {{ end }}
+
+    <div class="text-reader section">
+        {{ $data := partial "func/get-taxonomy-data.html" (dict "context" . "key" $key "value" $value) }}
+        <p>You searched for all products with property <span class="icon {{ $data.icon }}" aria-hidden="true"></span><b>&ldquo;{{ $data.key_readable }}&rdquo;</b> set to <b>&ldquo;{{ $data.value_readable }}&rdquo;</b>. {{ with $data.desc }}(<em>This property marks {{ partial "func/de-capitalize.html" . }}</em>){{ end }}</p>
+
+        {{ if $is_subject }}
+            <p>See <a href="/info/curriculum">Curriculum</a> for how each subject is structured and the topics inside of them.</p>
+        {{ end }}
+    </div>
+
+    {{ partial "products/product-list.html" (dict "context" . ) }}
+
+{{ end }}
 {{ end }}

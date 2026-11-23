@@ -40,13 +40,19 @@ A generated staff is on-brand (the store is called The Wayward Melody), infinite
 - Removing the old banner assets and config.
 - Tests and visual sign-off.
 
+FUN EXTRAS (either do these now or move them to a later milestone for sure):
+
+- The website has a small catalog of "tiny melodies". (Just really basic, common ones of a few notes that anyone will recognize.)
+- Every banner picks one of them at random.
+- Each note is now a note from the melody; clicking them in order will play the melody!
+- (Just grab small, compressed audio files for about two octaves of the piano from online and use those. Or a friendly bell/twinkle sound if that's better.)
+
 ### Out of scope
 
 - Full home page layout (M06).
 - Character art (M05).
 - A general-purpose animation library.
-- Audio files or a music player.
-- Notes that transcribe an actual song. The melody is generative and pleasant, not a composition.
+- Heavy audio files or a music player.
 
 ## 4. Component API
 

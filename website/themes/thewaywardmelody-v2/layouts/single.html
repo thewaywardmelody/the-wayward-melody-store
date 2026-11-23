@@ -1,9 +1,120 @@
 {{ define "main" }}
-<div class="page-header">
-    <p class="eyebrow">{{ .Section | humanize }}</p>
-    <h1>{{ .Title }}</h1>
-</div>
-<div class="text-reader">
-    {{ .Content }}
-</div>
+
+{{ $is_product := eq .Type "product" }}
+
+<header data-pagefind-body>
+{{ if $is_product }}
+    {{ $data := partial "func/get-product-data.html" . }}
+    {{ $data_curriculum := partial "func/get-curriculum-data.html" . }}
+    {{ $good_type_string := cond $data.physical "Physical" "Digital" }}
+    {{ $root_section := .FirstSection }}
+    {{ $sub_section := .CurrentSection }}
+    {{ $is_sub_section := ne $root_section $sub_section }}
+    {{ $level_data := partial "func/get-level.html" $data.level }}
+    {{ $subjects := index (partial "func/get-subject.html" .) "all" }}
+
+    <div class="product-level-band {{ $level_data.class }}">
+        <span>level {{ $level_data.string }} | {{ delimit $subjects " | " }} | {{ .Section }} | {{ $data_curriculum.same_spell }}</span>
+    </div>
+
+    <div class="product-hero">
+        <div class="image-carousel product-gallery" data-carousel-index="0">
+            <button class="image-carousel-prev" type="button"><span aria-hidden="true">&laquo;</span><span class="visually-hidden">Previous image</span></button>
+
+            <div class="image-carousel-stage">
+                {{ $rel_image_url := replace $data.image .RelPermalink "" }}
+                {{ $hero_image := .Resources.Get $rel_image_url }}
+                {{ $hero_width := 1080 }}
+                {{ $hero_height := 825 }}
+                {{ with $hero_image }}{{ $hero_width = .Width }}{{ $hero_height = .Height }}{{ end }}
+                <img class="product-image image-carousel-image"
+                    src="{{ $data.image }}"
+                    alt="Product Image for {{ .Title }}"
+                    width="{{ $hero_width }}" height="{{ $hero_height }}"
+                    fetchpriority="high"
+                    decoding="async"
+                    data-pagefind-meta="image[src], image_alt[alt]">
+                <audio class="product-image image-carousel-audio" preload="metadata" hidden></audio>
+                <video class="product-image image-carousel-video" controls loop muted playsinline preload="metadata" hidden></video>
+            </div>
+
+            <button class="image-carousel-next" type="button"><span aria-hidden="true">&raquo;</span><span class="visually-hidden">Next image</span></button>
+
+            <p class="image-carousel-hint">Click arrows/swipe to scroll through all images. Click an image to enlarge it.</p>
+
+            <div class="image-carousel-thumbnails-container">
+                <div class="image-carousel-thumbnails"></div>
+            </div>
+        </div>
+
+        <div class="product-info">
+            <p class="product-facts">
+                <span>Faction: <a href="{{ $root_section.Permalink }}" data-pagefind-filter="faction" data-pagefind-meta="faction">{{ $root_section.Title }}</a></span>
+                {{ if $is_sub_section }}
+                &middot; <span>Further Faction: <a href="{{ $sub_section.Permalink }}">{{ $sub_section.Title }}</a></span>
+                {{ end }}
+                &middot; <span>Type: <span data-pagefind-filter="type" data-pagefind-meta="type">{{ $good_type_string }}</span></span>
+                &middot; <span>Price: {{ $data.price }}</span>
+                {{ if $data.physical }} &middot; <span>Ships to: {{ delimit $data.zones ", " }}</span>{{ end }}
+                {{ if gt (len $data_curriculum.advances) 0 }}
+                    &middot; <span>Earlier Resources: {{ partial "views/link-list.html" $data_curriculum.advances }}</span>
+                {{ end }}
+                {{ if gt (len $data_curriculum.shares) 0 }}
+                    &middot; <span>Same Spell As: {{ partial "views/link-list.html" $data_curriculum.shares }}</span>
+                {{ end }}
+                {{ if gt (len $data_curriculum.precedes) 0 }}
+                    &middot; <span>Later Resources: {{ partial "views/link-list.html" $data_curriculum.precedes }}</span>
+                {{ end }}
+            </p>
+
+            <h1 class="product-title" data-pagefind-meta="title">{{ .Title }}</h1>
+            {{ partial "products/product-tagline.html" . }}
+            <p class="product-verse" data-pagefind-weight="4">{{ .Params.description | markdownify }}</p>
+            {{ partial "products/product-button-list.html" . }}
+            {{ partial "views/metadata-navigation-single.html" . }}
+        </div>
+    </div>
+{{ else }}
+    {{ partial "views/banner-image.html" (dict "context" .) }}
+{{ end }}
+</header>
+
+<article data-pagefind-body>
+    {{ if not $is_product }}
+        <div class="text-reader section">
+        {{ partial "navigation/navigation-article.html" . }}
+        {{ partial "views/section-foldable.html" (dict
+            "header" "Table of Contents"
+            "content" .TableOfContents
+            "id" (printf "toc-%s" (anchorize .Title))
+            "folded" true
+        ) }}
+        <div data-pagefind-weight="3">
+            {{ .Content }}
+        </div>
+        </div>
+    {{ end }}
+
+    {{ if $is_product }}
+        <div class="double-view product-body">
+            <div class="double-view-item text-reader">
+                <h2>Description</h2>
+                <div>
+                    {{ .Content }}
+                </div>
+            </div>
+            <div class="double-view-item product-details-column">
+                <h2 class="heading-decorations">Details</h2>
+                {{ partial "products/product-details.html" . }}
+            </div>
+        </div>
+    {{ end }}
+</article>
+
+{{ if $is_product }}
+    {{ partial "navigation/curriculum-navigation-block.html" . }}
+{{ end }}
+
+{{ partial "views/promo-data.html" . }}
+
 {{ end }}

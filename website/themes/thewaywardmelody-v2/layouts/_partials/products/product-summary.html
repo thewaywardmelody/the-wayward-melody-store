@@ -1,0 +1,86 @@
+{{ $data := partial "func/get-product-data.html" . }}
+{{ $level_data := partial "func/get-level.html" $data.level }}
+{{ $subject_data := partial "func/get-subject.html" . }}
+{{ $section := .Section }}
+{{ $tagline := partial "func/get-tagline.html" . }}
+<article id="product-{{ .Params.id }}" class="product-summary" data-section="{{ $section }}">
+    <div class="product-summary-band {{ $level_data.class }}">
+        <a href="{{ $subject_data.url }}" class="hover_underline">
+            <span class="icon subject-icon-{{ $subject_data.single }}" aria-hidden="true"></span>
+            <span>{{ $subject_data.single | upper }}</span>
+        </a>
+        <a href="{{ $level_data.url }}" class="hover_underline">
+            <span class="icon metadata-icon-level" aria-hidden="true"></span>
+            <span>LEVEL {{ $level_data.string }}</span>
+        </a>
+        <a href="/{{ $section }}/" class="hover_underline">
+            <span class="icon faction-icon-{{ $section }}" aria-hidden="true"></span>
+            <span>{{ $section | upper }}</span>
+        </a>
+    </div>
+
+    {{ $rel_image_url := replace $data.image .RelPermalink "" }}
+    {{ $img_data := .Resources.Get $rel_image_url }}
+    {{ $img_processed := false }}
+    {{ $img_url := $data.image }}
+    <div class="product-summary-media">
+        <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+        {{ if $img_data }}
+            {{ $file_too_big := partial "func/is-asset-too-big.html" $img_data }}
+            {{ $img_url = $img_data.RelPermalink }}
+            {{ if not $file_too_big }}
+                {{ $img_data_small := $img_data.Process "resize 500x" }}
+                {{ $img_data_smallest := $img_data.Process "resize 250x" }}
+                {{ $img_processed = true }}
+                {{ $img_url = $img_data_small.RelPermalink }}
+                <img class="product-summary-image"
+                    srcset="{{ $img_data_smallest.RelPermalink }} {{ $img_data_smallest.Width }}w, {{ $img_data_small.RelPermalink }} {{ $img_data_small.Width }}w, {{ $img_data.RelPermalink }} {{ $img_data.Width }}w"
+                    sizes="(max-width: 640px) 90vw, 250px"
+                    loading="lazy" decoding="async"
+                    src="{{ $img_data_small.RelPermalink }}"
+                    alt="Product Image for {{ .Params.title }}"
+                    width="{{ $img_data_small.Width }}" height="{{ $img_data_small.Height }}">
+            {{ end }}
+        {{ end }}
+        {{ if not $img_processed }}
+            <img class="product-summary-image"
+                    loading="lazy" decoding="async"
+                    src="{{ $img_url }}"
+                    alt="Product Image for {{ .Params.title }}"
+                    width="1080" height="825">
+        {{ end }}
+        </a>
+    </div>
+
+    <div class="product-summary-body">
+        <h3 class="product-summary-title"><a href="{{ .RelPermalink }}">{{ .Params.title }}</a></h3>
+        {{ if $tagline }}
+            <p class="product-summary-tagline">{{ $tagline | safeHTML }}</p>
+        {{ else }}
+            <p class="product-summary-tagline">
+                {{ partial "views/faction-icon.html" (dict "context" . "invert" true) }}
+                <a href="{{ .CurrentSection.RelPermalink }}" class="hover_underline">{{ $section | upper }}</a>
+            </p>
+        {{ end }}
+        <p class="product-summary-description">{{ .Params.description | markdownify }}</p>
+
+        <div class="product-summary-actions">
+            <a href="{{ .Permalink }}" class="button button-size-m">Explore "{{ .Title }}"</a>
+            {{ if gt (len $data.products) 0 }}
+                {{ if $data.single_button }}
+                    {{ partial "products/product-button.html" (index $data.products 0) }}
+                {{ else }}
+                    <span class="product-summary-note">(Visit page to pick a variant.)</span>
+                {{ end }}
+            {{ else }}
+                <span class="product-summary-note">(Currently unavailable and/or coming soon.)</span>
+            {{ end }}
+        </div>
+
+        {{ $languages := or .Params.language "en" }}
+        {{ if not (reflect.IsSlice $languages) }}{{ $languages = slice $languages }}{{ end }}
+        {{ if gt (len $languages) 1 }}
+            <p class="product-summary-languages">Languages: {{ delimit $languages " | " }}</p>
+        {{ end }}
+    </div>
+</article>

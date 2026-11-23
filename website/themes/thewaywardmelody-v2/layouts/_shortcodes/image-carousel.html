@@ -1,0 +1,8 @@
+{{- $images := or (.Get "images") "https://picsum.photos/500/386" -}}
+{{- $image := index (split $images "|") 0 -}}
+{{- $alt := or (.Get "alt") "No description set." -}}
+<div class="image-carousel" data-carousel-index="0" data-images="{{ $images }}">
+    <button class="image-carousel-prev" type="button"><span aria-hidden="true">&laquo;</span><span class="visually-hidden">Previous image</span></button>
+    <img class="image-carousel-image" loading="lazy" decoding="async" src="{{ $image }}" alt="{{ $alt }}" width="1080" height="825">
+    <button class="image-carousel-next" type="button"><span aria-hidden="true">&raquo;</span><span class="visually-hidden">Next image</span></button>
+</div>

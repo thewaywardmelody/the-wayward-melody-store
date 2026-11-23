@@ -1,0 +1,11 @@
+{{ $all_metadata := partialCached "func/get-all-taxonomies" . }}
+{{ $relevant_metadata := or .Params.metadataRelevant $all_metadata }}
+{{ $context := . }}
+<div class="metadata-list">
+    {{ if eq (len $relevant_metadata) 0 }}
+        <p>No metadata (tags, categories, requirements) available to search :(</p>
+    {{ end }}
+    {{ range $relevant_metadata }}
+        {{ partial "views/metadata-item.html" (dict "context" $context "key" .) }}
+    {{ end }}
+</div>

@@ -1,0 +1,18 @@
+{{ $img_url := "/css/library-article-wisdom.webp" }}
+{{ $type := .CurrentSection.Title | lower }}
+{{ if eq $type "devlogs" }}
+    {{ $img_url = "/css/library-article-devlogs.webp" }}
+{{ end }}
+{{ if eq $type "updates" }}
+    {{ $img_url = "/css/library-article-updates.webp" }}
+{{ end }}
+<a href="{{ .RelPermalink }}" class="library-card">
+    <span class="library-card-media">
+        <img src="{{ $img_url }}" width="256" height="256" loading="lazy" decoding="async" alt="">
+    </span>
+    <span class="library-card-body">
+        <span class="library-card-title">{{ .Title }}</span>
+        <span class="library-card-type">{{ $type }}</span>
+        <span class="library-card-excerpt">{{ .Content | strings.Truncate 128 | plainify }}</span>
+    </span>
+</a>

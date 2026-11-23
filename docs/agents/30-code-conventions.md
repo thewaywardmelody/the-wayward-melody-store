@@ -143,6 +143,7 @@ _base.scss
 _layout.scss
 _utilities.scss
 _components.scss
+_components-parity.scss
 _motion.scss
 _print.scss
 ```
@@ -157,10 +158,11 @@ _print.scss
 
 ```scss
 :root {
-  --surface: oklch(18% 0.03 285);
+  --surface-hue: 60;
+  --surface: oklch(18% 0.03 var(--surface-hue));
   --text: oklch(94% 0.02 85);
-  --accent-h: 280;
-  --accent: oklch(80% 0.15 var(--accent-h));
+  --hue: 280;
+  --accent: oklch(80% 0.15 var(--hue));
 }
 ```
 
@@ -188,7 +190,7 @@ Rules:
   position: relative;
   display: grid;
   place-items: center;
-  min-height: var(--staff-height-m);
+  min-height: var(--height-ml);
   overflow: hidden;
 }
 
@@ -218,8 +220,8 @@ Rules:
 @media (prefers-reduced-motion: reduce) {
   .staff-banner-note,
   .staff-banner-svg {
-    animation: none !important;
-    transition: none !important;
+    animation: none;
+    transition: none;
   }
 }
 ```

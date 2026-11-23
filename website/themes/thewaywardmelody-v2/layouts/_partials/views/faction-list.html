@@ -1,0 +1,17 @@
+{{ $should_shuffle := or .shuffle false }}
+{{ $all_factions := .context.Site.Sections.ByWeight }}
+{{ if $should_shuffle }}
+    {{ $all_factions = shuffle $all_factions }}
+{{ end }}
+{{ $image_size := 128 }}
+<nav aria-label="Factions">
+    <ul class="faction-art-list">
+    {{ range $all_factions }}
+        {{ $faction_name := (.Title | urlize) }}
+        {{ $img_url := printf "/media/factions/faction_%s.webp" $faction_name }}
+        <li class="hover_popup"><a href="{{ .RelPermalink }}">
+            <img src="{{ $img_url }}" loading="lazy" decoding="async" width="{{ $image_size }}" height="{{ $image_size }}" alt="Faction icon for {{ $faction_name }}" title="Faction icon for {{ $faction_name }}">
+        </a></li>
+    {{ end }}
+    </ul>
+</nav>

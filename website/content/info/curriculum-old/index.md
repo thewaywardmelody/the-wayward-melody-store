@@ -45,7 +45,7 @@ Use it as a guide when you're not sure what to focus on or whether to try a new 
 {{% /section-centered %}}
 
 <!--- LEVEL 1 --->
-{{< banner-image title="Level 1" >}}
+{{< banner-image title="Level 1" level="2" >}}
 
 {{% double-view %}}
 
@@ -116,7 +116,7 @@ Anything that challenges gross and fine motor skills. Activities where you give 
 {{% /double-view %}}
 
 <!--- LEVEL 2 --->
-{{< banner-image title="Level 2" >}}
+{{< banner-image title="Level 2" level="2" >}}
 
 {{% double-view %}}
 
@@ -191,7 +191,7 @@ This also combats the issue of "rote memorization". The real world throws endles
 {{% /double-view %}}
 
 <!--- LEVEL 3 --->
-{{< banner-image title="Level 3" >}}
+{{< banner-image title="Level 3" level="2" >}}
 
 {{% double-view %}}
 
@@ -262,7 +262,7 @@ Just as this level solidifies the language basics, it does the same for a maths 
 {{% /double-view %}}
 
 <!--- LEVEL 4 --->
-{{< banner-image title="Level 4" >}}
+{{< banner-image title="Level 4" level="2" >}}
 
 {{% double-view %}}
 
@@ -331,7 +331,7 @@ Age 7 or 8 often displays the first signs of your child really not liking school
 
 
 <!--- LEVEL 5 --->
-{{< banner-image title="Level 5" >}}
+{{< banner-image title="Level 5" level="2" >}}
 
 {{% double-view %}}
 
@@ -394,7 +394,7 @@ Age 9+ often displays first signs of a child taking an interest in things outsid
 
 
 <!--- LEVEL 6 --->
-{{< banner-image title="Level 6" >}}
+{{< banner-image title="Level 6" level="2" >}}
 
 {{% double-view %}}
 

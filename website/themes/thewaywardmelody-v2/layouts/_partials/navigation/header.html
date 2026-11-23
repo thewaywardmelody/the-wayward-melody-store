@@ -1,4 +1,11 @@
 <header class="site-header">
+    <div class="site-notice">
+        <div class="text-reader">
+            <p><strong>The store is currently closed!</strong> We're migrating to an ambitious new version. You can browse but not buy :(</p>
+            <p><strong>But don't fret!</strong> You can still buy our work on <a href="https://www.amazon.com/stores/Tiamo-Pastoor/author/B0CRRY6PFX">Amazon (books)</a>, <a href="https://www.tes.com/teaching-resources/shop/thewaywardmelody">TES Resources (English teachers)</a>, <a href="https://lesmateriaalmarkt.nl/winkel/the-wayward-melody-b72ce9">Lesmateriaalmarkt (Dutch teachers)</a>. Or simply <a href="/info/contact/">send us an email</a> to put in a request. See you soon!</p>
+        </div>
+    </div>
+
     <div class="site-header-inner">
         <a class="site-brand" href="{{ site.Home.RelPermalink }}" aria-label="The Wayward Melody — home">
             <img src="/css/logos/twwm_favicon_minimal.png" width="40" height="40" alt="">
@@ -23,4 +30,22 @@
             </a>
         </div>
     </div>
+
+    <div class="site-factions">
+        {{ partial "navigation/faction-list.html" (dict "context" . "show_all" false "responsive" true "show_home" false) }}
+    </div>
+
+    {{ $curriculum_data := partial "func/get-curriculum-navigation-data.html" . }}
+    {{ if $curriculum_data.current }}
+    <nav class="site-spell-nav" aria-label="Previous and next spell">
+        {{ $previous_data := index .Site.Data.spells $curriculum_data.previous }}
+        {{ if $previous_data }}
+            <a href="{{ $curriculum_data.previous_url }}" class="hover_underline">&laquo; {{ $previous_data.label }}</a>
+        {{ end }}
+        {{ $next_data := index .Site.Data.spells $curriculum_data.next }}
+        {{ if $next_data }}
+            <a href="{{ $curriculum_data.next_url }}" class="hover_underline">{{ $next_data.label }} &raquo;</a>
+        {{ end }}
+    </nav>
+    {{ end }}
 </header>

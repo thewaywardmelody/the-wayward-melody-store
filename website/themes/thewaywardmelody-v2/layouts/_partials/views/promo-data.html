@@ -1,0 +1,35 @@
+{{ $data := .Site.Data.promo }}
+{{ range $key,$content := $data }}
+    {{ $spell := index $content "spell" }}
+    {{ $pages := (where $.Site.RegularPages "Params.spell" "eq" $spell) | shuffle | first 10 }}
+    {{ if le (len $pages) 0 }}{{ continue }}{{ end }}
+    {{ $title := index $content "title" }}
+    {{ $dateStart := index $content "dateStart" }}
+    {{ $dateEnd := index $content "dateEnd" }}
+    {{ $desc := index $content "desc" }}
+    {{ $urls := slice }}
+    {{ $images := slice }}
+    {{ $headings := slice }}
+    {{ range $pages }}
+        {{ $urls = $urls | append .RelPermalink }}
+        {{ $first_image := cond (reflect.IsSlice .Params.image) (index .Params.image 0) .Params.image }}
+        {{ $first_image_url := printf "%s/%s" (.RelPermalink | strings.TrimSuffix "/") $first_image }}
+        {{ $first_image_data := .Resources.Get $first_image }}
+        {{ if $first_image_data }}
+            {{ $file_too_big := partial "func/is-asset-too-big.html" $first_image_data }}
+            {{ if not $file_too_big }}
+                {{ $image_transformed := $first_image_data.Process "resize 250x" }}
+                {{ $first_image_url = $image_transformed.RelPermalink }}
+            {{ end }}
+        {{ end }}
+        {{ $images = $images | append $first_image_url }}
+        {{ $headings = $headings | append .Title }}
+    {{ end }}
+    <div hidden class="promo-data-cached"
+        data-key="{{ $key }}" data-title="{{ $title }}"
+        data-start="{{ $dateStart }}" data-end="{{ $dateEnd }}"
+        data-desc="{{ $desc }}" data-spell="{{ $spell }}"
+        data-urls="{{ delimit $urls "," }}" data-images="{{ delimit $images "," }}" data-headings="{{ delimit $headings "," }}"
+        ></div>
+{{ end }}
+<div class="promo-dynamic"></div>

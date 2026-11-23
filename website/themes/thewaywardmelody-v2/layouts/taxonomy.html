@@ -1,16 +1,23 @@
 {{ define "main" }}
-<div class="page-header">
-    <p class="eyebrow">Browse</p>
-    <h1>{{ .Title }}</h1>
+<header>
+{{ partial "views/banner-image.html" (dict "context" .) }}
+</header>
+
+{{ $context := . }}
+{{ $key := .Data.Plural }}
+{{ $data := partial "func/get-taxonomy-data.html" (dict "context" $context "key" $key) }}
+
+<div class="text-reader section">
+    <p>You searched for all products grouped by property <span class="icon {{ $data.icon }}" aria-hidden="true"></span><b>&ldquo;{{ $data.key_readable }}&rdquo;</b>. {{ with $data.desc }}(<em>This property marks {{ partial "func/de-capitalize.html" . }}</em>){{ end }}</p>
+    <p>Displaying latest 10 results per value. Click the heading for the full list of products for that specific value.</p>
 </div>
-{{ with .Content }}
-<div class="section limit-width-l block-align-center">
-    {{ . }}
-</div>
+
+{{ range $k, $v := .Data.Terms }}
+    {{ $data_term := partial "func/get-taxonomy-data.html" (dict "context" $context "key" $key "value" $k) }}
+    <section class="section">
+        <h2><a class="hover_underline" href="{{ $data_term.url }}">{{ $data_term.value_readable }}</a></h2>
+        {{ $pages := sort $v ".Params.level" "asc" }}
+        {{ partial "products/product-list.html" (dict "context" $context "paginator" ($pages | first 10) "suppress_navigation" true) }}
+    </section>
 {{ end }}
-<ul class="plain-list">
-    {{ range .Pages }}
-    <li><a href="{{ .RelPermalink }}">{{ .Title }}</a> <span class="text-color-light-x">({{ len .Pages }})</span></li>
-    {{ end }}
-</ul>
 {{ end }}

@@ -1,5 +1,7 @@
 <footer class="site-footer">
     <div class="site-footer-inner">
+        {{ partial "navigation/search-block.html" . }}
+
         <div class="footer-grid">
             <nav aria-labelledby="footer-shop">
                 <h2 class="footer-heading" id="footer-shop">Shop</h2>
@@ -7,7 +9,7 @@
                     <li><a href="{{ site.Home.RelPermalink }}">Home</a></li>
                     <li><a href="/info/free-resources/">Free Resources</a></li>
                     <li><a href="/info/search/">Search</a></li>
-                    <li><a href="#" title="Go to cart" class="snipcart-checkout"><span class="icon metadata-icon-cart" aria-hidden="true"></span>Cart</a></li>
+                    <li><a href="#" title="Go to cart" class="snipcart-checkout"><span class="icon metadata-icon-cart" aria-hidden="true"></span>Cart (<span class="snipcart-items-count">0</span>)</a></li>
                     <li><a href="#" title="Create or visit your account" class="snipcart-customer-signin"><span class="icon metadata-icon-account" aria-hidden="true"></span>Account</a></li>
                 </ul>
             </nav>
@@ -42,8 +44,14 @@
             </div>
         </div>
 
-        <p class="footer-meta">
-            <span>The Wayward Melody</span>
-        </p>
+        <div class="footer-meta">
+            <p><b>Rode Panda</b> 2025&mdash;{{ now.Year }} &middot; All rights reserved&copy;</p>
+            <p>
+                <a class="underline hover_brighten" href="/info/about">About</a> &middot;
+                <a class="underline hover_brighten" href="https://pandaqi.com">The Wayward Game Studio</a> &middot;
+                <a class="underline hover_brighten" href="https://tiamopastoor.com">The Wayward Storyteller</a> &middot;
+                <a class="underline hover_brighten" href="https://eltroubadour.com">Actual Wayward Melodies</a>
+            </p>
+        </div>
     </div>
 </footer>

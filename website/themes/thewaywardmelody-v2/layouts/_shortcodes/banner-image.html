@@ -1,3 +1,4 @@
 {{- $class := or (.Get "class") "" -}}
+{{- $level := or (.Get "level") 1 -}}
 {{- $title := or (.Get "title") .Page.Title -}}
-{{ partial "views/staff-banner.html" (dict "context" .Page "title" $title "class" $class "compact" true) }}
+{{ partial "views/banner-image.html" (dict "context" .Page "title" $title "level" $level "class" $class "compact" true) }}

@@ -216,6 +216,22 @@
       padding: var(--space-m) var(--space-s) var(--space-xxl);
     }
 
+    .site-nav li {
+      flex: 0 0 auto;
+    }
+
+    .site-nav a {
+      white-space: nowrap;
+    }
+
+    .site-notice {
+      padding: var(--space-xs) var(--space-s);
+    }
+
+    .site-notice p {
+      line-height: 1.45;
+    }
+
     .site-header-inner {
       padding: var(--space-s);
     }
@@ -237,6 +253,88 @@
     .site-brand img {
       width: 2rem;
       height: 2rem;
+    }
+  }
+}
+
+@layer layout {
+  .site-notice {
+    padding: var(--space-s) var(--space-m);
+    background-color: var(--action);
+    color: var(--action-text);
+    border-bottom: var(--border-width) solid var(--action-border);
+  }
+
+  .site-notice p {
+    margin: 0 0 var(--space-xs);
+    font-size: var(--text-s);
+  }
+
+  .site-notice p:last-child {
+    margin-bottom: 0;
+  }
+
+  .site-notice a {
+    color: inherit;
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  .site-factions {
+    border-top: 1px solid var(--border);
+    background-color: var(--surface-sunken);
+  }
+
+  .site-spell-nav {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: space-between;
+    gap: var(--space-s);
+    padding: var(--space-xs) var(--space-m);
+    border-top: 1px solid var(--border);
+    background-color: var(--surface);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+  }
+
+  .site-spell-nav a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    color: var(--text-muted);
+  }
+
+  .site-spell-nav a:hover {
+    color: var(--accent);
+  }
+
+  .footer-meta p {
+    margin: 0;
+  }
+
+  .search-block {
+    max-width: 52rem;
+    margin: 0 auto var(--space-xl);
+    text-align: center;
+  }
+
+  .search-form {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-s);
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  .search-form .input {
+    flex: 1 1 16rem;
+    width: auto;
+  }
+
+  @media all and (max-width: $viewport-m) {
+    .site-spell-nav {
+      padding-inline: var(--space-s);
     }
   }
 }

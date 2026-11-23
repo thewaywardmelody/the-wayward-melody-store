@@ -1,0 +1,2 @@
+{{ $urls := or (.Get "urls") .Page.Params.webshopUrls }}
+{{ partial "products/product-list-external.html" (dict "context" .Page "urls" $urls) }}

@@ -1,0 +1,28 @@
+{{ $data := partial "func/get-product-data.html" . }}
+{{ $dropdown_class := cond $data.single_button "display-none" "" }}
+{{ $available_for_purchase := gt (len $data.products) 0 }}
+{{ $select_id := printf "product-variant-%s" (or .Params.id "product") }}
+<div class="product-purchase">
+    <div class="product-variants">
+        <noscript><em>Oh no! Your browser has JavaScript disabled. This webshop needs it to function properly!</em></noscript>
+        <label for="{{ $select_id }}" class="product-variant-label {{ $dropdown_class }}">PICK YOUR VARIANT</label>
+        <select class="product-variant-dropdown input {{ $dropdown_class }}" id="{{ $select_id }}">
+            {{ range $data.products }}
+                <option value="{{ .sku }}" data-id="{{ .sku }}">{{ .name }}</option>
+            {{ end }}
+        </select>
+        {{ if not $available_for_purchase }}
+        <div>
+            <p class="product-unavailable">This product is currently unavailable, out of stock, or coming soon!</p>
+        </div>
+        {{ end }}
+        <div class="product-variant-dynamic-text"></div>
+        <div class="product-variant-buttons">
+            {{ range $data.products }}
+                {{ $product_data := . }}
+                {{ $product_data = merge $product_data (dict "largesize" true) }}
+                {{ partial "products/product-button.html" $product_data }}
+            {{ end }}
+        </div>
+    </div>
+</div>

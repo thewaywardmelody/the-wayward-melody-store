@@ -1,0 +1,22 @@
+{{ $pages := .Parent.RegularPagesRecursive.ByWeight }}
+{{ $prev := $pages.Prev . }}
+{{ $next := $pages.Next . }}
+<nav class="article-navigation" aria-label="Articles">
+<ul class="remove-list-styling">
+{{ if $prev }}
+    <li><a class="pagination-item-prev navigation-link" href="{{ $prev.RelPermalink }}"><span>{{ $prev.Title }}</span></a></li>
+{{ else }}
+    <li><span class="pagination-status">No previous article :(</span></li>
+{{ end }}
+
+<li>&larr;</li>
+<li><a class="navigation-link" href="/info/library/">Back to the Library</a></li>
+<li>&rarr;</li>
+
+{{ if $next }}
+    <li><a class="pagination-item-last navigation-link" href="{{ $next.RelPermalink }}"><span>{{ $next.Title }}</span></a></li>
+{{ else }}
+    <li><span class="pagination-status">No next article :(</span></li>
+{{ end }}
+</ul>
+</nav>

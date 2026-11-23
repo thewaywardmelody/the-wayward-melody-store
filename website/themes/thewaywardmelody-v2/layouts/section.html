@@ -1,20 +1,39 @@
 {{ define "main" }}
-<div class="page-header">
-    <p class="eyebrow">{{ .Section | humanize }}</p>
-    <h1>{{ .Title }}</h1>
-</div>
-{{ with .Content }}
-<div class="text-reader">
-    {{ . }}
+
+{{ $is_bundle := or .Params.bundle false }}
+{{ $product_ids := .Params.productsBundled }}
+{{ $limit_width := or $is_bundle .Params.library }}
+
+{{ partial "views/banner-image.html" (dict "context" .) }}
+
+{{ if not $is_bundle }}
+    {{ $section := .Section }}
+    {{ $icon_class := printf "faction-icon-%s" $section }}
+    {{ partial "views/taxonomy-icon-line.html" (dict "class" $icon_class) }}
+{{ end }}
+
+{{ $pages := where .Pages "Type" "product" }}
+{{ if and $is_bundle $product_ids }}
+    {{ $pages = where .Site.Pages "Params.id" "in" $product_ids }}
+{{ end }}
+{{ $paginator := .Paginate $pages }}
+
+{{ if eq $paginator.PageNumber 1 }}
+<div class="text-reader section">
+    {{ .Content }}
 </div>
 {{ end }}
-{{ with .RegularPagesRecursive }}
-<nav class="section" aria-label="Pages in this section">
-    <ul class="plain-list">
-        {{ range . }}
-        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
-        {{ end }}
-    </ul>
-</nav>
+
+{{ if $is_bundle }}
+{{ $total_price := 0 }}
+{{ range $pages }}
+    {{ $total_price = add $total_price .Params.price }}
 {{ end }}
+<div class="bundle-actions">
+    <button class="product-bundle-add button button-size-m">Add Bundle to Cart (&euro;{{ lang.FormatNumberCustom 2 $total_price }})</button>
+    <button class="product-bundle-remove button button-secondary button-size-m">Remove Bundle from Cart</button>
+</div>
+{{ end }}
+
+{{ partial "products/product-list.html" (dict "context" . "paginator" $paginator "add_heading" true "suppress_navigation" $is_bundle) }}
 {{ end }}

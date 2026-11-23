@@ -60,7 +60,7 @@ Raw palette, spacing, radii and type values. Defined once in `assets/sass/_token
 --ink-950, --ink-900, --ink-800, --ink-700
 --parchment-50, --parchment-100, --parchment-200
 --gold-300, --gold-400, --gold-500
---hue-info: 280; --hue-explorers: 240; ...
+--hue: 280; --hue-contrast: 220; --surface-hue: 60
 --space-xxxs ... --space-xxxl
 --radius-xs ... --radius-l
 --duration-s, --duration-m, --duration-l
@@ -85,13 +85,16 @@ Templates and components use these names:
 | `--action-hover` | Primary action hover (red velvet) |
 | `--action-text` | Text on the primary action |
 | `--action-hover-text` | Text on the primary action while hovered |
+| `--action-border` | Edge of the primary action |
 | `--border` | Decorative and structural borders |
+| `--border-strong` | Hover, emphasis and strong dividers |
 | `--focus` | Focus ring |
 | `--shadow` | Elevation shadow |
 | `--star` | Star/sparkle motif |
 | `--staff-line` | Music staff line |
 | `--staff-note` | Music note fill |
 | `--staff-glow` | Optional note glow |
+| `--overlay` | Modal and lightbox scrim |
 
 ### 2.3 Tier 3 — compatibility aliases
 
@@ -386,7 +389,7 @@ State and structure hooks use `data-*`: `data-folded`, `data-carousel-index`, `d
 
 - Use `.button` plus `.button-size-m` or `.button-size-l`.
 - Navigation uses `<a>`; actions use `<button>`.
-- The primary button uses the Faction accent (`--accent-contrast`) with dark text. Secondary uses a paper border and transparent fill.
+- The primary button uses the warm action fill (`--action`, with `--action-text`); hover moves to `--action-hover`. Secondary uses a paper border and transparent fill.
 - One primary button per view. Everything else is secondary or a link.
 - Labels are verbs: "Add to cart", "Browse the curriculum", "Read the guide". Not "Click here", not "Submit".
 - Hover uses `hover_popup` (slight scale + shadow) or `hover_brighten`; not both.
@@ -466,7 +469,7 @@ Used for product details and comparisons. `thead` with `scope="col"`, zebra rows
 
 ### 8.11 Carousel / lightbox
 
-Product galleries use a real list of media, previous/next `<button>`s with labels, thumbnails as buttons, keyboard arrow support, swipe on touch, and a dialog for the enlarged image. The first image is a normal `<img>` in the HTML for SEO, no-JS and Snipcart. Video uses `controls`, `playsinline`, `preload="none"` and a poster; no autoplay, no sound by default.
+Product galleries use a real list of media, previous/next `<button>`s with labels, thumbnails as buttons, keyboard arrow support, swipe on touch, and a dialog for the enlarged image. The first image is a normal `<img>` in the HTML for SEO, no-JS and Snipcart. Video uses `controls`, `playsinline`, `preload="metadata"` (the first frame acts as the poster until M08 has artwork) and stays muted; selecting a slide never autoplays.
 
 ### 8.12 Callouts and double-view
 

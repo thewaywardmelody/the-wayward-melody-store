@@ -1,7 +1,6 @@
-{{ $id := printf "metadata-nav-%d" .Ordinal }}
-<div class="section-foldable margin-vertical-s" data-folded="false">
-    <button class="section-foldable-header" type="button" aria-expanded="true" aria-controls="{{ $id }}">Search by Property</button>
-    <div class="section-foldable-content" id="{{ $id }}">
-        {{ partial "views/metadata-navigation.html" .Page }}
-    </div>
-</div>
+{{ partial "views/section-foldable.html" (dict
+    "header" "Search by Property"
+    "content" (partial "views/metadata-navigation.html" .Page)
+    "id" (printf "metadata-nav-%d" .Ordinal)
+    "folded" true
+) }}

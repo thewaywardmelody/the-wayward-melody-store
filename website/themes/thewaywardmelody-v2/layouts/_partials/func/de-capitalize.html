@@ -1,0 +1,3 @@
+{{/* Ported verbatim from the V1 theme for M03 parity. Keep the returned dictionary stable. */}}
+{{ $str := printf "%s%s" ((slicestr . 0 1) | lower) (slicestr . 1) }}
+{{ return $str }}

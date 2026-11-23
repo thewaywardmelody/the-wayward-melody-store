@@ -1,10 +1,16 @@
+{{/*
+    Temporary static staff banner (M03). M04 owns the generated staff engine.
+    The heading level is a parameter so a page banner can own the only h1 while
+    section banners further down stay h2.
+*/}}
 {{ $context := .context }}
 {{ $title := or .title $context.Title }}
+{{ $level := or .level 1 }}
 {{ $compact := or .compact false }}
 {{ $extra_class := or .class "" }}
 <div class="staff-banner{{ if $compact }} staff-banner-compact{{ end }}{{ with $extra_class }} {{ . }}{{ end }}" data-staff-banner data-placeholder="staff-banner-shell">
     {{ partial "views/staff-lines.html" . }}
     <div class="staff-banner-content">
-        <h2 class="staff-banner-title">{{ $title }}</h2>
+        <h{{ $level }} class="staff-banner-title">{{ $title }}</h{{ $level }}>
     </div>
 </div>

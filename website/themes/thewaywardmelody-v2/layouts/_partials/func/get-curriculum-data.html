@@ -1,0 +1,27 @@
+{{/* Ported verbatim from the V1 theme for M03 parity. Keep the returned dictionary stable. */}}
+{{ $my_spells := or .Params.spell slice }}
+{{ if not (reflect.IsSlice $my_spells) }}{{ $my_spells = slice $my_spells }}{{ end }}
+{{ $has_spells := gt (len $my_spells) 0 }}
+{{ $first_spell := "" }}
+{{ if $has_spells }}{{ $first_spell = index $my_spells 0 }}{{ end }}
+
+{{ $same_spell_pages := slice }}
+{{ if $first_spell }} 
+    {{ $same_spell_pages = partial "func/get-all-with-spell.html" (dict "context" . "spell" $first_spell) }}
+{{ end }}
+
+{{ $previous_spell_pages := slice }}
+{{ $previous_spell := "" }}
+{{ if $first_spell }}
+    {{ $previous_spell = partial "func/get-previous-spell.html" (dict "context" . "spell" $first_spell) }}
+    {{ $previous_spell_pages = partial "func/get-all-with-spell.html" (dict "context" . "spell" $previous_spell) }}
+{{ end }}
+
+{{ $next_spell_pages := slice }}
+{{ $next_spell := "" }}
+{{ if $first_spell }}
+    {{ $next_spell = partial "func/get-next-spell.html" (dict "context" . "spell" $first_spell) }}
+    {{ $next_spell_pages = partial "func/get-all-with-spell.html" (dict "context" . "spell" $next_spell) }}
+{{ end }}
+
+{{ return dict "previous_spell" $previous_spell "advances" ($previous_spell_pages | shuffle | first 4) "same_spell" $first_spell "same_spells" $my_spells "shares" ($same_spell_pages | shuffle | first 4) "precedes" ($next_spell_pages | shuffle | first 4) "next_spell" $next_spell }}

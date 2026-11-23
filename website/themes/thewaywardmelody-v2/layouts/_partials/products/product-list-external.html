@@ -1,0 +1,9 @@
+{{ $context := .context }}
+{{ $urls := or .urls $context.Params.webshopUrls }}
+<nav aria-label="External product listings">
+<ul class="product-list remove-list-styling">
+    {{ range $urls }}
+        <li>{{ partial "products/product-summary-external.html" (dict "context" $context "url" . ) }}</li>
+    {{ end }}
+</ul>
+</nav>

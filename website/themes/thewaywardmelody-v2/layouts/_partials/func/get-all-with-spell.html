@@ -1,0 +1,5 @@
+{{/* Ported verbatim from the V1 theme for M03 parity. Keep the returned dictionary stable. */}}
+{{ $all_pages := .context.Site.RegularPages }}
+{{ $spell := .spell }}
+{{ $pages := union (where $all_pages "Params.spell" "eq" $spell) (where $all_pages "Params.spell" "intersect" (slice $spell)) }}
+{{ return $pages }}

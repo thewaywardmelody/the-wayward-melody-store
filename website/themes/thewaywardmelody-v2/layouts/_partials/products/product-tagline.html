@@ -1,0 +1,4 @@
+{{ $tagline := partial "func/get-tagline.html" . }}
+{{ if $tagline }}
+    <p class="product-tagline">{{ $tagline | safeHTML }}</p>
+{{ end }}

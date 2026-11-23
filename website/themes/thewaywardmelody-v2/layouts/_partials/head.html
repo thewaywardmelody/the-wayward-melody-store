@@ -14,7 +14,7 @@
     <meta name="description" content="Online store selling educational material, puzzles, games, stories, escape rooms, quizzes, and more.">
     <link rel="canonical" href="{{ .Permalink }}">
     <link rel="shortcut icon" type="image/x-icon" href="/css/logos/twwm_favicon_minimal_colored.ico">
-    {{ if or .Draft (eq .Type "styleguide") (hasPrefix .RelPermalink "/dev/") }}<meta name="robots" content="noindex, nofollow">{{ end }}
+    {{ if or .Draft (eq .Kind "404") (eq .Type "styleguide") (hasPrefix .RelPermalink "/dev/") }}<meta name="robots" content="noindex, nofollow">{{ end }}
     <link rel="preload" href="/css/fonts/AstralFlourish.woff2" as="font" type="font/woff2" crossorigin>
     {{ with resources.Get "sass/main.scss" }}
         {{ $style := . | css.Sass (dict "transpiler" "dartsass" "targetPath" "css/main.css" "outputStyle" "compressed") | fingerprint }}

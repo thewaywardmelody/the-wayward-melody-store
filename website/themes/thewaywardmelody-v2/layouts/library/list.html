@@ -1,0 +1,16 @@
+{{ define "main" }}
+  {{ partial "views/banner-image.html" (dict "context" . ) }}
+  <div class="text-reader section">
+    {{ .Content }}
+  </div>
+  {{ $paginator := (.Paginate .RegularPagesRecursive 16) }}
+  <section class="section">
+    <h2 class="heading-decorations">Browse the Shelves</h2>
+    <ul class="library-list remove-list-styling">
+    {{ range $paginator.Pages }}
+      <li>{{ partial "views/library-article.html" . }}</li>
+    {{ end }}
+    </ul>
+  </section>
+  {{ partial "navigation/pagination.html" (dict "paginator" $paginator) }}
+{{ end }}
