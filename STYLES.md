@@ -1,0 +1,586 @@
+# STYLES.md — The Wayward Melody Style Guide
+
+**Status:** enforced. Read this before adding a class, colour, font size, spacing value, icon, illustration or animation.
+
+This guide describes the design system that exists today and the V2 evolution of it. V1 values are the baseline; V2 may change values, but only through tokens and only with the V2 theme. Do not "fix" a V1 page to look like V2 before the cutover.
+
+---
+
+## 1. Design character
+
+The store is a **cozy magical educational shop**. It should feel like walking into a warm, slightly strange library where the books are alive and the lessons are games.
+
+Working name for the V2 direction: **Cozy Astral**.
+
+| It is | It is not |
+| --- | --- |
+| Warm, inviting, quietly confident | Loud, salesy, aggressive |
+| Elegant and minimal in layout | Busy, cluttered, collage-like |
+| Fantastical in vocabulary and motif | A generic SaaS landing page |
+| Bold in silhouette and colour blocks | Gradient soup, glassmorphism, neon |
+| Playful for children and adults | Childish, clip-art, cartoonish noise |
+| Learned and literary | Stuffy, academic, inaccessible |
+| Handcrafted: ink, paper, stars, grain | AI-generated banner landscapes |
+
+The reference sites in the brief (Harry Potter, Discworld, fantasy author sites) are useful for **atmosphere**: dark night skies, warm gold, storybook typography, a sense of place. Educational stores (Teachers Pay Teachers, Miss Jacob's Little Learners) are useful for **clarity**: obvious categories, ages, levels, search, and a path to a lesson. The design must combine the two: magical on the surface, instantly usable underneath.
+
+The inspiration images in `design/inspiration-and-references/` are intentionally busy. Use them for energy and palette ideas, not as layouts to copy.
+
+### 1.1 What must survive V2
+
+- The unique colour coding per Faction.
+- The icon system (Factions, Subjects, Charms, metadata).
+- The fantasy language: Factions, Charms, Spells, Guardian, Apprentice.
+- The warm, human, slightly mischievous tone.
+- The handcrafted character art.
+- The paper/ink texture and decorative borders.
+- The commitment to no ads, no subscriptions, no tracking.
+
+### 1.2 What V2 changes
+
+- **Heading font:** `Astral Flourish` (from `design/version-2-refresh/astral-flourish.woff2`) replaces Gloria for display headings. Body (Lora) and accent (Signika Negative) stay unless the owner approves a new body face.
+- **Headers:** the AI banner images are replaced by the generated music-staff header (Milestone 04). Full-bleed, animated in, themed per Faction, quiet behind the title.
+- **Space:** more of it. Larger type, shorter measures, fewer competing boxes.
+- **Hierarchy:** one clear primary action per section; category and level information visible before the fold on catalog pages.
+- **Light mode:** a first-class parchment-and-ink theme, not an inverted afterthought.
+- **Characters:** the eight existing characters become a recurring brand system, used deliberately rather than as decoration everywhere.
+- **Motion:** restrained, purposeful, reduced-motion-safe.
+
+---
+
+## 2. Token architecture
+
+V2 uses three tiers. Only the first two may contain raw values; components must use semantic tokens.
+
+### 2.1 Tier 1 — primitives
+
+Raw palette, spacing, radii and type values. Defined once in `assets/sass/_tokens.scss`.
+
+```
+--ink-950, --ink-900, --ink-800, --ink-700
+--parchment-50, --parchment-100, --parchment-200
+--gold-300, --gold-400, --gold-500
+--hue-info: 280; --hue-explorers: 240; ...
+--space-xxxs ... --space-xxxl
+--radius-xs ... --radius-l
+--duration-s, --duration-m, --duration-l
+--ease-out, --ease-spring
+```
+
+### 2.2 Tier 2 — semantic tokens
+
+Templates and components use these names:
+
+| Token | Meaning |
+| --- | --- |
+| `--surface` | Page background |
+| `--surface-raised` | Cards, folded sections, inset panels |
+| `--surface-sunken` | Header/footer bands, wells |
+| `--text` | Primary text |
+| `--text-muted` | Secondary text, captions, metadata |
+| `--text-on-accent` | Text on an accent fill |
+| `--accent` | Faction accent |
+| `--accent-contrast` | Paired accent for highlights, buttons, links |
+| `--border` | Decorative and structural borders |
+| `--focus` | Focus ring |
+| `--shadow` | Elevation shadow |
+| `--star` | Star/sparkle motif |
+| `--staff-line` | Music staff line |
+| `--staff-note` | Music note fill |
+| `--staff-glow` | Optional note glow |
+
+### 2.3 Tier 3 — compatibility aliases
+
+The V1 utility classes use `--color-light-xx`, `--color-light-x`, `--color-mid`, `--color-dark-x`, `--color-dark-xx`, `--color-accent`, `--color-accent-contrast`. V2 keeps these aliases mapped to the semantic tokens so existing templates keep working during the port:
+
+```
+--color-light-xx: var(--text);
+--color-light-x: var(--text-muted);
+--color-mid: var(--border-strong);
+--color-dark-x: var(--surface-raised);
+--color-dark-xx: var(--surface);
+--color-accent: var(--accent);
+--color-accent-contrast: var(--accent-contrast);
+```
+
+Do not add new code that depends on the compatibility names; use the semantic names. Remove the aliases only after every template has migrated.
+
+---
+
+## 3. Colour
+
+### 3.1 Faction hues
+
+Every Faction owns a hue. The hue is the identity; the exact lightness and chroma follow the mode.
+
+| Theme class | Faction | Hue |
+| --- | --- | --- |
+| `.theme-general`, `.theme-info` | General / Info | 280 |
+| `.theme-explorers` | Explorers | 240 |
+| `.theme-sneakpeeks` | Sneakpeeks | 160 |
+| `.theme-teachers` | Teachers | 80 |
+| `.theme-quizmasters` | Quizmasters | 40 |
+| `.theme-puzzlepages` | Puzzlepages | 320 |
+| `.theme-runaways` | Runaways | 0 |
+| `.theme-gamiverses` | Gamiverses | 200 |
+| `.theme-magimerchants` | Magimerchants | 120 |
+
+The current V1 implementation derives all seven colours from the hue with `oklch()`:
+
+**Dark mode**
+
+| Token | Value |
+| --- | --- |
+| light-xx | `oklch(90% 0.02 H)` |
+| light-x | `oklch(75% 0.05 H)` |
+| accent | `oklch(90% 0.175 H)` |
+| accent-contrast | `oklch(90% 0.175 H+60)` |
+| mid | `oklch(60% 0.075 H)` |
+| dark-x | `oklch(35% 0.05 H)` |
+| dark-xx | `oklch(15% 0.02 H)` |
+
+**Light mode**
+
+| Token | Value |
+| --- | --- |
+| dark-xx | `oklch(90% 0.02 H)` |
+| dark-x | `oklch(75% 0.05 H)` |
+| accent | `oklch(50% 0.175 H)` |
+| accent-contrast | `oklch(50% 0.175 H+60)` |
+| mid | `oklch(80% 0.075 H)` |
+| light-x | `oklch(35% 0.05 H)` |
+| light-xx | `oklch(15% 0.02 H)` |
+
+V2 may adjust the lightness/chroma curves for a warmer ink-and-parchment feel, but the hue map and the light/dark symmetry must stay. Every Faction must remain distinguishable from its neighbours, and every pair must pass contrast.
+
+### 3.2 V2 base palette
+
+Use these as the starting point, then tune on the style tile:
+
+| Primitive | Value | Use |
+| --- | --- | --- |
+| Ink 950 | `oklch(14% 0.025 285)` | Darkest background |
+| Ink 900 | `oklch(18% 0.03 285)` | Dark surface |
+| Ink 800 | `oklch(23% 0.035 285)` | Raised dark surface |
+| Ink 700 | `oklch(30% 0.04 285)` | Borders, wells |
+| Parchment 50 | `oklch(97% 0.015 85)` | Light surface |
+| Parchment 100 | `oklch(94% 0.02 85)` | Light raised surface |
+| Parchment 200 | `oklch(89% 0.03 85)` | Light borders |
+| Gold 300 | `oklch(86% 0.12 85)` | Stars, highlights |
+| Gold 400 | `oklch(80% 0.15 85)` | Primary accent in dark mode |
+| Gold 500 | `oklch(68% 0.15 85)` | Primary accent in light mode |
+
+The base palette is deliberately quiet. The Faction accent provides the colour; gold is reserved for stars, the primary button and key emphasis. Do not paint whole sections gold.
+
+### 3.3 Level colours
+
+Levels keep their existing identity colours:
+
+| Level | Background | Text |
+| --- | --- | --- |
+| 1 | `oklch(70% 0.162 144.03)` | `oklch(50% 0.162 144.03)` |
+| 2 | `oklch(73.24% 0.127291 211.374)` | `oklch(50% 0.127291 211.374)` |
+| 3 | `oklch(70% 0.18 320)` | `oklch(50% 0.18 320)` |
+| 4 | `oklch(71.38% 0.1795 27.62)` | `oklch(50% 0.1795 27.62)` |
+| 5 | `oklch(75% 0.18 75)` | `oklch(50% 0.1552 75)` |
+| 6 | `oklch(71.38% 0.1795 275)` | `oklch(50% 0.1795 275)` |
+
+Level badges must always include the number, not just the colour.
+
+### 3.4 Colour rules
+
+- Never use a raw colour in a component. Use a semantic token.
+- Never rely on colour alone: pair Faction colour with its icon and name, and level colour with "LEVEL n".
+- Body text contrast ≥ 4.5:1; large text and UI boundaries ≥ 3:1. Test every Faction in both modes.
+- The accent is for links, buttons, active state and small highlights. Do not fill large text blocks with it.
+- Do not introduce a new colour family without an ADR and an owner-approved style tile.
+- The light theme is parchment, not pure white. The dark theme is ink, not pure black.
+
+---
+
+## 4. Typography
+
+### 4.1 Families
+
+| Role | V1 | V2 | Notes |
+| --- | --- | --- | --- |
+| Display / headings | Gloria | **Astral Flourish** | Ornamental; use for h1–h2 and short display lines only. Not for body, labels or long headings. |
+| Body | Lora | Lora | Warm serif; regular, bold, italic. |
+| Accent / UI labels | Signika Negative | Signika Negative | Bold, compact; metadata, buttons, nav, small caps. |
+| Code | IBM Plex Mono | IBM Plex Mono | Medium italic; code snippets only. |
+
+Fallbacks: `"Astral Flourish", Georgia, "Times New Roman", serif` for display; `Lora, Georgia, serif` for body; `"Signika Negative", "Trebuchet MS", sans-serif` for accent; `"IBM Plex Mono", monospace` for code.
+
+Astral Flourish is a display face. Before using it everywhere, verify that it contains the glyphs the site needs: lowercase, uppercase, numerals, `€`, `&`, quotes, apostrophes, dashes, `…`, accented characters used on the site. If a glyph is missing, do not fake it with a different weight; use Lora for that string or ask the owner for a complete font.
+
+### 4.2 Scale
+
+V1 sizes:
+
+| Token | Value | Typical use |
+| --- | --- | --- |
+| `--size-xxxs` | 0.1rem | Hairline offsets |
+| `--size-xxs` | 0.15rem | Small offsets |
+| `--size-xs` | 0.4rem | Tight padding |
+| `--size-s` | 0.66rem | Small text, metadata |
+| `--size-m` | 1rem | Base, h3 |
+| `--size-l` | 2rem | h2 |
+| `--size-xl` | 3.33rem | h1 on mobile, large display |
+| `--size-xxl` | 5rem | h1 |
+| `--size-xxxl` | 8rem | Hero display only |
+
+Body size is fluid: `calc(12px + 0.390625vw)`, with a forced minimum of 16px on small screens. V2 replaces this with `clamp()` so it never drops below 16px:
+
+```
+--text-base: clamp(1rem, 0.95rem + 0.35vw, 1.125rem);
+--text-s: 0.875rem;
+--text-l: clamp(1.5rem, 1.25rem + 1vw, 2rem);
+--text-xl: clamp(2rem, 1.5rem + 2vw, 3.25rem);
+--text-xxl: clamp(2.75rem, 2rem + 4vw, 5rem);
+```
+
+Rules:
+
+- Body measure: 60–75 characters. Use `max-width: 65ch` for prose blocks.
+- Line height: 1.5–1.6 for body, 1.1–1.2 for display.
+- Do not use Astral Flourish below 24px; its detail disappears.
+- Headings are sentence case, not Title Case, unless they are proper nouns.
+- Do not use all caps for long strings. Signika Negative all caps is for short labels ("LEVEL 2", "LANGUAGES").
+- Italic is used for emphasis, product verse and quoted material; do not italicise entire paragraphs for style.
+- Links are underlined in prose (with the accent colour); navigation links are not.
+
+---
+
+## 5. Space, size and shape
+
+V1 spacing scale (kept):
+
+| Token | Value |
+| --- | --- |
+| `xxxs` | 0.1rem |
+| `xxs` | 0.15rem |
+| `xs` | 0.4rem |
+| `s` | 0.66rem |
+| `m` | 1rem |
+| `l` | 2rem |
+| `xl` | 3.33rem |
+| `xxl` | 5rem |
+| `xxxl` | 8rem |
+
+Breakpoints: `xs 160px`, `s 380px`, `m 640px`, `l 960px`, `xl 1280px`.
+
+Heights in the current utility set are ten times the spacing scale (`height-xs` = 4rem, `height-s` = 6.6rem, `height-m` = 10rem, `height-ml` = 15rem, `height-l` = 20rem, `height-xl` = 33.3rem), which is unusual. V2 may replace the height utilities with explicit values; if it does, document the mapping and migrate every use.
+
+Shape rules:
+
+- Radii are soft and friendly: small controls 0.4rem, cards 0.66–1rem, large panels 1.5–2rem.
+- Borders are 1px hairlines in `--border`; decorative borders use the existing `border_pattern_*.webp` with `border-image`.
+- Shadows are subtle and warm, never pure black. Prefer a border + slight elevation over a large shadow.
+- Do not use perfect circles for cards; reserve circles for icons, badges and character heads.
+
+---
+
+## 6. Layout
+
+### 6.1 Containers
+
+| Class | Max width | Use |
+| --- | --- | --- |
+| `.limit-width-xs` | 160px | Tiny labels |
+| `.limit-width-s` | 380px | Product cards |
+| `.limit-width-m` | 640px | Prose, article body |
+| `.limit-width-l` | 960px | Two-column content |
+| `.limit-width-xl` | 1280px | Wide product hero, grids |
+
+`.block-column-and-center` is the standard prose block: centred, `max-width: 640px`, margin 1rem. Use it for article text and section intros.
+
+`.block-align-center` is `margin: auto` only; it does not centre text.
+
+### 6.2 Section rhythm
+
+- A page section starts with a full-bleed header (staff banner) or a plain `<h2>` with `heading-decorations`.
+- Section vertical rhythm: `margin-top: var(--space-xxxl)` between major sections, `var(--space-xl)` inside a section.
+- Alternate surfaces at most twice per page. A page of alternating dark/light bands is noise.
+- Do not put a card inside a card inside a card. One raised surface per idea.
+- Full-bleed elements are allowed for headers, the home hero and the footer. Content stays inside a container.
+
+### 6.3 Page composition
+
+**Home:** full-bleed staff hero with one clear promise and one primary action; a "what do you want to teach?" picker; the Faction path; one value section; free resources; a Helpful Hat call-to-action; a short FAQ; final CTA. No fake reviews.
+
+**Faction / section page:** staff header with faction icon and title; one-paragraph intro; product grid; pagination; cross-links to levels/subjects/spells.
+
+**Product page:** image on the left, title/metadata/buy box on the right; description and details below; curriculum navigation; related products. On mobile, image then title then buy box then details.
+
+**Article / library:** staff header; breadcrumbs; table of contents; prose measure; related articles.
+
+**Curriculum / philosophy:** staff header; a visual path through the Factions and levels; jump links; level cards; plain-language explanations. Illustrations are registered in `docs/placeholders.md`.
+
+**Footer:** one clear sitemap, not four competing link dumps. Keep search, cart, account, light/dark and the legal links. No fake badges.
+
+---
+
+## 7. Utility class system
+
+The site uses a small, hand-written, Tailwind-esque utility layer. It is not Tailwind and must not become one.
+
+### 7.1 Grammar
+
+| Prefix | Meaning | Examples |
+| --- | --- | --- |
+| `bg-color-*` | Background colour | `bg-color-dark-x`, `bg-color-accent-contrast` |
+| `text-color-*` | Text colour | `text-color-light-xx`, `text-color-mid` |
+| `font-size-*` | Type size | `font-size-s`, `font-size-xl` |
+| `font-*` | Font family / weight / style | `font-heading`, `font-accent`, `font-body` |
+| `padding-*` | Padding | `padding-s`, `padding-m` |
+| `margin-*` | Margin | `margin-m`, `margin-top-xxxl`, `margin-vertical-s` |
+| `gap-*` | Flex/grid gap | `gap-s`, `gap-horizontal-m` |
+| `rounded-*` | Border radius | `rounded-xs`, `rounded-m` |
+| `limit-width-*` | Max width | `limit-width-m`, `limit-width-xl` |
+| `height-*` | Fixed height | `height-xs`, `height-ml` |
+| `flex-*` | Flex behaviour | `flex`, `flex-center`, `flex-wrap`, `flex-equal-size` |
+| `align-*` | Text alignment | `align-center`, `align-left` |
+| `text-*` | Text style | `text-style-italic`, `text-uppercase`, `text-weight-bold` |
+| `hover_*` | Hover-only behaviour | `hover_underline`, `hover_popup`, `hover_glow` |
+| `show-*` / `hide-*` | Responsive visibility | `show-m`, `hide-m`, `hide-s` |
+| `*-below-m` / `*-below-s` | Responsive variant | `flex-wrap-below-m`, `margin-vertical-m-below-m` |
+
+State and structure hooks use `data-*`: `data-folded`, `data-carousel-index`, `data-staff-banner`, `data-character`. Do not encode state in a class when a data attribute describes it better.
+
+### 7.2 Rules
+
+- Use a utility when the style is a single concern. Use a component class when the style is a coherent object (a product card, a staff header, a character).
+- Do not create a utility for a one-off. If a value appears fewer than three times, keep it local to the component.
+- Do not combine utilities into a new "mini framework" with abbreviations. The names are readable on purpose.
+- Do not use `style="…"` to avoid a utility. The only exceptions are dynamic custom properties and one-off transforms that depend on data.
+- Utilities are not a substitute for semantics. A `<div class="flex ...">` is still a div; use the right element.
+- Keep classes in a predictable order: layout, spacing, colour/surface, typography, state. This is a readability convention, not a build rule.
+
+### 7.3 Existing exceptions
+
+- `hover_*` uses an underscore, not a hyphen. Keep it for compatibility.
+- `.icon` uses `background-position` offsets into a sprite; do not replace with inline SVG without a migration.
+- `.border-image-*` uses the paper border textures; the `border-image-width` and `outset` values are tuned to the current padding. If you change padding, retune the border.
+- `.theme-*` classes both set colours and identify the Faction. Do not remove them from the body.
+
+---
+
+## 8. Components
+
+### 8.1 Buttons
+
+- Use `.button` plus `.button-size-m` or `.button-size-l`.
+- Navigation uses `<a>`; actions use `<button>`.
+- The primary button uses the Faction accent (`--accent-contrast`) with dark text. Secondary uses a paper border and transparent fill.
+- One primary button per view. Everything else is secondary or a link.
+- Labels are verbs: "Add to cart", "Browse the curriculum", "Read the guide". Not "Click here", not "Submit".
+- Hover uses `hover_popup` (slight scale + shadow) or `hover_brighten`; not both.
+- Disabled state must still be readable and must explain why (e.g. "Currently unavailable").
+
+### 8.2 Product summary
+
+Existing component: `.product-summary`. It is a light card on a dark page with:
+
+- a level-coloured band at the top;
+- subject / level / Faction links with icons;
+- the product image, linking to the page;
+- the title, the verse description, the primary "Explore" link and a buy button when available;
+- an optional language line.
+
+V2 rules: the card is a single link target plus explicit buttons, not a giant clickable div. The image keeps its width/height and responsive `srcset`. On mobile the card is full width, metadata links are at least 44px tall, and the title/links may centre.
+
+### 8.3 Metadata chips
+
+`.metadata-item` renders an icon + label + value, linking to the taxonomy term. Use it for spell, charm, subject, level, language, age, duration, difficulty, setup and the boolean tags.
+
+- Always show the readable label, not just the icon.
+- The chip is a link; give it a visible focus state and a 44px target on mobile.
+- Boolean values read "Yes"/"No" with the metadata name, not a bare checkmark.
+- Do not add new metadata chips without adding the key to `website/data/metadata.toml` and the icon map.
+
+### 8.4 Foldables / accordions
+
+`.section-foldable` with `data-folded="true|false"`, a header and a content region. V2 must use a real `<button>` for the header with `aria-expanded` and `aria-controls`; the content is hidden with the `hidden` attribute, not `display:none` inline. Keyboard: Enter/Space toggles; the header is focusable.
+
+The current JS initialises folded sections and toggles `display`. V2 replaces this with accessible markup and a small module.
+
+### 8.5 Staff banner
+
+New component, specified in Milestone 04:
+
+```
+.staff-banner
+.staff-banner-svg      (aria-hidden, decorative)
+.staff-banner-content  (title/subtitle)
+.staff-banner-title
+.staff-banner-subtitle
+.staff-banner-note     (interactive note group, optional)
+.staff-banner-mute     (sound toggle, optional)
+```
+
+Rules: full-bleed, fixed aspect/height to avoid CLS, title always real HTML, notes never behind the title, staff uses `--staff-line`/`--staff-note`, no animation under reduced motion, no-JS fallback is a static staff.
+
+### 8.6 Character
+
+New component:
+
+```
+.character
+.character-size-s | -m | -l | -xl
+.character-image
+.character-caption
+```
+
+Rules: transparent WebP, preserve aspect ratio, no cropping the head, minimum width 48px, decorative by default (`alt=""`) unless it carries meaning. Do not place a character behind body text. One character per section is usually enough.
+
+### 8.7 Badges
+
+Small labels for level, "Free", "New", "Tiamo's Pick", "Digital", "Physical". `.badge` + a modifier. Always include text; colour is secondary. Do not use a badge for a long sentence.
+
+### 8.8 Pagination
+
+Real `<nav aria-label="Pagination">`, links for first/previous/next/last, current page marked with `aria-current="page"`. The current text "No previous page :(" is friendly but must not be a dead link. Keep the voice; make the markup correct.
+
+### 8.9 Forms
+
+Inputs use the body font, a 1px border, a visible label and a focus ring. The search input is not a placeholder-only field. Error text is adjacent to the field, not in an alert at the top of the page.
+
+### 8.10 Tables
+
+Used for product details and comparisons. `thead` with `scope="col"`, zebra rows may use `--surface-raised`, and the table must scroll horizontally on mobile without breaking the page.
+
+### 8.11 Carousel / lightbox
+
+Product galleries use a real list of media, previous/next `<button>`s with labels, thumbnails as buttons, keyboard arrow support, swipe on touch, and a dialog for the enlarged image. The first image is a normal `<img>` in the HTML for SEO, no-JS and Snipcart. Video uses `controls`, `playsinline`, `preload="none"` and a poster; no autoplay, no sound by default.
+
+---
+
+## 9. Icons
+
+Four sprite sheets live in `static/css/`:
+
+| Sheet | Used for | Size |
+| --- | --- | --- |
+| `icons.svg` | Metadata (cart, age, duration, level, search, etc.) | 1em inline; 128px "big" variants |
+| `icons-factions.svg` | Factions | 1em inline |
+| `icons-subjects.svg` | Subjects | 1em inline; 128px big |
+| `icons-charms.svg` | Charms | 1em inline; 128px big |
+
+The sprite is 8 columns; the class maps a name to an offset. The authoritative maps are the `$faction-icons`, `$subject-icons`, `$charm-icons` and `$metadata-icons` Sass maps in `assets/sass/index.scss` (V1) and the V2 equivalent.
+
+Faction order in the sheet: info 0, explorers 1, sneakpeeks 2, teachers 3, quizmasters 4, puzzlepages 5, runaways 6, gamiverses 7, magimerchants 8.
+
+Subject order: language 0, mathematics 1, science 2, skills 3, social 4, world 5.
+
+Rules:
+
+- Icons are 1em by default and inherit text colour; `.icon` inverts for dark surfaces, `.icon-black` opts out.
+- An icon next to a label is decorative; the label carries the meaning. An icon-only link needs an `aria-label` and a tooltip/title.
+- Do not mix icon styles. Do not add emoji as icons.
+- New icons require an updated sprite and a documented offset in this file.
+
+---
+
+## 10. Imagery and illustration
+
+### 10.1 Characters
+
+The eight characters in `design/webshop-characters/` are the brand cast:
+
+| File | Character | Visual |
+| --- | --- | --- |
+| `professor_panda.webp` | Professor Panda | Panda in a mortarboard, glasses, bow tie and blue jacket |
+| `wisdom_witch.webp` | Wisdom Witch | Grey-haired witch in a starry hat and robe with a wand |
+| `activipaca.webp` | Activipaca | Pastel rainbow alpaca with a bell |
+| `game_giraffe.webp` | Game Giraffe | Giraffe holding a crossed-out sign |
+| `professor_parrot.webp` | Professor Parrot | Red/blue parrot in a mortarboard with a pointer |
+| `professor_penguin.webp` | Professor Penguin | Penguin in a mortarboard and bow tie with a pointer |
+| `testceratops.webp` | Testceratops | Green triceratops holding a checklist |
+| `redmark_panda.webp` | Redmark Panda | Panda with a red marking tool (feedback/editing) |
+
+Style: thick black outline, flat fills, no gradients, simple friendly shapes, transparent background, slightly chunky proportions. Preserve it. Do not redraw, recolour, add gradients or generate lookalikes.
+
+Usage rules:
+
+- Characters illustrate a feeling or role, not every heading.
+- One character per section, maximum two per viewport, never behind text.
+- Always include a name/caption in the surrounding copy if the character is doing something meaningful.
+- Decorative placement uses `alt=""`; if the character is the only content of a link, give the link an accessible name.
+- New poses or expressions are owner-created assets; register them in `docs/placeholders.md`.
+
+### 10.2 Faction and subject art
+
+Faction art (`/media/factions/faction_*.webp`) and subject art (`/media/subjects/subject-*.webp`) are 128px illustrations used in detail panels and cards. They may be enlarged to 128–192px, never stretched. V2 may commission larger crests; until then, use the existing images and do not upscale.
+
+### 10.3 Textures, borders and grain
+
+- `bg_texture.webp`: subtle paper grain. Used as a background overlay with `background-blend-mode: overlay`; keep opacity low.
+- `border_pattern_white.webp` / `border_pattern_black.webp`: hand-drawn border, applied with `border-image` (slice 42, width 1.5em, outset 0.4em, repeat round).
+- `header_decoration.webp`: small flourish used on either side of headings (`heading-decorations`). Invert on dark, no invert on light.
+- Do not stack all three textures on one surface. Pick one.
+- New textures must be seamless, small (<40KB) and registered.
+
+### 10.4 Image rules
+
+- WebP, sRGB, stripped metadata. Illustrations may be PNG if transparency is essential.
+- Provide `width`/`height`; use `srcset` for content images; `loading="lazy"` + `decoding="async"` below the fold.
+- Do not bake text into an image if HTML text would be accessible and sharper.
+- Alt text describes purpose: "Professor Panda welcoming you to the library", not "panda image".
+- Never use an AI-generated image for a final character, crest or brand illustration. Placeholders are neutral blocks, not AI art.
+
+---
+
+## 11. Motion
+
+| Token | Value | Use |
+| --- | --- | --- |
+| `--duration-s` | 0.1s | Hover colour, focus |
+| `--duration-m` | 0.2s | Buttons, cards, small movement |
+| `--duration-l` | 0.3s | Panels, larger transitions |
+| `--ease-out` | `cubic-bezier(0.22, 1, 0.36, 1)` | Entrances |
+| `--ease-spring` | `cubic-bezier(0.34, 1.56, 0.64, 1)` | Note pop/bounce |
+
+Rules:
+
+- Animate `transform` and `opacity`, not layout properties.
+- Entrance animations run once, when the element enters the viewport.
+- No infinite loops, no pulsing CTAs, no autoplay carousels.
+- Hover effects are optional; touch devices must not depend on them.
+- Under `prefers-reduced-motion: reduce`, show the final state immediately: no staff drawing, no note bounce, no parallax, no smooth scrolling.
+- Sound is not motion, but it follows the same consent rule: only after a click/keypress, with a visible mute control.
+
+---
+
+## 12. Accessibility in design
+
+- Focus ring: 2px `--focus`, 2px offset; visible on every background.
+- Minimum target: 44×44px on mobile, 32×32px on desktop for dense metadata.
+- Do not set `outline: none` without a replacement.
+- Body text at least 16px; never below 14px for meaningful content.
+- Headings are hierarchical, not just big. One h1 per page.
+- Colour plus label, icon plus label, shape plus label. Never colour alone.
+- Links in prose are underlined; buttons look like buttons.
+- Error, success and status messages are announced (`aria-live="polite"`).
+- Decorative SVG is hidden from assistive tech; informative SVG has a title/desc.
+- Test at 200% zoom and 320px width.
+
+---
+
+## 13. V2 enforcement checklist
+
+Before a UI change is considered done:
+
+- [ ] It uses only tokens for colour, spacing, radius, type and motion.
+- [ ] It works in dark and light mode, in at least the page's Faction theme.
+- [ ] It has a visible focus state and a keyboard path.
+- [ ] It has a reduced-motion path if it animates.
+- [ ] It preserves the Faction colour and icon language.
+- [ ] It uses an existing component or a new component documented here.
+- [ ] It has no raw hex/oklch values, no `!important`, no inline style except dynamic custom properties.
+- [ ] It is readable at 320px and does not overflow.
+- [ ] It uses a real image with alt/width/height, or a decorative placeholder.
+- [ ] It does not introduce a new font, icon style or illustration style.
+- [ ] It passes the contrast check in both modes.
+- [ ] It does not add a dependency or a third-party script.
+
+If a change cannot meet a rule, stop and write an ADR. Do not silently make an exception.

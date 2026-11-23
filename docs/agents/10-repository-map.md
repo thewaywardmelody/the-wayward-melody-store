@@ -1,0 +1,237 @@
+# Repository Map & Permissions
+
+Where everything lives, what you may touch, and how to run the site.
+
+## 1. Top level
+
+| Path | What it is | Permission |
+| --- | --- | --- |
+| `ROADMAP.md` | Table of contents for the V2 plan | Edit with owner review |
+| `AGENTS.md` | Agent master index | Edit if the doc set changes |
+| `STYLES.md` | Visual system | Edit when the system changes |
+| `VOICE.md` | Writing system | Edit when the system changes |
+| `roadmap/` | Milestones, shared contract, template | Edit; keep status/links current |
+| `docs/agents/` | These operating docs | Edit if the contract changes |
+| `docs/adr/` | Architectural Decision Records | Add; never rewrite accepted ADRs |
+| `docs/editorial/` | Prose change log | Append every change |
+| `docs/placeholders.md` | Asset/prose register | Keep current |
+| `docs/qa/` | Parity/accessibility/launch checklists | Create during the relevant milestone |
+| `docs/audit/` | Baseline/performance reports | Create during M01/M11 |
+| `website/` | The Hugo site | The main workspace |
+| `design/` | Reference art, fonts, characters, sketches | **Read-only** source; copy into the theme |
+| `products/` | Product source | **Read-only. Never modify.** |
+| `private/` | Private data | **Do not access at all.** |
+| `vault/` | Ignored archive/backup notes | Read-only reference; never production source |
+| `docs/articles/` | Articles to add when done (not live) | Reference; do not publish without owner |
+| `.freebuff/` | Tool configuration | Do not edit unless the task is tooling |
+
+## 2. Website tree
+
+```
+website/
+  hugo.toml                 # base URL, theme, taxonomies, outputs, params
+  hugo.v2.toml              # V2 overlay (created in M02; removed at cutover)
+  archetypes/
+  content/
+    _index.md               # home page content
+    explorers/              # Faction: products
+    teachers/               # Faction: products
+    quizmasters/            # Faction: products
+    puzzlepages/            # Faction: products
+    runaways/               # Faction: products
+    gamiverses/             # Faction: products
+    sneakpeeks/             # Faction: products
+    magimerchants/          # Faction: products
+    info/                   # about, philosophy, FAQ, curriculum, library, search,...
+    charm/                  # charm taxonomy intro pages
+    subject/                # subject taxonomy intro pages
+  data/
+    curriculum.json         # curriculum order per level/subject
+    spells.json             # topic labels, descriptions, skills
+    levels.json             # level labels, ages, curriculum mapping
+    languages.json          # language names
+    metadata.toml           # metadata descriptions/units
+    promo.toml              # seasonal promos
+  assets/
+    jsconfig.json
+  themes/
+    thewaywardmelody/       # V1 live theme (read-only during V2)
+    thewaywardmelody-v2/    # V2 theme (created in M02)
+  public/                   # generated; never edit/commit
+  resources/                # Hugo cache; never edit/commit
+  static/                   # site-level static files (currently empty)
+```
+
+## 3. V1 theme map (reference)
+
+```
+themes/thewaywardmelody/
+  theme.toml
+  assets/
+    sass/index.scss         # 1,779-line single stylesheet: tokens, layers, utilities
+    js/index.ts             # global entry
+    js/*.ts                 # light/dark, search, promo, variants, bundles, etc.
+  layouts/
+    baseof.html
+    home.html
+    section.html
+    single.html
+    taxonomy.html
+    term.html
+    library/list.html
+    search/single.html
+    curriculum/single.html
+    free-resources/single.html
+    the-helpful-hat/single.html
+    custom/single.html
+    _partials/
+      head.html, foot.html, snipcart.html
+      navigation/           # header, footer, factions, pagination, search, quick links
+      products/             # summary, list, details, buttons, tagline
+      views/                # banner, metadata, promo, review, foldable, icons
+      func/                 # pure data helpers returning dicts
+    _shortcodes/            # banner, foldable, table-of-contents, image carousel,...
+  static/
+    css/                    # fonts, icons, textures, logos, thumbnails
+    js/pagefind-custom.js
+    free-resources-hosted/
+    media/                  # banners, factions, subjects, characters?
+```
+
+V2 mirrors the useful parts of this structure. Do not reference V1 files from V2; copy what you need.
+
+## 4. Key files
+
+| Need | File |
+| --- | --- |
+| Site config | `website/hugo.toml` |
+| Theme switch | `website/hugo.toml` → `theme` |
+| V2 preview | `website/hugo.v2.toml` |
+| Product data logic | `layouts/_partials/func/get-product-data.html` |
+| Curriculum navigation | `layouts/_partials/func/get-curriculum-data.html` |
+| Product card | `layouts/_partials/products/product-summary.html` |
+| Product page | `layouts/single.html` |
+| Snipcart settings | `layouts/_partials/snipcart.html` |
+| Product buy button | `layouts/_partials/products/product-button.html` |
+| Header/footer | `layouts/_partials/navigation/header.html`, `footer.html` |
+| Search | `layouts/search/single.html`, `static/js/pagefind-custom.js` |
+| Helpful Hat | `layouts/the-helpful-hat/single.html` |
+| CSV feed | `layouts/home.csv.csv` |
+| Styles | `assets/sass/index.scss` (V1) / `assets/sass/main.scss` (V2) |
+| Global JS | `assets/js/index.ts` |
+
+## 5. Build and run
+
+Toolchain: Hugo **0.153.4 extended** (or newer extended), Bun **1.4.4**, Git Bash on Windows. There is no Node installation.
+
+### V1 (live theme)
+
+```bash
+cd website
+hugo server --buildDrafts --disableFastRender
+```
+
+Production build:
+
+```bash
+cd website
+hugo --gc --minify
+```
+
+### V2 (during the rebuild)
+
+```bash
+cd website
+hugo server --config hugo.toml,hugo.v2.toml --buildDrafts --disableFastRender
+```
+
+Production-like V2 build:
+
+```bash
+cd website
+hugo --config hugo.toml,hugo.v2.toml --gc --minify --destination ../_gen/v2
+```
+
+### Strict build
+
+```bash
+hugo --gc --minify --panicOnWarning
+```
+
+If the existing site emits warnings, record them first. Do not suppress them to make a build pass.
+
+### Pagefind
+
+The search page expects `/pagefind/pagefind-ui.js`. The repository does not currently declare the command that generates it. M01 must document the existing Cloudflare/build command. Until then:
+
+- do not guess a command and commit it;
+- do not add a package/dependency;
+- test search using the existing production index or after running the documented command;
+- record the gap in the handoff.
+
+### Generated output
+
+`website/public/` and `website/resources/` are generated. `_gen/` is for benchmark output. Never edit or commit any of them.
+
+## 6. Content model quick reference
+
+A product is a leaf bundle:
+
+```
+website/content/<faction>/<level>/<subject>/<slug>/
+  index.md
+  image-1.webp
+  image-2.webp
+```
+
+Required frontmatter: `type: product`, `title`, `id`, `date`, `price`/`free`, `image`, `spell`, `charm`, `description`, `level`, `language`, `subject`, `age`.
+
+The first `image` is canonical for Snipcart, Pagefind, OG and structured data.
+
+Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk-edit product frontmatter.
+
+## 7. Data files
+
+| File | Contents | Rules |
+| --- | --- | --- |
+| `curriculum.json` | Curriculum order per level/subject | Do not change without owner approval |
+| `spells.json` | Topic labels, text, skills | Owner copy; do not rewrite |
+| `levels.json` | Level labels, ages, mapping | Owner copy; do not rewrite |
+| `languages.json` | Language names | Safe to extend with real languages |
+| `metadata.toml` | Metadata descriptions/units | Extend with new keys only |
+| `promo.toml` | Seasonal promos | Keep dates/titles/descriptions; no fake urgency |
+
+## 8. Forbidden paths
+
+- `/private/` — no listing, reading, searching, copying or inferring. Stop if a task needs it.
+- `/products/` — read-only. Do not create, edit, delete, move, format or run generators. Do not commit it.
+- `website/public/`, `website/resources/`, `_gen/` — generated; do not edit or commit.
+- `vault/` — archive; do not treat as source of truth.
+- `design/` originals — copy, do not modify.
+
+## 9. Find-it index
+
+| I need to… | Look at… |
+| --- | --- |
+| Change the header | `layouts/_partials/navigation/header.html` |
+| Change the footer | `layouts/_partials/navigation/footer.html` |
+| Add a product card variant | `layouts/_partials/products/product-summary.html` |
+| Change the product page | `layouts/single.html` |
+| Change the home page | `layouts/home.html` |
+| Change the banner | `layouts/_partials/views/banner-image.html` (V1) / `staff-banner.html` (V2) |
+| Change the search | `layouts/search/single.html`, `assets/js/search.ts` |
+| Change the Helpful Hat | `layouts/the-helpful-hat/single.html`, `assets/js/helpfulHat.ts` |
+| Change the CSV feed | `layouts/home.csv.csv` |
+| Change a colour/token | `assets/sass/index.scss` (V1) / `_tokens.scss`, `_themes.scss` (V2) |
+| Change the light/dark mode | `assets/js/lightDarkMode.ts`, `head.html`, base template |
+| Change product data logic | `layouts/_partials/func/get-product-data.html` |
+| Change curriculum navigation | `layouts/_partials/func/get-curriculum-data.html` |
+| Add a character | `website/data/characters.toml`, `views/character.html` (M05) |
+| Add a document | `docs/`, then link it from `AGENTS.md`/`ROADMAP.md` |
+
+## 10. Environment notes
+
+- Windows + Git Bash. Use POSIX syntax (`mv`, `rm`, `/dev/null`), not `cmd.exe` syntax.
+- Hugo is on PATH; Bun is available; Node is not.
+- The owner's hardware is old; builds are slow. Do not run parallel builds or heavy scans without need.
+- Do not run destructive git commands, deploys or production changes without explicit authorization.

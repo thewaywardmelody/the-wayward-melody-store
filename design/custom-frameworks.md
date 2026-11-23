@@ -9,10 +9,10 @@ For each system, I list how far along it is and potentially any future remarks (
 * [x] PQ-TRIVIA
 * [x] PQ-GAMES 
 * [x] PQ-RULEBOOK
-* [~~] PQ-TEACHERS
-* [~~] PQ-ESCAPE
+* [~~~] PQ-TEACHERS
+* [x] PQ-ESCAPE
 * [~~] PQ-OBG
-* [~] PQ-PUZZLE
+* [~~] PQ-PUZZLE (PQ-PUZZLE-FRAMEWORK? Merge those two one day?)
 * [~] PQ-PUZZLE-SIM
 * [~] PQ-BINGO
 * [x] PQ-GAME-BUDDY
@@ -35,9 +35,6 @@ For each system, I list how far along it is and potentially any future remarks (
 ## Puzzlepages
 
 **PQ-PUZZLE [AlmostDone]**: For randomly generating logic puzzles and solutions.
-* The generation part is _mostly_ done. Just needs some cleanup and API improvements.
-* The printing part is _not started at all_. (Automatically turning generated puzzles into PDF, including explanation images/text etc, once done.)
-* The interactivity part is _not started at all_. (Actually playing the puzzles on the computer.)
 
 **PQ-PUZZLE-SIM [Started]**: For generating more custom/varied/freeform puzzles for play in digital games.
 * I know the basic structure (and wrote that in Rust/Bevy) from my earlier games.
@@ -58,7 +55,7 @@ For each system, I list how far along it is and potentially any future remarks (
 **PQ-RULEBOOK [Done]**: For displaying, interacting with and printing (board) game rulebooks.
 * Like PQ-GAMES, just needs more testing and usage to make it robust.
 
-**PQ-GAME-BUDDY [Started]**: A simple program I can give along games that need it + easily make available on Pandaqi at all times (to supersede the old TOOLS I have there now)
+**PQ-GAME-BUDDY [Done]**: A simple program I can give along games that need it + easily make available on Pandaqi at all times (to supersede the old TOOLS I have there now)
 
 **PQ-OBG [AlmostDone]**: For _One Button Games_ (in Godot Engine).
 * Just needs more features.

@@ -1,0 +1,182 @@
+# Verification
+
+What to run, what to look at, and how to report it honestly.
+
+## 1. Build checks
+
+Run from `website/`:
+
+```bash
+# Live V1 theme
+hugo --gc --minify
+
+# V2 during the rebuild
+hugo --config hugo.toml,hugo.v2.toml --gc --minify
+
+# Strict (templates)
+hugo --gc --minify --panicOnWarning
+```
+
+Rules:
+
+- Preserve the exit status. Do not pipe a build into `head`/`tail` without `set -o pipefail`.
+- Read the first useful error, not the last line of a truncated log.
+- If the existing site emits warnings, record them before your change and compare; do not suppress them.
+- Generated output goes to `public/` or `_gen/`; never commit it.
+
+### Pagefind
+
+The search page needs `/pagefind/pagefind-ui.js`. The repo does not currently declare the command that builds it. Use the documented pipeline from M01; if it is unavailable, record search as "not verified" and do not fake it.
+
+## 2. The page matrix
+
+At minimum, for a template/theme change:
+
+| Page | Why |
+| --- | --- |
+| `/` | Home, layout, staff, cards |
+| One Faction root per changed Faction | Colour, icons, product grid |
+| One level term | Taxonomy, metadata |
+| One subject term | Taxonomy, breadcrumbs |
+| One spell term | Curriculum, related products |
+| One charm term | Taxonomy |
+| One free product | Price/cart |
+| One paid digital product | Cart/file |
+| One physical product | Shipping/zones |
+| One variant product | Dropdown/button |
+| One bundle | Add/remove |
+| One product with no buy button | Gallery/availability |
+| One library article | Prose/article layout |
+| Library index | Cards/filters |
+| Curriculum | Data layout |
+| Philosophy | Long prose/staff |
+| FAQ | Foldables |
+| Free resources | Shortcodes/tables |
+| Search | Pagefind |
+| Helpful Hat | JS tool |
+| 404 | Error page |
+| Cart/checkout handoff | Snipcart |
+
+For a small CSS-only change, the pages affected by that component are enough. Do not run the whole matrix for a copy edit.
+
+## 3. Responsive and visual
+
+- 360px, 768px, 1440px.
+- No horizontal scroll.
+- Text does not overflow buttons/cards.
+- Images keep aspect ratio.
+- Tables scroll inside their wrapper.
+- Header/footer usable.
+- Dark and light mode.
+- Every Faction theme touched.
+- Staff title contrast.
+- No layout shift on load.
+
+## 4. Accessibility
+
+Manual, per [milestone 12](../../roadmap/milestone-12-accessibility.md):
+
+- Keyboard from top to bottom; visible focus; no traps.
+- Skip link.
+- Menus/accordions/dialogs: Enter/Space/Escape; focus return.
+- Carousel: buttons, arrows, labels.
+- Forms: labels, errors, live regions.
+- One h1; heading order.
+- Alt text; decorative images skipped.
+- Contrast in both modes and every Faction.
+- 200% zoom and 320px reflow.
+- Reduced motion.
+- No-JS content/navigation.
+- Screen reader if available (NVDA/VoiceOver); otherwise state it was not tested.
+
+Automated axe/Lighthouse only if the owner approved the tool (D4). Record the tool/version. A score is not conformance.
+
+## 5. Performance
+
+- Use the M11 method: build median, output size, gzip sizes, Network tab with cache disabled and 4× CPU.
+- Compare before/after with the same method.
+- Check the budgets in the contract §7.
+- Do not claim a speedup without numbers.
+- If a budget is missed, record the number and the trade-off; do not move the goalpost.
+
+## 6. SEO
+
+- Unique title/description; one h1; canonical; OG/Twitter.
+- JSON-LD validates (Rich Results Test/Schema Validator) and matches visible content.
+- No fake reviews/ratings.
+- Sitemap/robots correct.
+- `index.csv` valid.
+- Internal links resolve; no orphan product pages.
+- `noindex` on search/dev/404.
+- URLs unchanged or 301s tested.
+
+## 7. Snipcart / store
+
+- Button data attributes: id, name, price, URL, image, file GUID, shipping, weight, dimensions.
+- Add free/paid/physical/variant/bundle to cart.
+- Quantity/remove/empty.
+- Cart and checkout open; test mode if available.
+- Do not perform a live transaction unless the owner asks and participates.
+- Report dashboard-side issues separately; do not change private systems.
+
+## 8. Link checking
+
+A Bun-only script is allowed (no dependency). It should:
+
+1. Walk `public/**/*.html`.
+2. Extract `href` and `src` values.
+3. Resolve internal links against the output directory.
+4. Report missing files, anchors that do not exist, and external links separately.
+5. Exit non-zero on internal 404s.
+
+Do not install an npm package. Do not submit a form or hit a live checkout during the crawl.
+
+## 9. What you can claim
+
+You may say:
+
+- "Built with Hugo 0.153.4; exit 0."
+- "Checked the page matrix at 360/768/1440 in Chrome."
+- "Keyboard path checked; screen reader not available."
+- "LCP 2.1s on simulated 4G; CLS 0.02; measured with devtools."
+- "Schema validated with the Rich Results Test; link in handoff."
+
+You may not say:
+
+- "Works" when you only compiled it.
+- "Accessible" when you only ran a score.
+- "Fast" without a number.
+- "SEO optimized" without validation.
+- "Tested checkout" when you only opened the cart.
+- "All pages" when you checked five.
+
+## 10. Reporting template
+
+```markdown
+## Verification — MNN
+- Command(s):
+- Exit status:
+- Pages checked:
+- Viewports:
+- Modes/Factions:
+- Keyboard:
+- Screen reader/tool:
+- Reduced motion/no-JS:
+- Performance:
+- SEO/schema:
+- Snipcart:
+- Links:
+- Not checked and why:
+- Known failures:
+```
+
+## 11. Before you say "done"
+
+- [ ] The relevant build passes and you read the output.
+- [ ] The affected pages render with real data.
+- [ ] Responsive, dark/light, keyboard, reduced motion.
+- [ ] No console errors or failed assets.
+- [ ] The milestone's specific gates pass.
+- [ ] Prose/placeholders/ADR logs updated.
+- [ ] ROADMAP status updated.
+- [ ] Handoff written, including what was not checked.

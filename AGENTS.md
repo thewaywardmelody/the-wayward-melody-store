@@ -1,0 +1,32 @@
+# AGENTS.md
+
+Master index for agents working in this repository. Read the [shared contract](roadmap/shared-contract.md) first; it overrides every other document except a direct instruction from the owner.
+
+## Required reading
+
+| Document | Read it when |
+| --- | --- |
+| [Shared contract](roadmap/shared-contract.md) | Before touching anything. Non-negotiable rules and architecture. |
+| [Start here](docs/agents/00-start-here.md) | First session in this repo. Reading order, escalation, stop conditions. |
+| [Repository map & permissions](docs/agents/10-repository-map.md) | Before opening files. What exists, what is forbidden, what commands to run. |
+| [Milestone workflow](docs/agents/20-milestone-workflow.md) | Before starting a milestone. How to plan, implement, verify and hand off. |
+| [Code conventions](docs/agents/30-code-conventions.md) | Before writing Hugo, SCSS, TypeScript, HTML or data files. |
+| [Writing & editing](docs/agents/40-writing-and-editing.md) | Before changing any visible text. Permission gates and the prose log. |
+| [Verification](docs/agents/50-verification.md) | Before claiming a task is done. Commands, page matrix, quality gates. |
+| [Decisions & ADRs](docs/agents/60-decisions-and-adrs.md) | Before deviating, adding tooling, changing architecture or public URLs. |
+| [Placeholders & assets](docs/agents/70-placeholders-and-assets.md) | When an image, illustration, font or missing sentence is required. |
+
+## Project references
+
+| Document | What it is |
+| --- | --- |
+| [Roadmap TOC](ROADMAP.md) | All V2 milestones in order. |
+| [Style guide](STYLES.md) | Enforced visual system. |
+| [Voice guide](VOICE.md) | Enforced writing system. |
+| [Placeholder register](docs/placeholders.md) | Everything the owner must create or approve. |
+| [ADR index](docs/adr/README.md) | Recorded decisions and the ADR template. |
+| [Prose change log](docs/editorial/prose-log.md) | Log of every agent-written or agent-edited sentence. |
+
+## The one-paragraph version
+
+Work on one milestone at a time, in dependency order. Never touch `/private/`; never modify `/products/`; never add a dependency or rewrite the owner's prose without explicit permission. Build the new theme beside the old one and keep the old site working until the launch milestone. Verify with a real Hugo build, update the milestone checkboxes and the prose/placeholder logs, and hand off with an honest list of what was and was not checked.

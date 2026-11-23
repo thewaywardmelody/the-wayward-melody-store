@@ -1,0 +1,114 @@
+# Placeholder Register
+
+Everything the owner must create, supply or approve before V2 can ship without a placeholder.
+
+**No image files have been added to the site yet.** This is the request list and the brief for each item. When an item is supplied, the implementing agent wires it in, adds alt text, tests the layout, and marks it **Provided** here.
+
+## Status
+
+| Status | Meaning |
+| --- | --- |
+| **Open** | Requested; not supplied. |
+| **Draft** | Agent has a working placeholder or draft copy; not final. |
+| **Provided** | Owner supplied the file/copy; not yet wired in. |
+| **Done** | Wired in, tested, placeholder removed. |
+| **Deferred** | Owner chose not to do it for V2; record the reason. |
+
+## Priority 1 — needed before launch
+
+| ID | Type | Where | Brief | Spec | Status |
+| --- | --- | --- | --- | --- | --- |
+| `og-default` | Image | Social sharing / `head.html` | Default Open Graph card. Ink-night background, subtle stars, one flowing gold staff line with a few notes, the store wordmark, Professor Panda at the lower right. No other text. Warm, elegant, readable as a thumbnail. | 1200×630, JPEG/WebP, ≤ 300 KB | Open |
+| `logo-wordmark-light` | Image | Header | Horizontal lockup: "The Wayward Melody" with a small melody line/star. Light version for dark backgrounds. Legible at 40 px height, transparent. | SVG + PNG fallback, ≥ 1200 px wide | Open |
+| `logo-wordmark-dark` | Image | Header / light mode / print | Same lockup, ink version for parchment. | SVG + PNG fallback | Open |
+| `curriculum-path` | Illustration | `/info/curriculum/` | A winding path through the six core Factions: Explorers (storybook/compass), Teachers (desk/worksheet), Quizmasters (quiz cards/mic), Puzzlepages (puzzle pieces), Runaways (door/key), Gamiverses (board game/dice). Cozy, elegant, not a busy collage. Characters at the start/end. Leave room for HTML labels; avoid baked-in text. | 2000×1200, WebP/PNG, ≤ 500 KB | Open |
+| `philosophy-journey` | Illustration | `/info/philosophy/` | An Apprentice walking from a grey, conventional classroom toward a warm magical library/game table. Hopeful, quiet, not preachy. No text. This carries the "learning through play" argument visually. | 2000×1200, WebP/PNG | Open |
+| `printing-tips-1` | Photo/screenshot | `/info/library/wisdom/printing-tips/` | A real printer dialog showing double-sided/grayscale settings. Crop to the relevant controls; no personal data. | 1200–1600 wide, WebP | Open |
+| `printing-tips-2` | Photo | Same | A printed sheet with cut lines and a child/teacher using it. Real product, real hands, natural light. | 1200–1600 wide, WebP | Open |
+| `install-games-1` | Screenshot | `/info/library/wisdom/how-to-install-our-games/` | Downloaded zip and the extracted folder, with the game executable visible. Real files; redact personal paths. | 1200–1600 wide, WebP | Open |
+| `install-games-2` | Screenshot | Same | The OS security prompt (Windows/macOS) a user may see, with the safe "open anyway" step explained. Redact names. | 1200–1600 wide, WebP | Open |
+| `store-reopen-copy` | Prose | Header notice | The final "store is open" message (or the decision to keep it closed). Do not write it for the owner. | 1–2 sentences | Open |
+
+## Priority 2 — strongly recommended
+
+| ID | Type | Where | Brief | Spec | Status |
+| --- | --- | --- | --- | --- | --- |
+| `character-group` | Illustration | About / home (optional) | The eight characters together as a cast, arranged like a friendly group portrait, no text. Same thick-outline/flat-fill style. Transparent background. | 2400×1200, WebP/PNG, transparent | Open |
+| `character-poses` | Illustration | Home, Helpful Hat, empty states | Extra poses per character: waving, pointing, celebrating, apologetic/thinking. Only if the current single pose is not enough. The 404 already has the Game Giraffe's crossed-out sign. Keep the same style. | 1024×1024 each, transparent | Open |
+| `faction-crest-*` | Image | Faction roots/cards | Higher-resolution crest for each of the 8 Factions, same icon language as the existing 128px art. Consistent set. | 512×512, transparent | Open |
+| `subject-art-*` | Image | Subject pages/cards | Higher-resolution illustration for each of the 6 subjects. Same style as the faction art. | 512×512, transparent | Open |
+| `product-video-poster-*` | Image | Product pages with video | A real poster frame for each video, 16:9, legible at small sizes. Required if video is added; no autoplay. | 1280×720, WebP | Open |
+| `media-captions` | Text | Product audio/video | Captions/transcripts for any media that contains speech or essential instructions. | WebVTT / plain text | Open |
+
+## Priority 3 — optional / only if desired
+
+| ID | Type | Where | Brief | Spec | Status |
+| --- | --- | --- | --- | --- | --- |
+| `home-hero-illustration` | Illustration | Home hero (optional) | A wide, atmospheric illustration of the magical library with characters, if the staff + character is not enough. No text. Must not become the LCP or a heavy image; likely unnecessary. | 2400×1400, WebP | Deferred |
+| `about-portrait` | Photo | About | A real portrait of Tiamo, warm and natural. Optional; the text may be enough. | 800×800, WebP | Deferred |
+| `social-share-faction-*` | Image | Social sharing | Per-Faction 1200×630 cards. The default OG is enough for V2 unless the owner wants a set. | 1200×630 | Deferred |
+| `favicon-refresh` | Icon | Browser tab | A refined favicon using the new wordmark/crest. The current favicon is usable. | SVG + ICO/PNG | Deferred |
+| `texture-doodles` | Texture | Decorative | New hand-drawn doodles/grain if the existing textures are not enough. Must be seamless, low contrast, small. | WebP ≤ 40 KB | Deferred |
+
+## Prose placeholders
+
+| ID | Where | What is needed | Owner action | Status |
+| --- | --- | --- | --- | --- |
+| `home-h1` | Home hero | The promise, with the primary intent, in the owner's voice. 3 options may be proposed. | Choose/write | Open |
+| `home-subhead` | Home hero | Who it is for + what they get, 1–2 sentences. | Write/approve | Open |
+| `home-cta-primary` | Home hero | Label for the main action ("Find your first lesson" is a placeholder). | Approve | Open |
+| `home-cta-secondary` | Home hero | Label for the free-resource action. | Approve | Open |
+| `home-topic-intro` | Topic section | One sentence explaining the topic picker. | Write/approve | Open |
+| `home-path-heading` | Faction path | "A path, not a pile" is a placeholder. | Write/approve | Open |
+| `home-path-intro` | Faction path | Explain the progression in 2–3 sentences; an existing Philosophy excerpt may be used with permission. | Approve | Open |
+| `home-level-heading` | Levels | "Start where they are" is a placeholder. | Write/approve | Open |
+| `home-promise-*` | Promise section | 3–4 concrete promises, reusing footer/FAQ copy where possible. | Approve | Open |
+| `home-free-intro` | Free resources | One sentence on the free-over-time rule. | Approve | Open |
+| `home-library-intro` | Library | One sentence. | Write/approve | Open |
+| `home-final-cta` | Final CTA | One line + two button labels. | Write/approve | Open |
+| `faction-intro-*` | 8 Faction roots | A short intro per Faction: what it is, who it is for, what you get. Some exist; fill only the gaps. | Write/approve | Open |
+| `character-canon` | `data/characters.toml` | Confirm/rename the 8 characters and their roles; decide if captions/lore exist. | Approve | Open |
+| `reviews-decision` | Home | Decide: remove the parody "Radiant Reviews", label them as fiction, or supply real quotes with permission. | Decide | Open |
+| `meta-description-*` | Key pages | Plain 140–160 character descriptions for home, Factions, curriculum, free resources, Helpful Hat, about. Agents may draft; owner approves. | Approve | Open |
+| `ai-label-policy` | Product pages | Decide whether to show AI usage labels, the wording, and which products have which value. | Decide | Open |
+| `product-changelog-*` | Product pages | Version/updated/changelog values for products that have real update history. | Supply | Open |
+| `brand-data` | Brand pages | Real brand names/descriptions/logos, if brands are used. | Supply | Open |
+| `audience-pages` | Navigation | Decide whether to build "For Teachers" and "For Parents/Homeschoolers" pages; if yes, approve the copy. | Decide | Open |
+| `curriculum-summary` | Curriculum | A short intro for the curriculum page (existing copy may be reused). | Approve | Open |
+| `philosophy-summary` | Philosophy | A short top summary for scanning/GEO (existing copy may be reused). | Approve | Open |
+| `alt-text-*` | New images | Alt text for every owner-supplied meaningful image. Agents can draft, owner confirms. | Approve | Open |
+
+## Image briefs in one paragraph
+
+If you only read one thing:
+
+- **OG card:** ink night, gold staff, wordmark, one character, no clutter.
+- **Wordmark:** horizontal, elegant, legible small, light/dark versions.
+- **Curriculum path:** a winding road through six Factions, with room for HTML labels.
+- **Philosophy:** a child walking from a grey classroom to a warm magical library.
+- **Character group:** the cast together, transparent, same style.
+- **Helper images:** real screenshots and photos of printing and installing games, redacted.
+- **Faction/subject art:** higher-res versions of the existing 512px sets, consistent style.
+- **Video posters/captions:** only if video/audio is added.
+
+Everything else is optional. The site can launch without Priority 2/3; it cannot launch with unresolved Priority 1 or prose approvals.
+
+## How to deliver
+
+- Put files in a new folder under `design/` (for example `design/version-2-assets/`) or send them directly; do not overwrite the originals.
+- Keep the source file (Affinity/PSD/SVG) if it exists; export the requested size.
+- Name the file with the ID (`og-default.webp`, `logo-wordmark-light.svg`).
+- Tell the implementing agent which ID it replaces.
+- If an item is deferred, say so; the agent marks it **Deferred** and records the reason.
+
+## What is not a placeholder
+
+These existing assets are intentionally reused and do **not** need new art:
+
+- the eight character WebPs;
+- the current Faction, subject, charm and metadata icons;
+- the paper textures, border patterns and header decoration;
+- the existing favicon (until a refresh is approved);
+- the existing product images.
+
+Do not replace them just for consistency. The V2 design should make the existing assets look like they belong.
