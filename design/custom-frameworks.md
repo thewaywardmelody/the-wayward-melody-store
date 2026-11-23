@@ -9,13 +9,13 @@ For each system, I list how far along it is and potentially any future remarks (
 * [x] PQ-TRIVIA
 * [x] PQ-GAMES 
 * [x] PQ-RULEBOOK
-* [~~] PQ-EDUCATION
+* [~~] PQ-TEACHERS
 * [~~] PQ-ESCAPE
 * [~~] PQ-OBG
 * [~] PQ-PUZZLE
 * [~] PQ-PUZZLE-SIM
 * [~] PQ-BINGO
-* [ ] PQ-GAME-BUDDY
+* [x] PQ-GAME-BUDDY
 
 
 
@@ -58,13 +58,7 @@ For each system, I list how far along it is and potentially any future remarks (
 **PQ-RULEBOOK [Done]**: For displaying, interacting with and printing (board) game rulebooks.
 * Like PQ-GAMES, just needs more testing and usage to make it robust.
 
-**PQ-GAME-BUDDY [JustAnIdea]**: A simple program I can give along games that need it + easily make available on Pandaqi at all times.
-* It should incorporate the stuff I already have in "tools": randomness (throw dice, select random player from list, etc) + dictionary + etc
-* It should add a very good **score tracker**
-* And it should add a very good **real-time game tracker**. This would allow me to make "real-time games" (like _Kitchen Rush_) without requiring hourglasses or everyone bringing their phone or whatever.
-  * The dream would be to have "template" files (`game-name.gamebuddy` or something).
-  * Just load that into the system, and it automatically sets the right settings + prepares timers at the right lengths and stuff.
-  * Then, while playing, every player just gets this big block that they can _tap_ to reset/pause their timer. (So you can play with multiple players on a single phone/device.)
+**PQ-GAME-BUDDY [Started]**: A simple program I can give along games that need it + easily make available on Pandaqi at all times (to supersede the old TOOLS I have there now)
 
 **PQ-OBG [AlmostDone]**: For _One Button Games_ (in Godot Engine).
 * Just needs more features.

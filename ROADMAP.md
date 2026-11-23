@@ -1,135 +1,91 @@
-# Roadmap / To-Do
+# Roadmap
 
-**This is a roadmap for the technical aspects of the online store, _not_ content (products/resources) to create.** That's located in the Git submodule at `products`, which is a private repository because it contains a lot of data that should stay private ;)
+This project (The Wayward Melody) is an (educational) online store. It has loads of products, lots of features, great theming ... but many things are missing or unfinished.
 
-## Front Page [CRUCIAL;URGENT]
+Let's fix that and bring the website to glory.
 
-Front page should remove the header and immediately get you into the curriculum.
+## What I Want From You
 
-* _"What topic will you teach today?"_
-* _"Create your own curriculum tailored to your or your students' interests."_
-* _We're here to make learning fun and effective. Use our resources at school or at home, as the main curriculum or educational aid._
-  * Reframe "topics" as **"student interests"** or **"student passions"**? And show all topics from top to bottom, in a row, including a tagline + short description. (So viewers actually KNOW what each one means?)
-  * **Unique selling point** has to be told and repeated everywhere. (Also include things like "Not connected to a religion or agenda---the world needs free thinkers, not indoctrination." and "No ads, no subscriptions, no surprises. High-quality physical resources that are yours forever.")
-* ANOTHER MARKETING WRITING TIP: Focus on the destination. The improvement/benefit/transformation to someone's life. "Play our games with your kids or students and see their problem solving skills increase in real time!"
+* Create a plan with individual milestone files to do everything that needs to be done. (Bring the website to "version 2").
+* Create a `shared-contract.md` file containing rules about the project architecture, coding style, dos and donts, and other things all milestones must adhere to.
+* Change this ROADMAP.md to be just a single "table of contents" linking to all the individual milestones, as well as the shared contract.
+* Create a short `AGENTS.md` that is also just a master file / "table of contents" linking to several docs detailing how AGENTS should work in this project.
 
-* "Help students blossom instead of wither"
-* "The world's first school curriculum made of games."
-* "Education that understands learning and fun are the same thing."
-* "Effective education for all."
-* "A new generation raised on a curriculum of games."
-* "Playful education that works for you and the student."
-* "No tracking, no tests, no nonsense---children are not numbers."
-* "Learn from social real-life experiences like cooperative boardgames."
-* "No ads, no subscriptions, no screen addiction. Teaching the natural and healthy way."
-
-## Overall Design
-
-* NAVIGATION: Could maybe appear at the _top_ too, or some other clear marker about what _page_ you're on right now.
-* BANNERS: Remove AI ones and make completely handcrafted (and simpler, more fitting)
-* BANNERS: Create unique banners/header graphics for the different subjects/levels/factions.
-* Improve HELPFUL HAT -> Look better (image of actual magical hat and such), show images, link to overview page of spell, etc
-
-* Add a "history/updates/changelog" metadata to keep track of updates and older/newer versions.
-* Add some kind of AI label that's more finegrained than just "uses AI/human-created". So, `low-ai-usage` vs `high-ai-usage` or something? (Too early for this. Maybe in a few years? Or just track _for myself_ for now?)
+The final plan should be specific and detailed enough that I can hand it to any dumb developer and they will implement it perfectly from start to finish.
 
 
-## Pretty Crucial
+## Ground Rules
 
-* SNIPCART SUPPORT: Send email saying that "Allow Guests Only" makes it completely _impossible_ to register/sign in, instead of just _optional_. Might have been fixed already in the meantime, need to verify.
+* You are allowed to _read_ what's in `/products/`, but NEVER touch, change, delete, or otherwise modify ANY of it.
+* Request explicit permission before introducing more dependencies or frameworks within the system.
+  * Tech stack is: Hugo, plain HTML/CSS/TS, Snipcart for ecommerce.
+* Request explicit permission before touching ANY of my writing on the (public) website.
+  * If you do write any prose yourself, clearly give me a list of all the "placeholders" you added so that I can write something myself there later.
+  * If you do write any prose yourself, use **my voice**. The webshop itself contains literally 100,000s of words in my specific voice. A human, warm, succint, professional writer's voice. I am not trying to sound cool, I do not turn everything into a slogan, I am not trying to market every single thing. Use MY VOICE and MY WRITING STYLE at all times.
+* Pick up on the style/design of the website and put it into `STYLES.md` as an enforced style guide. The set of CSS tokens, how it works, how CSS classes work in "utility" (TAilwind-esque) style, etcetera.
+  * The `design` folder contains icons, sketches, old design work.
+  * I especially want to direct your focus to `webshop-characters`: these should become recurring characters all over the website, slotting in seamlessly, as a recognizable "brand" (for both kids and adults).
 
-## Free Resources / Demo Resources
+## Open Questions
 
-TAG SOME PRODUCTS AS `back-to-school` to fill up that promo period.
+* Should we introduce a front-end UI stack like Svelte or SolidJS 2? The website is currently quite simple, but I've already hit the limits of pure raw HTML/CSS/TS several times, and the webshop will only grow.
+* Should we revamp the design? I like lots of it. We should definitely keep the unique color coding per category, all the icons, the core and soul of the design. But some parts could be more open, more fantastical, more fitting. It should more clearly position itself as a cozy magical EDUCATIONAL store that teachers, students, and homeschooling parents can easily find and use. 
+  * At the very least, we should use `design/version-2-refresh/astral-flourish.woff2` as the heading font instead of Gloria.
+  * Easy examples are other websites with a cozy magical theme, like https://harrypotter.com, https://discworld.com
+  * Or websites from fantasy novel authors, like https://authorhollyrenee.com or https://sethring.com
+  * Mixed with typical educational store designs, something round and friendly and somewhat neutral like https://missjacobslittlelearners.com or https://teacherspayteachers.com
+  * I also included reference images for INSPIRATION in `/private/inspiration-and-references/`. (Though these are incredibly busy and bunched-up, our design should be more elegant, minimalist and stylish, solid color, characteristic and bold)
+  * If you need any images from me, tell me. SVG is fine in some places, but incredibly ugly and ill-fitted for bigger illustrations or more involved design. Add a placeholder image and output a summary of what SHOULD be there, so I will create that image/illustration for you.
+  * **Make this new design a new theme.** Build it as a new Hugo theme, copying whatever you need/want to keep from the old theme, starting afresh otherwise. This means we don't destroy the old theme and can switch only when the new theme is ready.
 
-CHARMS WITHOUT DEMO (because only single product right now):
-* Escape Calendar ---> just make a general one that lasts a week/month? Maybe a "back to school"-calendar?
-* Hybrid Game
-* Logic Puzzle ---> I need to finish my system and properly kick off this Charm
+The file `todo-v1-to-v2.md` also contains lots of thoughts about things that could be improved on the website, things that are missing, worries, feature ideas, etcetera. But it's all jumbled up so you'll have to look at it and thread it into the overall plan yourself. A lot of it is very useful and still a wishlist, but some can not be done by you (only a human), and some isn't directly related to the website (but only to its `/products`)
 
-THINGS THAT NEED A PROPER CUSTOM DEMO PRODUCT (and make old demo paid again):
-* Novel / Novella Interactiva
-* Printable Escape Kit
-* One Button Game
-* One Paper Game
-* Classroom Game
-* Murder Mystery
-* Puzzle Pack
+## Priority Tasks
 
+### NEW FEATURE: Beautiful Music Sheet Headers
 
-## Optimizations
+Currently, the website has big banners behind all the headers. They show dreamy landscapes with a swirling sheet music line going through it (most of the times).
 
-* Do we NEED TWO smaller versions (500px, 250px) of headers in summaries?
-* Can the banners be resized to smaller versions too?
-* Create **TEMPLATES** (for immediate copy+paste+edit) for PUZZLE PIECES (JIGSAW) and TARSIA and TIMELINE TASKS
+I dislike these for a few reasons: 
 
+* The code for banners (+selecting random background) is ugly and brittle.
+* These are AI-generated, not consistent in style, and it shows.
+* They take up too much space and we can do better.
 
+I have a much better idea.
 
-### Merchandise API
+* Write a tiny library/framework/tool for creating banners on the fly. It uses SVG and simple HTML/CSS/TypeScript where needed.
+* The tool randomly generates a flowy/wavy sheet music line/staff from left to right on the page. Full bleed. It _animates_ quickly the first time that header comes into view, from left to right, with some organic variation.
+* It also randomly generates NOTES to sit on those music lines.
+  * These are slightly delayed, following the growth of the line they'll sit on. (So they don't appear/float before there's a line there at all.)
+  * They are varied: several different types of notes and displays, some singular, some connected, and so forth.
+  * They have a nice lively animation for popping into the world and lightly bouncing until resting in place.
+  * This is, also just plain SVG of course.
+* A section in the middle should be left more empty / more subdued, because that's where the actual banner HEADER (text) will sit. It should not be fighting with music notes behind/on top of it.
+* The nice thing about this is that the entire music staff can be styled dynamically. It can follow the theme/accent on the current page, so it always looks good and matches.
+  * Accessibility: if someone has prefers-reduced-motion, then don't animate these but just make them appear fully the first time.
 
-* Actually register webhooks => Add signature/secrets to server for Printify and Printful => TEST THIS SHIT
-* @TODO: Do I still need to make my own Snipcart notification when I update orders? (Getting stuff back from Print provider) Or does that happen automatically?
-* Any other sanity checks for ALL products in the HUGO/API system?
+After creating this tool, use it everywhere we currently have banners. Make this a reusable partial or quick link so it works everywhere without boilerplate.
 
-## Connect Other Websites
+Once that change has happened, all the AI banners and their old code can _go_.
 
-* FUTURE: Saga of Life gets links to actual books.
-* FUTURE: More varied/deep linking only becomes relevant once I create _merchandise_ for different existing projects.
-* FUTURE: Also export Windows/Mac/Linux versions of all those _Jam Games_. Now I only have Web version, but my laptop can't open the projects anymore! => At the same time, this is bloating the file sizes everywhere A LOT.
+### IMPROVE: Performance
 
+My hardware is terrible and my time is precious. At the same time, the webshop is _big_ and only getting _bigger_. 
 
+Aggressively Find ways to optimize the build speed of the website, and the loading speed, and minimize the final size.
 
-# Niceties/Future To-Do
+### NEW FEATURE: Way, way better home page and SEO/marketing
 
-* DISCARDED: We could use something like this to take a snapshot of videos for their thumbnails -> https://jsfiddle.net/giu_do/e98tffu6/
-* DISCARDED: Adding Super Sub World Cup. These games have strong Steam integration and are pretty large/hard to update. It's too much hassle (with too little benefit) to add them all to the store ---> Next games (which are more educational) should take this into account from the start.
-* MINOR/OPTIONAL: Hide extra content/data/description on Levels/Charms/etc if we're NOT on page 1 of paginator?
+Do a pass over the entire website and find all ways to improve the SEO, GEO, findability, marketability, and marketing in general.
 
+* You are allowed to add text, or change existing text for this (if the change is small), but use MY VOICE and MY WRITING STYLE (as instructed). And summarize what you changed so I can check.
 
-IMAGE CAROUSEL CODE SWITCH (to make it _fully_ code-based instead of mixture of HTML and JS it is now):
-* We'd need to create all the nodes ourselves: FLEX container, PREV/NEXT, INSTRUCTION, THUMBNAILS (container + inner), FAKE RECTANGLES BEHIND, IMG/AUDIO/VIDEO tags.
-* But the image tag needs to be there _by default_ for SEO, Google Indexing, Snipcart, JavaScript disabled browsers, etcetera.
-* Copy all CSS classes we need to add to each (but make them _configurable_?)
+The home page is the biggest issue, but there might be more issues with navigation and UI/UX.
 
-* Add support for `.webm` videos or image carousels in _product summaries_. (Would require being smart and assigning the "first actual image" as the one used by Snipcart and Pagefind.)
+The home page should be much more bold, and inviting, and mysterious, and completely feel like entering a magical world. At the same time, it should immediately communicate our value proposition and unique selling points. From the moment a teacher/parent/student lands here, they know this is the right place, and the more they scroll down the home page, the more they already love it and want to step further into this amazing world.
 
+This includes simple interactivity and animations on the home page. Make it sparkle and shine, make it feel like stepping into a fantastical world of magic and learning, make everything playfully interactive in minor ways.
 
-ALSO -> Should the website be more usable for KIDS/OLDER STUDENTS themselves too?
+(Example: that "SVG sheet music" tool I described above, could make the notes bounce/jiggle a bit if your mouse hovers over them. And if you click a note? You obviously hear the note :p)
 
-* Add an **"ai" or "100% human-created"** metadata tag or label. If not in the metadata section, then just a fixed thing that's written on product pages: _No AI (Artificial Intelligence) was used in the creation of this product._ Such a sentence could also be added to all my books on Amazon and such.
-
-* Create a general `product-summary-small` partial for products that I can also use in the Library when listing the posts. (And for Promo and what not.)
-
-* Increase the size of small metadata (comes before, comes after, etc) on MOBILE => otherwise those clickable links are just too small.
-  * Also, ensure summary boxes are full-width on mobile (now it depends on size of desc text/poem within)
-  * Also, maybe, _center_ that title below the small metadata on mobile?
-  * Also, maybe, _center_ the links in the footer on mobile?
-
-* Add IMAGES to my helper pages with _Printing Tips_ and _How To Install Our Games_.
-* Add a little marker like "Recommended" or "Tiamo's Pick" or whatever to games? So I can at least highlight/sticky a few big projects I think are most worthy of attention?
-
-* The PROMO sections could look a little better and more fitting
-* Make CURRICULUM/PHILOSOPHY page much nicer: graphics, an image for the whole "path through the factions"
-
-* WEBSHOP JS FIX: If no buy button, the image carousel also doesn't show---only first header image. Is this bad?
-* (Use Snipcart JavaScript SDK to get TAX RATE on-demand? So I can display prices INCLUDING tax for users? Very difficult ...)
-* Once we need it, support BRANDS.
-  * Like `charms`, simply create files for each brand in `brands/<name>` and it should automatically match with taxonomy + give us brand data.
-  * And then products can just set the `brand` metadata
-* _Research_ if I can add chapter decorations to `.epub` files too. Maybe with a background image in the ebook_styles.css? (But that would also require including that image every time. OR do we make it a base64 URL/SVG that's embedded? => YES, EPUB SUPPORTS THAT)
-
-## Design
-
-* Use the simple grain and doodles as a slight overlay/polishing on these headers, to make them actually manual and consistent in look.
-* Some nice doodling/"eye candy" work => something with DREAMCATCHERS and that LINE OF MUSIC NOTES through everything?
-  * Just to stow away in some corner once---be SUBTLE---use that "dream catcher" and "melody line" motif!
-  * Shop logo (name logo/banner in different dimensions, instead of icon + plain text we have now)
-
-## Snipcart
-
-* Snipcart Theming => only colors are easy to change. I'd prefer having access to fonts and stuff too, but that's messy ...
-* The file https://thewaywardmelody.com/css/logos/twwm_favicon_minimal.png is used in all email templates (mostly at bottom as sort of signature)
-  * The system allows doing a "fixed email signature" automatically below everything, but only in MARKDOWN.
-  * Currently I use ```<p style="text-align:center; margin-top: 32px;">
-            <img width="42" height="42" src="https://thewaywardmelody.com/css/logos/twwm_favicon_minimal.png" />
-        </p>``` which can't really be converted to Markdown?
