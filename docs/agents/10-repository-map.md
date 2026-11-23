@@ -162,12 +162,31 @@ If the existing site emits warnings, record them first. Do not suppress them to 
 
 ### Pagefind
 
-The search page expects `/pagefind/pagefind-ui.js`. The repository does not currently declare the command that generates it. M01 must document the existing Cloudflare/build command. Until then:
+The search page loads `/pagefind/pagefind-ui.js` and `/pagefind/pagefind-ui.css`. The index is generated **after** the Hugo build and is not committed.
 
-- do not guess a command and commit it;
-- do not add a package/dependency;
-- test search using the existing production index or after running the documented command;
-- record the gap in the handoff.
+Cloudflare build (owner-supplied, 2026-11-23):
+
+```bash
+hugo --gc --minify && npx pagefind --site 'public'
+```
+
+- Output directory: `public`; Pagefind writes `public/pagefind/`.
+- Production index checked on 2026-11-23: **Pagefind 1.6.0**, 369 pages indexed. Pages without `data-pagefind-body` are not searchable.
+- The Cloudflare command is unpinned. [ADR 0004](../adr/0004-tooling.md) pins V2 to 1.6.0 and recommends updating the dashboard command to `npx pagefind@1.6.0 --site 'public'`.
+
+Local equivalent (approved in ADR 0004; implemented in M07):
+
+```bash
+cd website
+hugo --gc --minify
+bunx pagefind@1.6.0 --site public
+```
+
+Rules:
+
+- A plain `hugo` build has no search index; the page shows 404s and `PagefindUI is not defined`. Run the Pagefind step before testing search.
+- Do not commit `public/pagefind/` or any generated index.
+- Do not change the Pagefind version without a new or superseding ADR.
 
 ### Generated output
 

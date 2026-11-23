@@ -20,7 +20,7 @@ Start with the [shared contract](roadmap/shared-contract.md). Every milestone as
 
 | # | Milestone | Depends on | Status |
 | --- | --- | --- | --- |
-| 01 | [Foundations, Guardrails & Decisions](roadmap/milestone-01-foundations.md) | — | Not started |
+| 01 | [Foundations, Guardrails & Decisions](roadmap/milestone-01-foundations.md) | — | Done |
 | 02 | [Design System & Theme Shell](roadmap/milestone-02-design-system.md) | 01 | Not started |
 | 03 | [Theme Feature Parity](roadmap/milestone-03-theme-parity.md) | 02 | Not started |
 

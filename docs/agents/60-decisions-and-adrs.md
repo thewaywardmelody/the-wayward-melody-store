@@ -69,15 +69,15 @@ Bad ADRs are vague ("use best practices"), hide trade-offs, or bundle five decis
 
 ## 6. Decision log
 
-These are the decisions the plan expects. They stay **Open** until the owner answers.
+These are the decisions the plan expects. An unanswered decision stays **Open**; an answered one is **Accepted** and links to its ADR.
 
 | ID | Decision | Status | Owner gate | Recorded in |
 | --- | --- | --- | --- | --- |
-| D1 | Frontend stack: vanilla TypeScript + Web Components vs Svelte/Solid islands | Open | M01 | ADR 0001 |
-| D2 | V2 visual direction and style tile | Open | M02 | ADR 0002 |
-| D3 | Character names, roles and canon | Open | M05 | ADR 0003 |
-| D4 | New tooling (Pagefind pin, image optimizer, font subsetting, link checker, Lighthouse) | Open | M01 | ADR 0004 |
-| D5 | Store reopening, Snipcart test mode and cutover | Open | M13/M14 | ADR 0005 |
+| D1 | Frontend stack: vanilla TypeScript + Web Components vs Svelte/Solid islands | Accepted — vanilla TS + Web Components | M01 | [ADR 0001](../adr/0001-frontend-stack.md) |
+| D2 | V2 visual direction and style tile | Brief approved; tile pending | M02 | ADR 0002 (M02) |
+| D3 | Character names, roles and canon | Accepted — eight proposed names/roles | M05 | [ADR 0003](../adr/0003-character-cast.md) |
+| D4 | New tooling (Pagefind pin, image optimizer, font subsetting, link checker, Lighthouse) | Accepted — Pagefind pin, link checker, Lighthouse/axe | M01 | [ADR 0004](../adr/0004-tooling.md) |
+| D5 | Store reopening, Snipcart test mode and cutover | Accepted interim — closed, no date | M13/M14 | [ADR 0005](../adr/0005-store-timing.md) |
 
 If a decision is not recorded, the default is **no**: no new dependency, no new prose beyond the milestone, no production change.
 
