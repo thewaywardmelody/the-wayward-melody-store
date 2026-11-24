@@ -273,11 +273,14 @@
   }
 
   // Full-bleed staff header. No panel, border or background: the staff sits
-  // directly on the page. The stage is at least 10rem tall so the fixed-size
-  // staff has room to dance; a longer title can still make the banner taller.
+  // directly on the page. In dark mode it is a brighter raised ink, in light
+  // mode a darker ink, so the thick staff reads as one block behind the title
+  // without becoming a second accent. The stage is at least 10rem tall so the
+  // fixed-size staff has room to dance; a longer title can still make the
+  // banner taller. Without JavaScript the SVG is a fixed 160px band; the module
+  // switches it to the full stage with data-enhanced once it has drawn the
+  // staff.
   .staff-banner {
-    --staff-line: var(--accent);
-    --staff-glow: var(--gold-300);
     position: relative;
     display: grid;
     place-items: center;
@@ -313,11 +316,19 @@
 
   .staff-banner-svg {
     position: absolute;
-    inset: 0;
+    top: 50%;
+    left: 0;
     z-index: 0;
     width: 100%;
-    height: 100%;
+    height: var(--height-m);
+    transform: translateY(-50%);
     pointer-events: none;
+  }
+
+  .staff-banner[data-enhanced] .staff-banner-svg {
+    top: 0;
+    height: 100%;
+    transform: none;
   }
 
   .staff-banner-content {
@@ -327,12 +338,26 @@
     padding-inline: var(--space-m);
   }
 
+  // A tight ring of surface-coloured shadows gives the title a drawn outline
+  // where a staff line or note passes behind a letter, without fading the
+  // artwork or putting a panel on the page. This is deliberately a thick
+  // outline: twice the stroke width of the earlier revision.
   .staff-banner-title {
     margin: 0;
     font-size: clamp(1.85rem, 1.3rem + 2.1vw, 3.4rem);
     line-height: var(--leading-display);
     overflow-wrap: break-word;
-    text-shadow: 0 1px 2px var(--surface), 0 0 14px var(--surface), 0 0 30px var(--surface);
+    text-shadow:
+      0.12em 0 0 var(--surface),
+      -0.12em 0 0 var(--surface),
+      0 0.12em 0 var(--surface),
+      0 -0.12em 0 var(--surface),
+      0.09em 0.09em 0 var(--surface),
+      -0.09em 0.09em 0 var(--surface),
+      0.09em -0.09em 0 var(--surface),
+      -0.09em -0.09em 0 var(--surface),
+      0 1px 2px var(--surface),
+      0 0 12px var(--surface);
   }
 
   h2.staff-banner-title {
@@ -354,7 +379,16 @@
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--text-muted);
-    text-shadow: 0 1px 8px var(--surface);
+    text-shadow:
+      3px 0 0 var(--surface),
+      -3px 0 0 var(--surface),
+      0 3px 0 var(--surface),
+      0 -3px 0 var(--surface),
+      2px 2px 0 var(--surface),
+      -2px 2px 0 var(--surface),
+      2px -2px 0 var(--surface),
+      -2px -2px 0 var(--surface),
+      0 0 10px var(--surface);
   }
 
   .staff-banner-note {

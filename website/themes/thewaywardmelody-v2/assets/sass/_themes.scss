@@ -21,9 +21,12 @@
   --action-border: oklch(58% 0.12 45);
   --focus: var(--gold-300);
   --star: var(--gold-400);
-  --staff-line: oklch(72% 0.055 85);
-  --staff-note: var(--gold-400);
-  --staff-glow: oklch(86% 0.12 85 / 0.45);
+  // In dark mode the staff is a raised, brighter ink on the page, so the five
+  // lines read as one solid block behind the title. Notes share the line colour.
+  --staff-line: oklch(calc(var(--dark-surface-l) + 18%) calc(var(--dark-surface-chroma) * 1.2) var(--surface-hue));
+  --staff-note: var(--staff-line);
+  --staff-glow: oklch(calc(var(--dark-surface-l) + 28%) calc(var(--dark-surface-chroma) * 1.2) var(--surface-hue) / 0.55);
+  --staff-stroke: var(--border-width);
   --shadow: 0 1px 2px oklch(8% 0.02 55 / 0.65), 0 16px 40px oklch(8% 0.02 55 / 0.35);
   --overlay: oklch(6% 0.02 55 / 0.82);
 
@@ -55,9 +58,12 @@
   --action-border: oklch(48% 0.13 40);
   --focus: oklch(40% 0.18 var(--hue));
   --star: var(--gold-500);
-  --staff-line: oklch(60% 0.06 85);
-  --staff-note: var(--gold-500);
-  --staff-glow: oklch(68% 0.15 85 / 0.3);
+  // Light mode keeps a darker ink: a lighter-than-parchment line would
+  // disappear. The surface itself is a shade deeper than the old parchment.
+  --staff-line: oklch(calc(var(--light-surface-l) - 24%) calc(var(--light-surface-chroma) * 1.2) var(--surface-hue));
+  --staff-note: var(--staff-line);
+  --staff-glow: oklch(calc(var(--light-surface-l) - 34%) calc(var(--light-surface-chroma) * 1.2) var(--surface-hue) / 0.45);
+  --staff-stroke: var(--border-width);
   --shadow: 0 1px 2px oklch(40% 0.03 85 / 0.18), 0 16px 40px oklch(40% 0.03 85 / 0.12);
   --overlay: oklch(20% 0.03 55 / 0.72);
 

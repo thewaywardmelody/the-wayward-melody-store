@@ -1,12 +1,16 @@
 // Generated sheet-music banner.
 //
-// The server renders a static staff so the page reads without JavaScript. This
-// module rebuilds it in the banner's own pixel space: 1 SVG unit = 1 CSS pixel.
-// The staff has one fixed line gap, clef and note size at every viewport; only
-// the horizontal rhythm changes with width. The artwork stays vertically
-// centred in the banner, so a taller heading gives it more air without making
-// it bigger. Everything is seeded: the same page always looks the same, but
-// each banner gets its own reveal timing.
+// The server renders a fixed-size static staff so the page reads without
+// JavaScript. This module rebuilds it in the banner's own pixel space: 1 SVG
+// unit = 1 CSS pixel. The staff has one fixed 13px line gap, clef and note size
+// at every viewport. The number of complete sine periods steps up slowly by
+// width (one on phones, two on medium, three through most desktops, four only
+// on really wide stages), and the pinch/explode phase is seeded separately from
+// the vertical wave. It still happens once per period, but not always on a
+// crest. The artwork is centred in the banner, but the staff itself may enter
+// and leave well above or below centre, so a taller heading gives it air rather
+// than making it bigger. Everything is seeded: the same page always looks the
+// same, but each banner gets its own swing, notes, reveal timing and direction.
 //
 // Clefs: Treble Clef and Bass Clef from SVG Repo (open source, no attribution
 // required), inlined so the banner makes no network request.
@@ -14,20 +18,35 @@
 const SVG_NS = "http://www.w3.org/2000/svg";
 const SPRING = "cubic-bezier(0.34, 1.56, 0.64, 1)";
 const PENTATONIC = [0, 2, 4, 7, 9];
+const TAU = Math.PI * 2;
 
 // Fixed staff geometry. These deliberately do not read the banner height: a
 // bigger heading must not resize the sheet music.
-const STAFF_GAP = 10;
+const STAFF_GAP = 13;
 const STAFF_STEPS = 3;
-const NOTE_RX = STAFF_GAP * 1.25;
-const NOTE_RY = STAFF_GAP * 0.8;
+// Noteheads and stems stay fixed while the lines spread apart: the staff gets
+// taller and airier without the notes growing into each other on phones.
+const NOTE_RX = 12.5;
+const NOTE_RY = 8;
 const STEM_WIDTH = 4;
-const STEM_LENGTH = STAFF_GAP * 2;
-const CLEF_HEIGHT = 64;
+const STEM_LENGTH = 20;
+const TREBLE_HEIGHT = 64;
+const BASS_HEIGHT = 32; // A bass clef is properly about half a treble clef.
 const CLEF_LEFT = 18;
 const CLEF_GAP = 18;
-const NOTE_OFFSET = 18;
-const NOTE_RIGHT_MARGIN = 20;
+const NOTE_OFFSET = 16;
+const NOTE_DOT_R = 2.2;
+const EDGE_PAD = 2;
+
+// The staff is meant to dance, but no longer so hard that a wide screen turns
+// into a wave pool. This is the hard vertical envelope that keeps the sine, the
+// exploding spacing, noteheads and clefs inside the stage: 40 + an outer line at
+// 2 x 13px x 1.38 = 75.9px, 40 + a 64px treble clef half = 72px, and 40 + a
+// step-three notehead = 74.9px, all inside the 80px half-stage. Stems are
+// steered inward to fit.
+const MAX_WAVE = 40;
+const MIN_NOTE_SPACING = 34;
+const MIN_SHARP_SPACING = 50;
 
 const TREBLE = {
   size: 439.909,
@@ -54,13 +73,20 @@ interface Geometry {
   base: Wave;
   spread: Wave;
   stepY: (step: number, x: number) => number;
+  limitTop: number;
+  limitBottom: number;
+}
+
+interface Plan {
+  periods: number;
+  beats: number;
 }
 
 interface BeatLayout {
-  start: number;
   beat: number;
   beats: number;
   noteStep: number;
+  noteSpacing: number;
 }
 
 interface NoteEntry {
@@ -68,6 +94,11 @@ interface NoteEntry {
   shape: SVGGElement;
   x: number;
   step: number;
+  up: boolean;
+  tipX: number;
+  tipY: number;
+  chord: boolean;
+  flag: SVGPathElement | null;
 }
 
 interface BannerHandle {
@@ -112,44 +143,107 @@ function mulberry32(seed: number): Rng {
   };
 }
 
-function makeGeometry(rng: Rng, width: number, height: number): Geometry {
+// One period = two measures = eight beats. The number of periods grows more
+// slowly than before: 1024 still gets three periods, but 1920 keeps three as
+// well; four starts at 2200 and five at 3400. The measure grid and barlines
+// follow the same number, so the cadence stays tied to the two-measure phrase
+// instead of adding a new crest every time the viewport grows.
+function makePlan(width: number): Plan {
+  let periods = 1;
+  if (width >= 3400) periods = 5;
+  else if (width >= 2200) periods = 4;
+  else if (width >= 1024) periods = 3;
+  else if (width >= 640) periods = 2;
+  return { periods, beats: periods * 8 };
+}
+
+function makeGeometry(
+  rng: Rng,
+  width: number,
+  height: number,
+  periods: number
+): Geometry {
   const centre = height / 2;
-  const waveA = STAFF_GAP * (2.6 + rng() * 0.8);
-  const waveB = STAFF_GAP * (0.5 + rng() * 0.4);
-  const f1 = (Math.PI * 2) / (width * (0.45 + rng() * 0.3));
-  const f2 = (Math.PI * 2) / (width * (0.18 + rng() * 0.14));
-  const p1 = rng() * Math.PI * 2;
-  const p2 = rng() * Math.PI * 2;
-  const wave = (x: number): number =>
-    waveA * Math.sin(f1 * x + p1) + waveB * Math.sin(f2 * x + p2);
-  const base = (x: number): number => centre + wave(x);
-  // The line spacing follows the same wave as the vertical movement, so every
-  // crest opens the staff and every trough pinches it.
+  const gap = STAFF_GAP;
+  // 38px reserves room for the outer line at full spread, with a little air.
+  const maxWave = Math.min(MAX_WAVE, Math.max(8, height / 2 - 38));
+
+  // "Start anywhere" is vertical: the staff may enter and leave the stage well
+  // above or below centre, but the tilt term is zero at the horizontal centre,
+  // so it still passes vaguely behind the middle of the heading.
+  const tiltDir = rng() < 0.5 ? -1 : 1;
+  // Fixed 7–22px, independent of the staff gap; the old gap-scaled formula
+  // would have grown the end tilt when the staff got thicker.
+  const tilt = tiltDir * (7 + rng() * 15);
+  const tiltAbs = Math.abs(tilt);
+
+  // Exactly `periods` complete sine cycles across the full stage. The count is
+  // a goal chosen by width, not a "deviate every N pixels" accident. A slow
+  // amplitude breath makes the crests uneven without adding extra crests. The
+  // vertical wave keeps its half-period phase so bar lines stay on neutral
+  // crossings; spacing gets its own seeded phase below.
+  const periodLength = width / periods;
+  const amplitude = gap * (3.0 + rng() * 0.9);
+  const breathe = 0.08 + rng() * 0.1;
+  const breatheFreq = TAU / (periodLength * (1.2 + rng() * 1.2));
+  const breathePhase = rng() * TAU;
+  const phase = rng() < 0.5 ? 0 : Math.PI;
+  const spreadPhase = rng() * TAU;
+
+  const raw = (x: number): number => {
+    const angle = (TAU * periods * x) / width + phase;
+    const breath = 1 + breathe * Math.sin(breatheFreq * x + breathePhase);
+    return amplitude * breath * Math.sin(angle);
+  };
+  const mid = raw(width / 2);
+
+  // Subtract the mid-point so the horizontal centre sits on the vertical
+  // centre. Then fit the wave and tilt together under the safe envelope.
+  const sample = (x: number): number => raw(x) - mid;
+  let peak = 0;
+  const samples = 128;
+  for (let index = 0; index <= samples; index += 1) {
+    peak = Math.max(peak, Math.abs(sample((width * index) / samples)));
+  }
+  const waveCap = Math.max(4, maxWave - tiltAbs);
+  // Always fill the available envelope, so a seeded phase that starts near a
+  // zero crossing still gets the full dance rather than a timid ripple.
+  const waveScale = peak > 0 ? waveCap / peak : 1;
+  const waveAt = (x: number): number => sample(x) * waveScale;
+  const offset = (x: number): number =>
+    waveAt(x) + tilt * (width > 0 ? (2 * x) / width - 1 : 0);
+
+  // Spacing is its own full-strength wave, independent of the tilt and of the
+  // vertical phase. It pinches and explodes once per period, but the phase is
+  // free, so the tightest and widest points stop lining up with the crests. The
+  // 0.62–1.38 range keeps at least an 8px gap between lines at the tightest
+  // pinch of the 13px staff.
   const spread = (x: number): number =>
-    clamp(1 + (wave(x) / (waveA + waveB)) * 0.55, 0.45, 1.55);
+    1 + Math.sin((TAU * periods * x) / width + spreadPhase) * 0.38;
+
   return {
     width,
-    gap: STAFF_GAP,
-    base,
+    gap,
+    base: (x) => centre + offset(x),
     spread,
-    stepY: (step, x) => base(x) + (step / 2) * STAFF_GAP * spread(x),
+    stepY: (step, x) => centre + offset(x) + (step / 2) * gap * spread(x),
+    limitTop: EDGE_PAD,
+    limitBottom: height - EDGE_PAD,
   };
 }
 
 function staffPath(geometry: Geometry, line: number): string {
   const sample = 16;
-  let path = "";
-  for (let x = 0; x <= geometry.width; x += sample) {
-    const y =
-      geometry.base(x) + line * geometry.gap * geometry.spread(x);
-    if (x === 0) {
-      path = `M0 ${y.toFixed(1)}`;
-      continue;
-    }
-    const controlX = x - sample / 2;
-    const controlY =
-      geometry.base(controlX) + line * geometry.gap * geometry.spread(controlX);
-    path += ` Q ${controlX.toFixed(1)} ${controlY.toFixed(1)} ${x} ${y.toFixed(1)}`;
+  const { width } = geometry;
+  const yAt = (x: number): number =>
+    geometry.base(x) + line * geometry.gap * geometry.spread(x);
+  let path = `M0 ${yAt(0).toFixed(1)}`;
+  let x = 0;
+  while (x < width) {
+    const next = Math.min(width, x + sample);
+    const controlX = (x + next) / 2;
+    path += ` Q ${controlX.toFixed(1)} ${yAt(controlX).toFixed(1)} ${next.toFixed(1)} ${yAt(next).toFixed(1)}`;
+    x = next;
   }
   return path;
 }
@@ -162,13 +256,21 @@ function pathLength(path: SVGPathElement): number {
   }
 }
 
-function addNotehead(parent: SVGElement, x: number, cy: number): void {
+function addNotehead(
+  parent: SVGElement,
+  x: number,
+  cy: number,
+  rotation: number
+): void {
   const head = el("ellipse");
   head.setAttribute("cx", x.toFixed(1));
   head.setAttribute("cy", cy.toFixed(1));
   head.setAttribute("rx", NOTE_RX.toFixed(1));
   head.setAttribute("ry", NOTE_RY.toFixed(1));
-  head.setAttribute("transform", `rotate(-16 ${x.toFixed(1)} ${cy.toFixed(1)})`);
+  head.setAttribute(
+    "transform",
+    `rotate(${rotation.toFixed(1)} ${x.toFixed(1)} ${cy.toFixed(1)})`
+  );
   head.setAttribute("fill", "currentColor");
   parent.appendChild(head);
 }
@@ -190,8 +292,7 @@ function addStem(
   parent.appendChild(stem);
 }
 
-// A proper sharp sits to the left of the notehead with clear air between them,
-// and the beat grid leaves room for it even on a phone.
+// A proper sharp sits to the left of the notehead with clear air between them.
 function addSharp(parent: SVGElement): void {
   const x = -NOTE_RX - 9;
   const sharp = el("g");
@@ -215,11 +316,21 @@ function addSharp(parent: SVGElement): void {
   parent.appendChild(sharp);
 }
 
+function addDot(parent: SVGElement): void {
+  const dot = el("circle");
+  dot.setAttribute("cx", (NOTE_RX + 7).toFixed(1));
+  dot.setAttribute("cy", "0");
+  dot.setAttribute("r", NOTE_DOT_R.toFixed(1));
+  dot.setAttribute("fill", "currentColor");
+  parent.appendChild(dot);
+}
+
 function addClef(parent: SVGElement, geometry: Geometry, rng: Rng): number {
   const bass = rng() < 0.3;
   const clef = bass ? BASS : TREBLE;
-  const scale = CLEF_HEIGHT / clef.size;
-  const x = CLEF_LEFT + CLEF_HEIGHT / 2;
+  const clefHeight = bass ? BASS_HEIGHT : TREBLE_HEIGHT;
+  const scale = clefHeight / clef.size;
+  const x = CLEF_LEFT + clefHeight / 2;
   const group = el("g");
   group.setAttribute(
     "transform",
@@ -233,7 +344,7 @@ function addClef(parent: SVGElement, geometry: Geometry, rng: Rng): number {
     group.appendChild(path);
   });
   parent.appendChild(group);
-  return CLEF_LEFT + CLEF_HEIGHT + CLEF_GAP;
+  return x + clefHeight / 2 + CLEF_GAP;
 }
 
 function makeMelody(rng: Rng, count: number): number[] {
@@ -245,49 +356,142 @@ function makeMelody(rng: Rng, count: number): number[] {
     if (rng() < 0.15) continue;
     const direction =
       step >= STAFF_STEPS ? -1 : step <= -STAFF_STEPS ? 1 : rng() < 0.5 ? -1 : 1;
-    const distance = rng() < 0.6 ? 1 : rng() < 0.8 ? 2 : 3;
+    const distance = rng() < 0.55 ? 1 : rng() < 0.8 ? 2 : 3;
     step = clamp(step + direction * distance, -STAFF_STEPS, STAFF_STEPS);
   }
   return steps;
 }
 
-function makeBeatLayout(width: number, density: number, start: number): BeatLayout {
-  const end = width - NOTE_RIGHT_MARGIN;
-  const beats = width >= 1200 ? 12 : 8;
-  const noteStep = width < 640 || density < 0.9 ? 2 : 1;
+// A plain every-beat grid is the visual equivalent of a metronome. Drop a
+// seeded note or two, never adjacent, so the phrase breathes while every
+// remaining note still sits exactly on its beat. Wide stages drop more than
+// medium ones, and quiet banners leave more air than busy ones; short phone
+// lines keep all their notes, and the gap positions differ from banner to
+// banner.
+function makeRhythm(rng: Rng, count: number, skipRate: number): number[] {
+  const all = Array.from({ length: count }, (_, index) => index);
+  if (count < 8) return all;
+  const target = Math.max(
+    1,
+    Math.round(count * clamp(skipRate, 0.1, 0.7))
+  );
+  const skipped = new Set<number>();
+  let guard = 0;
+  while (skipped.size < target && guard < 200) {
+    guard += 1;
+    const index = 1 + Math.floor(rng() * (count - 2));
+    if (skipped.has(index) || skipped.has(index - 1) || skipped.has(index + 1)) {
+      continue;
+    }
+    skipped.add(index);
+  }
+  return all.filter((index) => !skipped.has(index));
+}
+
+// The measure grid is the whole stage: one period is two measures of four
+// beats, so the clef sits inside the first measure instead of pushing the grid
+// to the right. Notes land on the beat; the rhythm then drops some beats instead
+// of marching every second one, which keeps quiet banners varied rather than
+// metronomic. The wave is phase-locked to this same grid, so bar lines fall on
+// neutral crossings and each measure owns one crest or one trough.
+function makeBeatLayout(width: number, plan: Plan): BeatLayout {
+  const beat = width / plan.beats;
+  const noteStep = beat >= MIN_NOTE_SPACING ? 1 : 2;
   return {
-    start,
-    beat: (end - start) / beats,
-    beats,
+    beat,
+    beats: plan.beats,
     noteStep,
+    noteSpacing: beat * noteStep,
   };
 }
 
-function createNote(rng: Rng, x: number, geometry: Geometry, step: number): NoteEntry {
+function addFlag(
+  parent: SVGElement,
+  up: boolean,
+  tip: number,
+  stemX: number
+): SVGPathElement {
+  const x = stemX + (up ? STEM_WIDTH : 0);
+  const flag = el("path");
+  const d = up
+    ? `M ${x.toFixed(1)} ${tip.toFixed(1)} C ${(x + 9).toFixed(1)} ${(tip + 2).toFixed(1)}, ${(x + 12).toFixed(1)} ${(tip + 8).toFixed(1)}, ${(x + 5).toFixed(1)} ${(tip + 14).toFixed(1)}`
+    : `M ${x.toFixed(1)} ${tip.toFixed(1)} C ${(x - 9).toFixed(1)} ${(tip - 2).toFixed(1)}, ${(x - 12).toFixed(1)} ${(tip - 8).toFixed(1)}, ${(x - 5).toFixed(1)} ${(tip - 14).toFixed(1)}`;
+  flag.setAttribute("d", d);
+  flag.setAttribute("fill", "none");
+  flag.setAttribute("stroke", "currentColor");
+  flag.style.strokeWidth = "var(--staff-stroke)";
+  flag.setAttribute("stroke-linecap", "round");
+  flag.setAttribute("class", "staff-banner-flag");
+  parent.appendChild(flag);
+  return flag;
+}
+
+function createNote(
+  rng: Rng,
+  x: number,
+  geometry: Geometry,
+  step: number,
+  allowSharp: boolean
+): NoteEntry {
   const { gap } = geometry;
   const spread = geometry.spread(x);
-  // A stack is rare and only appears where the staff is open, so the two
-  // noteheads have clear air between them instead of merging into one blob.
+  // A stack is rarer than a single note but common enough to notice, and only
+  // appears where the staff is open enough for both heads to sit clear.
   let chordStep: number | null = null;
-  if (rng() < 0.06 && spread > 1.2) {
+  if (rng() < 0.1 && spread > 1.2) {
     const candidate = step + 3;
     if (Math.abs(candidate) <= STAFF_STEPS) chordStep = candidate;
   }
-  const sharp = chordStep === null && rng() < 0.1;
+  // Accidentals, dots, stem lengths and occasional stacks vary the look while
+  // every note stays a simple filled quarter note. A sharp needs more room.
+  const sharp = chordStep === null && allowSharp && rng() < 0.12;
+  const dotted = chordStep === null && !sharp && rng() < 0.14;
+  const stemLength = STEM_LENGTH * (0.8 + rng() * 0.45);
+  // Every head keeps its centre exactly on the staff, but it can lean a little
+  // and the whole figure can sway like a character perched on the line. The
+  // transform rotates around the notehead centre, so the pitch never moves.
+  const headRotation = -16 + (rng() * 2 - 1) * 6.5;
+  const wiggle = (rng() * 2 - 1) * 4;
   const averageStep = chordStep === null ? step : (step + chordStep) / 2;
-  const up = averageStep < 0;
-  const chordCy = chordStep === null ? 0 : ((chordStep - step) / 2) * gap * spread;
+  const preferredUp = averageStep > 0;
+  const chordCy =
+    chordStep === null ? 0 : ((chordStep - step) / 2) * gap * spread;
   const top = Math.min(0, chordCy) - NOTE_RY;
   const bottom = Math.max(0, chordCy) + NOTE_RY;
-  const stemX = up ? NOTE_RX * 0.92 : -NOTE_RX * 0.92;
-  const stemStart = up ? top + 3 : bottom - 3;
-  const tip = up ? top - STEM_LENGTH : bottom + STEM_LENGTH;
+  // Stems normally follow the note's position on the staff, but at a wild
+  // crest that can push a long stem through the stage edge. Pick the side with
+  // room; when both fit, use the musical direction.
+  const baseY = geometry.base(x);
+  const upOverflow = Math.max(0, geometry.limitTop - (baseY + top - stemLength));
+  const downOverflow = Math.max(
+    0,
+    baseY + bottom + stemLength - geometry.limitBottom
+  );
+  const up =
+    upOverflow < downOverflow
+      ? true
+      : upOverflow > downOverflow
+        ? false
+        : preferredUp;
+  // Bury the stem start at the outer head's centre line, not at a corner. With
+  // a rotated head and a swaying figure, a corner attachment opens a visible
+  // gap on down-stem notes (the head appears to point backwards).
+    const stemX = up ? NOTE_RX * 0.62 : -NOTE_RX * 0.62;
+  const stemStart = up ? top + NOTE_RY : bottom - NOTE_RY;
+  const tip = up ? top - stemLength : bottom + stemLength;
+  const y = geometry.stepY(step, x);
+  // The stem tip in stage space, including the group's sway rotation. Beams
+  // need the real endpoint so a slanted pair still joins cleanly.
+  const wiggleRad = (wiggle * Math.PI) / 180;
+  const localTipX = stemX + STEM_WIDTH / 2;
+  const tipX = x + localTipX * Math.cos(wiggleRad) - tip * Math.sin(wiggleRad);
+  const tipY = y + localTipX * Math.sin(wiggleRad) + tip * Math.cos(wiggleRad);
 
   const group = el("g");
   group.setAttribute("class", "staff-banner-note");
   group.setAttribute(
     "transform",
-    `translate(${x.toFixed(1)} ${geometry.stepY(step, x).toFixed(1)})`
+    `translate(${x.toFixed(1)} ${y.toFixed(1)}) rotate(${wiggle.toFixed(1)})`
   );
   group.dataset.step = String(step);
 
@@ -308,11 +512,27 @@ function createNote(rng: Rng, x: number, geometry: Geometry, step: number): Note
   if (sharp) addSharp(shape);
   // Draw the stem first so both heads sit cleanly on top of the joint.
   addStem(shape, stemX, stemStart, tip, STEM_WIDTH);
-  addNotehead(shape, 0, 0);
-  if (chordStep !== null) addNotehead(shape, 0, chordCy);
+  // A rare single flag, before the heads cover the stem's base. Chords and
+  // beamed pairs stay plain; the beam pass below removes a flag if its note
+  // ends up joined to a neighbour.
+  const flag =
+    chordStep === null && rng() < 0.09 ? addFlag(shape, up, tip, stemX) : null;
+  addNotehead(shape, 0, 0, headRotation);
+  if (chordStep !== null) addNotehead(shape, 0, chordCy, headRotation);
+  if (dotted) addDot(shape);
 
   group.appendChild(shape);
-  return { group, shape, x, step };
+  return {
+    group,
+    shape,
+    x,
+    step,
+    up,
+    tipX,
+    tipY,
+    chord: chordStep !== null,
+    flag,
+  };
 }
 
 function watchBanner(handle: BannerHandle): void {
@@ -342,11 +562,13 @@ function buildBanner(banner: HTMLElement): void {
   const interactive = banner.dataset.interactive === "true";
 
   // Seeded per banner so a page full of staffs does not reveal in lockstep.
+  // The same stream picks the direction: some staffs draw right to left.
   const timingRng = mulberry32(hashSeed(`${seed}:timing`));
   const drawDuration = 700 + timingRng() * 450;
   const noteWindow = 480 + timingRng() * 420;
   const noteBaseDelay = 90 + timingRng() * 110;
   const noteDuration = 420 + timingRng() * 160;
+  const rightToLeft = timingRng() < 0.5;
 
   let paths: SVGPathElement[] = [];
   let notes: NoteEntry[] = [];
@@ -368,9 +590,12 @@ function buildBanner(banner: HTMLElement): void {
     paths.forEach((path, index) => {
       const length = pathLength(path);
       if (!length) return;
+      // A negative offset grows the dash from the far end, so the same line
+      // can draw from either side without mirroring the artwork.
+      const from = rightToLeft ? -length : length;
       try {
         const animation = path.animate(
-          [{ strokeDashoffset: `${length}` }, { strokeDashoffset: "0" }],
+          [{ strokeDashoffset: `${from}` }, { strokeDashoffset: "0" }],
           {
             duration: drawDuration,
             delay: index * 30 + timingRng() * 50,
@@ -392,18 +617,26 @@ function buildBanner(banner: HTMLElement): void {
     });
 
     notes.forEach((note) => {
+      const progress =
+        lastWidth > 0
+          ? rightToLeft
+            ? 1 - note.x / lastWidth
+            : note.x / lastWidth
+          : 0;
+      const nudgeX = rightToLeft ? 6 : -6;
       try {
         const animation = note.shape.animate(
           [
-            { opacity: 0, transform: "translateY(-6px) scale(0.65)" },
-            { opacity: 1, transform: "translateY(0) scale(1)" },
+            {
+              opacity: 0,
+              transform: `translate(${nudgeX}px, -4px) scale(0.65)`,
+            },
+            { opacity: 1, transform: "translate(0, 0) scale(1)" },
           ],
           {
             duration: noteDuration,
             delay:
-              noteBaseDelay +
-              (note.x / Math.max(1, lastWidth)) * noteWindow +
-              timingRng() * 50,
+              noteBaseDelay + progress * noteWindow + timingRng() * 50,
             easing: SPRING,
             fill: "both",
           }
@@ -429,8 +662,8 @@ function buildBanner(banner: HTMLElement): void {
     lastHeight = height;
 
     const rng = mulberry32(hashSeed(seed));
-    const geometry = makeGeometry(rng, width, height);
-    const uid = nextUid();
+    const plan = makePlan(width);
+    const geometry = makeGeometry(rng, width, height, plan.periods);
 
     svg.setAttribute("viewBox", `0 0 ${width} ${height}`);
     svg.setAttribute("preserveAspectRatio", "none");
@@ -438,55 +671,13 @@ function buildBanner(banner: HTMLElement): void {
     // Build off-document and swap once: if anything throws, the static staff
     // stays exactly as the server rendered it.
     const fragment = document.createDocumentFragment();
-    const defs = el("defs");
-
-    const fade = el("linearGradient");
-    fade.setAttribute("id", `${uid}-fade`);
-    fade.setAttribute("x1", "0");
-    fade.setAttribute("y1", "0");
-    fade.setAttribute("x2", "1");
-    fade.setAttribute("y2", "0");
-    const stops: Array<[number, number]> = [
-      [0, 1],
-      [0.22, 1],
-      [0.38, 0.14],
-      [0.62, 0.14],
-      [0.78, 1],
-      [1, 1],
-    ];
-    stops.forEach(([offset, opacity]) => {
-      const stop = el("stop");
-      stop.setAttribute("offset", String(offset));
-      stop.setAttribute("stop-color", "white");
-      stop.setAttribute("stop-opacity", String(opacity));
-      fade.appendChild(stop);
-    });
-    defs.appendChild(fade);
-
-    const mask = el("mask");
-    mask.setAttribute("id", `${uid}-mask`);
-    mask.setAttribute("maskUnits", "userSpaceOnUse");
-    mask.setAttribute("x", "0");
-    mask.setAttribute("y", "0");
-    mask.setAttribute("width", String(width));
-    mask.setAttribute("height", String(height));
-    const maskRect = el("rect");
-    maskRect.setAttribute("x", "0");
-    maskRect.setAttribute("y", "0");
-    maskRect.setAttribute("width", String(width));
-    maskRect.setAttribute("height", String(height));
-    maskRect.setAttribute("fill", `url(#${uid}-fade)`);
-    mask.appendChild(maskRect);
-    defs.appendChild(mask);
-    fragment.appendChild(defs);
 
     const artwork = el("g");
-    artwork.setAttribute("mask", `url(#${uid}-mask)`);
 
     const staff = el("g");
     staff.setAttribute("fill", "none");
     staff.setAttribute("stroke", "var(--staff-line)");
-    staff.setAttribute("stroke-width", "2.4");
+    staff.style.strokeWidth = "var(--staff-stroke)";
     staff.setAttribute("stroke-linecap", "round");
     staff.setAttribute("opacity", "0.62");
     paths = [];
@@ -499,14 +690,14 @@ function buildBanner(banner: HTMLElement): void {
     artwork.appendChild(staff);
 
     const clefEnd = addClef(artwork, geometry, rng);
-    const layout = makeBeatLayout(width, density, clefEnd);
+    const layout = makeBeatLayout(width, plan);
 
     const barlines = el("g");
     barlines.setAttribute("stroke", "var(--staff-line)");
-    barlines.setAttribute("stroke-width", "2");
+    barlines.style.strokeWidth = "var(--staff-stroke)";
     barlines.setAttribute("opacity", "0.26");
     for (let beat = 4; beat <= layout.beats; beat += 4) {
-      const x = layout.start + beat * layout.beat;
+      const x = Math.min(width - 1, beat * layout.beat);
       const top = geometry.base(x) - 2 * geometry.gap * geometry.spread(x);
       const bottom = geometry.base(x) + 2 * geometry.gap * geometry.spread(x);
       const line = el("line");
@@ -518,20 +709,69 @@ function buildBanner(banner: HTMLElement): void {
     }
     artwork.appendChild(barlines);
 
-    const positions: number[] = [];
-    for (let beat = 0; beat < layout.beats; beat += layout.noteStep) {
-      positions.push(layout.start + beat * layout.beat + NOTE_OFFSET);
+    // Beams sit behind the noteheads and stems. One at most per banner: a
+    // single bar is a rare punctuation mark, not a second staff.
+    const beamsGroup = el("g");
+    beamsGroup.setAttribute("stroke", "var(--staff-note)");
+    beamsGroup.setAttribute("stroke-width", (STEM_WIDTH + 0.6).toFixed(1));
+    beamsGroup.setAttribute("stroke-linecap", "butt");
+    artwork.appendChild(beamsGroup);
+
+    // The clef occupies the first measure. Start on the first beat whose
+    // notehead clears it, but keep the grid itself anchored to the full stage
+    // so the bar lines and wave extremes retain their two-measure cadence.
+    const firstBeat = Math.ceil((clefEnd + 2.5) / layout.beat);
+    const beats: number[] = [];
+    for (let beat = firstBeat; beat < layout.beats; beat += layout.noteStep) {
+      beats.push(beat);
     }
-    const steps = makeMelody(rng, positions.length);
-    notes = positions.map((x, index) =>
-      createNote(rng, x, geometry, steps[index] ?? 0)
+    const baseSkip = width >= 1024 ? 0.42 : 0.22;
+    const skipRate = clamp(
+      baseSkip + (density >= 1.2 ? -0.05 : density < 0.9 ? 0.1 : 0),
+      0.08,
+      0.7
     );
+    const rhythm = makeRhythm(rng, beats.length, skipRate);
+    const positions = rhythm.map(
+      (index) => beats[index] * layout.beat + NOTE_OFFSET
+    );
+    const steps = makeMelody(rng, positions.length);
+    const allowSharp = layout.noteSpacing >= MIN_SHARP_SPACING;
+    notes = positions.map((x, index) =>
+      createNote(rng, x, geometry, steps[index] ?? 0, allowSharp)
+    );
+
+    const beamRng = mulberry32(hashSeed(`${seed}:beams`));
+    for (let index = 0; index < notes.length - 1; index += 1) {
+      const left = notes[index];
+      const right = notes[index + 1];
+      if (left.chord || right.chord) continue;
+      if (left.up !== right.up) continue;
+      if (right.x - left.x > layout.beat * 1.6) continue;
+      if (beamRng() >= 0.18) continue;
+      const beam = el("line");
+      beam.setAttribute("class", "staff-banner-beam");
+      beam.setAttribute("x1", left.tipX.toFixed(1));
+      beam.setAttribute("y1", left.tipY.toFixed(1));
+      beam.setAttribute("x2", right.tipX.toFixed(1));
+      beam.setAttribute("y2", right.tipY.toFixed(1));
+      beamsGroup.appendChild(beam);
+      left.flag?.remove();
+      right.flag?.remove();
+      left.flag = null;
+      right.flag = null;
+      break;
+    }
+
     const notesGroup = el("g");
     notes.forEach((note) => notesGroup.appendChild(note.group));
     artwork.appendChild(notesGroup);
 
     fragment.appendChild(artwork);
     svg.replaceChildren(fragment);
+    // Only switch the SVG from its fixed no-JS band to the full stage after a
+    // successful build, so a failure leaves the fallback at its true size.
+    banner.dataset.enhanced = "true";
 
     if (prehide) {
       paths.forEach((path) => {

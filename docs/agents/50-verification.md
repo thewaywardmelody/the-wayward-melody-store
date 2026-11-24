@@ -4,6 +4,25 @@ What to run, what to look at, and how to report it honestly.
 
 ## 1. Build checks
 
+### Fast filtered dev builds (during iteration)
+
+Do not rebuild 966 pages to look at one banner. From the repository root:
+
+```bash
+bash scripts/dev.sh --home
+bash scripts/dev.sh /explorers/music/dawn/
+bash scripts/dev.sh /charm/activity-aid/ /explorers/music/dawn/
+bash scripts/dev.sh --all
+```
+
+The script writes a temporary `[segments.dev]` config and runs
+`hugo server --renderSegments dev --renderToMemory`. Hugo still loads the full
+page graph, but only the named pages render. Pages not named return 404; that
+is expected. Never add `--disableFastRender`; it turns every edit into a full
+rebuild. Use the full build below for final gates and measurements only.
+
+### Full builds
+
 Run from `website/`:
 
 ```bash

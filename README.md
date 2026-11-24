@@ -46,6 +46,18 @@ We keep it simple, lean, and fast. Even a broken old laptop can build this massi
 * **Snipcart** for the ecommerce solution (products, carts, payment, taxes, etc).
 * **Cloudflare** for the domain name and hosting.
 
+## Local development
+
+Hugo does not need to rebuild all 900+ pages while you are working on one. From the repository root:
+
+```bash
+bash scripts/dev.sh --home                    # just the home page
+bash scripts/dev.sh /explorers/music/dawn/    # one page/product
+bash scripts/dev.sh --all                     # the whole site
+```
+
+The script renders only the pages you name while keeping Hugo's fast incremental render on. Pages you did not name return 404 until you add them; run the full production build when the work is ready.
+
 ## Why Open Source This?
 
 We're working towards a future where education is completely _free_ and _open_. Accessible for all, students and teachers alike, without being locked into some predatory ecosystem or paying through the nose. And that education should be done _right_, using interactivity, playfulness, techniques actually supported by research.

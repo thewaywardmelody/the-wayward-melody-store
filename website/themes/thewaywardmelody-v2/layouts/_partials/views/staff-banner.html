@@ -12,8 +12,9 @@
       level        heading level; 1 for the page h1, 2+ for section banners
       class        extra class
 
-    The SVG is a static five-line staff so the page reads without JavaScript.
-    staffBanner.ts rebuilds it with seeded notes and animates the first view.
+    The SVG is a static five-line staff with the same fixed 13px line gap as the
+    animated artwork, drawn in a 160px-tall band so a tall banner cannot stretch
+    it. staffBanner.ts replaces it with seeded notes and animates the first view.
 */}}
 {{ $context := .context }}
 {{ $title := .title }}
@@ -34,13 +35,18 @@
         data-seed="{{ $seed }}"
         data-density="{{ $density }}"
         data-interactive="{{ if $interactive }}true{{ else }}false{{ end }}">
-    <svg class="staff-banner-svg" viewBox="0 0 1600 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
-        <g fill="none" stroke="var(--staff-line)" stroke-width="2" stroke-linecap="round" opacity="0.5">
-            <path transform="translate(0 -44)" d="M0 180 C 220 156, 380 204, 560 180 S 900 148, 1100 178 S 1380 206, 1600 176"></path>
-            <path transform="translate(0 -22)" d="M0 180 C 220 156, 380 204, 560 180 S 900 148, 1100 178 S 1380 206, 1600 176"></path>
-            <path d="M0 180 C 220 156, 380 204, 560 180 S 900 148, 1100 178 S 1380 206, 1600 176"></path>
-            <path transform="translate(0 22)" d="M0 180 C 220 156, 380 204, 560 180 S 900 148, 1100 178 S 1380 206, 1600 176"></path>
-            <path transform="translate(0 44)" d="M0 180 C 220 156, 380 204, 560 180 S 900 148, 1100 178 S 1380 206, 1600 176"></path>
+    <svg class="staff-banner-svg" viewBox="0 0 1600 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="var(--staff-line)" style="stroke-width: var(--staff-stroke)" stroke-linecap="round" opacity="0.62">
+            <path transform="translate(0 -26)" d="M0 80 C 220 58, 420 104, 620 80 S 980 54, 1180 80 S 1440 108, 1600 80"></path>
+            <path transform="translate(0 -13)" d="M0 80 C 220 58, 420 104, 620 80 S 980 54, 1180 80 S 1440 108, 1600 80"></path>
+            <path d="M0 80 C 220 58, 420 104, 620 80 S 980 54, 1180 80 S 1440 108, 1600 80"></path>
+            <path transform="translate(0 13)" d="M0 80 C 220 58, 420 104, 620 80 S 980 54, 1180 80 S 1440 108, 1600 80"></path>
+            <path transform="translate(0 26)" d="M0 80 C 220 58, 420 104, 620 80 S 980 54, 1180 80 S 1440 108, 1600 80"></path>
+        </g>
+        <g stroke="var(--staff-line)" style="stroke-width: var(--staff-stroke)" opacity="0.26">
+            <line x1="400" y1="54" x2="400" y2="106"></line>
+            <line x1="800" y1="54" x2="800" y2="106"></line>
+            <line x1="1200" y1="54" x2="1200" y2="106"></line>
         </g>
     </svg>
     <div class="staff-banner-content">

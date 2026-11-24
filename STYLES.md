@@ -10,7 +10,7 @@ This guide describes the design system that exists today and the V2 evolution of
 
 The store is a **cozy magical educational shop**. It should feel like walking into a warm, slightly strange library where the books are alive and the lessons are games.
 
-Working name for the V2 direction: **Cozy Astral**.
+Working name for the V2 direction: **Cozy Astral**. The shipped default is **B — Storybook Parchment**, deepened toward **A — Cozy Astral** on 2026-11-24: the dark page moved from 20% to 17.5% L with A's deeper 13% sunken surface, while B's warm hue, type, borders and shape remain. See ADR 0002's addendum.
 
 | It is | It is not |
 | --- | --- |
@@ -138,13 +138,13 @@ V2 separates **surface hue** (`SH`) from **accent hue** (`H`). SH is the Faction
 
 | Token | Value |
 | --- | --- |
-| surface | `oklch(20% 0.04 SH)` |
-| surface-raised | `oklch(26% 0.055 SH)` |
-| surface-sunken | `oklch(15% 0.032 SH)` |
+| surface | `oklch(17.5% 0.034 SH)` |
+| surface-raised | `oklch(23% 0.045 SH)` |
+| surface-sunken | `oklch(13% 0.026 SH)` |
 | text | `--parchment-100` |
-| text-muted | `oklch(80% 0.05 80)` |
-| accent | `oklch(86% 0.175 H)` |
-| accent-contrast | `oklch(86% 0.175 H+60)` |
+| text-muted | `oklch(80% 0.05 82)` |
+| accent | `oklch(87% 0.16 H)` |
+| accent-contrast | `oklch(87% 0.16 H+60)` |
 | border | `oklch(36% 0.07 SH)` |
 | border-strong | `oklch(56% 0.095 SH)` |
 
@@ -152,17 +152,17 @@ V2 separates **surface hue** (`SH`) from **accent hue** (`H`). SH is the Faction
 
 | Token | Value |
 | --- | --- |
-| surface | `oklch(95% 0.03 SH)` |
-| surface-raised | `oklch(90% 0.055 SH)` |
-| surface-sunken | `oklch(85% 0.065 SH)` |
+| surface | `oklch(94.5% 0.025 SH)` |
+| surface-raised | `oklch(89.5% 0.045 SH)` |
+| surface-sunken | `oklch(84.5% 0.055 SH)` |
 | text | `oklch(20% 0.04 SH)` |
 | text-muted | `oklch(38% 0.05 SH)` |
-| accent | `oklch(45% 0.175 H)` |
-| accent-contrast | `oklch(45% 0.175 H+60)` |
+| accent | `oklch(44% 0.16 H)` |
+| accent-contrast | `oklch(44% 0.16 H+60)` |
 | border | `oklch(78% 0.05 SH)` |
 | border-strong | `oklch(58% 0.085 SH)` |
 
-The `0.175` accent chroma restores V1's saturation, so the nine Factions are visibly distinct again. Surfaces keep the Faction tint instead of collapsing to one neutral. Every Faction/mode pair is contrast-tested in M02; later components must re-check.
+The `0.16` accent chroma stays just below B's original `0.175`, so the nine Factions remain visibly distinct while the darker page feels a little quieter. Surfaces keep the Faction tint instead of collapsing to one neutral. After the darker-surface blend, measured across all nine Factions and both modes: text 15.31–15.97:1, muted 8.33–10.19:1, accent 5.48–13.62:1, action button 5.01–7.95:1. Later components must re-check.
 
 ### 3.2 V2 base palette
 
@@ -440,15 +440,16 @@ Implemented in Milestone 04 as `views/staff-banner.html` plus `assets/js/staffBa
 Rules:
 
 - Full-bleed, with no panel, border, radius or background: the staff sits directly on the page. Every banner reserves a `min-height` of `--height-m` (10rem / 160px); the size classes only add vertical padding (`s` `--space-xs`, `m` `--space-s`, `l` `--space-m`) and the hero uses `clamp(--space-l, 6vw, --space-xxl)`. A wrapped title can still grow the banner. This roughly doubles the old header height: 160px for sections and 259px for the 1440px hero.
-- The artwork is fixed-size, not height-relative. Five lines use a 10px gap, the clef is 64px tall, noteheads are 25 x 16px, and stems are 4 x 20px at every viewport and banner height. The SVG still sets `viewBox="0 0 width height"` so one SVG unit is one CSS pixel, but a taller banner adds air around the staff instead of enlarging it. The staff stays centred in the stage.
-- The title is real HTML and the page's only `h1`; section banners pass `level 2` and stay `h2`. A layered `--surface` text shadow keeps it legible where notes pass behind it.
-- Staff and notes are generated from `data-seed`, so the same page always looks the same. Treble and bass clefs are inlined SVG Repo paths; the seed picks one, with bass about 30 % of the time. The clef is the same colour as the lines and 64px tall.
-- Notes sit on a regular beat grid: 8 beats below 1200px and 12 beats at 1200px or wider, with barlines every 4 beats. Phones and low-density banners use every second beat; other banners use every beat. All notes are filled quarter notes with attached stems. No rests, hollow notes or beams; two-note stacks are rare (about 6 %, only where the staff is open); a sharp sits to the left of the head with clear space. Note spacing, not randomness, prevents overlaps.
-- The staff dances with two seeded sine waves. Their combined amplitude is about 2.6–3.4 plus 0.5–0.9 staff gaps, and the line spacing follows the same wave between 0.45x and 1.55x, so crests open the staff and troughs pinch it. Stroke: 2.4px, `--staff-line`, opacity 0.62, round caps.
-- The artwork is masked with a smooth centre dip (full at the edges, 14 % through the middle), so notes can sit behind the title without fighting it.
-- Staff lines use `--staff-line` (the Faction accent). Notes use the theme's `--staff-note` token, a muted gold in both modes; the old `--accent-contrast` note override is gone. Titles use normal text tokens.
-- The staff draws once, left to right (seeded 700–1150ms), and the notes settle in on a seeded window (480–900ms, plus 90–200ms base delay, 420–580ms each). The total entrance varies slightly per banner, runs once per page view, and is under 1.8s. Under `prefers-reduced-motion: reduce` the final state appears immediately.
-- Without JavaScript the server-rendered five-line staff remains; no notes are required for reading.
+- The artwork is fixed-size, not height-relative. Five lines use a 13px base gap, the treble clef is 64px tall, the bass clef 32px, noteheads are 25 x 16px, and stems are 4px wide and 16–25px long at every viewport and banner height. Local spacing runs 0.62×–1.38× (8–18px), so even the tightest pinch keeps an 8px gap. The SVG sets `viewBox="0 0 width height"` so one SVG unit is one CSS pixel, but a taller banner adds air around the artwork instead of enlarging it. The stage centres the artwork, not the staff: a seeded tilt lets the staff enter and leave up to 22px above or below centre, and is zero at the horizontal centre so the curve still passes behind the middle of the heading.
+- The title is real HTML and the page's only `h1`; section banners pass `level 2` and stay `h2`. There is no centre fade or SVG mask: the title carries a layered `--surface` halo (an eight-direction outline at 0.12em cardinal / 0.09em diagonal plus a 12px glow) so a line or note behind a letter is always cut clear. This is twice the previous stroke. The subtitle uses the same idea at 3px / 2px.
+- Staff and notes are generated from `data-seed`, so the same page always looks the same. Treble and bass clefs are inlined SVG Repo paths; the seed picks one, with bass about 30 % of the time. The clef uses the line colour; the treble is 64px tall and the bass is 32px, its proper relative size.
+- The wave count is a width goal, not a per-pixel accident: one full period on phones, two on medium screens, three at 1024–2199px, four at 2200–3399px and five at 3400px+. One period is exactly two measures (eight beats), so the beat grid and barlines use the same number; 1920 still gets three periods, while 2560 has four. The beat grid spans the full stage, which puts the clef inside the first measure and starts notes on the first beat whose head clears it.
+- Notes sit on that grid: 8 beats / 2 measures below 640px, 16 / 4 at 640–1023px, 24 / 6 at 1024–2199px, 32 / 8 at 2200–3399px and 40 / 10 at 3400px+. Barlines fall every 4 beats, so there are two per period (2/4/6/6/6/8 at 360/768/1024/1440/1920/2560; 8 at 2200 and 10 at 3400). Notes use every beat when a beat is at least 34px, otherwise every second beat. A seeded rhythm drops non-adjacent beats by width and density: about 22 % on medium stages, 42 % on wide stages, 10 % more for quiet banners and 5 % fewer for busy ones, with no drops when fewer than eight candidates remain. Measured after revision 5: 5–6 notes at 360, 9–10 at 768, 12–13 at 1024, 12–14 at 1440, 12–14 at 1920 and 17–18 at 2560. All notes are filled quarter notes with attached stems; a rare single flag (about 9 % of eligible singles) or a beam joining two adjacent one-beat notes (18 % per eligible pair, at most one per banner) adds punctuation. Dots appear on about 14 %, sharps on about 12 % where there is 50px of space, and two-note stacks on about 10 % where the staff is open enough for both heads to sit clear.
+- The staff dances on exactly the planned number of sine periods. The vertical wave keeps its half-period phase so barlines fall on neutral crossings and each measure owns one crest or trough, but the line spacing has its own seeded phase: it still pinches and explodes once per period, yet those points can land on a crest, a trough, a crossing or anywhere between. Spacing runs 0.62×–1.38× (8–18px on the 13px staff), and a slow amplitude breath varies the crest heights. The envelope is 40px: the outer line reaches 75.9px, the 64px treble clef 72px and a step-three notehead 74.9px inside the 80px half-stage. A seeded tilt moves the ends up to 22px off-centre; stems steer inward when a crest would otherwise push them out. Measured visual margins are at least 8.6px at 360/768/1024/1440/1920/2560. Stroke: `--staff-stroke`, which aliases `--border-width` (2px), opacity 0.62, round caps.
+- Heads lean between -22° and -9° and the whole figure sways ±4° around the head centre. Stems are 4 x 16–25px, drawn before the heads and started at the outer head's centre line, so down-stem notes stay visibly attached even when the head is rotated. Normal note spacing prevents collisions.
+- Staff lines and clefs use `--staff-line`; notes use `--staff-note`, the same colour. In dark mode the staff is a raised, brighter ink — `oklch(calc(var(--dark-surface-l) + 18%) calc(var(--dark-surface-chroma) * 1.2) SH)`, measured 35.5 % L on the 17.5 % page. In light mode it is a darker ink (`-24 %`, 70.5 % L on 94.5 %) because a lighter-than-parchment line would disappear. Stroke uses `--staff-stroke` = `--border-width` (2px), not the old 2.4px. Measured decorative contrast is 1.69:1 in dark and 2.23:1 in light; the staff is decorative, never body text. Titles use normal text tokens.
+- The staff draws once (seeded 700–1150ms). The seed also picks the direction: roughly half draw left to right and half right to left, so neighbouring banners alternate without a fixed pattern. Notes follow the same direction on a seeded window (480–900ms, plus 90–200ms base delay, 420–580ms each). The total entrance varies per banner, runs once per page view, and stays under 1.8s. Under `prefers-reduced-motion: reduce` the final state appears immediately.
+- Without JavaScript the server-rendered staff remains at a fixed size: five lines with the same 13px gap in a 160px-tall band, centred in a taller banner rather than stretched to its height, with barlines and the same `--staff-stroke` token. It has no clef or notes; those are the enhancement. The module sets `data-enhanced` only after a successful build and then fills the stage.
 - Only the home hero sets `data-interactive="true"`: notes lift on hover and a click plays a seeded pentatonic note. There is no sound toggle and no stored preference, and audio never starts without a click. Notes are decorations and never enter the tab order. This is the owner-approved exception recorded in [ADR 0006](docs/adr/0006-staff-banner-click-only-audio.md).
 - A debounced `ResizeObserver` rebuilds after a wrap, font swap or resize. The staff size stays fixed; only the width and note layout adapt.
 - In print the notes disappear, the staff remains, the title prints in `CanvasText` without a shadow, the stage drops its reserved height, and the banner drops its full-bleed margins.

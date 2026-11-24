@@ -128,8 +128,11 @@ Toolchain: Hugo **0.153.4 extended** (or newer extended), Bun **1.4.4**, Git Bas
 
 ```bash
 cd website
-hugo server --buildDrafts --disableFastRender
+hugo server --buildDrafts
 ```
+
+`--disableFastRender` is deliberately absent: it forces every edit to rebuild
+the whole site. Leave Hugo's fast render on.
 
 Production build:
 
@@ -140,9 +143,27 @@ hugo --gc --minify
 
 ### V2 (during the rebuild)
 
+Use the filtered dev server while editing. It renders only the page(s) you name,
+but Hugo still loads the full page graph, so menus and taxonomies resolve:
+
+```bash
+# From the repository root
+bash scripts/dev.sh --home                    # home page only
+bash scripts/dev.sh /explorers/music/dawn/    # one page or product
+bash scripts/dev.sh /charm/activity-aid/ /explorers/music/dawn/
+bash scripts/dev.sh --all                     # whole site, still incremental
+```
+
+The script writes a temporary `[segments.dev]` config, runs
+`hugo server --renderSegments dev --renderToMemory`, and keeps Hugo's fast
+render on. Other pages 404 until named; that is the point. Run the full
+production build only for a final gate.
+
+Full, unfiltered server if you really need every route:
+
 ```bash
 cd website
-hugo server --config hugo.toml,hugo.v2.toml --buildDrafts --disableFastRender
+hugo server --config hugo.toml,hugo.v2.toml --buildDrafts
 ```
 
 Production-like V2 build:

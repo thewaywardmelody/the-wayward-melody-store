@@ -75,3 +75,14 @@ The A and C token sets remain in `styleguide.scss` as review-only overrides. B i
 - Approved by: Tiamo Pastoor
 - Date: 2026-11-23
 - Notes: Chose B — Storybook Parchment. Asked for a warmer, friendlier, more playful result; stronger Faction colour; warm gold/red-velvet actions; centred heading curls; more spacing around headings; and level badges aligned with the existing palette rather than a separate rainbow.
+
+## Addendum — darker surface blend (2026-11-24)
+
+The owner reviewed B in use and asked for a darker page, closer to the existing header, that mixes B with A's quieter ink. B remains the direction; its surface knobs are deepened rather than switching to A:
+
+- dark surface `17.5%` L / `0.034` chroma, raised `23%` / `0.045`, sunken `13%` / `0.026` (was `20%` / `0.04`, `26%` / `0.055`, `15%` / `0.032`);
+- light surface `94.5%` / `0.025`, raised `89.5%` / `0.045`, sunken `84.5%` / `0.055`;
+- accent chroma `0.16` (was `0.175`), dark lightness `87%`, light lightness `44%`, muted hue `82`, texture opacity `0.48`;
+- the staff banner is now a raised, brighter ink in dark mode and a darker ink in light mode, with a 2px `--border-width` stroke; that component decision is recorded in STYLES.md and M04.
+
+This keeps B's warmth, type, 2px borders, corners and grain, and borrows A's deeper, quieter surface. Measured across nine Factions × two modes after the change: text 15.31–15.97:1, muted 8.33–10.19:1, accent 5.48–13.62:1, action button 5.01–7.95:1. The A/C tile overrides are unchanged.

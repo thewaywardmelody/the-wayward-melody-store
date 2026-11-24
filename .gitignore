@@ -1,5 +1,6 @@
 _gen/
 public/
+website/.dev-segments.toml
 
 # too large, don't need to be tracked
 *.zip

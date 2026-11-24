@@ -28,7 +28,7 @@ Start with the [shared contract](roadmap/shared-contract.md). Every milestone as
 
 | # | Milestone | Depends on | Status |
 | --- | --- | --- | --- |
-| 04 | [Music Staff Banner Engine](roadmap/milestone-04-staff-banner.md) | 02, 03 | In progress — second owner revision done, sign-off pending |
+| 04 | [Music Staff Banner Engine](roadmap/milestone-04-staff-banner.md) | 02, 03 | In progress — fifth owner revision done, sign-off pending |
 | 05 | [Characters & Brand System](roadmap/milestone-05-characters.md) | 02 | Not started |
 | 06 | [Home Page Experience](roadmap/milestone-06-home-page.md) | 03, 04, 05 | Not started |
 | 07 | [Navigation, Search & UX](roadmap/milestone-07-navigation-ux.md) | 03 | Not started |
