@@ -3,7 +3,7 @@
   "baseUrl": ".",
   "paths": {
    "*": [
-    "..\\themes\\thewaywardmelody-v2\\assets\\*"
+    "..\\themes\\thewaywardmelody\\assets\\*"
    ]
   }
  }

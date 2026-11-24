@@ -28,7 +28,7 @@ The process and triggers are in [docs/agents/60-decisions-and-adrs.md](../agents
 | [0010](0010-seeded-spark-footer-transition.md) | Seeded spark footer transition and staff finale | Superseded by 0011; staff finale retained | 2026-11-24 | Owner (M05 shell revision) |
 | [0011](0011-spark-transitions-and-transparent-header.md) | Long footer dissolve, short top fallout and transparent header | Accepted; footer field superseded by 0012, then 0013 | 2026-11-24 | Owner (M05 shell revision) |
 | [0012](0012-lattice-footer-dither-background-layer.md) | Lattice footer dither as a background layer | Accepted; footer field superseded by 0013 | 2026-11-24 | Owner (M05 shell revision) |
-| [0013](0013-hard-edged-footer-field.md) | Hard-edged footer field made of sparks | Accepted | 2026-11-24 | Owner (M05 shell revision) |
+| [0013](0013-hard-edged-footer-field.md) | Hard-edged sparkle dither into the footer | Accepted | 2026-11-24 | Owner (M05 shell revision) |
 
 The plan's expected decisions (D1–D5) are listed in the [decision log](../agents/60-decisions-and-adrs.md#6-decision-log). ADR 0002 records the owner's choice of **B — Storybook Parchment**. Do not pre-fill an ADR with a decision the owner has not made; create it as **Proposed** with options and a recommendation.
 

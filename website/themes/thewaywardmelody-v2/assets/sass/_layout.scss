@@ -140,12 +140,12 @@
     margin: auto;
   }
 
-  // The spark field ends on this hard edge. The footer keeps its border and
-  // its own surface; nothing fades across the seam.
+  // No border: the last row of sparks has its middle on this seam, so a line
+  // here would cut the field in two and break the transition.
   .site-footer {
     padding: var(--space-xxl) var(--space-l);
     background-color: var(--surface-sunken);
-    border-top: var(--border-width) solid var(--border);
+    border-top: 0;
   }
 
   .spark-transition {
@@ -214,6 +214,35 @@
   .spark-transition-spark--muted {
     fill: var(--text-muted);
     opacity: 0.5;
+  }
+
+  // A slow, tiny drift and sheen on the coloured accents only. It is paused
+  // until the field is on screen and off entirely when motion is reduced.
+  @media (prefers-reduced-motion: no-preference) {
+    .spark-transition-spark--float {
+      transform-box: fill-box;
+      transform-origin: 50% 50%;
+      animation: spark-drift 9s ease-in-out infinite;
+      animation-delay: calc(var(--spark-delay, 0) * -1s);
+      animation-play-state: paused;
+    }
+
+    .spark-transition[data-inview] .spark-transition-spark--float {
+      animation-play-state: running;
+    }
+  }
+
+  @keyframes spark-drift {
+    0%,
+    100% {
+      transform: translateY(0) rotate(0deg);
+      opacity: 0.55;
+    }
+
+    50% {
+      transform: translateY(-3px) rotate(4deg);
+      opacity: 1;
+    }
   }
 
   .footer-finale {

@@ -1,15 +1,13 @@
 // Spark transitions.
 //
 // One seeded spark field for both ends of the page. The footer variant is a
-// drift that settles: small, scattered, tilted sparks over the top, growing
-// and straightening with depth until the last rows are even rows of big,
-// upright sparks that fill the width with the same small gap between each
-// pair. The field ends exactly on the footer's hard top edge, so the biggest
-// row is cut in half there and the sparks are swallowed by the footer itself.
-// There is no background gradient anywhere: the transition is made of sparks.
-//
-// Only a few sparks keep a real colour; the rest are the footer colour, so the
-// drift never competes with the copy that runs over it.
+// dither made of elongated sparkles. At the footer edge the sparks are packed
+// almost shoulder to shoulder in even, offset rows; their middles sit exactly
+// on the footer line, so the lower half of the last row is swallowed by the
+// footer, which is the same colour. Going up, each row is smaller and the
+// gaps widen, until the top rows are a loose, slightly tilted scatter with a
+// few coloured sparks standing out. There is no background gradient and no
+// border: the transition is entirely the spark pattern.
 //
 // The top variant is a short, quiet fallout behind the transparent header; it
 // can optionally end in a short solid dark line at the very top of the page.
@@ -17,7 +15,7 @@
 // Everything is generated in the band's own pixel space, so a spark keeps its
 // proportions at every width. The seed is the page path plus the variant: each
 // page gets its own field, but the same page looks the same on every reload.
-// Without JavaScript the field is simply absent and the footer keeps its edge.
+// Without JavaScript the field is simply absent.
 
 import { hashSeed, lerp, mulberry32, type Rng } from "./seeded";
 
@@ -29,28 +27,29 @@ type Variant = "footer" | "top";
 const VARIED: SparkColor[] = ["star", "accent", "muted"];
 const DRAW_ORDER: SparkColor[] = ["star", "accent", "muted", "footer"];
 
-// The footer field. Seven rows, evenly spaced, the last one exactly on the
-// band's bottom edge (which is the footer's top edge). The top rows are loose
-// scatter; the last three are settled rows, so the field ends in a pattern
-// instead of noise.
-const FOOTER_ROWS = 7;
-const SETTLED_ROWS = 3;
+// The footer field. Six rows, evenly spaced, the last one exactly on the
+// band's bottom edge, which is the footer's top edge.
+const FOOTER_ROWS = 6;
 
-// Radius ramp. Small at the top, bold at the foot; the maximum is capped by the
-// row spacing so the biggest sparks never reach into the row above.
-const GROWTH = 1.7;
-const MIN_RADIUS = 6;
-const MAX_RADIUS = 44;
+// Sparks are stretched to 1.5× their width, which is what makes the packed
+// rows read as a dither instead of a row of stamps.
+const ELONGATE = 1.5;
+
+// The bottom row is packed with a gap of 0.06 of a star width between
+// neighbours, and the row pitch is 2.1 radii, so the rows interlock. Because
+// every spark in a row is identical and evenly spaced, that spacing is enough
+// to guarantee that no two sparks touch.
+const PACK_GAP = 0.06;
+const ROW_PITCH = 2.1;
+
+// Each row upward is this much smaller; the gaps therefore grow by the same
+// factor, which is what dissolves the dither into a loose drift.
+const RADIUS_DECAY = 0.8;
+
+const MAX_RADIUS = 50;
 const MAX_RADIUS_RATIO = 0.035;
 
-// A settled row keeps this much clear space around each spark: the cell is
-// four radii wide, so the gap between two sparks is two radii and every star
-// stays a separate shape instead of merging into a band.
-const CELL_SLACK = 4;
-
-// Only a few sparks keep a noticeable colour; the rest are the footer colour
-// and read as quiet shapes under the page copy. Colour thins with depth, so
-// the foot of the page is pure footer.
+// Only a few sparks keep a noticeable colour; the rest are the footer colour.
 const COLOUR_CHANCE = 0.16;
 
 interface Sparkle {
@@ -58,7 +57,7 @@ interface Sparkle {
   y: number;
   radius: number;
   angle?: number;
-  stretch?: number;
+  elongate?: number;
 }
 
 type Buckets = Record<SparkColor, string[]>;
@@ -68,19 +67,18 @@ function sparklePath({
   y,
   radius,
   angle = 0,
-  stretch = 1,
+  elongate = 1,
 }: Sparkle): string {
   const inner = radius * 0.2;
   const shoulder = radius * 0.32;
   const cos = Math.cos(angle);
   const sin = Math.sin(angle);
 
-  // Every point is stretched along the star's own x axis and then rotated
-  // around its centre, so the loose part of the drift can lean and stretch
-  // instead of stamping the same upright star everywhere.
+  // Points are stretched vertically, then rotated around the centre, so a
+  // spark can lean in the loose upper rows without changing its silhouette.
   const point = (dx: number, dy: number): string => {
-    const px = dx * stretch;
-    return `${(x + px * cos - dy * sin).toFixed(1)} ${(y + px * sin + dy * cos).toFixed(1)}`;
+    const py = dy * elongate;
+    return `${(x + dx * cos - py * sin).toFixed(1)} ${(y + dx * sin + py * cos).toFixed(1)}`;
   };
 
   const top = point(0, -radius);
@@ -107,14 +105,40 @@ function emptyBuckets(): Buckets {
   return { star: [], accent: [], muted: [], footer: [] };
 }
 
-function appendSparks(svg: SVGSVGElement, buckets: Buckets): void {
+// Footer-coloured sparks are merged into one path. The coloured ones are kept
+// separate so the few accents can breathe on their own.
+function appendSparks(
+  svg: SVGSVGElement,
+  buckets: Buckets,
+  animate: boolean
+): void {
   DRAW_ORDER.forEach((color) => {
-    if (!buckets[color].length) return;
-    const path = svgPath(
-      `spark-transition-spark spark-transition-spark--${color}`
-    );
-    path.setAttribute("d", buckets[color].join(""));
-    svg.appendChild(path);
+    const sparks = buckets[color];
+    if (!sparks.length) return;
+
+    if (color === "footer") {
+      const path = svgPath(
+        "spark-transition-spark spark-transition-spark--footer"
+      );
+      path.setAttribute("d", sparks.join(""));
+      svg.appendChild(path);
+      return;
+    }
+
+    sparks.forEach((d, index) => {
+      const path = svgPath(
+        `spark-transition-spark spark-transition-spark--${color}` +
+          (animate ? " spark-transition-spark--float" : "")
+      );
+      path.setAttribute("d", d);
+      if (animate) {
+        path.style.setProperty(
+          "--spark-delay",
+          ((index * 2.7) % 8).toFixed(2)
+        );
+      }
+      svg.appendChild(path);
+    });
   });
 }
 
@@ -153,68 +177,36 @@ function drawFooterField(
   rng: Rng
 ): Buckets {
   const buckets = emptyBuckets();
-  const rowHeight = height / FOOTER_ROWS;
-  const maxRadius = Math.min(
+  const pitch = height / FOOTER_ROWS;
+  const baseRadius = Math.min(
     MAX_RADIUS,
     width * MAX_RADIUS_RATIO,
-    rowHeight * 0.52
+    pitch / ROW_PITCH
   );
-  const columns = Math.max(
-    4,
-    Math.round(width / (maxRadius * CELL_SLACK))
-  );
+  const step = 2 * baseRadius * (1 + PACK_GAP);
+  const columns = Math.max(2, Math.floor(width / step));
   const sparks: Array<{ d: string; color: SparkColor; depth: number }> = [];
 
   for (let row = 0; row < FOOTER_ROWS; row += 1) {
-    const t = row / (FOOTER_ROWS - 1);
-    const radius = lerp(MIN_RADIUS, maxRadius, Math.pow(t, GROWTH));
-    // The last row sits just above the band's bottom edge, so the footer cuts
-    // its lower arms and each star reads as a separate shape sinking into the
-    // surface rather than a scalloped border.
-    const y =
-      row === FOOTER_ROWS - 1
-        ? height - radius * 0.45
-        : rowHeight * (row + 1);
+    const radius = baseRadius * Math.pow(RADIUS_DECAY, row);
+    // Row 0 sits exactly on the footer line: its middle is swallowed, and
+    // because the footer is the same colour the cut is invisible.
+    const y = height - row * pitch;
     const depth = clamp01(y / height);
-    const settled = row >= FOOTER_ROWS - SETTLED_ROWS;
+    const loose = row / (FOOTER_ROWS - 1);
+    const shift = row % 2 === 1 ? 0.5 : 0;
+    const cell = width / (columns + shift);
 
-    if (settled) {
-      // Even, upright, edge to edge: every second settled row is offset by
-      // half a cell, so the big sparks settle into the gaps of the row above.
-      const shift = (FOOTER_ROWS - row) % 2 === 0 ? 0.5 : 0;
-      const cell = width / (columns + shift);
-
-      for (let index = 0; index < columns; index += 1) {
-        const x = (index + 0.5 + shift) * cell;
-        sparks.push({
-          d: sparklePath({ x, y, radius }),
-          color: colourFor(depth, rng),
-          depth,
-        });
-      }
-      continue;
-    }
-
-    // Loose rows: smaller, scattered inside their slots and allowed to lean.
-    // The jitter dies out row by row so the field slides into the pattern.
-    const loose = Math.max(0, 1 - t / 0.62);
-    const count = Math.max(
-      1,
-      Math.round(lerp(width / 210, width / 310, t))
-    );
-    const slot = width / count;
-
-    for (let index = 0; index < count; index += 1) {
-      const x = (index + 0.5 + (rng() - 0.5) * 0.8 * loose) * slot;
-      const offset = (rng() - 0.5) * rowHeight * 0.7 * loose;
-      const size = radius * (1 + (rng() - 0.5) * 0.35 * loose);
+    for (let index = 0; index < columns; index += 1) {
+      const x = (index + 0.5 + shift) * cell;
+      const size = radius * (1 + (rng() - 0.5) * 0.25 * loose);
       sparks.push({
         d: sparklePath({
-          x,
-          y: y + offset,
+          x: x + (rng() - 0.5) * cell * 0.45 * loose,
+          y: y + (rng() - 0.5) * pitch * 0.3 * loose,
           radius: size,
-          angle: (rng() - 0.5) * 0.9 * loose,
-          stretch: 1 + (rng() - 0.5) * 0.4 * loose,
+          angle: (rng() - 0.5) * 0.6 * loose,
+          elongate: ELONGATE,
         }),
         color: colourFor(depth, rng),
         depth,
@@ -223,7 +215,7 @@ function drawFooterField(
   }
 
   // Chance alone can leave a narrow screen with no coloured spark at all, so
-  // promote a few footer-coloured ones in the upper drift.
+  // promote a few footer-coloured ones in the upper rows.
   const target = Math.max(1, Math.round(sparks.length * 0.1));
   let coloured = sparks.filter((spark) => spark.color !== "footer").length;
   for (
@@ -232,7 +224,7 @@ function drawFooterField(
     attempt += 1
   ) {
     const spark = sparks[Math.floor(rng() * sparks.length)];
-    if (!spark || spark.color !== "footer" || spark.depth > 0.6) continue;
+    if (!spark || spark.color !== "footer" || spark.depth > 0.5) continue;
     spark.color = VARIED[Math.floor(rng() * VARIED.length)] ?? "star";
     coloured += 1;
   }
@@ -317,7 +309,7 @@ function drawBand(band: HTMLElement, svg: SVGSVGElement, rng: Rng): void {
   }
 
   if (lineFrom) appendLine(svg, width, height, lineFrom);
-  appendSparks(svg, buckets);
+  appendSparks(svg, buckets, variant === "footer");
   band.dataset.enhanced = "";
 }
 
@@ -343,20 +335,35 @@ function watchBand(band: HTMLElement): (() => void) | null {
 }
 
 export default function activateSparkTransitions(): void {
+  const bands = Array.from(
+    document.querySelectorAll<HTMLElement>("[data-spark-transition]")
+  );
   const draws: Array<() => void> = [];
 
-  document
-    .querySelectorAll<HTMLElement>("[data-spark-transition]")
-    .forEach((band) => {
-      const draw = watchBand(band);
-      if (draw) draws.push(draw);
-    });
+  bands.forEach((band) => {
+    const draw = watchBand(band);
+    if (draw) draws.push(draw);
+  });
 
   // The field is drawn in the band's pixel space, so a resized window has to
-  // redraw it; otherwise the stretched viewBox would squeeze the drift.
+  // redraw it; otherwise the stretched viewBox would squeeze the dither.
   let timer = 0;
   window.addEventListener("resize", () => {
     if (timer) window.clearTimeout(timer);
     timer = window.setTimeout(() => draws.forEach((draw) => draw()), 160);
   });
+
+  // The accent animation only runs while the field is on screen.
+  if (!("IntersectionObserver" in window)) return;
+  const visibility = new IntersectionObserver(
+    (entries) => {
+      entries.forEach((entry) => {
+        const band = entry.target as HTMLElement;
+        if (entry.isIntersecting) band.dataset.inview = "";
+        else delete band.dataset.inview;
+      });
+    },
+    { rootMargin: "15% 0px" }
+  );
+  bands.forEach((band) => visibility.observe(band));
 }
