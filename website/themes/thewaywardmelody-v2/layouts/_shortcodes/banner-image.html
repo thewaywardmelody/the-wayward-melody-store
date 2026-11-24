@@ -1,4 +1,17 @@
+{{/*
+    Content-facing banner. The name is kept so existing Markdown does not have
+    to change; the staff is the only banner implementation in V2.
+*/}}
 {{- $class := or (.Get "class") "" -}}
 {{- $level := or (.Get "level") 1 -}}
 {{- $title := or (.Get "title") .Page.Title -}}
-{{ partial "views/banner-image.html" (dict "context" .Page "title" $title "level" $level "class" $class "compact" true) }}
+{{- $size := or (.Get "size") "l" -}}
+{{- $density := or (.Get "density") 1.0 -}}
+{{- partial "views/staff-banner.html" (dict
+    "context" .Page
+    "title" $title
+    "level" $level
+    "size" $size
+    "density" $density
+    "class" $class
+) -}}

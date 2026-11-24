@@ -1,16 +1,50 @@
 {{/*
-    Temporary static staff banner (M03). M04 owns the generated staff engine.
-    The heading level is a parameter so a page banner can own the only h1 while
-    section banners further down stay h2.
+    Generated sheet-music page header (M04).
+
+    Params:
+      context      the page; supplies the Faction theme
+      title        heading text; falls back to the page, then the site title
+      subtitle     optional line under the heading
+      size         s | m | l | hero
+      density      0.6 quiet, 1.0 default, 1.4 busy
+      interactive  true only on the home hero: hover jiggle and click-to-play
+      seed         string; the client hashes it for deterministic notes
+      level        heading level; 1 for the page h1, 2+ for section banners
+      class        extra class
+
+    The SVG is a static five-line staff so the page reads without JavaScript.
+    staffBanner.ts rebuilds it with seeded notes and animates the first view.
 */}}
 {{ $context := .context }}
-{{ $title := or .title $context.Title }}
-{{ $level := or .level 1 }}
-{{ $compact := or .compact false }}
+{{ $title := .title }}
+{{ if not $title }}{{ $title = $context.Title }}{{ end }}
+{{ if not $title }}{{ $title = site.Title }}{{ end }}
+{{ $subtitle := or .subtitle "" }}
+{{ $size := or .size "m" }}
+{{ if not (in (slice "s" "m" "l" "hero") $size) }}{{ $size = "m" }}{{ end }}
+{{ $density := or .density 1.0 }}
+{{ $interactive := eq (printf "%v" (.interactive | default false)) "true" }}
+{{ $level := int (or .level 1) }}
+{{ if or (lt $level 1) (gt $level 6) }}{{ $level = 1 }}{{ end }}
 {{ $extra_class := or .class "" }}
-<div class="staff-banner{{ if $compact }} staff-banner-compact{{ end }}{{ with $extra_class }} {{ . }}{{ end }}" data-staff-banner data-placeholder="staff-banner-shell">
-    {{ partial "views/staff-lines.html" . }}
+{{ $seed := .seed }}
+{{ if not $seed }}{{ $seed = printf "%s#%s" $context.RelPermalink $title }}{{ end }}
+<header class="staff-banner staff-banner-size-{{ $size }}{{ with $extra_class }} {{ . }}{{ end }}"
+        data-staff-banner
+        data-seed="{{ $seed }}"
+        data-density="{{ $density }}"
+        data-interactive="{{ if $interactive }}true{{ else }}false{{ end }}">
+    <svg class="staff-banner-svg" viewBox="0 0 1600 360" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <g fill="none" stroke="var(--staff-line)" stroke-width="2" stroke-linecap="round" opacity="0.5">
+            <path transform="translate(0 -44)" d="M0 180 C 220 156, 380 204, 560 180 S 900 148, 1100 178 S 1380 206, 1600 176"></path>
+            <path transform="translate(0 -22)" d="M0 180 C 220 156, 380 204, 560 180 S 900 148, 1100 178 S 1380 206, 1600 176"></path>
+            <path d="M0 180 C 220 156, 380 204, 560 180 S 900 148, 1100 178 S 1380 206, 1600 176"></path>
+            <path transform="translate(0 22)" d="M0 180 C 220 156, 380 204, 560 180 S 900 148, 1100 178 S 1380 206, 1600 176"></path>
+            <path transform="translate(0 44)" d="M0 180 C 220 156, 380 204, 560 180 S 900 148, 1100 178 S 1380 206, 1600 176"></path>
+        </g>
+    </svg>
     <div class="staff-banner-content">
         <h{{ $level }} class="staff-banner-title">{{ $title }}</h{{ $level }}>
+        {{ with $subtitle }}<p class="staff-banner-subtitle">{{ . }}</p>{{ end }}
     </div>
-</div>
+</header>

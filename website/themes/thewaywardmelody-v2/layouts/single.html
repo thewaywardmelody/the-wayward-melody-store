@@ -2,8 +2,8 @@
 
 {{ $is_product := eq .Type "product" }}
 
-<header data-pagefind-body>
 {{ if $is_product }}
+<header data-pagefind-body>
     {{ $data := partial "func/get-product-data.html" . }}
     {{ $data_curriculum := partial "func/get-curriculum-data.html" . }}
     {{ $good_type_string := cond $data.physical "Physical" "Digital" }}
@@ -74,10 +74,10 @@
             {{ partial "views/metadata-navigation-single.html" . }}
         </div>
     </div>
-{{ else }}
-    {{ partial "views/banner-image.html" (dict "context" .) }}
-{{ end }}
 </header>
+{{ else }}
+{{ partial "views/staff-banner.html" (dict "context" . "size" "m") }}
+{{ end }}
 
 <article data-pagefind-body>
     {{ if not $is_product }}

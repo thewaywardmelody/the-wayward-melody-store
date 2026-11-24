@@ -1,7 +1,5 @@
 {{ define "main" }}
-<header>
-{{ partial "views/banner-image.html" (dict "context" .) }}
-</header>
+{{ partial "views/staff-banner.html" (dict "context" . "size" "s") }}
 
 {{ $context := . }}
 {{ $key := .Data.Plural }}

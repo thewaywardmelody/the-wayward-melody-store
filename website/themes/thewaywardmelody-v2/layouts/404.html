@@ -1,8 +1,5 @@
 {{ define "main" }}
-<div class="page-header">
-    <p class="eyebrow">404</p>
-    <h1>Page not found</h1>
-</div>
+{{ partial "views/staff-banner.html" (dict "context" . "title" "Page not found" "subtitle" "404" "size" "s") }}
 <div class="text-reader section">
     <p>The page you were looking for is not here. It may have moved, or the link may be wrong.</p>
     <p>Try one of these instead:</p>

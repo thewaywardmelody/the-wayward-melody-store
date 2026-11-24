@@ -25,9 +25,7 @@
     {{ end }}
 {{ end }}
 
-<header>
-{{ partial "views/banner-image.html" (dict "context" . "title" $title) }}
-</header>
+{{ partial "views/staff-banner.html" (dict "context" . "title" $title "size" "m") }}
 
 {{ if or $is_subject $is_charm }}
     {{ $type := cond $is_subject "subject" "charm" }}
@@ -77,7 +75,7 @@
 </section>
 
 <section>
-{{ partial "views/banner-image.html" (dict "context" . "title" $title_product_list "level" 2) }}
+{{ partial "views/staff-banner.html" (dict "context" . "title" $title_product_list "level" 2 "size" "s") }}
 
 {{ range $index, $faction := $.Site.Data.curriculum.factions }}
     {{ $pages := where $all_pages "Section" "eq" $faction }}

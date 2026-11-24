@@ -424,19 +424,34 @@ The current JS initialises folded sections and toggles `display`. V2 replaces th
 
 ### 8.5 Staff banner
 
-New component, specified in Milestone 04:
+Implemented in Milestone 04 as `views/staff-banner.html` plus `assets/js/staffBanner.ts`:
 
 ```
 .staff-banner
-.staff-banner-svg      (aria-hidden, decorative)
-.staff-banner-content  (title/subtitle)
+.staff-banner-size-s | -m | -l | -hero
+.staff-banner-svg              (aria-hidden, decorative; pixel-space viewBox)
+.staff-banner-content          (title/subtitle)
 .staff-banner-title
 .staff-banner-subtitle
-.staff-banner-note     (interactive note group, optional)
-.staff-banner-mute     (sound toggle, optional)
+.staff-banner-note             (generated note group)
+.staff-banner-note-shape       (animates; hover lift)
 ```
 
-Rules: full-bleed, fixed aspect/height to avoid CLS, title always real HTML, notes never behind the title, staff uses `--staff-line`/`--staff-note`, no animation under reduced motion, no-JS fallback is a static staff.
+Rules:
+
+- Full-bleed, with no panel, border, radius or background: the staff sits directly on the page. Every banner reserves a `min-height` of `--height-m` (10rem / 160px); the size classes only add vertical padding (`s` `--space-xs`, `m` `--space-s`, `l` `--space-m`) and the hero uses `clamp(--space-l, 6vw, --space-xxl)`. A wrapped title can still grow the banner. This roughly doubles the old header height: 160px for sections and 259px for the 1440px hero.
+- The artwork is fixed-size, not height-relative. Five lines use a 10px gap, the clef is 64px tall, noteheads are 25 x 16px, and stems are 4 x 20px at every viewport and banner height. The SVG still sets `viewBox="0 0 width height"` so one SVG unit is one CSS pixel, but a taller banner adds air around the staff instead of enlarging it. The staff stays centred in the stage.
+- The title is real HTML and the page's only `h1`; section banners pass `level 2` and stay `h2`. A layered `--surface` text shadow keeps it legible where notes pass behind it.
+- Staff and notes are generated from `data-seed`, so the same page always looks the same. Treble and bass clefs are inlined SVG Repo paths; the seed picks one, with bass about 30 % of the time. The clef is the same colour as the lines and 64px tall.
+- Notes sit on a regular beat grid: 8 beats below 1200px and 12 beats at 1200px or wider, with barlines every 4 beats. Phones and low-density banners use every second beat; other banners use every beat. All notes are filled quarter notes with attached stems. No rests, hollow notes or beams; two-note stacks are rare (about 6 %, only where the staff is open); a sharp sits to the left of the head with clear space. Note spacing, not randomness, prevents overlaps.
+- The staff dances with two seeded sine waves. Their combined amplitude is about 2.6–3.4 plus 0.5–0.9 staff gaps, and the line spacing follows the same wave between 0.45x and 1.55x, so crests open the staff and troughs pinch it. Stroke: 2.4px, `--staff-line`, opacity 0.62, round caps.
+- The artwork is masked with a smooth centre dip (full at the edges, 14 % through the middle), so notes can sit behind the title without fighting it.
+- Staff lines use `--staff-line` (the Faction accent). Notes use the theme's `--staff-note` token, a muted gold in both modes; the old `--accent-contrast` note override is gone. Titles use normal text tokens.
+- The staff draws once, left to right (seeded 700–1150ms), and the notes settle in on a seeded window (480–900ms, plus 90–200ms base delay, 420–580ms each). The total entrance varies slightly per banner, runs once per page view, and is under 1.8s. Under `prefers-reduced-motion: reduce` the final state appears immediately.
+- Without JavaScript the server-rendered five-line staff remains; no notes are required for reading.
+- Only the home hero sets `data-interactive="true"`: notes lift on hover and a click plays a seeded pentatonic note. There is no sound toggle and no stored preference, and audio never starts without a click. Notes are decorations and never enter the tab order. This is the owner-approved exception recorded in [ADR 0006](docs/adr/0006-staff-banner-click-only-audio.md).
+- A debounced `ResizeObserver` rebuilds after a wrap, font swap or resize. The staff size stays fixed; only the width and note layout adapt.
+- In print the notes disappear, the staff remains, the title prints in `CanvasText` without a shadow, the stage drops its reserved height, and the banner drops its full-bleed margins.
 
 ### 8.6 Character
 
@@ -477,7 +492,7 @@ Ported from V1 for taxonomy and article content:
 
 - `.callout` with `.callout-example`, `.callout-remark` or `.callout-update`, plus `.callout-label` and `.callout-body`. Tokens only; no new colours.
 - `.double-view` / `.double-view-item`: two equal columns that stack below 640 px.
-- `.staff-banner-compact`: the 12 rem in-article variant of the staff banner shell.
+- `.staff-banner-size-s`: the compact vertical-padding variant of the staff banner for in-article and section headers.
 
 ---
 

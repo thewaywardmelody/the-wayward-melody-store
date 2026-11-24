@@ -246,14 +246,7 @@
 
     <section class="styleguide-section" id="staff">
         <h2>Staff header</h2>
-        <div class="staff-banner" data-staff-banner data-placeholder="staff-banner-shell">
-            {{ partial "views/staff-lines.html" . }}
-            <div class="staff-banner-content">
-                <p class="eyebrow">Staff banner shell</p>
-                <h3 class="staff-banner-title">The Wayward Melody</h3>
-                <p class="staff-banner-subtitle">Static placeholder; M04 adds the generated notes.</p>
-            </div>
-        </div>
+        {{ partial "views/staff-banner.html" (dict "context" . "title" "The Wayward Melody" "subtitle" "Seeded staff, generated notes" "size" "m" "level" 3 "density" 1.2 "seed" "styleguide-staff") }}
 
         <div class="styleguide-row margin-top-l">
             <div class="character character-size-l">
@@ -335,7 +328,7 @@
         <ul class="mobile-notes">
             <li>The header wraps; the main navigation scrolls inside its own row instead of widening the page.</li>
             <li>The Faction grid and the product card fall to one column.</li>
-            <li>The staff header shrinks to 14 rem and the display title steps down.</li>
+            <li>The staff header uses less vertical padding and shows fewer notes.</li>
             <li>Metadata chips grow to a 44 px touch target.</li>
             <li>Body text stays at 16 px or larger; the measure never exceeds the viewport.</li>
         </ul>

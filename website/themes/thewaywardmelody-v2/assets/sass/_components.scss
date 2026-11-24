@@ -272,22 +272,49 @@
     text-align: center;
   }
 
+  // Full-bleed staff header. No panel, border or background: the staff sits
+  // directly on the page. The stage is at least 10rem tall so the fixed-size
+  // staff has room to dance; a longer title can still make the banner taller.
   .staff-banner {
+    --staff-line: var(--accent);
+    --staff-glow: var(--gold-300);
     position: relative;
     display: grid;
     place-items: center;
-    min-height: var(--height-ml);
-    padding: var(--space-xl) var(--space-m);
+    width: auto;
+    min-height: var(--height-m);
+    margin-inline: calc(50% - 50vw);
+    padding: var(--space-s) var(--space-m);
     overflow: hidden;
-    background-color: var(--surface-sunken);
-    border: var(--border-width) solid var(--border);
-    border-radius: var(--radius-m);
     text-align: center;
+    isolation: isolate;
+  }
+
+  .staff-banner-size-s {
+    padding-block: var(--space-xs);
+  }
+
+  .staff-banner-size-m {
+    padding-block: var(--space-s);
+  }
+
+  .staff-banner-size-l {
+    padding-block: var(--space-m);
+  }
+
+  .staff-banner-size-hero {
+    padding-block: clamp(var(--space-l), 6vw, var(--space-xxl));
+  }
+
+  // A page header starts at the top of the content area, not 3.33rem below it.
+  .page > .staff-banner:first-child {
+    margin-top: calc(var(--space-xl) * -1);
   }
 
   .staff-banner-svg {
     position: absolute;
     inset: 0;
+    z-index: 0;
     width: 100%;
     height: 100%;
     pointer-events: none;
@@ -297,34 +324,61 @@
     position: relative;
     z-index: 1;
     max-width: 44rem;
+    padding-inline: var(--space-m);
   }
 
   .staff-banner-title {
     margin: 0;
-    font-family: var(--font-heading);
-    font-size: var(--text-xxl);
+    font-size: clamp(1.85rem, 1.3rem + 2.1vw, 3.4rem);
     line-height: var(--leading-display);
+    overflow-wrap: break-word;
+    text-shadow: 0 1px 2px var(--surface), 0 0 14px var(--surface), 0 0 30px var(--surface);
   }
 
   h2.staff-banner-title {
     font-size: var(--text-xl);
   }
 
+  .staff-banner-size-s .staff-banner-title {
+    font-size: var(--text-xl);
+  }
+
+  .staff-banner-size-hero .staff-banner-title {
+    font-size: var(--text-xxl);
+  }
+
   .staff-banner-subtitle {
-    margin-top: var(--space-xs);
+    margin: var(--space-xs) 0 0;
     font-family: var(--font-accent);
     font-size: var(--text-s);
     letter-spacing: 0.04em;
+    text-transform: uppercase;
     color: var(--text-muted);
+    text-shadow: 0 1px 8px var(--surface);
   }
 
-  .staff-banner-compact {
-    min-height: 12rem;
-    padding: var(--space-l) var(--space-m);
+  .staff-banner-note {
+    color: var(--staff-note);
   }
 
-  .staff-banner-compact .staff-banner-title {
-    font-size: var(--text-xl);
+  .staff-banner-note-shape {
+    transform-box: fill-box;
+    transform-origin: center;
+    transition: transform var(--duration-m) var(--ease-spring), filter var(--duration-m) var(--ease-out);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .staff-banner-note:hover .staff-banner-note-shape {
+      transform: translateY(-2px) scale(1.06);
+    }
+
+    .staff-banner[data-interactive="true"] .staff-banner-note:hover .staff-banner-note-shape {
+      filter: drop-shadow(0 0 0.45rem var(--staff-glow));
+    }
+  }
+
+  .staff-banner[data-interactive="true"] .staff-banner-note {
+    cursor: pointer;
   }
 
   .input {
@@ -518,12 +572,11 @@
     }
 
     .staff-banner {
-      min-height: var(--height-ml);
-      padding: var(--space-l) var(--space-s);
+      padding-inline: var(--space-s);
     }
 
-    .staff-banner-title {
-      font-size: var(--text-xl);
+    .page > .staff-banner:first-child {
+      margin-top: calc(var(--space-m) * -1);
     }
   }
 }

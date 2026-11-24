@@ -12,9 +12,26 @@
     .site-header,
     .site-footer,
     .skip-link,
-    .staff-banner-svg,
     .no-print {
       display: none;
+    }
+
+    // Print the staff as a static band, without notes or controls.
+    .staff-banner {
+      --staff-line: CanvasText;
+      --staff-note: CanvasText;
+      min-height: 0;
+      margin-inline: 0;
+    }
+
+    .staff-banner-note {
+      display: none;
+    }
+
+    .staff-banner-title,
+    .staff-banner-subtitle {
+      color: CanvasText;
+      text-shadow: none;
     }
 
     .page {

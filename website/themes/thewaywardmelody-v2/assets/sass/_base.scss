@@ -71,6 +71,8 @@
 
   body {
     min-height: 100vh;
+    // The staff header is full-bleed; 100vw includes the scrollbar on Windows.
+    overflow-x: clip;
     font-family: var(--font-body);
     font-size: var(--text-base);
     line-height: var(--leading-body);

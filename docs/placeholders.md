@@ -84,7 +84,7 @@ These are deliberate shells inside the V2 theme while the owning milestone is un
 
 | ID | Type | Where | Brief | Status |
 | --- | --- | --- | --- | --- |
-| `staff-banner-shell` | Component | `views/staff-banner.html`, called from `views/banner-image.html` and every banner shortcode; style tile | Static decorative staff behind the title, now used on every page for M03 parity. Replaced by the generated staff engine in M04. | In use (M03); replaced in M04 |
+| `staff-banner-shell` | Component | `views/staff-banner.html` and the `banner-image` shortcode | Static M03 staff behind the title. Replaced in M04 by the generated, seeded staff engine (`staffBanner.ts`); no artwork is needed. | Resolved (M04) |
 | `character-shell` | Component | Style tile (`/dev/styleguide/`) | Neutral dashed block with a star, no image. Replaced by the M05 character registry. | Draft (M05) |
 
 ## Image briefs in one paragraph
