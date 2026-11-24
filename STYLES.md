@@ -324,7 +324,7 @@ Shape rules:
 
 ### 6.2 Section rhythm
 
-- A page section starts with a full-bleed header (staff banner) or a plain `<h2>` with `heading-decorations`.
+- A page section starts with a full-bleed header (staff banner) or a plain `<h2>` with `heading-decorations`; below 640px the ornaments are hidden so the text keeps the full measure.
 - Section vertical rhythm: `margin-top: var(--section-space)` between major sections (10.35rem in V2), `var(--space-xl)` inside a section. Headings carry their own top space (h2 3.75rem, h3 2.25rem) so a heading never sits tighter to what precedes it than to what follows.
 - Alternate surfaces at most twice per page. A page of alternating dark/light bands is noise.
 - Do not put a card inside a card inside a card. One raised surface per idea.
@@ -541,6 +541,58 @@ Ported from V1 for taxonomy and article content:
 - `.callout` with `.callout-example` or `.callout-update`, plus `.callout-label` and `.callout-body`. Tokens only; no new colours. Remarks no longer use a callout; they render as a compact Redmark Panda bubble (`views/character-bubble.html`).
 - `.double-view` / `.double-view-item`: two equal columns that stack below 640 px.
 - `.staff-banner-size-s`: the compact vertical-padding variant of the staff banner for in-article and section headers.
+
+### 8.13 Home page
+
+Implemented in Milestone 06 as `layouts/home.html` plus `assets/sass/_home.scss`:
+
+```
+.home-hero                    (on the staff banner; hero-only type scale)
+.home-hero-intro
+.home-hero-copy
+.home-hero-subhead
+.home-actions
+.home-trust
+.home-welcome
+.home-lede
+.home-lede-tight
+.home-topics .subject-list
+.home-topic-list
+.home-path
+.home-path-asides
+.home-path-card
+.home-path-icon
+.home-path-title
+.home-path-purpose
+.home-levels
+.home-level-card
+.home-level-index
+.home-level-label
+.home-level-ages
+.home-level-text
+.home-promises
+.home-promise
+.home-free-section .product-list
+.home-latest-section .product-list
+.home-aside-intro
+.home-hat
+.home-hat-panel
+.home-faq-list
+.home-final
+.home-final-line
+```
+
+Rules:
+
+- The hero is one staff banner plus a centred copy block. It carries the page's only `h1`, the banner subtitle (the curriculum line), a two-sentence subhead, two CTAs and the promise strip. The owner's M05 welcome scene (Professor Panda's bubble) is the hero character, so no second figure is added.
+- The hero `h1` is longer than a page title, so `.home-hero .staff-banner-title` uses its own scale, `clamp(2.8rem, 2rem + 2.8vw, 6rem)` — 72px at 1440 instead of the 115px display size. The 1440 hero stays ≈282px tall, near the M04 stage, and the title fits one line. Do not reuse this scale for other pages.
+- The rest of the page uses plain `h2.heading-decorations` sections, no section staff banners. That keeps the page light and the hero is the only staff.
+- Six subjects and six levels are three-column grids at desktop, two ≤ 960px, one ≤ 640px, so each set is two even rows. The Faction path is a three-column `<ol>` in path order; Sneakpeeks and Magimerchants follow in a two-card secondary `<ul>`, smaller art and a smaller title.
+- Chips and cards: `--surface-raised` fill, 2px `--border`, `--radius-m` for cards and `--radius-pill` for topic chips, minimum 2.75rem targets, hover lift of 1–2px, accent border on hover/focus. No new colours.
+- Product cards keep the real `product-summary` partial. Because that card is horizontal (a 14rem image beside its copy), the two home grids use `repeat(auto-fit, minmax(34rem, 1fr))` — two columns at desktop, one below 640px — instead of the site-wide three-column list.
+- Section ledes are one sentence, `--text-muted`, centred, max 60ch. Section-level characters: Activipaca beside the free section, Wisdom Witch beside the Hat panel, Redmark Panda beside the library. One per section, never behind text.
+- Every link and all product, level and article data are server-rendered. The only JavaScript on the page is the M04 staff and M05 character modules and the unchanged seasonal promo, which sits after the Faction path.
+- Below 640px `.heading-decorations` hides its two ornaments: with them, a long heading was squeezed into a narrow middle column and broke into three short lines. This applies to every V2 page and returns at 641px.
 
 ---
 

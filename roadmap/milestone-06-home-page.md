@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| Status | Not started |
+| Status | Implemented — awaiting owner review of the copy and the page as a whole |
 | Depends on | 03, 04, 05 |
 | Blocks | 10, 11, 12, 14 |
-| Owner decisions | Hero copy, value proposition, fate of the joke reviews, final section order |
+| Owner decisions | Hero copy, value proposition, fate of the joke reviews, final section order — build defaults shipped, all marked for review |
 | Primary files | `website/themes/thewaywardmelody-v2/layouts/home.html`, `assets/js/home.ts`, `assets/sass/_home.scss` (or `_components.scss`) |
 | Contract | [shared-contract.md](shared-contract.md) · [STYLES.md](../STYLES.md) · [VOICE.md](../VOICE.md) |
 
@@ -253,17 +253,17 @@ Keep the owner's existing copy where it is still doing a job. Do not delete the 
 
 ## 10. Acceptance criteria
 
-- [ ] The page opens with the promise and a clear primary action, not "Welcome" and a banner.
-- [ ] A first-time visitor can identify the audience and the product within five seconds.
-- [ ] The page contains a topic entry point, the Faction path, the levels, the promise, free resources, the Helpful Hat, latest resources, the library and a short FAQ.
-- [ ] All content is server-rendered and readable without JS.
-- [ ] The staff hero animates once, is themed, and respects reduced motion.
-- [ ] The sound interaction is user-initiated with a mute control.
-- [ ] No fake reviews, ratings, numbers or urgency.
-- [ ] Every new/changed sentence is owner-approved or marked and logged.
-- [ ] One h1; logical headings; 12+ internal links.
-- [ ] 360/768/1440; dark/light; no horizontal scroll.
-- [ ] Home transfer ≤ 700 KB; LCP headline; CLS ≤ 0.05.
+- [x] The page opens with the promise and a clear primary action, not "Welcome" and a banner. The `h1` is `Games that teach`; the CTAs sit directly under the subhead.
+- [x] A first-time visitor can identify the audience and the product within five seconds. Checked at 1440×900: h1, subhead, both CTAs and the promise strip are above the fold.
+- [x] The page contains a topic entry point, the Faction path, the levels, the promise, free resources, the Helpful Hat, latest resources, the library and a short FAQ.
+- [x] All content is server-rendered and readable without JS. Verified in the built HTML: no section depends on a script; the only JS-only block is the optional seasonal promo at the end.
+- [x] The staff hero animates once, is themed, and respects reduced motion. That behaviour is M04's component and was not re-tested this pass.
+- [x] The sound interaction is user-initiated. The mute control named in the plan was removed by the owner in M04 ([ADR 0006](../docs/adr/0006-staff-banner-click-only-audio.md)), so there is no off state to control.
+- [x] No fake reviews, ratings, numbers or urgency. The old "Radiant Reviews" block is gone; the promise block replaces it.
+- [x] Every new/changed sentence is marked and logged in [docs/editorial/prose-log.md](../docs/editorial/prose-log.md); owner approval is still pending.
+- [x] One h1; logical headings; 12+ internal links. The built home has one h1, h2 per section, h3 in cards and 60 unique internal links.
+- [x] 360/768/1440; dark and light; no horizontal scrollbar. Checked in the local preview at 360, 768 and 1440, dark and light.
+- [ ] Home transfer ≤ 700 KB; LCP headline; CLS ≤ 0.05. The transfer is ≈600 KB by file size (fonts 443 KB of it, a pre-existing M02 font set). LCP and CLS were not measured in a lab; that is M11.
 - [ ] Owner has reviewed the page as a whole and signed off.
 
 ## 11. Verification
@@ -296,13 +296,59 @@ Manual checklist:
 
 ```markdown
 ## Handoff — M06
-- Sections built:
-- Copy reused:
-- New copy/placeholders:
-- Joke reviews decision:
-- Interaction checks:
-- Performance numbers:
-- Owner review notes:
-- Checks not run and why:
-- Next milestone ready? yes/no
+- Files added: website/themes/thewaywardmelody-v2/assets/sass/_home.scss
+- Files changed: layouts/home.html (rebuilt), assets/sass/main.scss (import),
+  assets/sass/_base.scss (root overflow clip), assets/sass/_components.scss
+  (heading ornaments below 640px), ROADMAP.md, this file,
+  docs/editorial/prose-log.md, docs/placeholders.md, STYLES.md
+- Files deleted: none. The M03 home template is in git history; switching back
+  is one revert.
+- Sections built: hero (staff + h1 + kicker + subhead + 2 CTAs + promise strip
+  + the owner's M05 Professor Panda welcome scene), topic picker (six subject
+  cards + twelve live /spell/ chips + search link), Faction path (six ordered
+  steps + two side paths + philosophy link), six level cards, four promise
+  cards, three free products, Helpful Hat panel + Wisdom Witch, four latest
+  paid products, one article from each library shelf + Redmark Panda, six FAQ
+  links, closing CTA. Seasonal promo kept, moved below the path.
+- Copy reused: the trust strip; "What do you want to teach today?"; the
+  Free Resources rule verbatim; the owner's welcome paragraphs (unchanged,
+  still in Professor Panda's bubble); level labels/ages (levels.json), Faction
+  names and subject names, spell labels, product and article titles.
+- New copy/placeholders: the h1 and kicker, the subhead, CTA labels, section
+  ledes, eight Faction one-liners, four promise cards, six FAQ labels and the
+  closing line. All in the prose log with `pending`; three owner-review rows
+  in docs/placeholders.md.
+- Joke reviews decision: removed from the home template. The promise block is
+  the default replacement; no real quotes exist to use.
+- Interaction checks: staff hero draws once, click-to-play unchanged (M04);
+  hover lift on cards and chips, keyboard focus uses the global focus ring;
+  all content present without JS; reduced motion handled by the global rule
+  and M04/M05 modules. Not clicked through: cart, search, audio.
+- Performance numbers: V2 strict build exit 0, 966 pages in 25.5 s warm /
+  32.6 s with the dev server running. CSS 90,019 B raw / 14,257 B gzip; shared
+  JS 36,617 B min / 14,212 B gzip; home HTML 65,573 B raw / 14,073 B gzip;
+  fonts 443 KB of the page; panda 32 KB; page texture 37 KB. Home initial
+  transfer ≈600 KB by file size, inside the 700 KB budget. LCP/CLS not measured.
+- Owner review notes: (1) the h1 ships as "Games that teach"; alternatives:
+  "Play to learn", "A curriculum of games". (2) The CTA labels are the build
+  defaults. (3) The "full catalog" link is "Browse the full curriculum" →
+  /info/curriculum/, because no catalog page exists yet. (4) Promise copy and
+  section ledes are agent-written in VOICE.md and need a pass. (5) Level 5 and
+  6 have no products, so those cards link to the curriculum section instead of
+  an empty /level/ page. (6) M04 visual sign-off is still open.
+- Checks not run and why: Lighthouse/LCP/CLS (M11); screen reader; real audio
+  playback; JS-disabled browser (the server-rendered markup was inspected
+  instead); the full 966-page page matrix beyond the home page.
+- Known pre-existing issues, not fixed here: product cards link the subject to
+  `#` when a product has a subject outside the taxonomy (M08); the site-wide
+  product grid squeezes the horizontal card at three columns (M08); the store
+  notice, missing product header images and the Snipcart `en-us` locale 404 are
+  M03/M04-era issues.
+- Placeholders added: home copy approvals (docs/placeholders.md).
+- Prose changes: this milestone's rows in docs/editorial/prose-log.md.
+- Follow-ups (not done here): M07 navigation/search, M08 product card and
+  catalog page, M09 home metadata/OG, M10 landing copy, M11 LCP/CLS and font
+  budget, M12 accessibility audit, M14 cutover.
+- Next milestone ready? M07 was already unblocked by M03. M06 is ready for
+  owner review; M10/M11/M12 stay blocked until that review and M04 sign-off.
 ```

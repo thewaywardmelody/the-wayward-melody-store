@@ -67,12 +67,14 @@
 @layer base {
   html {
     background-color: var(--surface);
+    // The staff header is full-bleed; 100vw includes the scrollbar on Windows.
+    // The root has to clip, not body: only the root's overflow reaches the
+    // viewport, so a body-only clip still scrolls sideways by the scrollbar.
+    overflow-x: clip;
   }
 
   body {
     min-height: 100vh;
-    // The staff header is full-bleed; 100vw includes the scrollbar on Windows.
-    overflow-x: clip;
     font-family: var(--font-body);
     font-size: var(--text-base);
     line-height: var(--leading-body);

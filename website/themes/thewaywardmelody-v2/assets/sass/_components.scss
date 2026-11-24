@@ -898,6 +898,16 @@
     filter: none;
   }
 
+  // On a phone the two ornaments squeeze the heading text into a narrow middle
+  // column, so a long title breaks into three short lines. The heading reads
+  // better full-width; the ornaments return above the tablet breakpoint.
+  @media all and (max-width: $viewport-m) {
+    .heading-decorations::before,
+    .heading-decorations::after {
+      display: none;
+    }
+  }
+
   .product-summary {
     display: grid;
     grid-template-columns: minmax(0, 14rem) 1fr;

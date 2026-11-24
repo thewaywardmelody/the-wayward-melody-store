@@ -10,45 +10,273 @@
     {{ $js_shipping.Publish }}
 {{ end }}
 
-{{ partial "views/staff-banner.html" (dict "context" . "title" "Welcome!" "size" "hero" "density" 1.15 "interactive" true) }}
+{{/* Hero (M06 §3.1). The staff banner carries the page's only h1 and the
+     click-to-play notes; the copy under it carries the promise, the two ways
+     in and the promise strip. Professor Panda's bubble is the owner-approved
+     M05 welcome, so it is the hero character rather than a second figure. */}}
+{{ partial "views/staff-banner.html" (dict
+    "context" .
+    "title" "Games that teach"
+    "subtitle" "A curriculum of games, stories, puzzles and quests"
+    "size" "hero"
+    "density" 1.15
+    "interactive" true
+    "class" "home-hero"
+    "seed" (printf "%s#hero" .RelPermalink)
+) }}
 
-<div class="section">
-    {{ .Content }}
+<div class="home-hero-intro">
+    <div class="home-hero-copy">
+        <p class="home-hero-subhead">Teaching resources for teachers and homeschooling parents, plus games and stories for curious children. Pick a topic, follow the path and learn by playing.</p>
+        <div class="home-actions">
+            <a class="button button-size-l" href="/info/curriculum/">Find your first lesson</a>
+            <a class="button button-secondary button-size-l" href="/info/free-resources/">Try a free resource</a>
+        </div>
+        <p class="home-trust">Pay once. No subscription. No ads. No tracking.</p>
+    </div>
 </div>
 
-{{ partial "views/staff-banner.html" (dict "context" . "title" "The Magical Way" "level" 2 "size" "s" "density" 0.7 "class" "section") }}
+{{ with .Content }}
+<div class="home-welcome">{{ . }}</div>
+{{ end }}
 
-<div class="text-reader">
-<p>This webshop has a unique philosophy when it comes to education, entertainment and life in general. You can <a href="/info/philosophy/">read the details here</a>, but the summary is quite simple.</p>
-<p>Every <b>main category</b> in this webshop is part of a path towards <b>fun <em>and</em> learning</b>. Start with materials in the first "Factions" (or "Categories"), and once satisfied move to later Factions, until you end up at the place where learning actually happens: games and play.</p>
-<p>Because fun comes first, though, we sell products for all ages and situations, not just school or education. Have a look around!</p>
-</div>
+{{ $products := where site.RegularPages "Type" "product" }}
 
-{{ partial "views/staff-banner.html" (dict "context" . "title" "Latest Spells" "level" 2 "size" "s" "density" 0.7 "class" "section") }}
-{{ $all_product_pages := (where .Site.RegularPages "Type" "product") }}
-{{ partial "products/product-list.html" (dict "context" . "paginator" (.Paginate $all_product_pages) "suppress_navigation" true) }}
+{{/* Section 2: the curriculum-first entry point. Subjects are the real
+     taxonomy cards; topics are the twelve terms with the most resources, so
+     every chip is a live /spell/ page with owner-written labels. */}}
+{{ $topics := slice }}
+{{ range $id, $term := site.Taxonomies.spell }}
+    {{ with index site.Data.spells $id }}
+        {{ with .label }}
+            {{ $topics = $topics | append (dict "id" $id "label" . "count" $term.Count) }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+{{ $topics = first 12 (sort $topics "count" "desc") }}
 
-{{ partial "views/staff-banner.html" (dict "context" . "title" "Factions" "level" 2 "size" "s" "density" 0.7 "class" "section") }}
-{{ partial "views/faction-list.html" (dict "context" .) }}
-<div class="text-reader">
-    <p class="font-size-s text-style-italic text-color-light-x align-center">Can't find what you're looking for? Try our powerful and flexible <a class="underline" href="/info/search">Search</a> functionality.</p>
-</div>
-
-{{ partial "views/staff-banner.html" (dict "context" . "title" "Topics" "level" 2 "size" "s" "density" 0.7 "class" "section") }}
-<div class="text-reader">
-    <p>Below is a list of the most common topics (or "subject matter") in Teaching Resources. Click one of them to see all resources we offer within!</p>
+<section class="section home-topics">
+    <h2 class="heading-decorations">What do you want to teach today?</h2>
+    <p class="home-lede">Pick a subject, or jump straight into a topic.</p>
     {{ partial "views/subject-list.html" . }}
-</div>
+    <ul class="home-topic-list remove-list-styling">
+        {{ range $topics }}
+        <li><a href="/spell/{{ .id }}/">{{ .label }}</a></li>
+        {{ end }}
+    </ul>
+    <p class="home-lede home-lede-tight">Not sure? <a href="/info/search/">Search for a topic</a>.</p>
+</section>
 
-{{ partial "views/staff-banner.html" (dict "context" . "title" "Radiant Reviews" "level" 2 "size" "s" "density" 0.7 "class" "section") }}
-<div class="review-list">
-{{ partial "views/review.html" (dict "author" "Mr Potter" "stars" 5 "text" "My go-to webshop for when I want to defeat evil dark wizards without a nose.") }}
-{{ partial "views/review.html" (dict "author" "Bilbo" "stars" 3 "text" "Wanted to buy the One Ring, but it's sold out. They should really stock Ten Rings next time.") }}
-{{ partial "views/review.html" (dict "author" "Kaladin" "stars" 5 "text" "No lessons or material are a bridge too far for this amazing webshop!") }}
-{{ partial "views/review.html" (dict "author" "Fitz" "stars" 4 "text" "Unique and creative works worth assassinating for.") }}
-{{ partial "views/review.html" (dict "author" "Percy Jackson" "stars" 5 "text" "After seeing Orpheus and Eurydice, I bought all the teaching resources and I haven't looked back!") }}
-</div>
+{{/* Section 3: the Faction path. The six steps are ordered explicitly because
+     the section weights also contain the two side paths. */}}
+{{ $faction_ids := slice "explorers" "teachers" "quizmasters" "puzzlepages" "runaways" "gamiverses" }}
+{{ $aside_ids := slice "sneakpeeks" "magimerchants" }}
+{{ $purposes := dict
+    "explorers" "Stories, music and art to spark an interest."
+    "teachers" "Worksheets, lesson material and practice."
+    "quizmasters" "Quizzes and trivia to test what you know."
+    "puzzlepages" "Puzzles and logic challenges."
+    "runaways" "Escape rooms that combine it all."
+    "gamiverses" "Board games and video games."
+    "sneakpeeks" "The source files behind the work."
+    "magimerchants" "Physical goods and merchandise."
+}}
+{{ $factions := slice }}
+{{ range $faction_ids }}
+    {{ $factions = $factions | append (dict "id" . "page" (site.GetPage (printf "/%s" .)) "purpose" (index $purposes .)) }}
+{{ end }}
+{{ $asides := slice }}
+{{ range $aside_ids }}
+    {{ $asides = $asides | append (dict "id" . "page" (site.GetPage (printf "/%s" .)) "purpose" (index $purposes .)) }}
+{{ end }}
 
+<section class="section home-path-section">
+    <h2 class="heading-decorations">A path, not a pile</h2>
+    <p class="home-lede">Every Faction is a step on the same path: spark an interest, practise it, test it, puzzle over it, escape into it, and finally play a game that uses it. Start wherever you are comfortable.</p>
+    <ol class="home-path remove-list-styling">
+        {{ range $factions }}
+        {{ $faction := . }}
+        {{ with $faction.page }}
+        <li>
+            <a class="home-path-card" href="{{ .RelPermalink }}">
+                <img class="home-path-icon" src="/media/factions/faction_{{ $faction.id }}.webp" width="128" height="128" alt="" loading="lazy" decoding="async">
+                <h3 class="home-path-title">{{ .Title }}</h3>
+                <p class="home-path-purpose">{{ $faction.purpose }}</p>
+            </a>
+        </li>
+        {{ end }}
+        {{ end }}
+    </ol>
+    <ul class="home-path-asides remove-list-styling">
+        {{ range $asides }}
+        {{ $aside := . }}
+        {{ with $aside.page }}
+        <li>
+            <a class="home-path-card" href="{{ .RelPermalink }}">
+                <img class="home-path-icon" src="/media/factions/faction_{{ $aside.id }}.webp" width="128" height="128" alt="" loading="lazy" decoding="async">
+                <h3 class="home-path-title">{{ .Title }}</h3>
+                <p class="home-path-purpose">{{ $aside.purpose }}</p>
+            </a>
+        </li>
+        {{ end }}
+        {{ end }}
+    </ul>
+    <p class="home-lede home-lede-tight"><a href="/info/philosophy/">Read the philosophy</a></p>
+</section>
+
+{{/* Section 4: levels. The label, ages and description all come from
+     levels.json; the description is the owner's text, shortened for the card. */}}
+<section class="section home-level-section">
+    <h2 class="heading-decorations">Start where they are</h2>
+    <p class="home-lede">Six levels, from first steps to independent exploration. Each one lists the ages and the school years it roughly covers.</p>
+    <ul class="home-levels remove-list-styling">
+        {{ range $index, $level := site.Data.levels.levels }}
+        {{ if gt $index 0 }}
+        {{/* Levels without products have no term page yet; send those cards to
+             the level's own section on the curriculum page instead of a 404. */}}
+        {{ $level_url := printf "/level/%d/" $index }}
+        {{ if not (index site.Taxonomies.level (printf "%d" $index)) }}
+            {{ $level_url = printf "/info/curriculum/#level-%d-overview" $index }}
+        {{ end }}
+        <li>
+            <a class="home-level-card" href="{{ $level_url }}">
+                <span class="home-level-index">Level {{ $index }}</span>
+                <h3 class="home-level-label">{{ $level.label }}</h3>
+                <p class="home-level-ages">{{ $level.ages }}</p>
+                <p class="home-level-text">{{ $level.text | markdownify | plainify | truncate 110 }}</p>
+            </a>
+        </li>
+        {{ end }}
+        {{ end }}
+    </ul>
+    <p class="home-lede home-lede-tight">Not sure? <a href="/info/the-helpful-hat/">Ask the Helpful Hat</a>.</p>
+</section>
+
+{{/* Section 5: the promise block that replaces the old joke reviews. */}}
+<section class="section home-promise-section">
+    <h2 class="heading-decorations">Why this store exists</h2>
+    <ul class="home-promises remove-list-styling">
+        <li class="home-promise">
+            <h3>Learning through play</h3>
+            <p>The resources are games and activities first. The learning is built into how they work.</p>
+        </li>
+        <li class="home-promise">
+            <h3>A real path</h3>
+            <p>Every topic connects to the next, from first sounds to full games.</p>
+        </li>
+        <li class="home-promise">
+            <h3>Pay once</h3>
+            <p>No subscription, no ads, no tracking, and no account needed to browse.</p>
+        </li>
+        <li class="home-promise">
+            <h3>Made by one person</h3>
+            <p>One independent maker designs the stories, games and worksheets. Nothing here is mass-produced.</p>
+        </li>
+    </ul>
+</section>
+
+{{/* Section 6: three real free products, newest first. */}}
+{{ $free_pages := where $products "Params.free" "eq" true }}
+{{ $free := first 3 $free_pages.ByDate.Reverse }}
+<section class="section home-free-section">
+    <div class="home-aside-intro">
+        <div>
+            <h2 class="heading-decorations">Try before you buy</h2>
+            <p class="home-lede">Over time, whenever our budget allows, older products will become free.</p>
+        </div>
+        {{ partial "views/character.html" (dict "context" . "id" "activipaca" "size" "m" "decorative" true) }}
+    </div>
+    <ul class="product-list remove-list-styling">
+        {{ range $free }}
+        <li>{{ partial "products/product-summary.html" . }}</li>
+        {{ end }}
+    </ul>
+    <p class="home-lede home-lede-tight"><a href="/info/free-resources/">Browse all free resources</a></p>
+</section>
+
+{{/* Section 7: the Helpful Hat. A link, not the tool itself. */}}
+<section class="section home-hat-section">
+    <div class="home-hat">
+        <div class="home-hat-panel card card-raised">
+            <h2 class="heading-decorations">The Helpful Hat</h2>
+            <p>The Helpful Hat takes a topic and picks a varied bundle of resources for it, in the order we recommend teaching them. Useful when you do not know where to start.</p>
+            <a class="button button-size-l" href="/info/the-helpful-hat/">Ask the Helpful Hat</a>
+        </div>
+        {{ partial "views/character.html" (dict "context" . "id" "wisdom-witch" "size" "l" "decorative" true) }}
+    </div>
+</section>
+
+{{/* Section 8: the latest four paid products. The free ones already have
+     their own section, so they are not repeated here. */}}
+{{ $paid_pages := where $products "Params.free" "ne" true }}
+{{ $latest := first 4 $paid_pages.ByDate.Reverse }}
+<section class="section home-latest-section">
+    <h2 class="heading-decorations">Latest resources</h2>
+    <ul class="product-list remove-list-styling">
+        {{ range $latest }}
+        <li>{{ partial "products/product-summary.html" . }}</li>
+        {{ end }}
+    </ul>
+    <p class="home-lede home-lede-tight"><a href="/info/curriculum/">Browse the full curriculum</a></p>
+</section>
+
+{{/* Section 9: one article from each library shelf. */}}
+{{ $articles := slice }}
+{{ range slice "/info/library/wisdom" "/info/library/devlogs" "/info/library/updates" }}
+    {{ with site.GetPage . }}
+        {{ with .RegularPages.ByDate.Reverse }}
+            {{ if gt (len .) 0 }}{{ $articles = $articles | append (index . 0) }}{{ end }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+
+<section class="section home-library-section">
+    <div class="home-aside-intro">
+        <div>
+            <h2 class="heading-decorations">From the library</h2>
+            <p class="home-lede">Devlogs, updates and longer pieces about games, learning and how the store is made.</p>
+        </div>
+        {{ partial "views/character.html" (dict "context" . "id" "redmark-panda" "size" "s" "decorative" true) }}
+    </div>
+    <ul class="library-list remove-list-styling">
+        {{ range $articles }}
+        <li>{{ partial "views/library-article.html" . }}</li>
+        {{ end }}
+    </ul>
+    <p class="home-lede home-lede-tight"><a href="/info/library/">Read the library</a></p>
+</section>
+
+{{/* Seasonal promo, unchanged. It is JavaScript-only, sits after the main
+     path, and never appears above the curriculum. */}}
 {{ partial "views/promo-data.html" . }}
+
+{{/* Section 10: real questions, each linked to the page that answers it. */}}
+{{ $questions := slice
+    (dict "q" "What ages is this for?" "url" "/info/curriculum/")
+    (dict "q" "Is this a full curriculum?" "url" "/info/curriculum/")
+    (dict "q" "Do I need to print things?" "url" "/info/faq/")
+    (dict "q" "What do I get for the price?" "url" "/info/philosophy/#our-graceful-guarantees")
+    (dict "q" "Is there a subscription?" "url" "/info/faq/")
+    (dict "q" "Can I use this in a classroom?" "url" "/teachers/")
+}}
+<section class="section home-faq-section">
+    <h2 class="heading-decorations">Questions</h2>
+    <ul class="home-faq-list remove-list-styling">
+        {{ range $questions }}
+        <li><a href="{{ .url }}">{{ .q }}</a></li>
+        {{ end }}
+    </ul>
+    <p class="home-lede home-lede-tight"><a href="/info/faq/">Read all questions</a></p>
+</section>
+
+{{/* Section 11: the closing call to action. */}}
+<section class="section home-final">
+    <h2>Pick a topic and begin.</h2>
+    <p class="home-final-line">Paid resources are one-time purchases. The free ones stay free.</p>
+    <div class="home-actions">
+        <a class="button button-size-l" href="/info/curriculum/">Browse the curriculum</a>
+        <a class="button button-secondary button-size-l" href="/info/free-resources/">Try a free resource</a>
+    </div>
+</section>
 
 {{ end }}

@@ -88,6 +88,10 @@ These are deliberate shells inside the V2 theme while the owning milestone is un
 | --- | --- | --- | --- | --- |
 | `staff-banner-shell` | Component | `views/staff-banner.html` and the `banner-image` shortcode | Static M03 staff behind the title. Replaced in M04 by the generated, seeded staff engine (`staffBanner.ts`); no artwork is needed. | Resolved (M04) |
 | `character-shell` | Component | Style tile (`/dev/styleguide/`) | Neutral dashed block with a star, no image. Replaced by the M05 character registry; the style tile now shows the real component and the placeholder state. | Resolved (M05) |
+| `home-copy` | Prose | Home page: h1, kicker, subhead, section ledes, eight Faction one-liners, four promise cards, Helpful Hat explanation, closing line | Agent-written in VOICE.md from the milestone brief. Owner to approve, edit or replace. Every sentence is in the prose log. H1 alternatives proposed in the M06 handoff. | Pending (M06) |
+| `home-cta-labels` | Prose | Home page | `Find your first lesson`, `Try a free resource`, `Browse the curriculum`, `Ask the Helpful Hat`, `Browse all free resources`, `Read the library`, `Read all questions`. Build defaults; the owner approves the final wording and destinations. | Pending (M06) |
+| `home-faq-labels` | Prose | Home page: Questions section | Six short question labels, each a link to `/info/curriculum/`, `/info/faq/`, `/info/philosophy/#our-graceful-guarantees` or `/teachers/`. No new answers were written. Owner to confirm or replace. | Pending (M06) |
+| `home-catalog-link` | Decision | Home page: Latest resources | The milestone asks for a "Browse the full catalog" link, but the site has no all-products page. The link ships as `Browse the full curriculum` → `/info/curriculum/`. A real catalog page is an M08/M10 candidate. | Pending (M06) |
 
 ## Image briefs in one paragraph
 

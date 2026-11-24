@@ -1,0 +1,415 @@
+@use "tokens" as *;
+
+// Home page (M06). Every section is server-rendered and works without
+// JavaScript; the only enhancement on the page is the M04 staff hero and the
+// M05 character entrance, both owned by their own modules. Nothing here
+// animates on scroll, so there is no extra reduced-motion path to add.
+@layer components {
+  // The home promise is a longer heading than a page title, so it steps down
+  // from the full display scale to keep the hero near the 259px M04 stage.
+  .home-hero .staff-banner-title {
+    font-size: clamp(2.8rem, 2rem + 2.8vw, 6rem);
+  }
+
+  .home-hero .staff-banner-content {
+    max-width: 72rem;
+  }
+
+  // Hero copy under the staff -------------------------------------------------
+  .home-hero-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    max-width: 72rem;
+    margin: var(--space-xl) auto 0;
+  }
+
+  .home-hero-copy {
+    min-width: 0;
+    text-align: center;
+  }
+
+  .home-hero-subhead {
+    max-width: 52ch;
+    margin: 0 auto;
+    font-size: var(--text-base);
+    line-height: 1.55;
+  }
+
+  .home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-m);
+    margin-top: var(--space-l);
+  }
+
+  .home-trust {
+    margin: var(--space-l) 0 0;
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  // The owner's M05 welcome scene keeps its own composition; the wrapper only
+  // spaces it away from the hero copy.
+  .home-welcome {
+    max-width: 72rem;
+    margin: var(--space-xl) auto 0;
+  }
+
+  // Shared section intro -----------------------------------------------------
+  .home-lede {
+    max-width: 60ch;
+    margin: var(--space-s) auto var(--space-l);
+    color: var(--text-muted);
+    text-align: center;
+  }
+
+  .home-lede-tight {
+    margin-top: var(--space-l);
+    margin-bottom: 0;
+  }
+
+  .home-lede a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  // Subject and topic picker -------------------------------------------------
+  // Six subjects read best as two even rows; the shared list fills four and
+  // leaves a ragged second row on a wide page.
+  .home-topics .subject-list {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+
+  .home-topics .subject-list-item a {
+    transition: transform var(--duration-m) var(--ease-out), border-color var(--duration-m) var(--ease-out),
+      color var(--duration-m) var(--ease-out);
+  }
+
+  .home-topics .subject-list-item a:hover,
+  .home-topics .subject-list-item a:focus-visible {
+    transform: translateY(-1px);
+  }
+
+  .home-topic-list {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: var(--space-xs);
+    margin: 0 0 var(--space-m);
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-topic-list a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding: var(--space-xs) var(--space-m);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-raised);
+    color: var(--text);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    transition: transform var(--duration-m) var(--ease-out), border-color var(--duration-m) var(--ease-out),
+      color var(--duration-m) var(--ease-out);
+  }
+
+  .home-topic-list a:hover {
+    transform: translateY(-1px);
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  // Faction path and level cards --------------------------------------------
+  .home-path,
+  .home-path-asides,
+  .home-levels,
+  .home-promises,
+  .home-faq-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .home-path,
+  .home-path-asides,
+  .home-levels,
+  .home-promises {
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  .home-path,
+  .home-levels {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+
+  .home-path-asides {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    max-width: 72rem;
+    margin-top: var(--space-m);
+    margin-inline: auto;
+  }
+
+  .home-promises {
+    grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+
+  .home-path-card,
+  .home-level-card {
+    display: grid;
+    align-content: start;
+    gap: var(--space-xs);
+    height: 100%;
+    padding: var(--space-l);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-m);
+    background-color: var(--surface-raised);
+    color: var(--text);
+    transition: transform var(--duration-m) var(--ease-out), border-color var(--duration-m) var(--ease-out);
+  }
+
+  .home-path-card:hover,
+  .home-level-card:hover,
+  .home-path-card:focus-visible,
+  .home-level-card:focus-visible {
+    transform: translateY(-2px);
+    border-color: var(--accent);
+  }
+
+  .home-path-icon {
+    width: 4rem;
+    height: 4rem;
+    object-fit: contain;
+  }
+
+  .home-path-title {
+    margin: 0;
+    font-size: var(--text-card-title);
+  }
+
+  .home-path-purpose {
+    margin: 0;
+    font-size: var(--text-s);
+    color: var(--text-muted);
+  }
+
+  // The two side Factions are a secondary row, not another step on the path.
+  .home-path-asides .home-path-card {
+    padding: var(--space-m);
+  }
+
+  .home-path-asides .home-path-icon {
+    width: 3rem;
+    height: 3rem;
+  }
+
+  .home-path-asides .home-path-title {
+    font-size: var(--text-base);
+  }
+
+  .home-level-index {
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--accent);
+  }
+
+  .home-level-label {
+    margin: 0;
+    font-size: var(--text-card-title);
+  }
+
+  .home-level-ages {
+    margin: 0;
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    color: var(--text-muted);
+  }
+
+  .home-level-text {
+    margin: 0;
+    font-size: var(--text-s);
+    line-height: 1.6;
+  }
+
+  // Promise cards ------------------------------------------------------------
+  .home-promise {
+    padding: var(--space-l);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-s);
+    background-color: var(--surface-raised);
+  }
+
+  .home-promise h3 {
+    margin: 0 0 var(--space-xs);
+    font-size: var(--text-card-title);
+  }
+
+  .home-promise p {
+    margin: 0;
+  }
+
+  // The product card is a horizontal card (a 14rem image beside its copy), so
+  // the home grids give it room instead of squeezing it into the site-wide
+  // narrow column count. Two columns at desktop, one below tablet.
+  .home-free-section .product-list,
+  .home-latest-section .product-list {
+    grid-template-columns: repeat(auto-fit, minmax(34rem, 1fr));
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+
+  // Section heads with a character beside them -------------------------------
+  .home-aside-intro {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-l);
+    align-items: center;
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+
+  .home-aside-intro .home-lede {
+    margin-bottom: 0;
+  }
+
+  .home-aside-intro .character {
+    margin: 0;
+  }
+
+  // Helpful Hat panel --------------------------------------------------------
+  .home-hat {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: var(--space-l);
+    align-items: center;
+    max-width: 72rem;
+    margin-inline: auto;
+  }
+
+  .home-hat-panel {
+    display: grid;
+    justify-items: center;
+    gap: var(--space-m);
+    text-align: center;
+  }
+
+  .home-hat-panel h2 {
+    margin: 0;
+  }
+
+  .home-hat-panel p {
+    max-width: 46ch;
+    margin: 0;
+  }
+
+  .home-hat .character {
+    margin: 0;
+  }
+
+  // FAQ links ----------------------------------------------------------------
+  .home-faq-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(18rem, 1fr));
+    gap: 0 var(--space-xl);
+    max-width: 60rem;
+    margin-inline: auto;
+  }
+
+  .home-faq-list a {
+    display: flex;
+    align-items: center;
+    min-height: 2.75rem;
+    padding-block: var(--space-s);
+    border-bottom: 1px solid var(--border);
+    color: var(--text);
+  }
+
+  .home-faq-list a:hover {
+    color: var(--accent);
+  }
+
+  // Closing call to action ---------------------------------------------------
+  .home-final {
+    max-width: 60rem;
+    margin-inline: auto;
+    text-align: center;
+  }
+
+  .home-final h2 {
+    margin-top: 0;
+  }
+
+  .home-final .home-actions {
+    justify-content: center;
+  }
+
+  .home-final-line {
+    margin: var(--space-s) 0 0;
+    color: var(--text-muted);
+  }
+
+  @media all and (max-width: $viewport-l) {
+    .home-aside-intro,
+    .home-hat {
+      grid-template-columns: minmax(0, 1fr);
+      justify-items: center;
+      text-align: center;
+    }
+
+    .home-aside-intro .home-lede {
+      margin-inline: auto;
+    }
+  }
+
+  @media all and (max-width: $viewport-l) {
+    .home-topics .subject-list,
+    .home-path,
+    .home-levels,
+    .home-path-asides {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media all and (max-width: $viewport-m) {
+    .home-topics .subject-list,
+    .home-path,
+    .home-levels,
+    .home-path-asides {
+      grid-template-columns: minmax(0, 1fr);
+    }
+
+    .home-path-card,
+    .home-level-card,
+    .home-promise {
+      padding: var(--space-m);
+    }
+
+    .home-hat-panel {
+      padding: var(--space-m);
+    }
+
+    .home-free-section .product-list,
+    .home-latest-section .product-list {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+}

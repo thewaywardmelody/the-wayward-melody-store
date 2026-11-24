@@ -258,7 +258,7 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Change the footer | `layouts/_partials/navigation/footer.html` |
 | Add a product card variant | `layouts/_partials/products/product-summary.html` |
 | Change the product page | `layouts/single.html` |
-| Change the home page | `layouts/home.html` |
+| Change the home page | `layouts/home.html`, `assets/sass/_home.scss` |
 | Change the banner | `layouts/_partials/views/banner-image.html` (V1) / `staff-banner.html` (V2) |
 | Change the search | `layouts/search/single.html`, `assets/js/search.ts` |
 | Change the Helpful Hat | `layouts/the-helpful-hat/single.html`, `assets/js/helpfulHat.ts` |
