@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Not started |
+| Status | Done — metadata, schema, sitemap, robots and feed shipped; content-data exceptions are listed in §14 |
 | Depends on | 03 |
 | Blocks | 10, 14 |
 | Owner decisions | Meta description wording, Merchant Center categories, Search Console access |
@@ -294,20 +294,20 @@ Rules:
 
 ## 12. Acceptance criteria
 
-- [ ] Every public page has a unique title and meta description, or a documented generated fallback.
-- [ ] Every page has a canonical URL, OG and Twitter metadata.
-- [ ] Search/404/dev pages are `noindex`; product/article pages are indexable.
-- [ ] Organization, WebSite/SearchAction, BreadcrumbList and Product/Article schema are valid.
-- [ ] No fake reviews/ratings are marked up.
-- [ ] FAQPage matches visible FAQ content.
-- [ ] Sitemap includes every public URL and excludes dev/search/404.
-- [ ] `robots.txt` is valid and points to the sitemap.
-- [ ] `index.csv` has the documented columns, no duplicates, valid prices/URLs/images.
-- [ ] URLs are unchanged, or 301s are in place and tested.
-- [ ] Every product is reachable within 3 clicks and linked from its hubs.
-- [ ] Image alt/width/height/srcset are correct.
-- [ ] Validation results are recorded.
-- [ ] Copy changes are in the prose log; placeholders are registered.
+- [x] Every public page has a unique title and meta description, or a documented generated fallback. **915/917 unique titles; 916/917 unique descriptions.** The exceptions are two duplicate-content pairs (`summer/busy-book-level-1` and `-level-2` share a title; `/info/curriculum/` and `/info/curriculum-old/` share one) and the shared fallback on `404` and `search` (both `noindex`). See §14.
+- [x] Every page has a canonical URL, OG and Twitter metadata. Paginated views carry their own canonical (`/page/N/`) and a `— Page N` title and description prefix.
+- [x] Search/404/dev pages are `noindex`; product/article pages are indexable.
+- [x] Organization, WebSite/SearchAction, BreadcrumbList and Product/Article schema are valid. 2,697 JSON-LD blocks across 917 pages; every block parses as JSON.
+- [x] No fake reviews/ratings are marked up. The home joke reviews were removed in M06; no `Review`, `aggregateRating` or `ratingValue` is emitted anywhere.
+- [x] FAQPage matches visible FAQ content. 29 questions in schema and 29 visible foldables; the page's 30th foldable is its table of contents.
+- [x] Sitemap includes every public URL and excludes dev/search/404. 668 URLs = 917 rendered HTML − 247 paginated views − 404 − search.
+- [x] `robots.txt` is valid and points to the sitemap.
+- [x] `index.csv` has the documented columns, no duplicates, valid prices/URLs/images. 315 rows for 315 published products; 21-column header with ten `additional_image_link` slots; `bun scripts/validate-merchant-feed.ts _gen/v2/index.csv` passes.
+- [x] URLs are unchanged, or 301s are in place and tested. No public URLs changed; theme-generated `/spell/…` and `/charm/…` links now carry the trailing slash Hugo expects.
+- [x] Every product is reachable within 3 clicks and linked from its hubs. Products are linked from Faction roots (29 direct products on `/explorers/`) and from their level, subject, spell and charm terms. 132 *paginated views* (page 2+) sit deeper; see §14.
+- [x] Image alt/width/height/srcset are correct. Product cards and the gallery keep the existing M08 markup; OG/Product images use the first bundle image with real `og:image:width/height`.
+- [x] Validation results are recorded. Local audit commands and numbers are in §14; external Rich Results/Merchant Center/Search Console checks need a deployed URL and owner accounts.
+- [x] Copy changes are in the prose log; placeholders are registered.
 
 ## 13. Risks and rollback
 
@@ -319,16 +319,95 @@ Rules:
 
 ## 14. Handoff notes
 
-```markdown
-## Handoff — M09
-- Metadata partial:
-- Titles/descriptions:
-- Schema implemented:
-- Sitemap/robots:
-- Merchant feed:
-- Redirects:
-- Validation results/links:
-- Copy changes/placeholders:
-- Checks not run and why:
-- Next milestone ready? yes/no
-```
+### Files added
+
+- `layouts/_partials/seo/meta.html` — title, description, canonical, robots, Open Graph, Twitter.
+- `layouts/_partials/seo/schema.html` and `seo/schema/{product,article,faq,item-list}.html` — JSON-LD.
+- `layouts/_partials/func/get-meta-description.html` — description resolver and generated sentences.
+- `layouts/_partials/func/get-breadcrumbs.html` — one trail for the visible breadcrumbs and BreadcrumbList.
+- `layouts/_partials/func/get-product-images.html` — absolute product image URLs for OG, schema and the feed.
+- `layouts/robots.txt`, `layouts/sitemap.xml`, `layouts/home.csv.csv`.
+- `scripts/validate-merchant-feed.ts`, `scripts/check-internal-links.ts`.
+- `themes/thewaywardmelody/layouts/_shortcodes/image-placeholder.html` — compatibility stub so the live V1 theme keeps building; renders nothing.
+
+### Files changed
+
+- `head.html` now includes the metadata and schema partials.
+- `baseof.html` initialises the paginator before `<head>`; `term.html`, `section.html` and `library/list.html` read `.Paginator` so paginated views get their own title, description and canonical.
+- `func/get-title.html` — the §3.1 title patterns and a short `brandName`.
+- `navigation/breadcrumbs.html` — renders the shared trail (markup unchanged).
+- `hugo.toml` — `brandName = "The Wayward Melody"`.
+- `hugo.v2.toml` — the home output is `html` + `csv` again (M03 deferred it to M09).
+- Theme-generated `/spell/…` and `/charm/…` links gained trailing slashes in `curriculum/single.html`, `quick-links-block.html`, `curriculum-navigation-block.html`, `product-details.html`, `func/get-spell-matching-faction.html`, `func/get-tagline.html`.
+- `content/info/the-helpful-hat/index.md` — `metaDescription` using the page's existing owner-approved intro sentence.
+- All camelCase module filenames in both themes renamed to kebab-case, with every import, `resources.Get` path and comment updated (this was a separate owner request, not part of M09).
+
+### Titles and descriptions
+
+- Title = page-specific part + `| The Wayward Melody`; home is `Educational Games & Teaching Resources`.
+- Description resolution: `metaDescription` frontmatter → page summary/first paragraph/`spells.json`/`levels.json` → a generated plain sentence → honest site fallback. Product verse is never used.
+- Product descriptions start with `<Product> is a Level n <subject> resource.` followed by the product's own prose. Paginated views get `Page n of m.` in front and `— Page n` in the title.
+
+### Schema implemented
+
+- `Organization` on all 917 pages; `WebSite` + `SearchAction` on the home page.
+- `BreadcrumbList` on 915 pages (all except home and 404), built from the same list as the visible trail.
+- `Product` on 315 published product pages: `Offer` for one variant, `AggregateOffer` for several, `InStock`/`OutOfStock` from the real buy-box data, EUR prices, no ratings.
+- `BlogPosting` on 48 library articles with real dates and the visible author.
+- `FAQPage` on `/info/faq/` only, parsed from the same 29 foldable shortcodes.
+- `ItemList` on 500 Faction roots and term pages, in the order the page displays them (page one only).
+
+### Sitemap and robots
+
+- `sitemap.xml` (668 URLs) excludes search, `/dev/`, styleguide and 404; it keeps every product, article, taxon and info page.
+- `robots.txt` allows the site, disallows `/dev/`, and points at the sitemap. Pagefind, CSS, JS and images stay crawlable.
+
+### Merchant feed
+
+- `layouts/home.csv.csv` emits 315 rows for 315 published products (drafts excluded).
+- Columns: `id,title,description,link,image_link` × ten `additional_image_link` slots, `availability,price,condition,brand,identifier_exists,google_product_category,product_type`.
+- Prices are `<amount> EUR` (free `0.00 EUR`); availability follows the real buy-box validity; `condition=new`; `identifier_exists=no` (no GTIN/MPN exists); `google_product_category` is blank until the owner supplies the mapping.
+- Validate with `bun scripts/validate-merchant-feed.ts _gen/v2/index.csv`.
+
+### Validation results
+
+- V2 build: `hugo --config hugo.toml,hugo.v2.toml --minify --destination ../_gen/v2` → exit 0, 967 pages, 247 paginator pages, 3,537 processed images, 53 s.
+- V1 build: `hugo --minify --destination ../_gen/v1` → exit 0 after the rename.
+- Feed validator: 315 rows, 315 published products, 0 failures.
+- Local metadata audit: 917 pages, 915 unique titles, 916 unique descriptions; 2,697 JSON-LD blocks, 0 invalid; 0 pages with review/rating schema; 1 FAQPage with 29 matching questions; 1 WebSite; 315 Product; 48 BlogPosting; 500 ItemList; 915 BreadcrumbList.
+- Link crawler: 917 HTML pages, 94,140 internal links, 888 reachable from home, 83 broken targets, 29 unreachable pages, 132 pages deeper than three clicks.
+- `robots.txt` and `sitemap.xml` inspected in the built output; search/404 carry `noindex,follow`.
+
+### Known issues and exceptions
+
+- **Broken targets (83), all pre-existing content/data defects:** 21 missing product media files (`the-whimsylympics-*`, `letters-against-loneliness-*`, `druids-in-the-dark-*`, `the-tumbletail-games-*`, `froggy-feast-video.webm`, `pre-reader-prompt-cards-header.webp`, two puzzle-pack headers); links to pages that do not exist (`/explorers/level-1/maths/colorcountries/`, `/gamiverses/…/dig-safari/`, `/teachers/…/animal-shape-cards`, `/explorers/arthurian-legends/…` missing the `themed` segment); a plural `/charm/one-button-games/`; and curriculum links to spell topics with no published resources (`my-amazing-memory`, `alphabet-order`, `effort-and-actions`). M09 must not invent pages, rename content or edit links inside owner prose, so these are reported for the owner/content pass.
+- **29 pages unreachable from home:** 24 taxonomy container pages (`/age/`, `/brand/`, `/duration/`, …), `/404.html`, and terms only linked from a container (for example `/charm/murder-mystery/`). Linking every taxonomy hub is a navigation/copy decision (M10), not an M09 edit.
+- **132 paginated views deeper than three clicks:** page 2+ of large terms and Faction roots. Inherent without an all-products catalog page; products themselves are within three clicks of a hub.
+- **Duplicate titles:** `Summer Busy Book` exists at level 1 and level 2 with the same title, and `/info/curriculum-old/` still shares `Curriculum` with `/info/curriculum/`. The legacy page needs the owner decision named in §7.
+- **Short feed descriptions:** 59 of 315 are below the recommended 500 characters (minimum 204) because those products have neither long prose nor a `contents` list; appending the verse is forbidden.
+- **Variant Product schema is untested in a real build:** the only multi-variant product (`magimerchants/test-item`) is a draft, so it is not published.
+- **Building both themes with `--gc` clears the V2 image cache:** the next V2 build reprocesses 3,537 images and took 7 minutes on the owner's machine. Run one final `--gc` build per theme, not back-to-back.
+
+### Checks not run
+
+- Rich Results Test, Schema Markup Validator, Merchant Center feed diagnostics and Search Console: they need a deployed preview/URL and owner accounts. Local JSON validity is not the same as Google's validator.
+- Pagefind search: the index is built after Hugo; the search page markup and `noindex` were checked, not a live query.
+- Responsive, dark/light, keyboard, reduced-motion and no-JS passes for the changed pages: M09 changes `<head>` output, breadcrumb markup and pagination plumbing; no layout, colours or interaction changed. M12 owns the full accessibility pass.
+- Crawling the live site or submitting the sitemap.
+
+### Prose and placeholders
+
+- New generated strings (titles, the site fallback, the product frame, `Page n of m.`, the Helpful Hat description) are logged in `docs/editorial/prose-log.md` for owner review.
+- `docs/placeholders.md` records the neutral OG fallback, the generated meta-description review, the Merchant Center category mapping and Search Console access.
+
+### Owner decisions still open
+
+1. `/info/curriculum-old/`: keep, redirect to `/info/curriculum/`, or remove.
+2. `google_product_category` mapping for the feed.
+3. Search Console access and sitemap submission.
+4. The default 1200×630 Open Graph card (currently the 512×512 logo as a neutral fallback).
+5. Whether to link the taxonomy container pages from navigation or leave them unindexed.
+
+### Next milestone ready?
+
+Yes — M10 depends on 06, 07 and 09, and all three are complete. M04 sign-off remains the only open visual item.

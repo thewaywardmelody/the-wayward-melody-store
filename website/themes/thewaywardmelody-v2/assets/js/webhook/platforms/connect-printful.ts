@@ -1,5 +1,5 @@
 import { AUTO_CONFIRM, JSONObject, OrderData, OrderItemData, OrderStatus, OrderUpdate, USE_SECURE_VALIDATION } from "../data";
-import InterfaceAPI from "../interfaceAPI";
+import InterfaceAPI from "../interface-api";
 
 interface OrderSyncData
 {

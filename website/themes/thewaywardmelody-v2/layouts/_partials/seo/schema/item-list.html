@@ -1,0 +1,40 @@
+{{/* M09: ItemList for the lists visitors actually see: a Faction root's first
+    page of resources and a term page's resources, in the same order. Paginated
+    pages are excluded; only the visible page-one slice is listed.
+    Hugo partials allow one return statement, so the empty case returns an
+    empty slice at the end instead of an early exit. */}}
+{{ $pages := slice }}
+
+{{ if and (eq .Kind "section") (not .IsHome) }}
+    {{ $pages = first 10 (where .Pages "Type" "product") }}
+{{ else if eq .Kind "term" }}
+    {{ if eq .Data.Plural "spell" }}
+        {{ $all_pages := partial "func/get-all-with-spell.html" (dict "context" . "spell" .Data.Term) }}
+        {{ range site.Data.curriculum.factions }}
+            {{ range where $all_pages "Section" . }}
+                {{ $pages = $pages | append . }}
+            {{ end }}
+        {{ end }}
+    {{ else }}
+        {{ $pages = first 10 (sort (where .Pages "Type" "product") ".Params.level" "asc") }}
+    {{ end }}
+{{ end }}
+
+{{ $result := slice }}
+{{ if gt (len $pages) 0 }}
+    {{ $items := slice }}
+    {{ range $index, $page := $pages }}
+        {{ $items = $items | append (dict
+            "@type" "ListItem"
+            "position" (add $index 1)
+            "url" $page.Permalink
+            "name" $page.Title
+        ) }}
+    {{ end }}
+    {{ $result = dict
+        "@context" "https://schema.org"
+        "@type" "ItemList"
+        "itemListElement" $items
+    }}
+{{ end }}
+{{ return $result }}

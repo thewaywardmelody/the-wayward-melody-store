@@ -1,16 +1,16 @@
-import activateBundledProducts from "./bundledProducts";
-import activateCharacterBubbles from "./characterBubble";
-import activateDynamicSections from "./dynamicSections";
-import loadExternalProducts from "./externalProducts";
-import activateSparkTransitions from "./sparkTransition";
-import { loadDynamicPromotions } from "./promoLoader";
-import { loadLightDarkMode } from "./lightDarkMode";
+import activateBundledProducts from "./bundled-products";
+import activateCharacterBubbles from "./character-bubble";
+import activateDynamicSections from "./dynamic-sections";
+import loadExternalProducts from "./external-products";
+import activateSparkTransitions from "./spark-transition";
+import { loadDynamicPromotions } from "./promo-loader";
+import { loadLightDarkMode } from "./light-dark-mode";
 import activateNavigation from "./navigation";
-import activateProductMedia from "./productMedia";
-import applySectionFilter from "./sectionFilters";
-import activateStaffBanners from "./staffBanner";
+import activateProductMedia from "./product-media";
+import applySectionFilter from "./section-filters";
+import activateStaffBanners from "./staff-banner";
 import { loadStyleguide } from "./styleguide";
-import activateVariantPickers from "./variantPicker";
+import activateVariantPickers from "./variant-picker";
 
 loadLightDarkMode();
 activateNavigation();

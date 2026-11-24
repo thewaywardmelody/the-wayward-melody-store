@@ -5,7 +5,7 @@ theme = "thewaywardmelody-v2"
 [params]
   themeVersion = "v2"
 
-# The V2 preview does not generate the Google Merchant Center feed yet (M09).
-# The live config keeps its html+csv outputs until the M14 cutover.
+# V2 generates the Google Merchant Center feed (M09). The live config keeps
+# its html+csv outputs until the M14 cutover.
 [outputs]
-  home = ["html"]
+  home = ["html", "csv"]

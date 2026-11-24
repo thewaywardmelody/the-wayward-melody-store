@@ -1,5 +1,5 @@
 {{/* Ported verbatim from the V1 theme for M03 parity. Keep the returned dictionary stable. */}}
-{{ $charm_url := printf "/charm/%s" .Params.charm }}
+{{ $charm_url := printf "/charm/%s/" .Params.charm }}
 {{ $charm_page := .GetPage $charm_url }}
 
 {{ $first_spell := partial "func/get-main-spell.html" . }}

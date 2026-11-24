@@ -1,5 +1,26 @@
 <!DOCTYPE html>
 <html lang="{{ site.Language.LanguageCode | default "en" }}">
+{{/* M09: initialise the paginator before <head> so the metadata can use the
+     pager's own page number and a self-referencing canonical. The collections
+     match the layouts exactly; those layouts then read .Paginator instead of
+     creating a second paginator. Bundles keep their own pagination call. */}}
+{{ $paginator := false }}
+{{ if eq .Kind "term" }}
+    {{ if ne .Data.Plural "spell" }}
+        {{ $paginator = .Paginate (sort (where .Pages "Type" "product") ".Params.level" "asc") }}
+    {{ end }}
+{{ else if and (eq .Kind "section") (not .IsHome) }}
+    {{ if eq .Type "library" }}
+        {{ $paginator = .Paginate .RegularPagesRecursive 16 }}
+    {{ else if not .Params.bundle }}
+        {{ $paginator = .Paginate (where .Pages "Type" "product") }}
+    {{ end }}
+{{ end }}
+{{ with $paginator }}
+    {{ $.Store.Set "seo_page_number" .PageNumber }}
+    {{ $.Store.Set "seo_page_total" .TotalPages }}
+    {{ $.Store.Set "seo_page_url" .URL }}
+{{ end }}
 {{ partial "head.html" . }}
 {{ $section := or .Section "general" }}
 {{ $is_taxonomy := or (eq .Kind "taxonomy") (eq .Kind "term") }}

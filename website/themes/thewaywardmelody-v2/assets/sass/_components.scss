@@ -388,7 +388,7 @@
   }
 
   // No-JavaScript fallback: a rotated square of the same fill, with no outline.
-  // characterBubble.ts replaces the visible shape; the panel never draws a
+  // character-bubble.ts replaces the visible shape; the panel never draws a
   // border in either state.
   .character-bubble-panel::before {
     content: "";

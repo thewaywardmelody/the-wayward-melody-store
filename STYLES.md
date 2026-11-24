@@ -434,7 +434,7 @@ The current JS initialises folded sections and toggles `display`. V2 replaces th
 
 ### 8.5 Staff banner
 
-Implemented in Milestone 04 as `views/staff-banner.html` plus `assets/js/staffBanner.ts`:
+Implemented in Milestone 04 as `views/staff-banner.html` plus `assets/js/staff-banner.ts`:
 
 ```
 .staff-banner
@@ -493,9 +493,9 @@ Standalone figures use the registry sizes as maxima, not fixed widths: `s` 96px,
 
 `views/character-bubble.html` is the one reusable speaking composition. It takes the registry `id`, an optional `content` HTML block, `side` (`left`/`right`), a fallback `size`, an optional short `label`, and the `compact` and `decorative` switches. With no `content` it renders a solo character: no panel, no tail and no invented line. `views/character.html` still owns the figure; the bubble only sizes it.
 
-The panel has **no border**. Its fill is `--surface-raised`, separated from the page by `--shadow` and the character's silhouette shadow. Once measured, `characterBubble.ts` replaces the server shape with a seeded SVG blob in the panel's pixel space: three low-frequency edge waves, per-corner radii, no stroke, and a tail cut from the speaker-facing edge. The tail is aimed at the speaker's measured head rather than a fixed fraction of the panel, so it stays attached on long remarks and short scenes. On a phone, where the figure stacks above the panel, the generated tail is omitted. The no-JavaScript fallback is the same fill with a rotated-square tail, also without a border.
+The panel has **no border**. Its fill is `--surface-raised`, separated from the page by `--shadow` and the character's silhouette shadow. Once measured, `character-bubble.ts` replaces the server shape with a seeded SVG blob in the panel's pixel space: three low-frequency edge waves, per-corner radii, no stroke, and a tail cut from the speaker-facing edge. The tail is aimed at the speaker's measured head rather than a fixed fraction of the panel, so it stays attached on long remarks and short scenes. On a phone, where the figure stacks above the panel, the generated tail is omitted. The no-JavaScript fallback is the same fill with a rotated-square tail, also without a border.
 
-The art is square with transparent side padding. Once the image loads, `characterBubble.ts` measures its alpha bounds and shifts the image toward the panel by the panel-facing transparent margin, expressed as a percentage of the image's own width. The layout box does not move, no art is cropped, the panel padding still clears the copy, and stacked phone scenes keep the art centred. The remaining gap is the figure's 8% breathing room minus the panel overlap.
+The art is square with transparent side padding. Once the image loads, `character-bubble.ts` measures its alpha bounds and shifts the image toward the panel by the panel-facing transparent margin, expressed as a percentage of the image's own width. The layout box does not move, no art is cropped, the panel padding still clears the copy, and stacked phone scenes keep the art centred. The remaining gap is the figure's 8% breathing room minus the panel overlap.
 
 `character-bubble-compact` is the inline aside used by `remark`. It keeps the small figure (the old `s` scale) and gives the rest of the measure to the panel; copy sits at a 14–15px fluid size, the figure is vertically centred, and the panel overlaps the figure's transparent padding so the two read as one composition. The default feature scene fills the width it is given (capped at 72rem), with a large figure, a large panel, a tight gap and the same negative overlap. `overflow-wrap: anywhere`, `min-width: 0`, scrollable `pre`/tables and `img { max-width: 100% }` keep copy inside either panel.
 

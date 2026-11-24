@@ -1,0 +1,31 @@
+{{/* M09: FAQPage only on /info/faq/, built from the same foldable shortcodes
+    that render the visible questions. No hidden questions are added.
+    A single return (Hugo's partial limit) returns an empty slice when the page
+    has no foldables so the caller can skip the block. */}}
+{{ $raw := .RawContent }}
+{{ $marker := "{{% section-foldable header=" }}
+{{ $closer := "{{% /section-foldable %}}" }}
+{{ $items := slice }}
+{{ range after 1 (split $raw $marker) }}
+    {{ $chunk := . }}
+    {{ $question := trim (index (split $chunk "%}}") 0) "\" " }}
+    {{ $remainder := delimit (after 1 (split $chunk "%}}")) "%}}" }}
+    {{ $answer := index (split $remainder $closer) 0 | markdownify | plainify | replaceRE "\\s+" " " | strings.TrimSpace }}
+    {{ if and $question $answer }}
+        {{ $items = $items | append (dict
+            "@type" "Question"
+            "name" $question
+            "acceptedAnswer" (dict "@type" "Answer" "text" $answer)
+        ) }}
+    {{ end }}
+{{ end }}
+
+{{ $result := slice }}
+{{ if gt (len $items) 0 }}
+    {{ $result = dict
+        "@context" "https://schema.org"
+        "@type" "FAQPage"
+        "mainEntity" $items
+    }}
+{{ end }}
+{{ return $result }}

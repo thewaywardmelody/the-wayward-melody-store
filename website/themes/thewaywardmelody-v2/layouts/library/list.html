@@ -3,7 +3,8 @@
   <div class="text-reader section">
     {{ .Content }}
   </div>
-  {{ $paginator := (.Paginate .RegularPagesRecursive 16) }}
+  {{/* The paginator is initialised in baseof with this same collection (M09). */}}
+  {{ $paginator := .Paginator }}
   <section class="section">
     <h2 class="heading-decorations">Browse the Shelves</h2>
     <ul class="library-list remove-list-styling">

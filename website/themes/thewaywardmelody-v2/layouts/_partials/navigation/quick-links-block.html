@@ -42,7 +42,7 @@
         <ul class="footer-list">
             {{ range $topic := $list }}
                 {{ $data := index $.Site.Data.spells $topic }}
-                <li><a href="/spell/{{ $topic }}" class="navigation-link">{{ $data.label }}</a></li>
+                <li><a href="/spell/{{ $topic }}/" class="navigation-link">{{ $data.label }}</a></li>
             {{ end }}
         </ul>
     </nav>

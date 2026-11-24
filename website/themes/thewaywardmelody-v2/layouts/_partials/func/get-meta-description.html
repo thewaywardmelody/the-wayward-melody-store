@@ -1,0 +1,94 @@
+{{/* M09: one plain, page-specific description per page.
+
+    Resolution order: an owner-supplied `metaDescription`, a generated sentence
+    from the page's own summary or content, then a site fallback. Product verse
+    is never used: the verse is the poetic line, not a description. Returns a
+    dictionary so callers can also reuse the text in schema and the feed. */}}
+{{ $description := "" }}
+{{ $generated := false }}
+{{ with .Params.metaDescription }}
+    {{ $description = . | markdownify | plainify }}
+{{ end }}
+
+{{ if not $description }}
+    {{ $generated = true }}
+    {{ $body := "" }}
+    {{ if eq .Type "product" }}
+        {{ $level := 0 }}
+        {{ with .Params.level }}
+            {{ if reflect.IsSlice . }}{{ $level = int (index . 0) }}{{ else }}{{ $level = int . }}{{ end }}
+        {{ end }}
+        {{ $subject := "educational" }}
+        {{ with .Params.subject }}
+            {{ if reflect.IsSlice . }}{{ $subject = index . 0 }}{{ else }}{{ $subject = . }}{{ end }}
+        {{ end }}
+        {{ $frame := printf "%s is a %s resource." .Title (humanize $subject) }}
+        {{ if gt $level 0 }}
+            {{ $frame = printf "%s is a Level %d %s resource." .Title $level (humanize $subject) }}
+        {{ end }}
+        {{ $body = printf "%s %s" $frame (.Content | plainify | replaceRE "\\s+" " " | strings.TrimSpace) }}
+    {{ else if eq .Kind "term" }}
+        {{ $key := .Data.Plural }}
+        {{ if eq $key "level" }}
+            {{ with index site.Data.levels.levels (int .Data.Term) }}
+                {{ $body = .text | markdownify | plainify }}
+            {{ end }}
+        {{ else if eq $key "spell" }}
+            {{ with index site.Data.spells .Data.Term }}
+                {{ $body = printf "%s: %s" .label .text }}
+            {{ end }}
+            {{ if not $body }}{{ $body = .Content | plainify }}{{ end }}
+            {{ if not (strings.TrimSpace $body) }}
+                {{ $label := .Data.Term | humanize }}
+                {{ $body = printf "All teaching resources for %s in The Wayward Melody, grouped by Faction." $label }}
+            {{ end }}
+        {{ else }}
+            {{ $body = .Content | plainify }}
+            {{ $data := partial "func/get-taxonomy-data.html" (dict "context" . "key" $key "value" .Data.Term) }}
+            {{ if not (strings.TrimSpace $body) }}
+                {{ $body = printf "All %s resources for %s in The Wayward Melody." (lower $data.key_readable) $data.value_readable }}
+            {{ end }}
+        {{ end }}
+    {{ else if eq .Kind "taxonomy" }}
+        {{ $data := partial "func/get-taxonomy-data.html" (dict "context" . "key" .Data.Plural) }}
+        {{ $body = printf "All %s values in The Wayward Melody, grouped so you can jump straight to the resources that use them." (lower $data.key_readable) }}
+    {{ else }}
+        {{ with .Params.summary }}{{ $body = . | markdownify | plainify }}{{ end }}
+        {{ if not (strings.TrimSpace $body) }}
+            {{ $paragraphs := findRE "(?s)<p[^>]*>.*?</p>" .Content }}
+            {{ if gt (len $paragraphs) 0 }}{{ $body = index $paragraphs 0 | plainify }}{{ end }}
+        {{ end }}
+        {{ if not (strings.TrimSpace $body) }}{{ $body = .Content | plainify }}{{ end }}
+    {{ end }}
+
+    {{ $body = $body | replaceRE "\\s+" " " | strings.TrimSpace }}
+    {{ $out := "" }}
+    {{ range findRE "[^.!?]+[.!?]" $body }}
+        {{ $sentence := trim . " " }}
+        {{ if and $sentence (lt (add (len $out) (len $sentence)) 161) }}
+            {{ with $out }}{{ $out = printf "%s " $out }}{{ end }}
+            {{ $out = printf "%s%s" $out $sentence }}
+        {{ end }}
+    {{ end }}
+    {{ if $out }}
+        {{ $description = $out }}
+    {{ else }}
+        {{ $description = $body | truncate 157 }}
+    {{ end }}
+{{ end }}
+
+{{/* plainify escapes existing HTML entities; unescape them so the caller emits
+    a real apostrophe instead of a visible &amp;rsquo;. */}}
+{{ $description = $description | htmlUnescape | htmlUnescape | replaceRE "\\s+" " " | strings.TrimSpace }}
+{{/* Paginated views share the page's copy; a factual page prefix keeps every
+    public description unique without inventing a new subject sentence. */}}
+{{ $page_number := int (or (.Store.Get "seo_page_number") 1) }}
+{{ $page_total := int (or (.Store.Get "seo_page_total") 1) }}
+{{ if gt $page_number 1 }}
+    {{ $description = printf "Page %d of %d. %s" $page_number $page_total $description }}
+{{ end }}
+
+{{ if lt (len $description) 20 }}
+    {{ $description = "The Wayward Melody sells educational games, stories, puzzles and teaching resources for teachers, parents and curious children." }}
+{{ end }}
+{{ return (dict "description" ($description | truncate 160) "generated" $generated) }}

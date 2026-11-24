@@ -1,40 +1,19 @@
-{{/* Breadcrumbs (M07).
-
-    One trail on every non-home page, built from the real URL hierarchy. The
-    last item is the current page and is not a link. Taxonomy and term pages
-    hang off Curriculum rather than showing the taxonomy container. The same
-    hierarchy is the source for the BreadcrumbList schema in M09.
-*/}}
+{{/* Breadcrumbs (M07). One trail on every non-home page, built from the real
+    URL hierarchy. The last item is the current page and is not a link.
+    Taxonomy and term pages hang off Curriculum rather than showing the
+    taxonomy container. The same list feeds the BreadcrumbList schema (M09). */}}
 {{ if not .IsHome }}
-{{ $kind := .Kind }}
-{{ $is_term := eq $kind "term" }}
-{{ $is_taxonomy := eq $kind "taxonomy" }}
-{{ $title := .Title }}
-{{ if $is_term }}
-    {{ $key := .Data.Plural }}
-    {{ if eq $key "spell" }}
-        {{ with index .Site.Data.spells .Data.Term }}{{ $title = .label }}{{ end }}
-    {{ else if eq $key "level" }}
-        {{ $level_index := int .Data.Term }}
-        {{ with index .Site.Data.levels.levels $level_index }}{{ $title = printf "%d. %s" $level_index .label }}{{ end }}
-    {{ else }}
-        {{ $data := partial "func/get-taxonomy-data.html" (dict "context" . "key" $key "value" .Data.Term) }}
-        {{ $title = $data.value_readable }}
-    {{ end }}
-{{ end }}
+{{ $items := partial "func/get-breadcrumbs.html" . }}
 <nav class="breadcrumbs" aria-label="Breadcrumb">
     <ol>
-        <li><a href="{{ site.Home.RelPermalink }}">Home</a></li>
-        {{ if or $is_term $is_taxonomy }}
-            <li><a href="/info/curriculum/">Curriculum</a></li>
-            <li><span class="breadcrumbs-current" aria-current="page" title="{{ $title }}">{{ $title }}</span></li>
-        {{ else }}
-            {{ range .Ancestors.Reverse }}
-                {{ if and (not .IsHome) (ne .RelPermalink "/info/") }}
-                    <li><a href="{{ .RelPermalink }}">{{ .LinkTitle }}</a></li>
-                {{ end }}
+        {{ range $items }}
+        <li>
+            {{ if .url }}
+                <a href="{{ .url }}">{{ .name }}</a>
+            {{ else }}
+                <span class="breadcrumbs-current" aria-current="page" title="{{ .name }}">{{ .name }}</span>
             {{ end }}
-            <li><span class="breadcrumbs-current" aria-current="page" title="{{ $title }}">{{ $title }}</span></li>
+        </li>
         {{ end }}
     </ol>
 </nav>

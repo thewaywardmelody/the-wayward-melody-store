@@ -1,0 +1,20 @@
+{{/* M09: library articles only. Real publication/modification dates, the
+    visible author and publisher, and the shared plain description. */}}
+{{ $seo := partial "func/get-meta-description.html" . }}
+{{ $brand := or site.Params.brandName site.Title }}
+{{ return (dict
+    "@context" "https://schema.org"
+    "@type" "BlogPosting"
+    "headline" .Title
+    "description" $seo.description
+    "datePublished" (.Date.Format "2006-01-02T15:04:05-07:00")
+    "dateModified" (.Lastmod.Format "2006-01-02T15:04:05-07:00")
+    "author" (dict "@type" "Person" "name" "Tiamo Pastoor")
+    "publisher" (dict
+        "@type" "Organization"
+        "@id" (printf "%s#organization" site.Home.Permalink)
+        "name" $brand
+    )
+    "image" (absURL "/css/logos/twwm_favicon_detailed.png")
+    "mainEntityOfPage" (dict "@type" "WebPage" "@id" .Permalink)
+) }}

@@ -67,7 +67,7 @@
     </div>
 {{ end }}
 
-{{ with resources.Get "js/helpfulHat.ts" }}
+{{ with resources.Get "js/helpful-hat.ts" }}
     {{ $options := dict "minify" true "targetPath" "js/helpfulHat.js" "target" "es2019" }}
     {{ $script := . | js.Build $options | fingerprint }}
     <script defer src="{{ $script.RelPermalink }}"></script>

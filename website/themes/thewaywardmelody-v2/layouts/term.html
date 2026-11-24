@@ -107,8 +107,8 @@
 
 {{ if not $is_spell }}
 
-    {{ $term_pages := sort (where .Pages "Type" "product") ".Params.level" "asc" }}
-    {{ $paginator := .Paginate $term_pages }}
+    {{/* The paginator is initialised in baseof with this same collection (M09). */}}
+    {{ $paginator := .Paginator }}
 
     {{ if eq $paginator.PageNumber 1 }}
     {{ if $is_level }}

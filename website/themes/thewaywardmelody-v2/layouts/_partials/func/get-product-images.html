@@ -1,0 +1,30 @@
+{{/* M09: absolute image URLs for a product, first image first.
+
+    The single `image` param can be a string or a slice; entries are page-bundle
+    filenames, site-absolute paths or full URLs. `get-product-data` already
+    resolves a single canonical image when the param is missing, so it is the
+    fallback here. */}}
+{{ $data := partial "func/get-product-data.html" . }}
+{{ $list := .Params.image }}
+{{ if not $list }}{{ $list = slice }}{{ end }}
+{{ if not (reflect.IsSlice $list) }}{{ $list = slice $list }}{{ end }}
+
+{{ $base := strings.TrimSuffix "/" .RelPermalink }}
+{{ $images := slice }}
+{{ range $list }}
+    {{ $value := string . }}
+    {{ if or (eq (substr $value 0 1) "/") (eq (substr $value 0 4) "http") }}
+        {{ $images = $images | append $value }}
+    {{ else }}
+        {{ $images = $images | append (printf "%s/%s" $base $value) }}
+    {{ end }}
+{{ end }}
+{{ if eq (len $images) 0 }}
+    {{ with $data.image }}{{ $images = $images | append . }}{{ end }}
+{{ end }}
+
+{{ $absolute := slice }}
+{{ range $images }}
+    {{ $absolute = $absolute | append (cond (hasPrefix . "http") . (absURL .)) }}
+{{ end }}
+{{ return $absolute }}

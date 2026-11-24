@@ -1,11 +1,44 @@
+{{/* M09: one unique, human title per page. The page-specific part comes first,
+    then the short brand name. The long promotional site title belongs in the
+    home description, not in every <title>. */}}
+{{ $brand := or site.Params.brandName site.Title }}
+{{ $page_number := int (or (.Store.Get "seo_page_number") 1) }}
 {{ $title := .Title }}
-{{ $is_taxonomy_page := eq .Kind "taxonomy" }}
-{{ $is_term_page := eq .Kind "term" }}
-{{ $is_metadata_page := or $is_taxonomy_page $is_term_page }}
-{{ if $is_metadata_page }}
+
+{{ if .IsHome }}
+    {{ $title = "Educational Games & Teaching Resources" }}
+{{ else if or (eq .Kind "taxonomy") (eq .Kind "term") }}
     {{ $key := .Data.Plural }}
-    {{ $value := .Title }}
-    {{ $data := partial "func/get-taxonomy-data.html" (dict "context" . "key" $key "value" $value) }}
-    {{ $title = cond $is_taxonomy_page (printf "%s | Search" $data.key_readable) (printf "%s > %s | Search" $data.key_readable $data.value_readable) }}
+    {{ if eq .Kind "taxonomy" }}
+        {{ $data := partial "func/get-taxonomy-data.html" (dict "context" . "key" $key) }}
+        {{ $title = $data.key_readable }}
+    {{ else }}
+        {{ $data := partial "func/get-taxonomy-data.html" (dict "context" . "key" $key "value" .Data.Term) }}
+        {{ if eq $key "level" }}
+            {{ $level_index := int .Data.Term }}
+            {{ $title = printf "Level %d" $level_index }}
+            {{ with index site.Data.levels.levels $level_index }}
+                {{ $title = printf "Level %d — %s" $level_index .label }}
+            {{ end }}
+        {{ else if eq $key "spell" }}
+            {{ $label := .Data.Term | humanize }}
+            {{ with index site.Data.spells .Data.Term }}{{ $label = .label }}{{ end }}
+            {{ $title = printf "%s — Teaching Resources" $label }}
+        {{ else if eq $key "subject" }}
+            {{ $title = printf "%s Teaching Resources" ($data.value_readable | humanize) }}
+        {{ else if eq $key "language" }}
+            {{ $label := $data.value_readable }}
+            {{ with index site.Data.languages .Data.Term }}{{ $label = . }}{{ end }}
+            {{ $title = printf "Language: %s" $label }}
+        {{ else }}
+            {{ $value := $data.value_readable }}
+            {{ if findRE "^[a-z0-9-]+$" $value }}{{ $value = $value | humanize }}{{ end }}
+            {{ $title = printf "%s: %s" $data.key_readable $value }}
+        {{ end }}
+    {{ end }}
+{{ else if eq .Type "search" }}
+    {{ $title = "Search" }}
 {{ end }}
-{{ return (printf "%s | %s" $title .Site.Title) }}
+
+{{ if gt $page_number 1 }}{{ $title = printf "%s — Page %d" $title $page_number }}{{ end }}
+{{ return (printf "%s | %s" $title $brand) }}

@@ -261,14 +261,19 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Change the home page | `layouts/home.html`, `assets/sass/_home.scss` |
 | Change the banner | `layouts/_partials/views/banner-image.html` (V1) / `staff-banner.html` (V2) |
 | Change the search | `layouts/search/single.html`, `assets/js/search.ts` |
-| Change the Helpful Hat | `layouts/the-helpful-hat/single.html`, `assets/js/helpfulHat.ts` |
+| Change the Helpful Hat | `layouts/the-helpful-hat/single.html`, `assets/js/helpful-hat.ts` |
 | Change the CSV feed | `layouts/home.csv.csv` |
 | Change a colour/token | `assets/sass/index.scss` (V1) / `_tokens.scss`, `_themes.scss` (V2) |
-| Change the light/dark mode | `assets/js/lightDarkMode.ts`, `head.html`, base template |
+| Change the light/dark mode | `assets/js/light-dark-mode.ts`, `head.html`, base template |
 | Change product data logic | `layouts/_partials/func/get-product-data.html` |
 | Change curriculum navigation | `layouts/_partials/func/get-curriculum-data.html` |
-| Add a character or speech bubble | `website/data/characters.toml`, `views/character.html`, `views/character-bubble.html`, `_shortcodes/character-bubble.html`, `assets/js/characterBubble.ts`, `assets/js/seeded.ts` (M05) |
-| Change the spark transitions, transparent header or finale | `views/spark-transition.html`, `assets/js/sparkTransition.ts`, `layouts/baseof.html`, `_partials/navigation/header.html`, `_partials/navigation/footer.html`, `views/staff-banner.html`, `assets/sass/_layout.scss` (M05, ADR 0011, ADR 0012, ADR 0013) |
+| Add a character or speech bubble | `website/data/characters.toml`, `views/character.html`, `views/character-bubble.html`, `_shortcodes/character-bubble.html`, `assets/js/character-bubble.ts`, `assets/js/seeded.ts` (M05) |
+| Change the spark transitions, transparent header or finale | `views/spark-transition.html`, `assets/js/spark-transition.ts`, `layouts/baseof.html`, `_partials/navigation/header.html`, `_partials/navigation/footer.html`, `views/staff-banner.html`, `assets/sass/_layout.scss` (M05, ADR 0011, ADR 0012, ADR 0013) |
+| Change a page title, meta description, canonical or social card | `_partials/func/get-title.html`, `_partials/func/get-meta-description.html`, `_partials/seo/meta.html` (M09) |
+| Change structured data | `_partials/seo/schema.html`, `_partials/seo/schema/` (M09) |
+| Change breadcrumbs | `_partials/func/get-breadcrumbs.html` (shared by the visible trail and BreadcrumbList), `_partials/navigation/breadcrumbs.html` (M09) |
+| Change the Merchant Center feed | `layouts/home.csv.csv`, `scripts/validate-merchant-feed.ts` (M09) |
+| Check internal links and click depth | `scripts/check-internal-links.ts` (M09) |
 | Add a document | `docs/`, then link it from `AGENTS.md`/`ROADMAP.md` |
 
 ## 10. Environment notes

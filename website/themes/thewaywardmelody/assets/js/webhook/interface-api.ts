@@ -1,5 +1,5 @@
 import { ItemData, JSONObject, OrderData, OrderItemData, OrderUpdate } from "./data";
-import ResultLogger from "./resultLogger";
+import ResultLogger from "./result-logger";
 
 interface HTTPRequestParams
 {

@@ -1,5 +1,5 @@
-import { setGalleryMedia } from "./productMedia";
-import { convertTimezoneToShippingZone } from "./shippingZones";
+import { setGalleryMedia } from "./product-media";
+import { convertTimezoneToShippingZone } from "./shipping-zones";
 
 const appendDynamicText = (container: HTMLElement, texts: string[]): void => {
   const line = document.createElement("div");

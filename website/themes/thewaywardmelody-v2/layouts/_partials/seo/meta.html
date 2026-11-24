@@ -1,0 +1,74 @@
+{{/* M09: title, description, canonical, robots, Open Graph and Twitter.
+    Every indexable page gets a unique title and description; search, 404 and
+    development pages are noindex. The social image falls back to the existing
+    logo until the owner supplies the 1200x630 brand card (docs/placeholders.md). */}}
+{{ $seo := partial "func/get-meta-description.html" . }}
+{{ $title := partial "func/get-title.html" . }}
+{{ $brand := or site.Params.brandName site.Title }}
+{{ $is_product := eq .Type "product" }}
+{{ $is_article := and (not .IsNode) (hasPrefix .RelPermalink "/info/library/") }}
+{{ $og_type := cond $is_product "product" (cond $is_article "article" "website") }}
+
+{{ $canonical := .Permalink }}
+{{ with .Store.Get "seo_page_url" }}{{ $canonical = absURL . }}{{ end }}
+
+{{ $robots := "index,follow,max-image-preview:large" }}
+{{ if .Draft }}
+    {{ $robots = "noindex,nofollow" }}
+{{ else if or (eq .Type "styleguide") (hasPrefix .RelPermalink "/dev/") }}
+    {{ $robots = "noindex,nofollow" }}
+{{ else if or (eq .Kind "404") (eq .Type "search") }}
+    {{ $robots = "noindex,follow" }}
+{{ end }}
+
+{{ $image := "" }}
+{{ $image_alt := "" }}
+{{ $image_width := 0 }}
+{{ $image_height := 0 }}
+{{ if $is_product }}
+    {{ $images := partial "func/get-product-images.html" . }}
+    {{ with index $images 0 }}{{ $image = . }}{{ end }}
+    {{ $image_alt = .Title }}
+    {{ with .Params.image }}
+        {{ $first := cond (reflect.IsSlice .) (index . 0) . }}
+        {{ with $.Resources.GetMatch (string $first) }}
+            {{ $image_width = .Width }}
+            {{ $image_height = .Height }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+{{ if not $image }}
+    {{ $image = absURL "/css/logos/twwm_favicon_detailed.png" }}
+    {{ $image_alt = printf "%s logo" $brand }}
+    {{ $image_width = 512 }}
+    {{ $image_height = 512 }}
+{{ end }}
+
+<title>{{ $title }}</title>
+<meta name="description" content="{{ $seo.description }}">
+<link rel="canonical" href="{{ $canonical }}">
+<meta name="robots" content="{{ $robots }}">
+<meta property="og:type" content="{{ $og_type }}">
+<meta property="og:site_name" content="{{ $brand }}">
+<meta property="og:title" content="{{ $title }}">
+<meta property="og:description" content="{{ $seo.description }}">
+<meta property="og:url" content="{{ $canonical }}">
+<meta property="og:image" content="{{ $image }}">
+<meta property="og:image:alt" content="{{ $image_alt }}">
+{{ with $image_width }}<meta property="og:image:width" content="{{ . }}">{{ end }}
+{{ with $image_height }}<meta property="og:image:height" content="{{ . }}">{{ end }}
+{{ $locale_parts := split site.Language.LanguageCode "-" }}
+{{ $locale := index $locale_parts 0 }}
+{{ if gt (len $locale_parts) 1 }}{{ $locale = printf "%s_%s" $locale (upper (index $locale_parts 1)) }}{{ end }}
+<meta property="og:locale" content="{{ $locale }}">
+{{ if and $is_article (not .Date.IsZero) }}
+<meta property="article:published_time" content="{{ .Date.Format "2006-01-02T15:04:05-07:00" }}">
+{{ end }}
+{{ if and $is_article (not .Lastmod.IsZero) }}
+<meta property="article:modified_time" content="{{ .Lastmod.Format "2006-01-02T15:04:05-07:00" }}">
+{{ end }}
+<meta name="twitter:card" content="{{ cond $is_product "summary_large_image" "summary" }}">
+<meta name="twitter:title" content="{{ $title }}">
+<meta name="twitter:description" content="{{ $seo.description }}">
+<meta name="twitter:image" content="{{ $image }}">
+<meta name="twitter:image:alt" content="{{ $image_alt }}">

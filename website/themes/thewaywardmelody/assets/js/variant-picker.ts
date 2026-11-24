@@ -1,5 +1,5 @@
 import { addSwipeListener, SwipeDirection } from "./gestures";
-import { convertTimezoneToShippingZone } from "./shippingZones";
+import { convertTimezoneToShippingZone } from "./shipping-zones";
 
 const getThumbnailContainers = (carousel:HTMLElement) : HTMLElement[] =>
 {

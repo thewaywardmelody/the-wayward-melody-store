@@ -13,11 +13,8 @@
         document.documentElement.classList.add("dark-mode");
     }
     </script>
-    <title>{{ partial "func/get-title.html" . }}</title>
-    <meta name="description" content="Online store selling educational material, puzzles, games, stories, escape rooms, quizzes, and more.">
-    <link rel="canonical" href="{{ .Permalink }}">
+    {{ partial "seo/meta.html" . }}
     <link rel="shortcut icon" type="image/x-icon" href="/css/logos/twwm_favicon_minimal_colored.ico">
-    {{ if or .Draft (eq .Kind "404") (eq .Type "styleguide") (eq .Type "search") (hasPrefix .RelPermalink "/dev/") }}<meta name="robots" content="noindex, nofollow">{{ end }}
     <link rel="preload" href="/css/fonts/AstralFlourish.woff2" as="font" type="font/woff2" crossorigin>
     {{ with resources.Get "sass/main.scss" }}
         {{ $style := . | css.Sass (dict "transpiler" "dartsass" "targetPath" "css/main.css" "outputStyle" "compressed") | fingerprint }}
@@ -35,4 +32,5 @@
     {{ end }}
     <link rel="preconnect" href="https://app.snipcart.com">
     <link rel="preconnect" href="https://cdn.snipcart.com">
+    {{ partial "seo/schema.html" . }}
 </head>

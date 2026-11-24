@@ -33,7 +33,7 @@ Start with the [shared contract](roadmap/shared-contract.md). Every milestone as
 | 06 | [Home Page Experience](roadmap/milestone-06-home-page.md) | 03, 04, 05 | Done — awaiting owner copy review and M04 sign-off |
 | 07 | [Navigation, Search & UX](roadmap/milestone-07-navigation-ux.md) | 03 | Done — nav, mobile panel, breadcrumbs, footer, search, Helpful Hat, 404, curriculum path; owner copy review pending |
 | 08 | [Product & Catalog Experience](roadmap/milestone-08-product-experience.md) | 03 | Done — gallery, compact cards, buy box, optional fields; owner data and final audit pending |
-| 09 | [Technical SEO & Structured Data](roadmap/milestone-09-technical-seo.md) | 03 | Not started |
+| 09 | [Technical SEO & Structured Data](roadmap/milestone-09-technical-seo.md) | 03 | Done — metadata, schema, sitemap, robots and Merchant feed; content-data exceptions in the handoff |
 | 10 | [Marketing, Copy & Landing Pages](roadmap/milestone-10-marketing-copy.md) | 06, 07, 09 | Not started |
 
 ### Phase 3 — Quality, Store & Launch

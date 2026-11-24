@@ -1,5 +1,5 @@
 import { ItemData, JSONObject, OrderUpdate, SHIPPING_ZONES } from "../data";
-import InterfaceAPI from "../interfaceAPI";
+import InterfaceAPI from "../interface-api";
 
 class InterfaceSnipcart extends InterfaceAPI
 {

@@ -1,0 +1,58 @@
+{{/* M09: Product schema from the same data the buy box uses. Multi-variant
+    products get an AggregateOffer; the price is the real EUR price; a product
+    with no valid purchase option is OutOfStock. No ratings or reviews. */}}
+{{ $data := partial "func/get-product-data.html" . }}
+{{ $seo := partial "func/get-meta-description.html" . }}
+{{ $brand := or .Params.brand (or site.Params.brandName site.Title) }}
+{{ $available := gt (len $data.products) 0 }}
+{{ $availability := cond $available "https://schema.org/InStock" "https://schema.org/OutOfStock" }}
+
+{{ $images := partial "func/get-product-images.html" . }}
+
+{{ $offers := dict }}
+{{ if gt (len $data.products) 1 }}
+    {{ $lowest := 999999.0 }}
+    {{ $highest := 0.0 }}
+    {{ range $data.products }}
+        {{ $price := float .price }}
+        {{ if lt $price $lowest }}{{ $lowest = $price }}{{ end }}
+        {{ if gt $price $highest }}{{ $highest = $price }}{{ end }}
+    {{ end }}
+    {{ $offers = dict
+        "@type" "AggregateOffer"
+        "url" .Permalink
+        "priceCurrency" "EUR"
+        "lowPrice" (printf "%.2f" $lowest)
+        "highPrice" (printf "%.2f" $highest)
+        "offerCount" (len $data.products)
+        "availability" $availability
+    }}
+{{ else }}
+    {{ $price := 0.0 }}
+    {{ if eq (len $data.products) 1 }}
+        {{ $single := index $data.products 0 }}
+        {{ $price = float $single.price }}
+    {{ else }}
+        {{ with .Params.price }}{{ $price = float . }}{{ end }}
+    {{ end }}
+    {{ $offers = dict
+        "@type" "Offer"
+        "url" .Permalink
+        "priceCurrency" "EUR"
+        "price" (printf "%.2f" $price)
+        "availability" $availability
+        "itemCondition" "https://schema.org/NewCondition"
+    }}
+{{ end }}
+
+{{ return (dict
+    "@context" "https://schema.org"
+    "@type" "Product"
+    "name" .Title
+    "description" $seo.description
+    "image" $images
+    "sku" (or .Params.id .Params.productsSku)
+    "url" .Permalink
+    "brand" (dict "@type" "Brand" "name" $brand)
+    "offers" $offers
+) }}

@@ -1,0 +1,75 @@
+{{/* M09: JSON-LD. Only facts the store publishes, never reviews, ratings or
+    invented availability. Organization is on every page; WebSite/SearchAction
+    on the home page; page schemas only where they match what is visible. */}}
+{{ $brand := or site.Params.brandName site.Title }}
+{{ $base := site.Home.Permalink }}
+{{ $org_id := printf "%s#organization" $base }}
+{{ $schemas := slice }}
+
+{{ $schemas = $schemas | append (dict
+    "@context" "https://schema.org"
+    "@type" "Organization"
+    "@id" $org_id
+    "name" $brand
+    "url" $base
+    "logo" (absURL "/css/logos/twwm_favicon_detailed.png")
+    "founder" (dict "@type" "Person" "name" "Tiamo Pastoor")
+    "sameAs" (slice "https://pandaqi.com" "https://tiamopastoor.com" "https://eltroubadour.com")
+) }}
+
+{{ if .IsHome }}
+    {{ $schemas = $schemas | append (dict
+        "@context" "https://schema.org"
+        "@type" "WebSite"
+        "@id" (printf "%s#website" $base)
+        "name" $brand
+        "url" $base
+        "publisher" (dict "@id" $org_id)
+        "potentialAction" (dict
+            "@type" "SearchAction"
+            "target" (printf "%sinfo/search/?query={search_term_string}" $base)
+            "query-input" "required name=search_term_string"
+        )
+    ) }}
+{{ end }}
+
+{{ if not (or .IsHome (eq .Kind "404") (eq .Type "styleguide")) }}
+    {{ $crumbs := partial "func/get-breadcrumbs.html" . }}
+    {{ if gt (len $crumbs) 1 }}
+        {{ $items := slice }}
+        {{ range $index, $crumb := $crumbs }}
+            {{ $entry := dict "@type" "ListItem" "position" (add $index 1) "name" $crumb.name }}
+            {{ with $crumb.url }}
+                {{ $entry = merge $entry (dict "item" (absURL .)) }}
+            {{ end }}
+            {{ $items = $items | append $entry }}
+        {{ end }}
+        {{ $schemas = $schemas | append (dict
+            "@context" "https://schema.org"
+            "@type" "BreadcrumbList"
+            "itemListElement" $items
+        ) }}
+    {{ end }}
+{{ end }}
+
+{{ if eq .Type "product" }}
+    {{ $schemas = $schemas | append (partial "seo/schema/product.html" .) }}
+{{ end }}
+
+{{ if and (not .IsNode) (hasPrefix .RelPermalink "/info/library/") (not .Date.IsZero) }}
+    {{ $schemas = $schemas | append (partial "seo/schema/article.html" .) }}
+{{ end }}
+
+{{ if eq .RelPermalink "/info/faq/" }}
+    {{ with partial "seo/schema/faq.html" . }}
+        {{ $schemas = $schemas | append . }}
+    {{ end }}
+{{ end }}
+
+{{ with partial "seo/schema/item-list.html" . }}
+    {{ $schemas = $schemas | append . }}
+{{ end }}
+
+{{ range $schemas }}
+<script type="application/ld+json">{{ . | jsonify | safeJS }}</script>
+{{ end }}

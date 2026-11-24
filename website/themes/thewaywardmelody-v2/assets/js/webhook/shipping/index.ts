@@ -1,4 +1,4 @@
-import connectSnipcart from "../platforms/connectSnipcart";
+import connectSnipcart from "../platforms/connect-snipcart";
 
 export async function onRequest(eventContext) 
 {

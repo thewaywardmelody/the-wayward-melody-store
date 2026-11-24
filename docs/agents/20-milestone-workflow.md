@@ -110,7 +110,7 @@ Be honest. "Not checked" is acceptable; a false pass is not.
 1. Read M04, the contract, STYLES §8.5, and the existing banner partials.
 2. Confirm M02/M03 are done and the style tile is approved.
 3. Build the default and V2 themes; both green.
-4. Add `staff-banner.html`, `staffBanner.ts`, CSS; register in the entry point.
+4. Add `staff-banner.html`, `staff-banner.ts`, CSS; register in the entry point.
 5. Build; check one page.
 6. Replace the banner partial wrapper; build; check the page matrix.
 7. Remove the old banners/config after sign-off.

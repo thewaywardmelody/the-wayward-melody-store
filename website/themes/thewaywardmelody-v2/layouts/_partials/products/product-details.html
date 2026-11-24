@@ -130,7 +130,7 @@
     </div>
 
     {{ $charm := .Params.charm }}
-    {{ $charm_url := printf "/charm/%s" $charm }}
+    {{ $charm_url := printf "/charm/%s/" $charm }}
     {{ $charm_page := .GetPage $charm_url }}
     {{ if and $charm_page $charm_page.Params.summary }}
     <div class="section-foldable" data-foldable data-folded="true">
@@ -153,7 +153,7 @@
     <div class="section-foldable" data-foldable data-folded="true">
         <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="spell-{{ $foldable_id }}">Spell: {{ $spell_data.label }}</button>
         <div class="section-foldable-content" id="spell-{{ $foldable_id }}" data-foldable-content>
-            <p class="font-size-s">This resource is part of the <a href="/spell/{{ $spell }}">{{ $spell_data.label }}</a> topic (or "spell").</p>
+            <p class="font-size-s">This resource is part of the <a href="/spell/{{ $spell }}/">{{ $spell_data.label }}</a> topic (or "spell").</p>
             <p class="font-size-s text-style-italic">{{ $spell_data.text | markdownify }}</p>
             {{ if $has_multiple_spells }}
                 <p class="font-size-s">This resource also covers other topics. To keep things simple, the curriculum always considers the first topic listed to be the most important.</p>

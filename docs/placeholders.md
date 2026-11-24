@@ -18,7 +18,7 @@ Everything the owner must create, supply or approve before V2 can ship without a
 
 | ID | Type | Where | Brief | Spec | Status |
 | --- | --- | --- | --- | --- | --- |
-| `og-default` | Image | Social sharing / `head.html` | Default Open Graph card. Ink-night background, subtle stars, one flowing gold staff line with a few notes, the store wordmark, Professor Panda at the lower right. No other text. Warm, elegant, readable as a thumbnail. | 1200×630, JPEG/WebP, ≤ 300 KB | Open |
+| `og-default` | Image | Social sharing / `head.html` | Default Open Graph card. Ink-night background, subtle stars, one flowing gold staff line with a few notes, the store wordmark, Professor Panda at the lower right. No other text. Warm, elegant, readable as a thumbnail. | 1200×630, JPEG/WebP, ≤ 300 KB | Open — M09 ships a neutral fallback: `/css/logos/twwm_favicon_detailed.png` (512×512) with `og:image:width/height`, so no URL is broken. Replace when supplied. |
 | `logo-wordmark-light` | Image | Header | Horizontal lockup: "The Wayward Melody" with a small melody line/star. Light version for dark backgrounds. Legible at 40 px height, transparent. | SVG + PNG fallback, ≥ 1200 px wide | Open |
 | `logo-wordmark-dark` | Image | Header / light mode / print | Same lockup, ink version for parchment. | SVG + PNG fallback | Open |
 | `curriculum-path` | Illustration | `/info/curriculum/` | A winding path through the six core Factions: Explorers (storybook/compass), Teachers (desk/worksheet), Quizmasters (quiz cards/mic), Puzzlepages (puzzle pieces), Runaways (door/key), Gamiverses (board game/dice). Cozy, elegant, not a busy collage. Characters at the start/end. Leave room for HTML labels; avoid baked-in text. | 2000×1200, WebP/PNG, ≤ 500 KB | Open — neutral dashed placeholder wired in `/info/curriculum/` (M07); drop the file in `themes/thewaywardmelody-v2/assets/media/` as `illustration-curriculum-path.webp` and it replaces the block automatically. Must be resolved before launch. |
@@ -71,7 +71,7 @@ The eight existing character WebPs are 512×512, enough for the largest 420px pl
 | `faction-intro-*` | 8 Faction roots | A short intro per Faction: what it is, who it is for, what you get. Some exist; fill only the gaps. | Write/approve | Open |
 | `character-canon` | `data/characters.toml` | Confirm/rename the 8 characters and their roles; decide if captions/lore exist. | Approved in ADR 0003 (2026-11-23); no captions or lore requested. | Done |
 | `reviews-decision` | Home | Decide: remove the parody "Radiant Reviews", label them as fiction, or supply real quotes with permission. | Decide | Open |
-| `meta-description-*` | Key pages | Plain 140–160 character descriptions for home, Factions, curriculum, free resources, Helpful Hat, about. Agents may draft; owner approves. | Approve | Open |
+| `meta-description-*` | Key pages | Plain 140–160 character descriptions for home, Factions, curriculum, free resources, Helpful Hat, about. Agents may draft; owner approves. | Approve | Draft — M09 generates unique descriptions from each page's own summary/content (product pages use plain prose, never the verse). The generated set is live for review; add `metaDescription` frontmatter to any key page to replace one. |
 | `ai-label-policy` | Product pages | Decide whether to show AI usage labels, the wording, and which products have which value. | Decide | Open |
 | `product-changelog-*` | Product pages | Version/updated/changelog values for products that have real update history. | Supply | Open |
 | `brand-data` | Brand pages | Real brand names/descriptions/logos, if brands are used. | Supply | Open |
@@ -79,6 +79,8 @@ The eight existing character WebPs are 512×512, enough for the largest 420px pl
 | `curriculum-summary` | Curriculum | A short intro for the curriculum page (existing copy may be reused). | Approve | Open |
 | `philosophy-summary` | Philosophy | A short top summary for scanning/GEO (existing copy may be reused). | Approve | Open |
 | `alt-text-*` | New images | Alt text for every owner-supplied meaningful image. Agents can draft, owner confirms. | Approve | Open |
+| `merchant-categories` | Merchant Center | Product feed | The owner's `google_product_category` mapping (Google's taxonomy ID or path) for each product type. The column ships blank until supplied; a blank category is allowed. | Supply | Open |
+| `search-console` | Measurement | Google Search Console | Owner access to verify the property and submit `sitemap.xml`; Bing Webmaster Tools optional. No code change. | Owner action | Open |
 
 ## Internal component placeholders (not owner requests)
 
@@ -86,7 +88,7 @@ These are deliberate shells inside the V2 theme while the owning milestone is un
 
 | ID | Type | Where | Brief | Status |
 | --- | --- | --- | --- | --- |
-| `staff-banner-shell` | Component | `views/staff-banner.html` and the `banner-image` shortcode | Static M03 staff behind the title. Replaced in M04 by the generated, seeded staff engine (`staffBanner.ts`); no artwork is needed. | Resolved (M04) |
+| `staff-banner-shell` | Component | `views/staff-banner.html` and the `banner-image` shortcode | Static M03 staff behind the title. Replaced in M04 by the generated, seeded staff engine (`staff-banner.ts`); no artwork is needed. | Resolved (M04) |
 | `character-shell` | Component | Style tile (`/dev/styleguide/`) | Neutral dashed block with a star, no image. Replaced by the M05 character registry; the style tile now shows the real component and the placeholder state. | Resolved (M05) |
 | `home-copy` | Prose | Home page: h1, kicker, subhead, section ledes, eight Faction one-liners, four promise cards, Helpful Hat explanation, closing line | Agent-written in VOICE.md from the milestone brief. Owner to approve, edit or replace. Every sentence is in the prose log. H1 alternatives proposed in the M06 handoff. | Pending (M06) |
 | `home-cta-labels` | Prose | Home page | `Find your first lesson`, `Try a free resource`, `Browse the curriculum`, `Ask the Helpful Hat`, `Browse all free resources`, `Read the library`, `Read all questions`. Build defaults; the owner approves the final wording and destinations. | Pending (M06) |

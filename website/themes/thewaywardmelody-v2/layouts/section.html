@@ -16,7 +16,13 @@
 {{ if and $is_bundle $product_ids }}
     {{ $pages = where .Site.Pages "Params.id" "in" $product_ids }}
 {{ end }}
-{{ $paginator := .Paginate $pages }}
+{{/* Non-bundle sections are paginated in baseof (M09); bundles paginate here. */}}
+{{ $paginator := false }}
+{{ if $is_bundle }}
+    {{ $paginator = .Paginate $pages }}
+{{ else }}
+    {{ $paginator = .Paginator }}
+{{ end }}
 
 {{ if eq $paginator.PageNumber 1 }}
     {{ if eq .RelPermalink "/quizmasters/" }}

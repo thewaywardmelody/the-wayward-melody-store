@@ -1,0 +1,32 @@
+{{/* M09: the single source for breadcrumbs. The visible trail and the
+    BreadcrumbList schema both read this list, so they cannot drift apart.
+    The current page is the last item and has an empty URL. */}}
+{{ $items := slice }}
+{{ $items = $items | append (dict "name" "Home" "url" site.Home.RelPermalink) }}
+
+{{ if or (eq .Kind "term") (eq .Kind "taxonomy") }}
+    {{ $items = $items | append (dict "name" "Curriculum" "url" "/info/curriculum/") }}
+    {{ $title := .Title }}
+    {{ if eq .Kind "term" }}
+        {{ $key := .Data.Plural }}
+        {{ if eq $key "spell" }}
+            {{ with index .Site.Data.spells .Data.Term }}{{ $title = .label }}{{ end }}
+        {{ else if eq $key "level" }}
+            {{ $level_index := int .Data.Term }}
+            {{ with index .Site.Data.levels.levels $level_index }}{{ $title = printf "%d. %s" $level_index .label }}{{ end }}
+        {{ else }}
+            {{ $data := partial "func/get-taxonomy-data.html" (dict "context" . "key" $key "value" .Data.Term) }}
+            {{ $title = $data.value_readable }}
+        {{ end }}
+    {{ end }}
+    {{ $items = $items | append (dict "name" $title "url" "") }}
+{{ else }}
+    {{ range .Ancestors.Reverse }}
+        {{ if and (not .IsHome) (ne .RelPermalink "/info/") }}
+            {{ $items = $items | append (dict "name" .LinkTitle "url" .RelPermalink) }}
+        {{ end }}
+    {{ end }}
+    {{ $items = $items | append (dict "name" .Title "url" "") }}
+{{ end }}
+
+{{ return $items }}
