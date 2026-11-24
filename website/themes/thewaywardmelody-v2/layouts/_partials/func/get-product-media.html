@@ -1,0 +1,82 @@
+{{/* Model for the product media gallery (M08).
+
+    The first image stays canonical for Snipcart, Pagefind and Open Graph; this
+    helper only prepares display data. Images are resized for the stage and the
+    thumbnails; audio and video keep their original file. Pages without a
+    matching page resource fall back to the frontmatter path, so external or
+    shared images still render.
+*/}}
+{{ $page := . }}
+{{ $raw := or .Params.image slice }}
+{{ if not (reflect.IsSlice $raw) }}{{ $raw = slice $raw }}{{ end }}
+{{ $image_exts := slice ".webp" ".png" ".jpg" ".jpeg" ".gif" ".avif" ".jxl" }}
+{{ $audio_exts := slice ".mp3" ".m4a" ".ogg" ".wav" ".flac" ".aac" }}
+{{ $video_exts := slice ".mp4" ".webm" ".ogv" }}
+{{ $total := len $raw }}
+
+{{ $first_image_src := "" }}
+{{ range $raw }}
+    {{ if not $first_image_src }}
+        {{ $ext := lower (path.Ext .) }}
+        {{ if in $image_exts $ext }}
+            {{ $res := $page.Resources.Get . }}
+            {{ if $res }}{{ $first_image_src = $res.RelPermalink }}{{ else }}{{ $first_image_src = . }}{{ end }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+
+{{ $items := slice }}
+{{ range $index, $filename := $raw }}
+    {{ $ext := lower (path.Ext $filename) }}
+    {{ $type := "image" }}
+    {{ if in $audio_exts $ext }}{{ $type = "audio" }}{{ end }}
+    {{ if in $video_exts $ext }}{{ $type = "video" }}{{ end }}
+
+    {{ $res := $page.Resources.Get $filename }}
+    {{ $src := $filename }}
+    {{ $srcset := "" }}
+    {{ $thumb := "" }}
+    {{ $width := 0 }}
+    {{ $height := 0 }}
+    {{ $alt := "" }}
+
+    {{ if eq $type "image" }}
+        {{ $alt = cond (eq $index 0) $page.Title "" }}
+        {{ $width = 1080 }}
+        {{ $height = 825 }}
+    {{ end }}
+
+    {{ with $res }}
+        {{ $src = .RelPermalink }}
+        {{ if eq $type "image" }}
+            {{ $width = .Width }}
+            {{ $height = .Height }}
+            {{ $too_big := partial "func/is-asset-too-big.html" . }}
+            {{ if not $too_big }}
+                {{ $small := .Process "resize 250x" }}
+                {{ $medium := .Process "resize 500x" }}
+                {{ $large := . }}
+                {{ if gt .Width 1080 }}{{ $large = .Process "resize 1080x" }}{{ end }}
+                {{ $width = $large.Width }}
+                {{ $height = $large.Height }}
+                {{ $thumb = $small.RelPermalink }}
+                {{ $src = $large.RelPermalink }}
+                {{ $srcset = printf "%s %dw" $small.RelPermalink $small.Width }}
+                {{ if ne $medium.Width $small.Width }}{{ $srcset = printf "%s, %s %dw" $srcset $medium.RelPermalink $medium.Width }}{{ end }}
+                {{ if and (ne $large.Width $small.Width) (ne $large.Width $medium.Width) }}{{ $srcset = printf "%s, %s %dw" $srcset $large.RelPermalink $large.Width }}{{ end }}
+            {{ else }}
+                {{ $thumb = .RelPermalink }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
+
+    {{ $poster := cond (eq $type "video") $first_image_src "" }}
+    {{ $label := "" }}
+    {{ if eq $type "image" }}{{ $label = printf "Show image %d of %d" (add $index 1) $total }}{{ end }}
+    {{ if eq $type "video" }}{{ $label = printf "Play video %d of %d" (add $index 1) $total }}{{ end }}
+    {{ if eq $type "audio" }}{{ $label = printf "Play audio %d of %d" (add $index 1) $total }}{{ end }}
+
+    {{ $items = $items | append (dict "type" $type "src" $src "srcset" $srcset "thumb" $thumb "width" $width "height" $height "alt" $alt "poster" $poster "label" $label) }}
+{{ end }}
+
+{{ return $items }}

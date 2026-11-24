@@ -31,10 +31,12 @@
             {{ if not $file_too_big }}
                 {{ $img_data_small := $img_data.Process "resize 500x" }}
                 {{ $img_data_smallest := $img_data.Process "resize 250x" }}
+                {{ $img_data_large := $img_data }}
+                {{ if gt $img_data.Width 1080 }}{{ $img_data_large = $img_data.Process "resize 1080x" }}{{ end }}
                 {{ $img_processed = true }}
                 {{ $img_url = $img_data_small.RelPermalink }}
                 <img class="product-summary-image"
-                    srcset="{{ $img_data_smallest.RelPermalink }} {{ $img_data_smallest.Width }}w, {{ $img_data_small.RelPermalink }} {{ $img_data_small.Width }}w, {{ $img_data.RelPermalink }} {{ $img_data.Width }}w"
+                    srcset="{{ $img_data_smallest.RelPermalink }} {{ $img_data_smallest.Width }}w, {{ $img_data_small.RelPermalink }} {{ $img_data_small.Width }}w, {{ $img_data_large.RelPermalink }} {{ $img_data_large.Width }}w"
                     sizes="(max-width: 640px) 90vw, 250px"
                     loading="lazy" decoding="async"
                     src="{{ $img_data_small.RelPermalink }}"
@@ -53,6 +55,9 @@
     </div>
 
     <div class="product-summary-body">
+        {{ if .Params.recommended }}
+        <p class="product-badge"><span aria-hidden="true">&#9733;</span> Tiamo's Pick</p>
+        {{ end }}
         <h3 class="product-summary-title"><a href="{{ .RelPermalink }}">{{ .Params.title }}</a></h3>
         {{ if $tagline }}
             <p class="product-summary-tagline">{{ $tagline | safeHTML }}</p>

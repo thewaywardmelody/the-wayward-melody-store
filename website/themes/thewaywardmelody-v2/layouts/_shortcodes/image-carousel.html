@@ -1,8 +1,23 @@
 {{- $images := or (.Get "images") "https://picsum.photos/500/386" -}}
-{{- $image := index (split $images "|") 0 -}}
 {{- $alt := or (.Get "alt") "No description set." -}}
-<div class="image-carousel" data-carousel-index="0" data-images="{{ $images }}">
-    <button class="image-carousel-prev" type="button"><span aria-hidden="true">&laquo;</span><span class="visually-hidden">Previous image</span></button>
-    <img class="image-carousel-image" loading="lazy" decoding="async" src="{{ $image }}" alt="{{ $alt }}" width="1080" height="825">
-    <button class="image-carousel-next" type="button"><span aria-hidden="true">&raquo;</span><span class="visually-hidden">Next image</span></button>
+{{- $list := split $images "|" -}}
+{{- $total := len $list -}}
+<div class="product-gallery" data-product-gallery data-gallery-index="0" data-gallery-alt="{{ $alt }}" role="group" aria-label="Image gallery">
+    <div class="product-gallery-stage" data-gallery-stage>
+        <img class="product-gallery-media" data-gallery-image src="{{ index $list 0 }}" alt="{{ $alt }}" width="1080" height="825" loading="lazy" decoding="async">
+        <video class="product-gallery-media" data-gallery-video controls playsinline preload="none" hidden></video>
+        <audio class="product-gallery-media" data-gallery-audio controls preload="none" hidden></audio>
+    </div>
+    <button class="product-gallery-prev" type="button" data-gallery-prev aria-label="Previous image"{{ if le $total 1 }} hidden{{ end }}><span aria-hidden="true">&laquo;</span></button>
+    <button class="product-gallery-next" type="button" data-gallery-next aria-label="Next image"{{ if le $total 1 }} hidden{{ end }}><span aria-hidden="true">&raquo;</span></button>
+    <p class="product-gallery-hint">Click arrows/swipe to scroll through all images. Click an image to enlarge it.</p>
+    <ul class="product-gallery-thumbs remove-list-styling" data-gallery-thumbs>
+        {{ range $index, $src := $list }}
+        <li>
+            <button type="button" class="product-gallery-thumb" data-gallery-thumb data-src="{{ $src }}" data-type="image" data-alt="{{ cond (eq $index 0) $alt "" }}" data-width="1080" data-height="825" aria-label="Show image {{ add $index 1 }} of {{ $total }}" aria-pressed="{{ eq $index 0 }}">
+                <img src="{{ $src }}" alt="" width="40" height="40" loading="lazy" decoding="async">
+            </button>
+        </li>
+        {{ end }}
+    </ul>
 </div>

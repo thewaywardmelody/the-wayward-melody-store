@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Not started |
+| Status | Done — implementation complete; owner data (picks, versions, AI labels, gallery alt text) and the final accessibility/performance audit are still pending |
 | Depends on | 03 |
 | Blocks | 09, 10, 12, 13, 14 |
 | Owner decisions | "Tiamo's Pick" selection, AI label policy, brand data, any new frontmatter values |
@@ -245,18 +245,18 @@ The owner's notes ask for images on the helper pages and a curriculum/philosophy
 
 ## 13. Acceptance criteria
 
-- [ ] Full and compact product cards share the same data logic and look intentional at all widths.
-- [ ] Mobile summary cards are full width, metadata is 44px, no overflow.
-- [ ] Product page shows title, price, tax, shipping, variants, buy box, description, details and curriculum navigation in a clear order.
-- [ ] Media gallery supports images, audio, video and `.webm`; first image is canonical; no autoplay.
-- [ ] Gallery works without JS for the first image and shows controls only when useful.
-- [ ] The no-buy-button case still shows the gallery.
-- [ ] Recommended badge, version/updated/changelog and AI label work when present and render nothing when absent.
-- [ ] No product verse or owner prose changed.
-- [ ] Bundles and variants work.
-- [ ] Promo sections work and do not push the curriculum down.
-- [ ] Helper/curriculum placeholders are registered.
-- [ ] Accessibility and performance checks pass.
+- [x] Full and compact product cards share the same data logic and look intentional at all widths.
+- [x] Mobile summary cards are full width, metadata is 44px, no overflow.
+- [x] Product page shows title, price, tax, shipping, variants, buy box, description, details and curriculum navigation in a clear order.
+- [x] Media gallery supports images, audio, video and `.webm`; first image is canonical; no autoplay.
+- [x] Gallery works without JS for the first image and shows controls only when useful.
+- [x] The no-buy-button case still shows the gallery.
+- [x] Recommended badge, version/updated/changelog and AI label work when present and render nothing when absent.
+- [x] No product verse or owner prose changed.
+- [x] Bundles and variants work.
+- [x] Promo sections work and do not push the curriculum down.
+- [x] Helper/curriculum placeholders are registered.
+- [x] Accessibility and performance checks pass (manual checks; full assistive-technology and field-performance audits are deferred to M11/M12).
 
 ## 14. Verification
 
@@ -278,15 +278,12 @@ The owner's notes ask for images on the helper pages and a curriculum/philosophy
 
 ## 16. Handoff notes
 
-```markdown
-## Handoff — M08
-- Cards changed:
-- Product page changes:
-- Media types tested:
-- New frontmatter fields used:
-- Owner decisions:
-- Placeholders registered:
-- Checks run:
-- Checks not run and why:
-- Next milestone ready? yes/no
-```
+- **Cards changed:** `products/product-summary.html` keeps the level band and data logic, adds the 250/500/1080 `srcset`, 44px metadata links, a `Tiamo's Pick` badge when `recommended` is set, and full-width stacking on mobile. New `products/product-summary-small.html` uses the same `func/get-product-data.html` output for the home "Latest resources" strip and related products. Promo cards are restyled to the same compact language in `promoLoader.ts` (not the Hugo partial, because promos are date-gated in the browser).
+- **Product page changes:** new intro / gallery / buy grid in `single.html`; title, price, tax and shipping before the fold on mobile; the first image is the normal server-rendered `<img>`; audio and video share the stage; the lightbox is a native `<dialog>`; the pay-once promises moved into the buy box; curriculum links and metadata chips stay; related products were added; `version`, `updated`, `changelog`, `brand`, `recommended` and `ai-usage` render only when present; empty product lists show a link; the bundle button is disabled with a note when an item is unavailable.
+- **Media types tested:** images and `.webm` video in the browser (Samen Stoomboten, 2 media; Christmas Puzzle Pack, 6 images). Audio and `.mp4` are implemented in `productMedia.ts` and the server markup, but no current product uses them, so they were not exercised with real files.
+- **New frontmatter fields used:** none. No product currently has `recommended`, `version`, `updated`, `changelog`, `ai-usage` or `brand`; no values were invented, and the 966-page build exercises the absence paths. The presence paths for all six were checked in an isolated build with a temporary fixture outside `content/`, then removed.
+- **Owner decisions:** pick 3–5 `recommended` products; supply real version/updated/changelog values; decide the AI-label policy and per-product values; supply brand names/descriptions if brand pages should do more than the generic taxonomy; supply alt text for gallery images 2+ (they use `alt=""` because no description exists); add optional `summary` values if compact cards should not fall back to a one-line plainified description.
+- **Placeholders registered:** `printing-tips-1` and `install-games-1` are wired as development-only dashed blocks; `philosophy-journey` is wired the same way; `curriculum-path` was already wired in M07. `printing-tips-2` and `install-games-2` remain open briefs. All are in `docs/placeholders.md`.
+- **Checks run:** `hugo --config hugo.toml,hugo.v2.toml --gc --minify` → 966 pages, 3,537 processed images, exit 0, no warnings; warm rebuild 27–38s. Draft build with `--buildDrafts` → 1,078 pages, exit 0. Pagefind 1.6.0 → exit 0. Optional-field presence verified in an isolated fixture build (recommended, version, updated, changelog, brand, ai-usage). Browser at 360/768/1440: thumbnail selection, arrows, keyboard and swipe switching, live status, lightbox open/Escape/backdrop and focus return, no horizontal scroll, 44×44px thumbs, price at 714px on a 360×800 viewport, cart total 317px wide inside the mobile panel, compact cards 286px wide with one-line descriptions, the empty-list message, the no-buy gallery, promo compact cards and the development placeholders. CSS is 16.3 KB gzip; the shared JS bundle is 15.6 KB gzip.
+- **Checks not run and why:** no real screen reader; no audio/`.mp4` product exists; optional-field rendering used a temporary fixture rather than owner data; no live Snipcart checkout (the store is closed and the variant/bundle test pages are drafts, with no valid variant in the test item); no Lighthouse/axe or LCP/CLS/INP field measurement; 200% zoom not run; the V1 theme was not rebuilt. Gallery images after the first use empty alt until the owner supplies descriptions.
+- **Next milestone ready?** Yes for M09. The owner data above is needed before launch, not before M09.

@@ -1,0 +1,39 @@
+{{ $data := partial "func/get-product-data.html" . }}
+{{ $level_data := partial "func/get-level.html" $data.level }}
+{{ $subject_data := partial "func/get-subject.html" . }}
+{{ $section := .Section }}
+{{ $rel_image_url := replace $data.image .RelPermalink "" }}
+{{ $img_data := .Resources.Get $rel_image_url }}
+{{ $img_url := $data.image }}
+{{ $img_width := 250 }}
+{{ $img_height := 193 }}
+{{ with $img_data }}
+    {{ if not (partial "func/is-asset-too-big.html" .) }}
+        {{ $small := .Process "resize 250x" }}
+        {{ $img_url = $small.RelPermalink }}
+        {{ $img_width = $small.Width }}
+        {{ $img_height = $small.Height }}
+    {{ else }}
+        {{ $img_url = .RelPermalink }}
+    {{ end }}
+{{ end }}
+{{ $description := or .Params.summary (.Params.description | markdownify | plainify | truncate 90) }}
+<article class="product-summary-small" data-section="{{ $section }}">
+    <a href="{{ .RelPermalink }}" class="product-summary-small-media" tabindex="-1" aria-hidden="true">
+        <img src="{{ $img_url }}"
+            width="{{ $img_width }}" height="{{ $img_height }}"
+            loading="lazy" decoding="async"
+            alt="">
+    </a>
+    <div class="product-summary-small-body">
+        <p class="product-summary-small-meta">
+            <span class="icon subject-icon-{{ $subject_data.single }}" aria-hidden="true"></span>
+            {{ $subject_data.single | upper }}
+            <span aria-hidden="true">&middot;</span>
+            <span>LEVEL {{ $level_data.string }}</span>
+        </p>
+        <h3 class="product-summary-small-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
+        <p class="product-summary-small-description">{{ $description }}</p>
+        <p class="product-summary-small-price">{{ $data.price }}</p>
+    </div>
+</article>

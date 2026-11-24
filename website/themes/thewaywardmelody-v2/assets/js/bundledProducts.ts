@@ -18,6 +18,25 @@ interface SnipcartApi {
 const getSnipcart = (): SnipcartApi | null =>
   (window as unknown as { Snipcart?: SnipcartApi }).Snipcart ?? null;
 
+// Snipcart loads on the first user interaction. A bundle click is one, so wait
+// for the ready event instead of silently doing nothing when the API is late.
+const waitForSnipcart = (): Promise<SnipcartApi | null> => {
+  const existing = getSnipcart();
+  if (existing) return Promise.resolve(existing);
+
+  return new Promise((resolve) => {
+    let settled = false;
+    const finish = (): void => {
+      if (settled) return;
+      settled = true;
+      window.clearTimeout(timeout);
+      resolve(getSnipcart());
+    };
+    const timeout = window.setTimeout(finish, 6000);
+    document.addEventListener("snipcart.ready", finish, { once: true });
+  });
+};
+
 const convertNodeToSnipcartObject = (element: HTMLButtonElement): Record<string, unknown> => {
   const data = element.dataset;
   const item: Record<string, unknown> = {
@@ -52,18 +71,30 @@ const convertNodeToSnipcartObject = (element: HTMLButtonElement): Record<string,
   return item;
 };
 
+const getCartIds = (snipcart: SnipcartApi): Set<string> => {
+  try {
+    return new Set(snipcart.store.getState().cart.items.items.map((item) => item.id));
+  } catch {
+    return new Set();
+  }
+};
+
 const addItemsToCart = async (buyButtons: HTMLButtonElement[]): Promise<void> => {
-  const snipcart = getSnipcart();
+  const snipcart = await waitForSnipcart();
   if (!snipcart) return;
   try {
-    await snipcart.api.cart.items.add(...buyButtons.map(convertNodeToSnipcartObject));
+    const inCart = getCartIds(snipcart);
+    const missing = buyButtons.filter((button) => !inCart.has(button.dataset.itemId ?? ""));
+    if (missing.length > 0) {
+      await snipcart.api.cart.items.add(...missing.map(convertNodeToSnipcartObject));
+    }
   } catch {
     // Snipcart reports its own error UI; keep the page responsive.
   }
 };
 
 const removeItemsFromCart = async (buyButtons: HTMLButtonElement[]): Promise<void> => {
-  const snipcart = getSnipcart();
+  const snipcart = await waitForSnipcart();
   if (!snipcart) return;
 
   const bundleIds = buyButtons.map((button) => button.dataset.itemId);

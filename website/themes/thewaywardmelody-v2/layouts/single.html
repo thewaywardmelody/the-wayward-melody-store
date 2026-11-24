@@ -3,74 +3,161 @@
 {{ $is_product := eq .Type "product" }}
 
 {{ if $is_product }}
-<header data-pagefind-body>
-    {{ $data := partial "func/get-product-data.html" . }}
-    {{ $data_curriculum := partial "func/get-curriculum-data.html" . }}
-    {{ $good_type_string := cond $data.physical "Physical" "Digital" }}
-    {{ $root_section := .FirstSection }}
-    {{ $sub_section := .CurrentSection }}
-    {{ $is_sub_section := ne $root_section $sub_section }}
-    {{ $level_data := partial "func/get-level.html" $data.level }}
-    {{ $subjects := index (partial "func/get-subject.html" .) "all" }}
+{{ $data := partial "func/get-product-data.html" . }}
+{{ $data_curriculum := partial "func/get-curriculum-data.html" . }}
+{{ $good_type_string := cond $data.physical "Physical" "Digital" }}
+{{ $root_section := .FirstSection }}
+{{ $sub_section := .CurrentSection }}
+{{ $is_sub_section := ne $root_section $sub_section }}
+{{ $level_data := partial "func/get-level.html" $data.level }}
+{{ $subjects := index (partial "func/get-subject.html" .) "all" }}
+{{ $media := partial "func/get-product-media.html" . }}
+{{ $total_media := len $media }}
+{{ $initial := dict "src" $data.image "srcset" "" "alt" .Title "width" 1080 "height" 825 }}
+{{ if gt $total_media 0 }}
+    {{ $initial = index $media 0 }}
+    {{ if ne $initial.type "image" }}
+        {{ range $media }}{{ if eq .type "image" }}{{ $initial = . }}{{ end }}{{ end }}
+    {{ end }}
+{{ end }}
 
+<header class="product-header" data-pagefind-body>
     <div class="product-level-band {{ $level_data.class }}">
         <span>level {{ $level_data.string }} | {{ delimit $subjects " | " }} | {{ .Section }} | {{ $data_curriculum.same_spell }}</span>
     </div>
 
     <div class="product-hero">
-        <div class="image-carousel product-gallery" data-carousel-index="0">
-            <button class="image-carousel-prev" type="button"><span aria-hidden="true">&laquo;</span><span class="visually-hidden">Previous image</span></button>
-
-            <div class="image-carousel-stage">
-                {{ $rel_image_url := replace $data.image .RelPermalink "" }}
-                {{ $hero_image := .Resources.Get $rel_image_url }}
-                {{ $hero_width := 1080 }}
-                {{ $hero_height := 825 }}
-                {{ with $hero_image }}{{ $hero_width = .Width }}{{ $hero_height = .Height }}{{ end }}
-                <img class="product-image image-carousel-image"
-                    src="{{ $data.image }}"
-                    alt="Product Image for {{ .Title }}"
-                    width="{{ $hero_width }}" height="{{ $hero_height }}"
+        <div class="product-gallery" data-product-gallery data-gallery-index="0" data-gallery-alt="{{ .Title }}" role="group" aria-label="Product media">
+            <div class="product-gallery-stage" data-gallery-stage>
+                <img class="product-gallery-media" data-gallery-image
+                    src="{{ $initial.src }}"
+                    {{ with $initial.srcset }}srcset="{{ . }}" sizes="(max-width: 780px) 100vw, 55vw"{{ end }}
+                    alt="{{ $initial.alt }}"
+                    width="{{ or $initial.width 1080 }}" height="{{ or $initial.height 825 }}"
                     fetchpriority="high"
                     decoding="async"
                     data-pagefind-meta="image[src], image_alt[alt]">
-                <audio class="product-image image-carousel-audio" preload="metadata" hidden></audio>
-                <video class="product-image image-carousel-video" controls loop muted playsinline preload="metadata" hidden></video>
+                <video class="product-gallery-media" data-gallery-video controls playsinline preload="none" hidden></video>
+                <audio class="product-gallery-media" data-gallery-audio controls preload="none" hidden></audio>
             </div>
 
-            <button class="image-carousel-next" type="button"><span aria-hidden="true">&raquo;</span><span class="visually-hidden">Next image</span></button>
+            <button class="product-gallery-prev" type="button" data-gallery-prev aria-label="Previous media"{{ if le $total_media 1 }} hidden{{ end }}>
+                <span aria-hidden="true">&laquo;</span>
+            </button>
+            <button class="product-gallery-next" type="button" data-gallery-next aria-label="Next media"{{ if le $total_media 1 }} hidden{{ end }}>
+                <span aria-hidden="true">&raquo;</span>
+            </button>
 
-            <p class="image-carousel-hint">Click arrows/swipe to scroll through all images. Click an image to enlarge it.</p>
+            <p class="product-gallery-hint">Click arrows/swipe to scroll through all images. Click an image to enlarge it.</p>
 
-            <div class="image-carousel-thumbnails-container">
-                <div class="image-carousel-thumbnails"></div>
-            </div>
+            <ul class="product-gallery-thumbs remove-list-styling" data-gallery-thumbs>
+                {{ range $index, $item := $media }}
+                <li>
+                    <button type="button" class="product-gallery-thumb" data-gallery-thumb
+                        data-src="{{ $item.src }}" data-type="{{ $item.type }}"
+                        data-alt="{{ $item.alt }}" data-srcset="{{ $item.srcset }}"
+                        data-width="{{ $item.width }}" data-height="{{ $item.height }}"
+                        data-poster="{{ $item.poster }}"
+                        aria-label="{{ $item.label }}"
+                        aria-pressed="{{ eq $index 0 }}">
+                        {{ if eq $item.type "image" }}
+                        <img src="{{ or $item.thumb $item.src }}" alt="" width="40" height="40" loading="lazy" decoding="async">
+                        {{ else }}
+                        <img src="/css/thumbnail-{{ $item.type }}.webp" alt="" width="40" height="40" loading="lazy" decoding="async">
+                        {{ end }}
+                    </button>
+                </li>
+                {{ end }}
+            </ul>
+
+            <p class="visually-hidden" data-gallery-status aria-live="polite">Media 1 of {{ $total_media }}</p>
+
+            {{ if gt $total_media 0 }}
+            <noscript>
+                <ul class="product-media-noscript font-size-s">
+                    {{ range $media }}<li><a href="{{ .src }}">{{ .label }}</a></li>{{ end }}
+                </ul>
+            </noscript>
+            {{ end }}
         </div>
 
-        <div class="product-info">
+        <div class="product-info-intro">
             <p class="product-facts">
                 <span>Faction: <a href="{{ $root_section.Permalink }}" data-pagefind-filter="faction" data-pagefind-meta="faction">{{ $root_section.Title }}</a></span>
                 {{ if $is_sub_section }}
                 &middot; <span>Further Faction: <a href="{{ $sub_section.Permalink }}">{{ $sub_section.Title }}</a></span>
                 {{ end }}
                 &middot; <span>Type: <span data-pagefind-filter="type" data-pagefind-meta="type">{{ $good_type_string }}</span></span>
-                &middot; <span>Price: {{ $data.price }}</span>
-                {{ if $data.physical }} &middot; <span>Ships to: {{ delimit $data.zones ", " }}</span>{{ end }}
-                {{ if gt (len $data_curriculum.advances) 0 }}
-                    &middot; <span>Earlier Resources: {{ partial "views/link-list.html" $data_curriculum.advances }}</span>
-                {{ end }}
-                {{ if gt (len $data_curriculum.shares) 0 }}
-                    &middot; <span>Same Spell As: {{ partial "views/link-list.html" $data_curriculum.shares }}</span>
-                {{ end }}
-                {{ if gt (len $data_curriculum.precedes) 0 }}
-                    &middot; <span>Later Resources: {{ partial "views/link-list.html" $data_curriculum.precedes }}</span>
+                {{ with .Params.brand }}
+                &middot; <span>Brand: <a href="/brand/{{ . | urlize }}/">{{ . }}</a></span>
                 {{ end }}
             </p>
 
+            {{ if .Params.recommended }}
+            <p class="product-badge"><span aria-hidden="true">&#9733;</span> Tiamo's Pick</p>
+            {{ end }}
+
             <h1 class="product-title" data-pagefind-meta="title">{{ .Title }}</h1>
+
+            <p class="product-price"><span data-product-price data-tax-suffix="{{ $data.tax_suffix }}">{{ $data.price }}</span></p>
+            {{ if and $data.physical (gt (len $data.zones) 0) }}
+            <p class="product-shipping">Ships to: {{ delimit $data.zones ", " }}</p>
+            {{ end }}
+
             {{ partial "products/product-tagline.html" . }}
             <p class="product-verse" data-pagefind-weight="4">{{ .Params.description | markdownify }}</p>
-            {{ partial "products/product-button-list.html" . }}
+
+            {{ $version := .Params.version }}
+            {{ $updated := .Params.updated }}
+            {{ if or $version $updated }}
+            <p class="product-version">
+                {{ with $version }}Version {{ . }}{{ end }}
+                {{ if and $version $updated }}<span aria-hidden="true"> &middot; </span>{{ end }}
+                {{ with $updated }}Updated {{ time.Format "2 January 2006" . }}{{ end }}
+            </p>
+            {{ end }}
+
+            {{ $ai_labels := dict
+                "none" "No AI was used in the creation of this product."
+                "assisted" "AI was used as a tool in parts of the creation process."
+                "some-assets" "Some assets were created with AI assistance."
+            }}
+            {{ with index .Params "ai-usage" }}
+                {{ with index $ai_labels . }}<p class="product-ai">{{ . }}</p>{{ end }}
+            {{ end }}
+        </div>
+
+        <div class="product-info-buy">
+            <div class="product-buybox">
+                {{ partial "products/product-button-list.html" . }}
+
+                <ul class="product-promises plain-list font-size-s">
+                    <li>✔️ Pay once, use forever, however.</li>
+                    <li>✔️ No hidden costs or data tracking.</li>
+                    <li>✔️ No sign-up required.</li>
+                    <li>✔️ No difficult licenses or restrictions.</li>
+                    <li>✔️ Instantly arrives in your inbox. (Check spam folder!)</li>
+                    <li>✔️ Fun and effective!</li>
+                </ul>
+            </div>
+
+            {{ $has_curriculum := or (gt (len $data_curriculum.advances) 0) (gt (len $data_curriculum.shares) 0) (gt (len $data_curriculum.precedes) 0) }}
+            {{ if $has_curriculum }}
+            <nav class="product-curriculum" aria-label="Curriculum links">
+                <ul class="list-reduced-offset font-size-s">
+                    {{ if gt (len $data_curriculum.advances) 0 }}
+                    <li><span>Earlier Resources:</span> {{ partial "views/link-list.html" $data_curriculum.advances }}</li>
+                    {{ end }}
+                    {{ if gt (len $data_curriculum.shares) 0 }}
+                    <li><span>Same Spell As:</span> {{ partial "views/link-list.html" $data_curriculum.shares }}</li>
+                    {{ end }}
+                    {{ if gt (len $data_curriculum.precedes) 0 }}
+                    <li><span>Later Resources:</span> {{ partial "views/link-list.html" $data_curriculum.precedes }}</li>
+                    {{ end }}
+                </ul>
+            </nav>
+            {{ end }}
+
             {{ partial "views/metadata-navigation-single.html" . }}
         </div>
     </div>
@@ -121,6 +208,19 @@
 
 {{ if $is_product }}
     {{ partial "navigation/curriculum-navigation-block.html" . }}
+
+    {{ $related := first 4 (where (where site.RegularPages "Type" "product") "Section" .Section) }}
+    {{ $related = where $related "RelPermalink" "ne" .RelPermalink }}
+    {{ if gt (len $related) 0 }}
+    <section class="section product-related">
+        <h2 class="heading-decorations">More from this Faction</h2>
+        <ul class="product-list-small remove-list-styling">
+            {{ range $related }}
+            <li>{{ partial "products/product-summary-small.html" . }}</li>
+            {{ end }}
+        </ul>
+    </section>
+    {{ end }}
 {{ end }}
 
 {{ partial "views/promo-data.html" . }}

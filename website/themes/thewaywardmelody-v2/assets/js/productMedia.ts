@@ -1,0 +1,340 @@
+type MediaType = "image" | "video" | "audio";
+
+interface GalleryItem {
+  src: string;
+  type: MediaType;
+  alt: string;
+  srcset: string;
+  width: number;
+  height: number;
+  poster: string;
+}
+
+const imageExtensions = ["webp", "png", "jpg", "jpeg", "gif", "avif", "jxl"];
+const videoExtensions = ["mp4", "webm", "ogv"];
+const audioExtensions = ["mp3", "m4a", "ogg", "wav", "flac", "aac"];
+
+const getExtension = (path: string): string => {
+  const clean = path.split("?")[0].split("#")[0];
+  const dot = clean.lastIndexOf(".");
+  return dot === -1 ? "" : clean.slice(dot + 1).toLowerCase();
+};
+
+const getMediaType = (path: string): MediaType => {
+  const extension = getExtension(path);
+  if (videoExtensions.includes(extension)) return "video";
+  if (audioExtensions.includes(extension)) return "audio";
+  return "image";
+};
+
+const readType = (value: string | undefined, src: string): MediaType => {
+  if (value === "image" || value === "video" || value === "audio") return value;
+  return getMediaType(src);
+};
+
+const readItems = (gallery: HTMLElement): GalleryItem[] =>
+  Array.from(gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]"))
+    .map((button) => {
+      const src = button.dataset.src ?? "";
+      return {
+        src,
+        type: readType(button.dataset.type, src),
+        alt: button.dataset.alt ?? "",
+        srcset: button.dataset.srcset ?? "",
+        width: Number.parseInt(button.dataset.width ?? "0", 10) || 0,
+        height: Number.parseInt(button.dataset.height ?? "0", 10) || 0,
+        poster: button.dataset.poster ?? "",
+      };
+    })
+    .filter((item) => item.src.length > 0);
+
+const getMediaNodes = (gallery: HTMLElement) => ({
+  image: gallery.querySelector<HTMLImageElement>("[data-gallery-image]"),
+  video: gallery.querySelector<HTMLVideoElement>("[data-gallery-video]"),
+  audio: gallery.querySelector<HTMLAudioElement>("[data-gallery-audio]"),
+});
+
+const getStatusLabel = (type: MediaType): string => {
+  if (type === "video") return "Video";
+  if (type === "audio") return "Audio";
+  return "Image";
+};
+
+const getCurrentItem = (gallery: HTMLElement): GalleryItem | null => {
+  const items = readItems(gallery);
+  if (items.length === 0) return null;
+  const index = Number.parseInt(gallery.dataset.galleryIndex ?? "0", 10) || 0;
+  return items[((index % items.length) + items.length) % items.length];
+};
+
+const showItem = (gallery: HTMLElement, index: number): void => {
+  const items = readItems(gallery);
+  if (items.length === 0) return;
+
+  const nextIndex = ((index % items.length) + items.length) % items.length;
+  const item = items[nextIndex];
+  gallery.dataset.galleryIndex = String(nextIndex);
+
+  const nodes = getMediaNodes(gallery);
+  if (nodes.image) nodes.image.hidden = true;
+  if (nodes.video) {
+    nodes.video.hidden = true;
+    nodes.video.pause();
+  }
+  if (nodes.audio) {
+    nodes.audio.hidden = true;
+    nodes.audio.pause();
+  }
+
+  if (item.type === "image" && nodes.image) {
+    nodes.image.src = item.src;
+    if (item.srcset) {
+      nodes.image.srcset = item.srcset;
+    } else {
+      nodes.image.removeAttribute("srcset");
+    }
+    if (item.width > 0) nodes.image.width = item.width;
+    if (item.height > 0) nodes.image.height = item.height;
+    nodes.image.alt = item.alt;
+    nodes.image.hidden = false;
+  } else if (item.type === "video" && nodes.video) {
+    nodes.video.replaceChildren();
+    const source = document.createElement("source");
+    source.src = item.src;
+    source.type = `video/${getExtension(item.src) || "mp4"}`;
+    nodes.video.append(source);
+    if (item.poster) nodes.video.poster = item.poster;
+    nodes.video.hidden = false;
+    nodes.video.load();
+  } else if (item.type === "audio" && nodes.audio) {
+    nodes.audio.replaceChildren();
+    const source = document.createElement("source");
+    source.src = item.src;
+    source.type = `audio/${getExtension(item.src) || "mpeg"}`;
+    nodes.audio.append(source);
+    nodes.audio.hidden = false;
+    nodes.audio.load();
+  }
+
+  const thumbs = Array.from(gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]"));
+  thumbs.forEach((thumb, thumbIndex) => {
+    thumb.setAttribute("aria-pressed", String(thumbIndex === nextIndex));
+  });
+
+  const status = gallery.querySelector<HTMLElement>("[data-gallery-status]");
+  if (status) {
+    status.textContent = `${getStatusLabel(item.type)} ${nextIndex + 1} of ${items.length}`;
+  }
+};
+
+export const setGalleryMedia = (gallery: HTMLElement, images: string[]): void => {
+  const cleaned = images.map((value) => value.trim()).filter((value) => value.length > 0);
+  if (cleaned.length === 0) return;
+
+  const list = gallery.querySelector<HTMLElement>("[data-gallery-thumbs]");
+  if (!list) return;
+
+  const title = gallery.dataset.galleryAlt ?? "";
+  const types = cleaned.map((src) => getMediaType(src));
+  const firstImage = cleaned.find((src, index) => types[index] === "image") ?? "";
+  const items: GalleryItem[] = cleaned.map((src, index) => ({
+    src,
+    type: types[index],
+    alt: index === 0 ? title : "",
+    srcset: "",
+    width: 0,
+    height: 0,
+    poster: types[index] === "video" ? firstImage : "",
+  }));
+
+  list.replaceChildren();
+  items.forEach((item, index) => {
+    const li = document.createElement("li");
+    const button = document.createElement("button");
+    button.type = "button";
+    button.className = "product-gallery-thumb";
+    button.setAttribute("data-gallery-thumb", "");
+    button.dataset.src = item.src;
+    button.dataset.type = item.type;
+    button.dataset.alt = item.alt;
+    button.dataset.poster = item.poster;
+    button.setAttribute("aria-label", `${getStatusLabel(item.type)} ${index + 1} of ${items.length}`);
+    button.setAttribute("aria-pressed", String(index === 0));
+
+    const image = document.createElement("img");
+    image.src = item.type === "image" ? item.src : `/css/thumbnail-${item.type}.webp`;
+    image.alt = "";
+    image.width = 40;
+    image.height = 40;
+    image.loading = "lazy";
+    image.decoding = "async";
+    button.append(image);
+    li.append(button);
+    list.append(li);
+  });
+
+  const hasMultiple = items.length > 1;
+  for (const selector of ["[data-gallery-prev]", "[data-gallery-next]"]) {
+    const button = gallery.querySelector<HTMLButtonElement>(selector);
+    if (button) button.hidden = !hasMultiple;
+  }
+
+  gallery.dataset.galleryIndex = "0";
+  showItem(gallery, 0);
+};
+
+const createLightbox = (): HTMLDialogElement => {
+  const dialog = document.createElement("dialog");
+  dialog.className = "lightbox";
+  dialog.setAttribute("aria-label", "Enlarged media");
+
+  const close = document.createElement("button");
+  close.type = "button";
+  close.className = "lightbox-close";
+  close.textContent = "Close";
+
+  const content = document.createElement("div");
+  content.className = "lightbox-content";
+  content.dataset.lightboxContent = "";
+
+  dialog.append(close, content);
+  close.addEventListener("click", () => dialog.close());
+  dialog.addEventListener("click", (event) => {
+    if (event.target === dialog) dialog.close();
+  });
+  dialog.addEventListener("close", () => content.replaceChildren());
+  document.body.append(dialog);
+  return dialog;
+};
+
+const openLightbox = (dialog: HTMLDialogElement, item: GalleryItem): void => {
+  const content = dialog.querySelector<HTMLElement>("[data-lightbox-content]");
+  if (!content) return;
+  content.replaceChildren();
+
+  if (item.type === "image") {
+    const image = document.createElement("img");
+    image.src = item.src;
+    image.alt = item.alt;
+    content.append(image);
+  } else if (item.type === "video") {
+    const video = document.createElement("video");
+    video.controls = true;
+    video.playsInline = true;
+    video.preload = "none";
+    if (item.poster) video.poster = item.poster;
+    const source = document.createElement("source");
+    source.src = item.src;
+    source.type = `video/${getExtension(item.src) || "mp4"}`;
+    video.append(source);
+    content.append(video);
+  } else {
+    const audio = document.createElement("audio");
+    audio.controls = true;
+    audio.preload = "none";
+    const source = document.createElement("source");
+    source.src = item.src;
+    source.type = `audio/${getExtension(item.src) || "mpeg"}`;
+    audio.append(source);
+    content.append(audio);
+  }
+
+  if (!dialog.open) dialog.showModal();
+};
+
+const activateGallery = (gallery: HTMLElement, dialog: HTMLDialogElement): void => {
+  const step = (direction: number): void => {
+    const current = Number.parseInt(gallery.dataset.galleryIndex ?? "0", 10) || 0;
+    showItem(gallery, current + direction);
+  };
+
+  gallery.querySelector<HTMLButtonElement>("[data-gallery-prev]")?.addEventListener("click", () => step(-1));
+  gallery.querySelector<HTMLButtonElement>("[data-gallery-next]")?.addEventListener("click", () => step(1));
+
+  // Delegated so the thumbnails rebuilt for a variant keep working.
+  const thumbs = gallery.querySelector<HTMLElement>("[data-gallery-thumbs]");
+  thumbs?.addEventListener("click", (event) => {
+    const target = event.target as HTMLElement;
+    const thumb = target.closest<HTMLButtonElement>("[data-gallery-thumb]");
+    if (!thumb) return;
+    const index = Array.from(thumbs.querySelectorAll("[data-gallery-thumb]")).indexOf(thumb);
+    if (index >= 0) showItem(gallery, index);
+  });
+
+  gallery.addEventListener("keydown", (event: KeyboardEvent) => {
+    if (event.target instanceof HTMLMediaElement) return;
+    if (event.key === "ArrowLeft") {
+      event.preventDefault();
+      step(-1);
+    } else if (event.key === "ArrowRight") {
+      event.preventDefault();
+      step(1);
+    } else if (event.key === "Home") {
+      event.preventDefault();
+      showItem(gallery, 0);
+    } else if (event.key === "End") {
+      event.preventDefault();
+      showItem(gallery, readItems(gallery).length - 1);
+    }
+  });
+
+  const image = gallery.querySelector<HTMLImageElement>("[data-gallery-image]");
+  image?.addEventListener("click", () => {
+    const item = getCurrentItem(gallery);
+    if (item?.type === "image") openLightbox(dialog, item);
+  });
+
+  const stage = gallery.querySelector<HTMLElement>("[data-gallery-stage]");
+  if (!stage) return;
+
+  let startX = 0;
+  let startY = 0;
+  let activePointer = -1;
+  let swiped = false;
+
+  stage.addEventListener("pointerdown", (event: PointerEvent) => {
+    if (event.pointerType === "mouse") return;
+    activePointer = event.pointerId;
+    startX = event.clientX;
+    startY = event.clientY;
+    swiped = false;
+  });
+
+  stage.addEventListener("pointerup", (event: PointerEvent) => {
+    if (event.pointerId !== activePointer) return;
+    activePointer = -1;
+    const deltaX = event.clientX - startX;
+    const deltaY = event.clientY - startY;
+    if (Math.abs(deltaX) > 40 && Math.abs(deltaX) > Math.abs(deltaY)) {
+      swiped = true;
+      step(deltaX < 0 ? 1 : -1);
+    }
+  });
+
+  stage.addEventListener("pointercancel", () => {
+    activePointer = -1;
+  });
+
+  // A swipe also fires a click on touch devices; do not let it open the lightbox.
+  stage.addEventListener(
+    "click",
+    (event) => {
+      if (!swiped) return;
+      event.stopPropagation();
+      event.preventDefault();
+      swiped = false;
+    },
+    true,
+  );
+};
+
+export default (): void => {
+  const galleries = Array.from(document.querySelectorAll<HTMLElement>("[data-product-gallery]"));
+  if (galleries.length === 0) return;
+
+  const dialog = createLightbox();
+  for (const gallery of galleries) {
+    if (readItems(gallery).length > 0) showItem(gallery, 0);
+    activateGallery(gallery, dialog);
+  }
+};

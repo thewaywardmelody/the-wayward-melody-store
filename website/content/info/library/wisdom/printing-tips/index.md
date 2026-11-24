@@ -9,6 +9,8 @@ But we get it---printing is expensive! Printing our materials for an entire clas
 
 Below is a list of simple tips and tricks to reduce the cost of printing our materials, and the impact on the environment by doing so.
 
+{{< image-placeholder id="printing-tips-1" ratio="wide" brief="A real printer dialog showing grayscale and pages-per-sheet settings; crop to the relevant controls, no personal data." >}}
+
 ## Color or Grayscale?
 
 Our products are minimalist at their core: most of the material is grayscale, but there are hints of color to make it look a bit more varied and enticing.

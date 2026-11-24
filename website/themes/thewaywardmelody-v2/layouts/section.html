@@ -28,13 +28,19 @@
 
 {{ if $is_bundle }}
 {{ $total_price := 0 }}
+{{ $all_available := true }}
 {{ range $pages }}
     {{ $total_price = add $total_price .Params.price }}
+    {{ $bundle_data := partial "func/get-product-data.html" . }}
+    {{ if eq (len $bundle_data.products) 0 }}{{ $all_available = false }}{{ end }}
 {{ end }}
 <div class="bundle-actions">
-    <button class="product-bundle-add button button-size-m">Add Bundle to Cart (&euro;{{ lang.FormatNumberCustom 2 $total_price }})</button>
+    <button class="product-bundle-add button button-size-m"{{ if not $all_available }} disabled{{ end }}>Add Bundle to Cart (&euro;{{ lang.FormatNumberCustom 2 $total_price }})</button>
     <button class="product-bundle-remove button button-secondary button-size-m">Remove Bundle from Cart</button>
 </div>
+{{ if not $all_available }}
+<p class="bundle-note">Some resources in this bundle are currently unavailable.</p>
+{{ end }}
 {{ end }}
 
 {{ partial "products/product-list.html" (dict "context" . "paginator" $paginator "add_heading" true "suppress_navigation" $is_bundle) }}

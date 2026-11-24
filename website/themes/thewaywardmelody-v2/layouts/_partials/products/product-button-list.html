@@ -5,12 +5,14 @@
 <div class="product-purchase">
     <div class="product-variants">
         <noscript><em>Oh no! Your browser has JavaScript disabled. This webshop needs it to function properly!</em></noscript>
+        {{ if $available_for_purchase }}
         <label for="{{ $select_id }}" class="product-variant-label {{ $dropdown_class }}">PICK YOUR VARIANT</label>
         <select class="product-variant-dropdown input {{ $dropdown_class }}" id="{{ $select_id }}">
             {{ range $data.products }}
                 <option value="{{ .sku }}" data-id="{{ .sku }}">{{ .name }}</option>
             {{ end }}
         </select>
+        {{ end }}
         {{ if not $available_for_purchase }}
         <div>
             <p class="product-unavailable">This product is currently unavailable, out of stock, or coming soon!</p>

@@ -6,10 +6,11 @@ interface PromoData {
   urls: string[];
   images: string[];
   headings: string[];
+  prices: string[];
 }
 
 const readPromo = (node: HTMLElement): PromoData | null => {
-  const { title, desc, start, end, urls, images, headings } = node.dataset;
+  const { title, desc, start, end, urls, images, headings, prices } = node.dataset;
   if (!title || !start || !end || !urls || !images || !headings) return null;
   return {
     title,
@@ -19,6 +20,7 @@ const readPromo = (node: HTMLElement): PromoData | null => {
     urls: urls.split(","),
     images: images.split(","),
     headings: headings.split(","),
+    prices: (prices ?? "").split("|"),
   };
 };
 
@@ -37,26 +39,35 @@ const buildPromo = (promo: PromoData): HTMLElement => {
   wrapper.append(description);
 
   const list = document.createElement("ul");
-  list.className = "product-list remove-list-styling";
+  list.className = "promo-list remove-list-styling";
   promo.urls.forEach((url, index) => {
     const item = document.createElement("li");
     const link = document.createElement("a");
     link.className = "promo-card";
     link.href = url;
 
-    const itemTitle = document.createElement("h3");
-    itemTitle.className = "promo-card-title";
-    itemTitle.textContent = promo.headings[index] ?? "";
-
     const image = document.createElement("img");
+    image.className = "promo-card-image";
     image.src = promo.images[index] ?? "";
     image.loading = "lazy";
     image.decoding = "async";
-    image.alt = `Main image for product ${promo.headings[index] ?? ""}`;
+    image.alt = "";
     image.width = 140;
-    image.height = 80;
+    image.height = 140;
 
-    link.append(itemTitle, image);
+    const body = document.createElement("span");
+    body.className = "promo-card-body";
+
+    const itemTitle = document.createElement("span");
+    itemTitle.className = "promo-card-title";
+    itemTitle.textContent = promo.headings[index] ?? "";
+
+    const price = document.createElement("span");
+    price.className = "promo-card-price";
+    price.textContent = promo.prices[index] ?? "";
+
+    body.append(itemTitle, price);
+    link.append(image, body);
     item.append(link);
     list.append(item);
   });
@@ -83,7 +94,14 @@ export const loadDynamicPromotions = (): void => {
     break;
   }
 
-  if (!selected) return;
+  if (!selected) {
+    for (const container of Array.from(
+      document.getElementsByClassName("promo-dynamic"),
+    ) as HTMLElement[]) {
+      container.remove();
+    }
+    return;
+  }
   const promo = buildPromo(selected);
   for (const container of Array.from(
     document.getElementsByClassName("promo-dynamic"),

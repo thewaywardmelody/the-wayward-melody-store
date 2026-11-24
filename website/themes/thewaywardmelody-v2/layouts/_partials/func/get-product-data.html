@@ -88,4 +88,4 @@
     {{ $zones = $zones | append (index $new_product "shipping") }}
 {{ end }}
 {{ $zones = $zones | uniq }}
-{{ return dict "level" $level "price" $price "platform" $platform "image" $image_default "products" $products_full "zones" $zones "physical" $is_physical "single_button" $single_button }}
+{{ return dict "level" $level "price" $price "tax_suffix" $str_tax "platform" $platform "image" $image_default "products" $products_full "zones" $zones "physical" $is_physical "single_button" $single_button }}

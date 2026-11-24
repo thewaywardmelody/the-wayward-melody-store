@@ -1,0 +1,17 @@
+{{/* Development-only illustration placeholder (M08).
+
+    Shows a dashed block with the brief while the owner's asset is missing.
+    Production builds render nothing, so a missing image never ships as a
+    fake screenshot or a broken frame. Register the brief in docs/placeholders.md.
+*/}}
+{{ if not hugo.IsProduction }}
+{{ $id := .Get "id" }}
+{{ $brief := .Get "brief" }}
+{{ $ratio := or (.Get "ratio") "wide" }}
+<figure class="media-placeholder media-placeholder-{{ $ratio }}" data-placeholder="{{ $id }}">
+    <div class="media-placeholder-frame" role="img" aria-label="Illustration placeholder for {{ $id }}">
+        <span class="media-placeholder-label">Illustration placeholder</span>
+    </div>
+    {{ with $brief }}<figcaption>{{ . }} <span class="media-placeholder-id">({{ $id }})</span></figcaption>{{ end }}
+</figure>
+{{ end }}

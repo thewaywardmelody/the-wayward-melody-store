@@ -1,122 +1,5 @@
-import { addSwipeListener, SwipeDirection } from "./gestures";
+import { setGalleryMedia } from "./productMedia";
 import { convertTimezoneToShippingZone } from "./shippingZones";
-
-type MediaNode = HTMLImageElement | HTMLAudioElement | HTMLVideoElement;
-
-const getThumbnailContainers = (carousel: HTMLElement): HTMLElement[] =>
-  Array.from(carousel.getElementsByClassName("image-carousel-thumbnails")) as HTMLElement[];
-
-const getThumbnailChildren = (carousel: HTMLElement): HTMLButtonElement[][] =>
-  getThumbnailContainers(carousel).map(
-    (container) => Array.from(container.children) as HTMLButtonElement[],
-  );
-
-const getExtension = (path: string): string => {
-  const splitPath = path.split(".");
-  return splitPath[splitPath.length - 1].toLowerCase();
-};
-
-const itemIsImage = (path: string): boolean =>
-  ["png", "jpg", "jpeg", "webp", "gif", "avif", "jxl"].includes(getExtension(path));
-
-const itemIsVideo = (path: string): boolean => ["mp4", "ogg", "webm"].includes(getExtension(path));
-
-const itemIsAudio = (path: string): boolean =>
-  ["mp3", "ogg", "m4a", "flac", "aac", "wav"].includes(getExtension(path));
-
-const getCarouselImages = (carousel: HTMLElement): string[] =>
-  (carousel.dataset.images ?? "").split("|").filter((value) => value.length > 0);
-
-const getCarouselIndex = (carousel: HTMLElement): number =>
-  Number.parseInt(carousel.dataset.carouselIndex ?? "0", 10);
-
-const getAllMediaNodes = (carousel: HTMLElement): MediaNode[] =>
-  Array.from(
-    carousel.querySelectorAll<MediaNode>(
-      ".image-carousel-image, .image-carousel-audio, .image-carousel-video",
-    ),
-  );
-
-const refreshThumbnails = (carousel: HTMLElement, images: string[]): void => {
-  for (const container of getThumbnailContainers(carousel)) {
-    container.replaceChildren();
-    images.forEach((filePath, index) => {
-      let imageSource = filePath;
-      if (itemIsAudio(filePath)) imageSource = "/css/thumbnail-audio.webp";
-      if (itemIsVideo(filePath)) imageSource = "/css/thumbnail-video.webp";
-
-      const button = document.createElement("button");
-      button.type = "button";
-      button.className = "image-carousel-thumb";
-      button.dataset.index = String(index);
-
-      const img = document.createElement("img");
-      img.loading = "lazy";
-      img.decoding = "async";
-      img.src = imageSource;
-      img.alt = "";
-      img.width = 32;
-      img.height = 32;
-
-      button.append(img);
-      button.addEventListener("click", () => loadCarouselItemAtIndex(carousel, index));
-      container.append(button);
-    });
-  }
-};
-
-const loadCarouselItemAtIndex = (carousel: HTMLElement, targetIndex = -1): void => {
-  const images = getCarouselImages(carousel);
-  if (images.length === 0) return;
-
-  let index = targetIndex === -1 ? getCarouselIndex(carousel) : targetIndex;
-  index = ((index % images.length) + images.length) % images.length;
-  carousel.dataset.carouselIndex = String(index);
-
-  const item = images[index];
-  const mediaNodes = getAllMediaNodes(carousel);
-  for (const node of mediaNodes) {
-    node.hidden = true;
-    if (node instanceof HTMLMediaElement) node.pause();
-  }
-
-  for (const thumbnailSet of getThumbnailChildren(carousel)) {
-    thumbnailSet.forEach((thumbnail, thumbnailIndex) => {
-      thumbnail.classList.toggle("is-active", thumbnailIndex === index);
-    });
-  }
-
-  if (itemIsImage(item)) {
-    for (const node of mediaNodes) {
-      if (node instanceof HTMLImageElement) {
-        node.src = item;
-        node.hidden = false;
-      }
-    }
-    return;
-  }
-
-  if (itemIsVideo(item) || itemIsAudio(item)) {
-    for (const node of mediaNodes) {
-      if (itemIsVideo(item) && node instanceof HTMLVideoElement) {
-        node.replaceChildren();
-        const source = document.createElement("source");
-        source.src = item;
-        node.append(source);
-        node.hidden = false;
-        node.load();
-      }
-      if (itemIsAudio(item) && node instanceof HTMLAudioElement) {
-        node.replaceChildren();
-        const source = document.createElement("source");
-        source.src = item;
-        node.append(source);
-        node.hidden = false;
-        node.load();
-      }
-    }
-  }
-};
 
 const appendDynamicText = (container: HTMLElement, texts: string[]): void => {
   const line = document.createElement("div");
@@ -125,61 +8,35 @@ const appendDynamicText = (container: HTMLElement, texts: string[]): void => {
   container.append(line);
 };
 
-const loadVariantFromDropdown = (
-  dropdown: HTMLSelectElement,
-  carousel: HTMLElement,
-  lightbox: HTMLDialogElement,
-  scope: HTMLElement = carousel,
-): void => {
-  const prevButtons = Array.from(
-    carousel.getElementsByClassName("image-carousel-prev"),
-  ) as HTMLElement[];
-  const nextButtons = Array.from(
-    carousel.getElementsByClassName("image-carousel-next"),
-  ) as HTMLElement[];
-  for (const button of prevButtons) button.hidden = true;
-  for (const button of nextButtons) button.hidden = true;
+const updateVariant = (dropdown: HTMLSelectElement, scope: HTMLElement, isInitial = false): void => {
+  const buttonContainer = scope.querySelector<HTMLElement>(".product-variant-buttons");
+  if (!buttonContainer) return;
 
-  const firstImage = carousel.querySelector("img");
-  carousel.dataset.images = firstImage?.src ?? "";
-
-  const buttonContainers = Array.from(
-    scope.getElementsByClassName("product-variant-buttons"),
-  ) as HTMLElement[];
-  if (buttonContainers.length !== 1) return;
-
-  const buttonContainer = buttonContainers[0];
-  const selected = Array.from(
-    buttonContainer.querySelectorAll<HTMLButtonElement>(
-      `[data-item-id="${dropdown.value}"]`,
-    ),
+  const buttons = Array.from(
+    buttonContainer.querySelectorAll<HTMLButtonElement>(".snipcart-add-item"),
   );
-  if (selected.length !== 1) return;
+  const selectedButton = buttons.find((button) => button.dataset.itemId === dropdown.value);
+  if (!selectedButton) return;
 
-  const selectedButton = selected[0];
-  selectedButton.hidden = false;
+  for (const button of buttons) button.hidden = button !== selectedButton;
 
-  for (const other of Array.from(
-    buttonContainer.getElementsByClassName("snipcart-add-item"),
-  ) as HTMLButtonElement[]) {
-    if (other !== selectedButton) other.hidden = true;
+  const priceNode = scope.querySelector<HTMLElement>("[data-product-price]");
+  if (priceNode && selectedButton.dataset.itemPrice) {
+    const suffix = priceNode.dataset.taxSuffix ?? "";
+    priceNode.textContent = `€${selectedButton.dataset.itemPrice}${suffix}`;
   }
 
   const images = (selectedButton.dataset.itemImages ?? "").split("|").filter(Boolean);
-  if (images.length === 0) return;
+  const gallery = scope.querySelector<HTMLElement>("[data-product-gallery]");
+  // Keep the server's resized gallery on first paint; only rebuild it when the
+  // visitor actually picks a variant with a different image set (or when the
+  // page had no gallery images to begin with, as with variant-only art).
+  const galleryHasItems = gallery?.querySelector("[data-gallery-thumb]") != null;
+  if (gallery && images.length > 0 && (!isInitial || !galleryHasItems)) {
+    setGalleryMedia(gallery, images);
+  }
 
-  carousel.dataset.images = images.join("|");
-  const hasMultipleImages = images.length > 1;
-  for (const button of prevButtons) button.hidden = !hasMultipleImages;
-  for (const button of nextButtons) button.hidden = !hasMultipleImages;
-
-  refreshThumbnails(carousel, images);
-  loadCarouselItemAtIndex(carousel, 0);
-  attachMediaListeners(carousel, lightbox);
-
-  const textContainer = scope.getElementsByClassName(
-    "product-variant-dynamic-text",
-  )[0] as HTMLElement | undefined;
+  const textContainer = scope.querySelector<HTMLElement>(".product-variant-dynamic-text");
   if (!textContainer) return;
   textContainer.replaceChildren();
 
@@ -222,97 +79,12 @@ const loadVariantFromDropdown = (
   if (facts.length > 0) appendDynamicText(textContainer, facts);
 };
 
-const createLightbox = (): HTMLDialogElement => {
-  const dialog = document.createElement("dialog");
-  dialog.className = "lightbox";
-  dialog.setAttribute("aria-label", "Enlarged image");
-
-  const close = document.createElement("button");
-  close.type = "button";
-  close.className = "lightbox-close";
-  close.textContent = "Close";
-
-  const image = document.createElement("img");
-  image.alt = "";
-
-  dialog.append(close, image);
-  close.addEventListener("click", () => dialog.close());
-  dialog.addEventListener("click", (event) => {
-    if (event.target === dialog) dialog.close();
-  });
-  document.body.append(dialog);
-  return dialog;
-};
-
-const attachMediaListeners = (carousel: HTMLElement, lightbox: HTMLDialogElement): void => {
-  for (const node of getAllMediaNodes(carousel)) {
-    if (node.dataset.gesturesAttached === "true") continue;
-    node.dataset.gesturesAttached = "true";
-
-    addSwipeListener(
-      node,
-      (direction) => {
-        const step = direction === SwipeDirection.LEFT || direction === SwipeDirection.UP ? 1 : -1;
-        loadCarouselItemAtIndex(carousel, getCarouselIndex(carousel) + step);
-      },
-      () => {
-        if (!(node instanceof HTMLImageElement)) return;
-        if (node.hidden) return;
-        const image = lightbox.querySelector("img");
-        if (!image) return;
-        image.src = node.src;
-        image.alt = node.alt;
-        lightbox.showModal();
-      },
-    );
-  }
-
-  for (const button of Array.from(
-    carousel.getElementsByClassName("image-carousel-prev"),
-  ) as HTMLElement[]) {
-    if (button.dataset.gesturesAttached === "true") continue;
-    button.dataset.gesturesAttached = "true";
-    button.addEventListener("click", () =>
-      loadCarouselItemAtIndex(carousel, getCarouselIndex(carousel) - 1),
-    );
-  }
-
-  for (const button of Array.from(
-    carousel.getElementsByClassName("image-carousel-next"),
-  ) as HTMLElement[]) {
-    if (button.dataset.gesturesAttached === "true") continue;
-    button.dataset.gesturesAttached = "true";
-    button.addEventListener("click", () =>
-      loadCarouselItemAtIndex(carousel, getCarouselIndex(carousel) + 1),
-    );
-  }
-};
-
-const activateCarousel = (carousel: HTMLElement, lightbox: HTMLDialogElement): void => {
-  // The purchase controls live beside the gallery on product pages, so the
-  // variant picker searches the closest product shell before falling back.
-  const scope = (carousel.closest(".product-hero") as HTMLElement | null) ?? carousel;
-
-  for (const dropdown of Array.from(
-    scope.getElementsByClassName("product-variant-dropdown"),
-  ) as HTMLSelectElement[]) {
-    loadVariantFromDropdown(dropdown, carousel, lightbox, scope);
-    dropdown.addEventListener("change", () =>
-      loadVariantFromDropdown(dropdown, carousel, lightbox, scope),
-    );
-  }
-
-  if (getCarouselImages(carousel).length > 0) {
-    loadCarouselItemAtIndex(carousel, 0);
-  }
-  attachMediaListeners(carousel, lightbox);
-};
-
 export default (): void => {
-  const lightbox = createLightbox();
-  for (const carousel of Array.from(
-    document.getElementsByClassName("image-carousel"),
-  ) as HTMLElement[]) {
-    activateCarousel(carousel, lightbox);
+  for (const dropdown of Array.from(
+    document.querySelectorAll<HTMLSelectElement>(".product-variant-dropdown"),
+  )) {
+    const scope = dropdown.closest<HTMLElement>(".product-hero") ?? document.body;
+    updateVariant(dropdown, scope, true);
+    dropdown.addEventListener("change", () => updateVariant(dropdown, scope));
   }
 };

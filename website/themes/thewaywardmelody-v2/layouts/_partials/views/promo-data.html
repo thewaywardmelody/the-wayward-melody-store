@@ -10,8 +10,11 @@
     {{ $urls := slice }}
     {{ $images := slice }}
     {{ $headings := slice }}
+    {{ $prices := slice }}
     {{ range $pages }}
         {{ $urls = $urls | append .RelPermalink }}
+        {{ $page_data := partial "func/get-product-data.html" . }}
+        {{ $prices = $prices | append $page_data.price }}
         {{ $first_image := cond (reflect.IsSlice .Params.image) (index .Params.image 0) .Params.image }}
         {{ $first_image_url := printf "%s/%s" (.RelPermalink | strings.TrimSuffix "/") $first_image }}
         {{ $first_image_data := .Resources.Get $first_image }}
@@ -29,7 +32,7 @@
         data-key="{{ $key }}" data-title="{{ $title }}"
         data-start="{{ $dateStart }}" data-end="{{ $dateEnd }}"
         data-desc="{{ $desc }}" data-spell="{{ $spell }}"
-        data-urls="{{ delimit $urls "," }}" data-images="{{ delimit $images "," }}" data-headings="{{ delimit $headings "," }}"
+        data-urls="{{ delimit $urls "," }}" data-images="{{ delimit $images "," }}" data-headings="{{ delimit $headings "," }}" data-prices="{{ delimit $prices "|" }}"
         ></div>
 {{ end }}
 <div class="promo-dynamic"></div>

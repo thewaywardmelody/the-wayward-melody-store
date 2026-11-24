@@ -3,15 +3,6 @@
 {{ $foldable_id := or .Params.id "product" }}
 
 <div class="product-details">
-    <ul class="product-promises plain-list font-size-s">
-        <li>✔️ Pay once, use forever, however.</li>
-        <li>✔️ No hidden costs or data tracking.</li>
-        <li>✔️ No sign-up required.</li>
-        <li>✔️ No difficult licenses or restrictions.</li>
-        <li>✔️ Instantly arrives in your inbox. (Check spam folder!)</li>
-        <li>✔️ Fun and effective!</li>
-    </ul>
-
     {{ $contents := or $params.contents slice }}
     {{ if gt (len $contents) 0 }}
     <div class="section-foldable" data-foldable data-folded="true">
@@ -20,6 +11,20 @@
             <ul class="list-reduced-offset font-size-s">
                 {{ range $contents }}
                     <li>{{ . | markdownify }}</li>
+                {{ end }}
+            </ul>
+        </div>
+    </div>
+    {{ end }}
+
+    {{ $changelog := or .Params.changelog slice }}
+    {{ if gt (len $changelog) 0 }}
+    <div class="section-foldable" data-foldable data-folded="true">
+        <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="changelog-{{ $foldable_id }}">What changed</button>
+        <div class="section-foldable-content" id="changelog-{{ $foldable_id }}" data-foldable-content>
+            <ul class="list-reduced-offset font-size-s">
+                {{ range $changelog }}
+                    <li><time datetime="{{ .date }}">{{ dateFormat "2 January 2006" .date }}</time> &mdash; {{ .summary | markdownify }}</li>
                 {{ end }}
             </ul>
         </div>

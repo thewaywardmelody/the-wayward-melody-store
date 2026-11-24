@@ -236,6 +236,7 @@
   .site-cart {
     display: inline-flex;
     align-items: center;
+    gap: var(--space-xxs);
     min-height: 2.75rem;
     padding: var(--space-s) var(--space-m);
     font-family: var(--font-accent);
@@ -244,11 +245,23 @@
     color: var(--text);
     border: 0;
     border-radius: var(--radius-pill);
+    white-space: nowrap;
   }
 
   .site-cart:hover {
     color: var(--accent);
     background-color: var(--surface-raised);
+  }
+
+  // Snipcart writes both values into these elements; the totals are tabular so
+  // the header does not jitter as quantities change.
+  .site-cart-total {
+    font-variant-numeric: tabular-nums;
+    color: var(--text-muted);
+  }
+
+  .site-cart:hover .site-cart-total {
+    color: inherit;
   }
 
   // Own stacking context: the footer field sits at z-index -1, behind the
@@ -672,11 +685,6 @@
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 0.18em;
-  }
-
-  .site-factions {
-    border: 0;
-    background: none;
   }
 
   .site-spell-nav {

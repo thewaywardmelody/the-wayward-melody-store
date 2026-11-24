@@ -15,6 +15,8 @@ When you download one of our digital products, you always get **several folders*
 
 Below we explain **how to use the digital product on each individual operating system**, including alternatives, tips, and mistakes we've noticed in practice.
 
+{{< image-placeholder id="install-games-1" ratio="wide" brief="A downloaded game folder with the operating-system folders and the game executable visible; redact personal paths." >}}
+
 ## Windows
 
 This folder contains two files,

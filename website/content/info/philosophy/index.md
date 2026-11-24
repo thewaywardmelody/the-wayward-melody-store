@@ -6,6 +6,8 @@ title: "Philosophy"
 
 Here at _The Wayward Melody_ we have a pretty unique philosophy when it comes to education (and life in general).
 
+{{< image-placeholder id="philosophy-journey" ratio="photo" brief="An Apprentice walking from a grey, conventional classroom toward a warm magical library and game table. Hopeful, quiet, no text." >}}
+
 All our experience, all the evidence we've seen, all the logic we can muster, points in one and the same direction. Our educational systems all around the world are _heavily flawed_ at best and _actively damaging_ at worst. Learning is awesome, learning is life, but the common views and policies around "education" make it ineffective and even inhumane.
 
 Instead, we present a better way. People learn by doing, by simply being active and _living_. We've evolved to play and enjoy games because they _are_ learning at its most natural and effective. Most likely, we had games before we had culture or civilization. 

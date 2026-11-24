@@ -212,9 +212,9 @@
 {{ $latest := first 4 $paid_pages.ByDate.Reverse }}
 <section class="section home-latest-section">
     <h2 class="heading-decorations">Latest resources</h2>
-    <ul class="product-list remove-list-styling">
+    <ul class="product-list-small remove-list-styling">
         {{ range $latest }}
-        <li>{{ partial "products/product-summary.html" . }}</li>
+        <li>{{ partial "products/product-summary-small.html" . }}</li>
         {{ end }}
     </ul>
     <p class="home-lede home-lede-tight"><a href="/info/curriculum/">Browse the full curriculum</a></p>

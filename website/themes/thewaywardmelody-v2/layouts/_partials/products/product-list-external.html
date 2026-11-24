@@ -1,5 +1,6 @@
 {{ $context := .context }}
 {{ $urls := or .urls $context.Params.webshopUrls }}
+{{ if gt (len $urls) 0 }}
 <nav aria-label="External product listings">
 <ul class="product-list remove-list-styling">
     {{ range $urls }}
@@ -7,3 +8,6 @@
     {{ end }}
 </ul>
 </nav>
+{{ else }}
+<p class="product-list-empty">No resources to show here yet. <a href="/info/curriculum/">Browse the curriculum</a> to find something to teach.</p>
+{{ end }}
