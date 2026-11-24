@@ -46,7 +46,14 @@
             {{ $body = .Content | plainify }}
             {{ $data := partial "func/get-taxonomy-data.html" (dict "context" . "key" $key "value" .Data.Term) }}
             {{ if not (strings.TrimSpace $body) }}
-                {{ $body = printf "All %s resources for %s in The Wayward Melody." (lower $data.key_readable) $data.value_readable }}
+                {{ $label := partial "func/get-term-label.html" (dict "context" . "key" $key "value" .Data.Term) }}
+                {{ if eq $key "language" }}
+                    {{ $body = printf "All %s resources in The Wayward Melody." $label }}
+                {{ else if in (slice "true" "false") (string .Data.Term) }}
+                    {{ $body = printf "All resources in The Wayward Melody with %s set to %s." (lower $data.key_readable) $data.value_readable }}
+                {{ else }}
+                    {{ $body = printf "All %s resources for %s in The Wayward Melody." (lower $data.key_readable) $label }}
+                {{ end }}
             {{ end }}
         {{ end }}
     {{ else if eq .Kind "taxonomy" }}

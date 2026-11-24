@@ -246,7 +246,7 @@ Rules:
 
 - V2 must preserve every existing URL. Do not rename sections, taxonomies or product slugs.
 - If a URL must change, create a 301 redirect and a test. Prefer Cloudflare `_redirects` (static file, no server) over Hugo aliases (meta refresh). Ask the owner before any public URL change.
-- `/info/curriculum-old/` is legacy. Decide with the owner: keep, redirect to `/info/curriculum/`, or remove. Record the decision.
+- `/info/curriculum-old/` is legacy. **Resolved:** the page was removed and `/info/curriculum/` carries its redirect alias, so old links do not 404.
 - Trailing slashes must be consistent. Hugo's default is a trailing slash; do not mix.
 - Test old URLs after the theme switch.
 
@@ -294,17 +294,17 @@ Rules:
 
 ## 12. Acceptance criteria
 
-- [x] Every public page has a unique title and meta description, or a documented generated fallback. **915/917 unique titles; 916/917 unique descriptions.** The exceptions are two duplicate-content pairs (`summer/busy-book-level-1` and `-level-2` share a title; `/info/curriculum/` and `/info/curriculum-old/` share one) and the shared fallback on `404` and `search` (both `noindex`). See §14.
+- [x] Every public page has a unique title and meta description, or a documented generated fallback. **915/915 public pages have a unique title and a unique description.** Home is the only deliberate generic title. `404` is not linked or in the sitemap, `search` is `noindex` with the site fallback, and `/info/curriculum-old/` is now a redirect alias.
 - [x] Every page has a canonical URL, OG and Twitter metadata. Paginated views carry their own canonical (`/page/N/`) and a `— Page N` title and description prefix.
 - [x] Search/404/dev pages are `noindex`; product/article pages are indexable.
-- [x] Organization, WebSite/SearchAction, BreadcrumbList and Product/Article schema are valid. 2,697 JSON-LD blocks across 917 pages; every block parses as JSON.
+- [x] Organization, WebSite/SearchAction, BreadcrumbList and Product/Article schema are valid. 2,695 JSON-LD blocks across 915 pages; every block parses as JSON.
 - [x] No fake reviews/ratings are marked up. The home joke reviews were removed in M06; no `Review`, `aggregateRating` or `ratingValue` is emitted anywhere.
 - [x] FAQPage matches visible FAQ content. 29 questions in schema and 29 visible foldables; the page's 30th foldable is its table of contents.
-- [x] Sitemap includes every public URL and excludes dev/search/404. 668 URLs = 917 rendered HTML − 247 paginated views − 404 − search.
+- [x] Sitemap includes every public URL and excludes dev/search/404. 667 URLs = 915 rendered pages − 247 paginated views − search; 404 and the redirect alias are excluded and confirmed absent.
 - [x] `robots.txt` is valid and points to the sitemap.
-- [x] `index.csv` has the documented columns, no duplicates, valid prices/URLs/images. 315 rows for 315 published products; 21-column header with ten `additional_image_link` slots; `bun scripts/validate-merchant-feed.ts _gen/v2/index.csv` passes.
-- [x] URLs are unchanged, or 301s are in place and tested. No public URLs changed; theme-generated `/spell/…` and `/charm/…` links now carry the trailing slash Hugo expects.
-- [x] Every product is reachable within 3 clicks and linked from its hubs. Products are linked from Faction roots (29 direct products on `/explorers/`) and from their level, subject, spell and charm terms. 132 *paginated views* (page 2+) sit deeper; see §14.
+- [x] `index.csv` has the documented columns, no duplicates, valid prices/URLs/images. 315 rows for 315 published products; 21-column header with ten `additional_image_link` slots; descriptions 504–3,000 characters; `bun scripts/validate-merchant-feed.ts _gen/v2/index.csv` passes.
+- [x] URLs are unchanged, or 301s are in place and tested. No public URLs changed. `/info/curriculum-old/` was removed and now redirects to `/info/curriculum/`; theme-generated `/spell/…` and `/charm/…` links carry the trailing slash Hugo expects.
+- [x] Every product is reachable within 3 clicks and linked from its hubs. **0 of 915 pages are more than three clicks from home**, including every paginated view: all 27 taxonomy containers are linked in the footer, each term hub lists its terms, and the pager lists every page number directly.
 - [x] Image alt/width/height/srcset are correct. Product cards and the gallery keep the existing M08 markup; OG/Product images use the first bundle image with real `og:image:width/height`.
 - [x] Validation results are recorded. Local audit commands and numbers are in §14; external Rich Results/Merchant Center/Search Console checks need a deployed URL and owner accounts.
 - [x] Copy changes are in the prose log; placeholders are registered.
@@ -327,6 +327,8 @@ Rules:
 - `layouts/_partials/func/get-breadcrumbs.html` — one trail for the visible breadcrumbs and BreadcrumbList.
 - `layouts/_partials/func/get-product-images.html` — absolute product image URLs for OG, schema and the feed.
 - `layouts/robots.txt`, `layouts/sitemap.xml`, `layouts/home.csv.csv`.
+- `layouts/_partials/func/get-term-label.html` — one display label for a taxonomy value (language names, boolean properties, humanized slugs).
+- `layouts/_partials/func/get-feed-description.html` — builds the plain Merchant Center description from the product's own data.
 - `scripts/validate-merchant-feed.ts`, `scripts/check-internal-links.ts`.
 - `themes/thewaywardmelody/layouts/_shortcodes/image-placeholder.html` — compatibility stub so the live V1 theme keeps building; renders nothing.
 
@@ -338,6 +340,12 @@ Rules:
 - `navigation/breadcrumbs.html` — renders the shared trail (markup unchanged).
 - `hugo.toml` — `brandName = "The Wayward Melody"`.
 - `hugo.v2.toml` — the home output is `html` + `csv` again (M03 deferred it to M09).
+- `navigation/pagination.html` — numbered pager; every page number is a direct link.
+- `navigation/footer.html` — "Browse by" links to all taxonomy containers and `/info/`.
+- `taxonomy.html` — honest empty state and links to content-only term pages.
+- `assets/sass/_layout.scss` — styles for the footer's browse list.
+- `content/teachers/themed/summer/busy-book-level-{1,2}/index.md` — titles now say `(Level 1)` / `(Level 2)`.
+- `content/info/curriculum-old/` removed; `content/info/curriculum/index.md` carries its redirect alias.
 - Theme-generated `/spell/…` and `/charm/…` links gained trailing slashes in `curriculum/single.html`, `quick-links-block.html`, `curriculum-navigation-block.html`, `product-details.html`, `func/get-spell-matching-faction.html`, `func/get-tagline.html`.
 - `content/info/the-helpful-hat/index.md` — `metaDescription` using the page's existing owner-approved intro sentence.
 - All camelCase module filenames in both themes renamed to kebab-case, with every import, `resources.Get` path and comment updated (this was a separate owner request, not part of M09).
@@ -350,7 +358,7 @@ Rules:
 
 ### Schema implemented
 
-- `Organization` on all 917 pages; `WebSite` + `SearchAction` on the home page.
+- `Organization` on all 915 pages; `WebSite` + `SearchAction` on the home page.
 - `BreadcrumbList` on 915 pages (all except home and 404), built from the same list as the visible trail.
 - `Product` on 315 published product pages: `Offer` for one variant, `AggregateOffer` for several, `InStock`/`OutOfStock` from the real buy-box data, EUR prices, no ratings.
 - `BlogPosting` on 48 library articles with real dates and the visible author.
@@ -359,7 +367,7 @@ Rules:
 
 ### Sitemap and robots
 
-- `sitemap.xml` (668 URLs) excludes search, `/dev/`, styleguide and 404; it keeps every product, article, taxon and info page.
+- `sitemap.xml` (667 URLs) excludes search, `/dev/`, styleguide, 404 and the redirect alias; it keeps every product, article, taxon and info page.
 - `robots.txt` allows the site, disallows `/dev/`, and points at the sitemap. Pagefind, CSS, JS and images stay crawlable.
 
 ### Merchant feed
@@ -367,26 +375,25 @@ Rules:
 - `layouts/home.csv.csv` emits 315 rows for 315 published products (drafts excluded).
 - Columns: `id,title,description,link,image_link` × ten `additional_image_link` slots, `availability,price,condition,brand,identifier_exists,google_product_category,product_type`.
 - Prices are `<amount> EUR` (free `0.00 EUR`); availability follows the real buy-box validity; `condition=new`; `identifier_exists=no` (no GTIN/MPN exists); `google_product_category` is blank until the owner supplies the mapping.
+- Descriptions are 504–3,000 characters: page prose plus the one-line product description, contents, structured facts (level, type, language, collection, ages, duration, players) and delivery terms. Multi-line verse and the `description` verse field are never used.
 - Validate with `bun scripts/validate-merchant-feed.ts _gen/v2/index.csv`.
 
 ### Validation results
 
-- V2 build: `hugo --config hugo.toml,hugo.v2.toml --minify --destination ../_gen/v2` → exit 0, 967 pages, 247 paginator pages, 3,537 processed images, 53 s.
+- V2 build: `hugo --config hugo.toml,hugo.v2.toml --minify --cleanDestinationDir --destination ../_gen/v2` → exit 0, 966 pages, 247 paginator pages, 1 alias, 3,537 processed images, 56–75 s.
 - V1 build: `hugo --minify --destination ../_gen/v1` → exit 0 after the rename.
-- Feed validator: 315 rows, 315 published products, 0 failures.
-- Local metadata audit: 917 pages, 915 unique titles, 916 unique descriptions; 2,697 JSON-LD blocks, 0 invalid; 0 pages with review/rating schema; 1 FAQPage with 29 matching questions; 1 WebSite; 315 Product; 48 BlogPosting; 500 ItemList; 915 BreadcrumbList.
-- Link crawler: 917 HTML pages, 94,140 internal links, 888 reachable from home, 83 broken targets, 29 unreachable pages, 132 pages deeper than three clicks.
-- `robots.txt` and `sitemap.xml` inspected in the built output; search/404 carry `noindex,follow`.
+- Feed validator: 315 rows, 315 published products, 0 failures; description lengths 504–3,000.
+- Local metadata audit: 915 public pages, **915 unique titles and 915 unique descriptions**; 2,695 JSON-LD blocks, 0 invalid; 0 pages with review/rating schema; 1 FAQPage with 29 matching questions; 1 WebSite; 315 Product; 48 BlogPosting; 500 ItemList; 915 BreadcrumbList.
+- Link crawler: 915 HTML pages (404 and the alias excluded), 120,071 internal links, **915 reachable from home, 0 unreachable, 0 pages deeper than three clicks**; 75 broken targets remain (pre-existing content/data defects).
+- `robots.txt` and `sitemap.xml` inspected in the built output; search/404 carry `noindex,follow`; sitemap has 667 URLs and none of `/404`, `/info/search/`, `/dev/` or `/info/curriculum-old/`.
+- Redirect alias `/info/curriculum-old/` inspected: refresh to `/info/curriculum/` plus the canonical `/info/curriculum/`.
 
 ### Known issues and exceptions
 
-- **Broken targets (83), all pre-existing content/data defects:** 21 missing product media files (`the-whimsylympics-*`, `letters-against-loneliness-*`, `druids-in-the-dark-*`, `the-tumbletail-games-*`, `froggy-feast-video.webm`, `pre-reader-prompt-cards-header.webp`, two puzzle-pack headers); links to pages that do not exist (`/explorers/level-1/maths/colorcountries/`, `/gamiverses/…/dig-safari/`, `/teachers/…/animal-shape-cards`, `/explorers/arthurian-legends/…` missing the `themed` segment); a plural `/charm/one-button-games/`; and curriculum links to spell topics with no published resources (`my-amazing-memory`, `alphabet-order`, `effort-and-actions`). M09 must not invent pages, rename content or edit links inside owner prose, so these are reported for the owner/content pass.
-- **29 pages unreachable from home:** 24 taxonomy container pages (`/age/`, `/brand/`, `/duration/`, …), `/404.html`, and terms only linked from a container (for example `/charm/murder-mystery/`). Linking every taxonomy hub is a navigation/copy decision (M10), not an M09 edit.
-- **132 paginated views deeper than three clicks:** page 2+ of large terms and Faction roots. Inherent without an all-products catalog page; products themselves are within three clicks of a hub.
-- **Duplicate titles:** `Summer Busy Book` exists at level 1 and level 2 with the same title, and `/info/curriculum-old/` still shares `Curriculum` with `/info/curriculum/`. The legacy page needs the owner decision named in §7.
-- **Short feed descriptions:** 59 of 315 are below the recommended 500 characters (minimum 204) because those products have neither long prose nor a `contents` list; appending the verse is forbidden.
-- **Variant Product schema is untested in a real build:** the only multi-variant product (`magimerchants/test-item`) is a draft, so it is not published.
+- **Broken targets (75), all pre-existing content/data defects:** missing product media (21 files across `the-whimsylympics`, `letters-against-loneliness`, `druids-in-the-dark`, `the-tumbletail-games`, `froggy-feast-video.webm`, `pre-reader-prompt-cards-header.webp` and two puzzle-pack headers); links to pages that do not exist (`/explorers/level-1/maths/colorcountries/`, `/gamiverses/…/dig-safari/`, `/teachers/…/animal-shape-cards`, `/explorers/arthurian-legends/…` missing the `themed` segment); a plural `/charm/one-button-games/`; and curriculum links to spell topics with no published resources (`my-amazing-memory`, `alphabet-order`, `effort-and-actions`). These need the owner's content/data pass; M09 must not invent pages or edit links inside owner prose.
+- **Variant Product schema is untested in a real build:** the only multi-variant product (`magimerchants/test-item`) is a draft, so it is not published. Single-offer products, free products and out-of-stock products are exercised by the live feed.
 - **Building both themes with `--gc` clears the V2 image cache:** the next V2 build reprocesses 3,537 images and took 7 minutes on the owner's machine. Run one final `--gc` build per theme, not back-to-back.
+- **`404` is intentionally outside the reachability audit:** it is not linked, not in the sitemap and `noindex,follow`. The checker skips it (and Hugo alias redirect stubs) as non-pages so the counts describe content pages only.
 
 ### Checks not run
 
@@ -402,11 +409,19 @@ Rules:
 
 ### Owner decisions still open
 
-1. `/info/curriculum-old/`: keep, redirect to `/info/curriculum/`, or remove.
-2. `google_product_category` mapping for the feed.
-3. Search Console access and sitemap submission.
-4. The default 1200×630 Open Graph card (currently the 512×512 logo as a neutral fallback).
-5. Whether to link the taxonomy container pages from navigation or leave them unindexed.
+1. `google_product_category` mapping for the feed.
+2. Search Console access and sitemap submission.
+3. The default 1200×630 Open Graph card (currently the 512×512 logo as a neutral fallback).
+
+### Resolved in the follow-up pass
+
+- All 27 taxonomy containers are linked from every footer ("Browse by"), so every container, term and paginated view is within three clicks.
+- The pager lists every page number instead of a next/previous chain.
+- `/info/curriculum-old/` was removed as a page and now redirects to `/info/curriculum/`.
+- The two Summer Busy Book pages are titled `(Level 1)` and `(Level 2)`.
+- All 315 feed descriptions are now at least 504 characters, built from the product's own body, contents, structured facts and delivery terms — never the verse.
+- Boolean and language term pages use human labels ("Textless: Yes", "English") in the heading, breadcrumb and description.
+- Empty taxonomy containers say so instead of rendering a blank list; content-only term pages are linked from their container hub.
 
 ### Next milestone ready?
 

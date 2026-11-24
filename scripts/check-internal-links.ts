@@ -18,6 +18,21 @@ for await (const file of glob.scan({ cwd: root, onlyFiles: true })) {
   pages.push(file.split(path.sep).join("/"));
 }
 pages.sort();
+
+// Hugo aliases are redirect stubs, not content pages. They still resolve
+// incoming links, but they are not crawlable pages and have no place in the
+// reachability or click-depth counts. The 404 page is served on demand and is
+// deliberately not linked from anywhere, so it is not a reachable page either.
+const redirects: string[] = [];
+for (const page of [...pages]) {
+  const html = await Bun.file(path.join(root, page)).text();
+  const isRedirect = /<meta[^>]+http-equiv=["']?refresh/i.test(html);
+  if (isRedirect || page === "404.html") {
+    if (isRedirect) redirects.push(page);
+    pages.splice(pages.indexOf(page), 1);
+  }
+}
+
 if (pages.length === 0) {
   console.error(`No HTML pages under ${root}. Build the site first.`);
   process.exit(1);
@@ -95,6 +110,7 @@ const tooDeep = pages
 
 console.log(`Root: ${root}`);
 console.log(`HTML pages: ${pages.length}; internal links checked: ${internalLinks}; external links skipped: ${externalLinks}`);
+if (redirects.length > 0) console.log(`Redirect stubs skipped: ${redirects.length}`);
 console.log(`Reachable from home: ${pages.length - unreachable.length}`);
 
 if (missing.size > 0) {

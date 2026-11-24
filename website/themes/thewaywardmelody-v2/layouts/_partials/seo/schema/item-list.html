@@ -1,6 +1,6 @@
-{{/* M09: ItemList for the lists visitors actually see: a Faction root's first
-    page of resources and a term page's resources, in the same order. Paginated
-    pages are excluded; only the visible page-one slice is listed.
+{{/* M09: ItemList for the lists visitors actually see, in display order: a
+    Faction root or term page's resources. Spell pages show every resource and
+    are not paginated; other lists contribute their visible first page.
     Hugo partials allow one return statement, so the empty case returns an
     empty slice at the end instead of an early exit. */}}
 {{ $pages := slice }}

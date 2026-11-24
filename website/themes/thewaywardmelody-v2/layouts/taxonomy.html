@@ -7,8 +7,16 @@
 
 <div class="text-reader section">
     <p>You searched for all products grouped by property <span class="icon {{ $data.icon }}" aria-hidden="true"></span><b>&ldquo;{{ $data.key_readable }}&rdquo;</b>. {{ with $data.desc }}(<em>This property marks {{ partial "func/de-capitalize.html" . }}</em>){{ end }}</p>
-    <p>Displaying latest 10 results per value. Click the heading for the full list of products for that specific value.</p>
+    {{ if gt (len .Data.Terms) 0 }}
+        <p>Displaying latest 10 results per value. Click the heading for the full list of products for that specific value.</p>
+    {{ end }}
 </div>
+
+{{ if eq (len .Data.Terms) 0 }}
+    <div class="text-reader section">
+        <p>No resources use this property yet. Browse another property in the footer, or start from the <a href="/info/curriculum/">Curriculum</a>.</p>
+    </div>
+{{ end }}
 
 {{ range $k, $v := .Data.Terms }}
     {{ $data_term := partial "func/get-taxonomy-data.html" (dict "context" $context "key" $key "value" $k) }}
@@ -17,5 +25,25 @@
         {{ $pages := sort $v ".Params.level" "asc" }}
         {{ partial "products/product-list.html" (dict "context" $context "paginator" ($pages | first 10) "suppress_navigation" true) }}
     </section>
+{{ end }}
+
+{{/* Term pages that have their own content but no products yet (for example
+    an explainer for a product type that is still being written). They do not
+    appear in .Data.Terms, so link them here instead of leaving them orphaned. */}}
+{{ $extra_terms := slice }}
+{{ range .Site.Pages }}
+    {{ if and (eq .Kind "term") (eq .Data.Plural $key) (eq (len .Pages) 0) }}
+        {{ $extra_terms = $extra_terms | append . }}
+    {{ end }}
+{{ end }}
+{{ if gt (len $extra_terms) 0 }}
+<div class="text-reader section">
+    <h2>More information</h2>
+    <ul class="list-items-spaced">
+        {{ range $extra_terms }}
+            <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>{{ with .Summary }} &mdash; {{ . | plainify }}{{ end }}</li>
+        {{ end }}
+    </ul>
+</div>
 {{ end }}
 {{ end }}

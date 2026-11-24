@@ -28,7 +28,6 @@
                     <li><a href="/info/the-helpful-hat/">Helpful Hat</a></li>
                     <li><a href="/info/free-resources/">Free Resources</a></li>
                     <li><a href="/info/library/">Library</a></li>
-                    <li><a href="/subject/">Subjects</a></li>
                 </ul>
             </nav>
 
@@ -46,6 +45,7 @@
             <nav aria-labelledby="footer-about">
                 <h2 class="footer-heading" id="footer-about">About</h2>
                 <ul class="footer-list">
+                    <li><a href="/info/">Info</a></li>
                     <li><a href="/info/about/">About</a></li>
                     <li><a href="/info/philosophy/">Philosophy</a></li>
                     <li><a href="/info/privacy-policy/">Privacy Policy</a></li>
@@ -59,6 +59,20 @@
                 </ul>
             </nav>
         </div>
+
+        <nav class="footer-browse" aria-labelledby="footer-browse">
+            <h2 class="footer-heading" id="footer-browse">Browse by</h2>
+            <ul class="footer-taxonomy-list">
+                {{ $labels := dict "spell" "Topics" "charm" "Product Types" }}
+                {{ range $plural, $terms := site.Taxonomies }}
+                    {{ $data := index site.Data.metadata $plural }}
+                    {{ $name := "" }}
+                    {{ with $data }}{{ $name = index . "name" }}{{ end }}
+                    {{ $label := or (index $labels $plural) $name ($plural | humanize) }}
+                    <li><a href="/{{ $plural }}/">{{ $label }}</a></li>
+                {{ end }}
+            </ul>
+        </nav>
 
         <details class="footer-promise">
             <summary class="footer-promise-summary">What we promise</summary>

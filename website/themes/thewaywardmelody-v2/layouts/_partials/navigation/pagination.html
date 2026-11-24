@@ -1,24 +1,19 @@
+{{/* Numbered pagination. Every page number is a direct link, so deep pagers
+    stay within three clicks of the home page and no page is only reachable
+    through a chain of next links. */}}
 {{ $paginator := .paginator }}
-{{ $has_prev := $paginator.HasPrev }}
-{{ $has_next := $paginator.HasNext }}
-{{ if or $has_prev $has_next }}
+{{ if gt $paginator.TotalPages 1 }}
 <nav class="pagination" aria-label="Pagination">
 	<h2 class="heading-decorations">Navigation</h2>
 	<ul class="pagination-list">
-		{{ if $has_prev }}
-			<li><a class="pagination-item-first navigation-link" href="{{ $paginator.First.URL }}"><span>First Page</span></a></li>
-			<li><a class="pagination-item-prev navigation-link" href="{{ $paginator.Prev.URL }}"><span>Previous Page</span></a></li>
-		{{ end }}
-
-		<li class="pagination-count">
-			<span aria-current="page">{{ $paginator.PageNumber }}</span>
-			<span> of </span>
-			<span>{{ $paginator.TotalPages }}</span>
+		{{ range $paginator.Pagers }}
+		<li{{ if eq .PageNumber $paginator.PageNumber }} class="pagination-count"{{ end }}>
+			{{ if eq .PageNumber $paginator.PageNumber }}
+				<span aria-current="page">{{ .PageNumber }}</span>
+			{{ else }}
+				<a class="navigation-link" href="{{ .URL }}" aria-label="Go to page {{ .PageNumber }}">{{ .PageNumber }}</a>
+			{{ end }}
 		</li>
-
-		{{ if $has_next }}
-			<li><a class="pagination-item-next navigation-link" href="{{ $paginator.Next.URL }}"><span>Next Page</span></a></li>
-			<li><a class="pagination-item-last navigation-link" href="{{ $paginator.Last.URL }}"><span>Last Page</span></a></li>
 		{{ end }}
 	</ul>
 </nav>

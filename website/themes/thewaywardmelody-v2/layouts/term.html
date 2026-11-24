@@ -25,6 +25,10 @@
     {{ end }}
 {{ end }}
 
+{{ if not (or $is_spell $is_level) }}
+    {{ $title = partial "func/get-term-label.html" (dict "context" . "key" $key "value" $value) }}
+{{ end }}
+
 {{ partial "views/staff-banner.html" (dict "context" . "title" $title "size" "m") }}
 
 {{ if or $is_subject $is_charm }}

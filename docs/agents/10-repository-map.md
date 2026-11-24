@@ -272,7 +272,7 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Change a page title, meta description, canonical or social card | `_partials/func/get-title.html`, `_partials/func/get-meta-description.html`, `_partials/seo/meta.html` (M09) |
 | Change structured data | `_partials/seo/schema.html`, `_partials/seo/schema/` (M09) |
 | Change breadcrumbs | `_partials/func/get-breadcrumbs.html` (shared by the visible trail and BreadcrumbList), `_partials/navigation/breadcrumbs.html` (M09) |
-| Change the Merchant Center feed | `layouts/home.csv.csv`, `scripts/validate-merchant-feed.ts` (M09) |
+| Change the Merchant Center feed | `layouts/home.csv.csv`, `_partials/func/get-feed-description.html`, `scripts/validate-merchant-feed.ts` (M09) |
 | Check internal links and click depth | `scripts/check-internal-links.ts` (M09) |
 | Add a document | `docs/`, then link it from `AGENTS.md`/`ROADMAP.md` |
 

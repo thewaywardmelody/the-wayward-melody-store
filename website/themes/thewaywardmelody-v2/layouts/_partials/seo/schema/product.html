@@ -3,7 +3,11 @@
     with no valid purchase option is OutOfStock. No ratings or reviews. */}}
 {{ $data := partial "func/get-product-data.html" . }}
 {{ $seo := partial "func/get-meta-description.html" . }}
-{{ $brand := or .Params.brand (or site.Params.brandName site.Title) }}
+{{ $brand := or site.Params.brandName site.Title }}
+{{ with .Params.brand }}
+    {{ $brand = . }}
+    {{ if reflect.IsSlice $brand }}{{ $brand = index $brand 0 }}{{ end }}
+{{ end }}
 {{ $available := gt (len $data.products) 0 }}
 {{ $availability := cond $available "https://schema.org/InStock" "https://schema.org/OutOfStock" }}
 
@@ -51,7 +55,7 @@
     "name" .Title
     "description" $seo.description
     "image" $images
-    "sku" (or .Params.id .Params.productsSku)
+    "sku" (or .Params.id .File.TranslationBaseName)
     "url" .Permalink
     "brand" (dict "@type" "Brand" "name" $brand)
     "offers" $offers

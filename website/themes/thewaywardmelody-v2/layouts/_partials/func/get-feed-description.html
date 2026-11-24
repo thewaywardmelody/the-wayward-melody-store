@@ -1,0 +1,105 @@
+{{/* The Merchant Center description: plain text, never the verse. It starts
+    with the page description and body, then adds the owner's one-line product
+    description, the contents list, the product's structured facts and finally
+    the delivery terms until the description is long enough to be useful.
+    Returns the text; the CSV template escapes it. */}}
+{{ $seo := partial "func/get-meta-description.html" . }}
+{{ $body := .Content | plainify | replaceRE "\\s+" " " | strings.TrimSpace }}
+{{ $lead := cond $seo.generated "" $seo.description }}
+{{ $full := printf "%s %s" $lead $body | strings.TrimSpace }}
+{{ if lt (len $full) 100 }}{{ $full = $seo.description }}{{ end }}
+
+{{/* A one-line owner description is plain prose; skip multi-line verse. */}}
+{{ if lt (len $full) 500 }}
+    {{ with .Params.description }}
+        {{ $raw := string . }}
+        {{ if not (strings.Contains $raw "\n") }}
+            {{ $value := $raw | markdownify | plainify | replaceRE "\\s+" " " | strings.TrimSpace }}
+            {{ if and $value (not (strings.Contains $full $value)) }}
+                {{ $full = printf "%s %s" $full $value }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+
+{{ if lt (len $full) 500 }}
+    {{ with .Params.contents }}
+        {{ $items := . }}
+        {{ if not (reflect.IsSlice $items) }}{{ $items = slice $items }}{{ end }}
+        {{ $list := slice }}
+        {{ range $items }}
+            {{ $list = $list | append (. | markdownify | plainify | strings.TrimSpace) }}
+        {{ end }}
+        {{ if gt (len $list) 0 }}{{ $full = printf "%s Contents: %s" $full (delimit $list " ") }}{{ end }}
+    {{ end }}
+{{ end }}
+
+{{/* Structured facts the page already publishes. */}}
+{{ $facts := slice }}
+{{ with .Params.level }}
+    {{ $level := . }}
+    {{ if reflect.IsSlice $level }}{{ $level = index $level 0 }}{{ end }}
+    {{ $facts = $facts | append (printf "Level %d" (int $level)) }}
+{{ end }}
+{{ with .Params.charm }}
+    {{ $charm := . }}
+    {{ if reflect.IsSlice $charm }}{{ $charm = index $charm 0 }}{{ end }}
+    {{ $facts = $facts | append (humanize (string $charm)) }}
+{{ end }}
+{{ with .Params.language }}
+    {{ $language := . }}
+    {{ if reflect.IsSlice $language }}{{ $language = index $language 0 }}{{ end }}
+    {{ $language = string $language }}
+    {{ with index site.Data.languages $language }}{{ $language = . }}{{ end }}
+    {{ $facts = $facts | append $language }}
+{{ end }}
+{{ with .Params.age }}
+    {{ $age := . }}
+    {{ if reflect.IsSlice $age }}{{ $age = index $age 0 }}{{ end }}
+    {{ $facts = $facts | append (printf "ages %d+" (int $age)) }}
+{{ end }}
+{{ with .Params.duration }}
+    {{ $duration := . }}
+    {{ if reflect.IsSlice $duration }}{{ $duration = index $duration 0 }}{{ end }}
+    {{ $facts = $facts | append (printf "about %d minutes" (int $duration)) }}
+{{ end }}
+{{ with .Section }}{{ $facts = $facts | append (printf "in the %s collection" (humanize .)) }}{{ end }}
+{{ with index .Params "player-count" }}
+    {{ $count := . }}
+    {{ if reflect.IsSlice $count }}
+        {{ $first := int (index $count 0) }}
+        {{ $last := int (index $count (sub (len $count) 1)) }}
+        {{ if eq $first $last }}
+            {{ $facts = $facts | append (printf "%d player" $first) }}
+        {{ else }}
+            {{ $facts = $facts | append (printf "%d–%d players" $first $last) }}
+        {{ end }}
+    {{ else }}
+        {{ $number := int $count }}
+        {{ $facts = $facts | append (cond (eq $number 1) "1 player" (printf "%d players" $number)) }}
+    {{ end }}
+{{ end }}
+{{ if gt (len $facts) 0 }}{{ $full = printf "%s %s." $full (delimit $facts ", ") }}{{ end }}
+
+{{ $spell := .Params.spell }}
+{{ if reflect.IsSlice $spell }}{{ $spell = index $spell 0 }}{{ end }}
+{{ with $spell }}
+    {{ $label := humanize (string .) }}
+    {{ with index site.Data.spells (string .) }}{{ $label = .label }}{{ end }}
+    {{ $full = printf "%s Part of the %s topic." $full $label }}
+{{ end }}
+
+{{ if lt (len $full) 500 }}
+    {{ if .Params.physical }}
+        {{ $full = printf "%s This is a physical product." $full }}
+    {{ else }}
+        {{ $full = printf "%s This is a digital download. The files are available immediately after checkout; no account or subscription is required." $full }}
+    {{ end }}
+{{ end }}
+
+{{ $description := "" }}
+{{ range findRE "(?s)[^.!?]+[.!?]" $full }}
+    {{ if lt (add (len $description) (len .)) 3000 }}{{ $description = printf "%s%s" $description . }}{{ end }}
+{{ end }}
+{{ if not $description }}{{ $description = $full | truncate 3000 }}{{ end }}
+{{ return $description }}

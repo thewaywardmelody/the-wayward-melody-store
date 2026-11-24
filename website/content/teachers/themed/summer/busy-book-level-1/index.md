@@ -1,6 +1,6 @@
 ---
 type: "product"
-title: "Summer Busy Book"
+title: "Summer Busy Book (Level 1)"
 id: "summer-busy-book-level-1"
 price: 12.95
 date: 2025-05-05

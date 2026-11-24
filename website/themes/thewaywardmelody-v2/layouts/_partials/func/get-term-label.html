@@ -1,0 +1,19 @@
+{{/* One human label for a taxonomy term value, used by the page heading,
+    breadcrumbs and the generated description so they cannot disagree.
+    Language codes become language names and true/false become "Property: Yes". */}}
+{{ $key := .key }}
+{{ $value := .value }}
+{{ $data := partial "func/get-taxonomy-data.html" (dict "context" .context "key" $key "value" $value) }}
+{{ $label := $data.value_readable }}
+
+{{ if eq $key "spell" }}
+    {{ with index .context.Site.Data.spells (string $value) }}{{ $label = .label }}{{ end }}
+{{ else if eq $key "language" }}
+    {{ with index .context.Site.Data.languages (string $value) }}{{ $label = . }}{{ end }}
+{{ else if in (slice "true" "false") (string $value) }}
+    {{ $label = printf "%s: %s" $data.key_readable $data.value_readable }}
+{{ else if findRE "^[a-z0-9-]+$" (string $label) }}
+    {{ $label = $label | humanize }}
+{{ end }}
+
+{{ return $label }}

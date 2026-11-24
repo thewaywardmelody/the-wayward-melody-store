@@ -15,8 +15,7 @@
             {{ $level_index := int .Data.Term }}
             {{ with index .Site.Data.levels.levels $level_index }}{{ $title = printf "%d. %s" $level_index .label }}{{ end }}
         {{ else }}
-            {{ $data := partial "func/get-taxonomy-data.html" (dict "context" . "key" $key "value" .Data.Term) }}
-            {{ $title = $data.value_readable }}
+            {{ $title = partial "func/get-term-label.html" (dict "context" . "key" $key "value" .Data.Term) }}
         {{ end }}
     {{ end }}
     {{ $items = $items | append (dict "name" $title "url" "") }}

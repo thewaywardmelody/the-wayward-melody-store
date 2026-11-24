@@ -5,9 +5,7 @@
 {{- $brand := or site.Params.brandName site.Title -}}
 id,title,description,link,image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,availability,price,condition,brand,identifier_exists,google_product_category,product_type
 {{ range where .RegularPagesRecursive "Type" "product" -}}
-{{- $p := . -}}
 {{- $data := partial "func/get-product-data.html" . -}}
-{{- $seo := partial "func/get-meta-description.html" . -}}
 {{- $images := partial "func/get-product-images.html" . -}}
 {{- $has_image := gt (len $images) 0 -}}
 {{- $is_placeholder := false -}}
@@ -29,32 +27,17 @@ id,title,description,link,image_link,additional_image_link,additional_image_link
     {{- $additional = printf "%s,\"%s\"" $additional $cell -}}
 {{- end -}}
 {{- $title := replace (replace .Title "\"" "\"\"") "\n" " " -}}
-{{- $body := .Content | plainify | replaceRE "\\s+" " " | strings.TrimSpace -}}
-{{- $lead := "" -}}
-{{- if not $seo.generated -}}{{- $lead = $seo.description -}}{{- end -}}
-{{- $full := printf "%s %s" $lead $body | strings.TrimSpace -}}
-{{- if lt (len $full) 100 -}}{{- $full = $seo.description -}}{{- end -}}
-{{- if lt (len $full) 500 -}}
-    {{- with .Params.contents -}}
-        {{- $items := . -}}
-        {{- if not (reflect.IsSlice $items) -}}{{- $items = slice $items -}}{{- end -}}
-        {{- $full = printf "%s Contents: %s" $full (delimit $items " ") -}}
-    {{- end -}}
-{{- end -}}
-{{- $description_raw := "" -}}
-{{- range findRE "(?s)[^.!?]+[.!?]" $full -}}
-    {{- if lt (add (len $description_raw) (len .)) 3000 -}}{{- $description_raw = printf "%s%s" $description_raw . -}}{{- end -}}
-{{- end -}}
-{{- if not $description_raw -}}{{- $description_raw = $full | truncate 3000 -}}{{- end -}}
-{{- $description := replace (replace ($description_raw | htmlUnescape | htmlUnescape) "\"" "\"\"") "\n" " " -}}
+{{- $description := partial "func/get-feed-description.html" . -}}
+{{- $description = replace (replace ($description | htmlUnescape | htmlUnescape) "\"" "\"\"") "\n" " " -}}
 {{- $id := replace (string (or .Params.id .File.TranslationBaseName)) "\"" "\"\"" -}}
-{{- $product_type := .Section | humanize -}}
+{{- $section := .Section | humanize -}}
+{{- $product_type := $section -}}
 {{- $charm := .Params.charm -}}
 {{- if reflect.IsSlice $charm -}}{{- $charm = index $charm 0 -}}{{- end -}}
-{{- with $charm -}}{{- $product_type = printf "%s > %s" ($p.Section | humanize) (humanize .) -}}{{- end -}}
+{{- with $charm -}}{{- $product_type = printf "%s > %s" $section (humanize .) -}}{{- end -}}
 {{- $valid := and $has_image $has_price -}}
 {{- if or $is_placeholder (not $valid) -}}{{- $valid = false -}}{{- end -}}
 {{- if $valid -}}
-{{ printf "\"%s\",\"%s\",\"%s\",\"%s\",\"%s\"%s,\"%s\",\"%.2f EUR\",\"new\",\"%s\",\"no\",\"\",\"%s\"\n" $id $title $description $p.Permalink (index $images 0) $additional $availability $price (replace $brand "\"" "\"\"") (replace $product_type "\"" "\"\"") }}
+{{ printf "\"%s\",\"%s\",\"%s\",\"%s\",\"%s\"%s,\"%s\",\"%.2f EUR\",\"new\",\"%s\",\"no\",\"\",\"%s\"\n" $id $title $description .Permalink (index $images 0) $additional $availability $price (replace $brand "\"" "\"\"") (replace $product_type "\"" "\"\"") }}
 {{- end -}}
 {{ end -}}

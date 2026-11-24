@@ -1,6 +1,6 @@
 ---
 type: "product"
-title: "Summer Busy Book"
+title: "Summer Busy Book (Level 2)"
 id: "summer-busy-book-level-2"
 price: 0
 free: true

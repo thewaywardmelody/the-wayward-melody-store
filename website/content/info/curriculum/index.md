@@ -1,6 +1,7 @@
 ---
 title: "Curriculum"
 type: "curriculum"
+aliases: ["/info/curriculum-old/"]
 ---
 
 {{< banner-image title="Curriculum" >}}
