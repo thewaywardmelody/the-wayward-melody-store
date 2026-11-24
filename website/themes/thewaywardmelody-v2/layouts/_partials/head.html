@@ -2,6 +2,9 @@
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <script>
+    // Pre-paint boot: the colour mode and the js flag are set before anything
+    // is styled, so the mobile menu never flashes as an open panel.
+    document.documentElement.classList.add("js");
     try {
         document.documentElement.classList.add(
             localStorage.getItem("light-mode") === "true" ? "light-mode" : "dark-mode"
@@ -14,7 +17,7 @@
     <meta name="description" content="Online store selling educational material, puzzles, games, stories, escape rooms, quizzes, and more.">
     <link rel="canonical" href="{{ .Permalink }}">
     <link rel="shortcut icon" type="image/x-icon" href="/css/logos/twwm_favicon_minimal_colored.ico">
-    {{ if or .Draft (eq .Kind "404") (eq .Type "styleguide") (hasPrefix .RelPermalink "/dev/") }}<meta name="robots" content="noindex, nofollow">{{ end }}
+    {{ if or .Draft (eq .Kind "404") (eq .Type "styleguide") (eq .Type "search") (hasPrefix .RelPermalink "/dev/") }}<meta name="robots" content="noindex, nofollow">{{ end }}
     <link rel="preload" href="/css/fonts/AstralFlourish.woff2" as="font" type="font/woff2" crossorigin>
     {{ with resources.Get "sass/main.scss" }}
         {{ $style := . | css.Sass (dict "transpiler" "dartsass" "targetPath" "css/main.css" "outputStyle" "compressed") | fingerprint }}
@@ -25,6 +28,10 @@
             {{ $tile := . | css.Sass (dict "transpiler" "dartsass" "targetPath" "css/styleguide.css" "outputStyle" "compressed") | fingerprint }}
             <link rel="stylesheet" href="{{ $tile.RelPermalink }}">
         {{ end }}
+    {{ end }}
+    {{ if eq .Type "search" }}
+        <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
+        <script defer src="/pagefind/pagefind-ui.js" type="text/javascript"></script>
     {{ end }}
     <link rel="preconnect" href="https://app.snipcart.com">
     <link rel="preconnect" href="https://cdn.snipcart.com">

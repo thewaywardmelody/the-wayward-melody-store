@@ -3,6 +3,7 @@
 {{ .Content }}
 
 {{ $spell_library := dict }}
+{{ $example := "" }}
 
 <section class="section">
     {{ $helpful_hat_intro := `<p>Unsure where to start? Unsure which resources to pick when exploring a topic? No problem! The Helpful Hat is here to help!</p>` }}
@@ -12,24 +13,51 @@
     <p>Type into the box below to find your topic. The website will randomly select a varied bundle of teaching resources for you.</p>
     <p>They are listed in the "recommended order": moving from the first Faction (mostly stories) to the last (mostly games).</p>
 
-    <label class="visually-hidden" for="spell-selector-input">Type a topic</label>
-    <input class="input" type="text" list="spell-selector-datalist" id="spell-selector-input" autocomplete="off">
-    <datalist id="spell-selector-datalist">
-        {{ range $spell, $pages := .Site.Taxonomies.spell }}
-            {{ $spell_data := index $.Site.Data.spells $spell }}
-            {{ if $spell_data }}
-                {{ $spell_library = $spell_library | merge (dict $spell_data.label $pages) }}
-                <option value="{{ $spell_data.label }}">{{ $spell_data.label }}</option>
+    <div class="helpful-hat-form">
+        <label class="helpful-hat-label" for="spell-selector-input">Topic</label>
+        <div class="helpful-hat-controls">
+            <input class="input" type="text" list="spell-selector-datalist" id="spell-selector-input" name="query" autocomplete="off" aria-describedby="spell-selector-help">
+            <button class="button button-size-m" type="button" data-hat-suggest>Suggest</button>
+        </div>
+        <p class="helpful-hat-help" id="spell-selector-help">Start typing to see the topics we have, pick one, then choose Suggest.</p>
+        <datalist id="spell-selector-datalist">
+            {{ range $spell, $pages := .Site.Taxonomies.spell }}
+                {{ $spell_data := index $.Site.Data.spells $spell }}
+                {{ if $spell_data }}
+                    {{ $spell_library = $spell_library | merge (dict $spell_data.label $pages) }}
+                    {{ if not $example }}{{ $example = $spell_data.label }}{{ end }}
+                    <option value="{{ $spell_data.label }}">{{ $spell_data.label }}</option>
+                {{ end }}
             {{ end }}
-        {{ end }}
-    </datalist>
+        </datalist>
+    </div>
 
     <h2 class="heading-decorations" id="your-lesson-plan">Your Lesson Plan</h2>
-    <div id="spell-selector-results">
-        <em>No valid topic selected yet ...</em>
+    <div id="spell-selector-results" class="helpful-hat-results" aria-live="polite">
+        <p>Pick a topic above to see a lesson plan. For example, try <button class="button-link" type="button" data-hat-example="{{ $example }}">{{ $example }}</button>.</p>
     </div>
     </div>
 </section>
+
+<noscript>
+    <section class="section text-reader">
+        <h2 class="heading-decorations">The Helpful Hat needs JavaScript</h2>
+        <p>The hat builds your lesson plan in the browser. You can still browse the <a href="/info/curriculum/">curriculum</a> and open any topic below.</p>
+        <details class="section-foldable">
+            <summary class="section-foldable-header">All topics</summary>
+            <div class="section-foldable-content">
+                <ul>
+                    {{ range $spell, $pages := .Site.Taxonomies.spell }}
+                        {{ $spell_data := index $.Site.Data.spells $spell }}
+                        {{ if $spell_data }}
+                            <li><a href="/spell/{{ $spell }}/">{{ $spell_data.label }}</a></li>
+                        {{ end }}
+                    {{ end }}
+                </ul>
+            </div>
+        </details>
+    </section>
+</noscript>
 
 {{ range $key, $pages := $spell_library }}
     <div data-title="{{ $key }}" class="spell-data-cached" hidden>

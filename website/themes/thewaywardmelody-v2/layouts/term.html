@@ -107,6 +107,10 @@
 
 {{ if not $is_spell }}
 
+    {{ $term_pages := sort (where .Pages "Type" "product") ".Params.level" "asc" }}
+    {{ $paginator := .Paginate $term_pages }}
+
+    {{ if eq $paginator.PageNumber 1 }}
     {{ if $is_level }}
     <div class="text-reader section">
         <p class="align-center">Check the <strong>details</strong> to see how our levels map to the curriculae of major systems of education around the world. Check the <a href="/info/curriculum">Curriculum</a> for <strong>all levels</strong>.</p>
@@ -138,7 +142,9 @@
         {{ end }}
     </div>
 
-    {{ partial "products/product-list.html" (dict "context" . ) }}
+    {{ end }}
+
+    {{ partial "products/product-list.html" (dict "context" . "paginator" $paginator) }}
 
 {{ end }}
 {{ end }}

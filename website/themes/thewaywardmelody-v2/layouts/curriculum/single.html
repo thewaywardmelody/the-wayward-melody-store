@@ -5,34 +5,90 @@
 {{ $context := . }}
 {{ $data := .Site.Data }}
 {{ $levels := $data.curriculum.levels }}
+{{ $factions := $data.curriculum.factions }}
+
+<section class="section curriculum-path">
+    <h2 class="heading-decorations">The path</h2>
+
+    <ol class="curriculum-path-factions">
+        {{ range $factions }}
+        <li class="curriculum-path-faction theme-{{ . }}">
+            <a href="/{{ . }}/">
+                <span class="icon faction-icon-{{ . }}" aria-hidden="true"></span>
+                <span>{{ . | humanize }}</span>
+            </a>
+        </li>
+        {{ end }}
+    </ol>
+
+    <div class="curriculum-path-levels">
+        <h3>Six levels</h3>
+        <ol class="curriculum-level-jump">
+            {{ range $index, $subjects := $levels }}
+                {{ $level_num := add $index 1 }}
+                {{ $level_data := index $data.levels.levels $level_num }}
+                <li>
+                    <a href="#level-{{ $level_num }}-overview">{{ $level_num }}. {{ $level_data.label }}</a>
+                    <span class="curriculum-level-ages">{{ $level_data.ages }}</span>
+                </li>
+            {{ end }}
+        </ol>
+    </div>
+
+    <p class="curriculum-path-help">Not sure where to start? The <a href="/info/the-helpful-hat/">Helpful Hat</a> picks a handful of resources for one topic.</p>
+
+    {{ with resources.Get "media/illustration-curriculum-path.webp" }}
+    <div class="curriculum-path-illustration">
+        <img src="{{ .RelPermalink }}" alt="" width="2000" height="1200" loading="lazy" decoding="async">
+    </div>
+    {{ else }}
+    <div class="curriculum-path-illustration illustration-placeholder" data-placeholder="curriculum-path" aria-hidden="true">
+        <span>Curriculum path illustration</span>
+    </div>
+    {{ end }}
+</section>
+
 {{ range $index, $subjects := $levels }}
   {{ $level_num := add $index 1 }}
   {{ $level_data := index $.Site.Data.levels.levels $level_num }}
-  <h2 id="level-{{ $level_num }}-overview" class="heading-decorations section">
-    <a href="/level/{{ $level_num }}" class="hover_underline">{{ $level_num }}. {{ $level_data.label }}</a>
-  </h2>
-  <p class="text-reader align-center">{{ $level_data.text | markdownify }}</p>
-  <div class="curriculum-subjects">
-    {{ range $key, $topics := $subjects }}
-    <section class="curriculum-subject">
-      <h3>{{ $key | humanize }}</h3>
-      <ul>
-        {{ range $topics }}
-          {{ $topic := . }}
-          {{ $topic_data := index $data.spells $topic }}
-          {{ $pages := partial "func/get-all-with-spell.html" (dict "context" $context "spell" $topic) }}
-          {{ $num_pages := (len $pages) }}
-          {{ $something_to_show := and (gt $num_pages 0) $topic_data }}
-          {{ if $something_to_show }}
-          <li><a href="/spell/{{ $topic }}" id="{{ $topic }}" title="{{ $topic_data.text | markdownify }}">{{ $topic_data.label }} ({{ $num_pages }})</a></li>
-          {{ else }}
-          <li><em>{{ $topic }}</em></li>
+  <section class="section curriculum-level" id="level-{{ $level_num }}">
+    <div class="curriculum-level-card">
+      <div class="curriculum-level-head">
+        <h2 id="level-{{ $level_num }}-overview" class="heading-decorations">
+          <a href="/level/{{ $level_num }}" class="hover_underline">{{ $level_num }}. {{ $level_data.label }}</a>
+        </h2>
+        <p class="curriculum-level-ages">Ages: {{ $level_data.ages }}</p>
+        <ul class="curriculum-level-mapping">
+          {{ range $key, $value := $level_data.curriculae }}
+          <li><b>{{ $key }}</b>: {{ $value }}</li>
           {{ end }}
-        {{ end }}
-      </ul>
-    </section>
-    {{ end }}
-  </div>
+        </ul>
+      </div>
+      <p class="curriculum-level-text text-reader">{{ $level_data.text | markdownify }}</p>
+    </div>
+
+    <div class="curriculum-subjects">
+      {{ range $key, $topics := $subjects }}
+      <section class="curriculum-subject">
+        <h3>{{ $key | humanize }}</h3>
+        <ul>
+          {{ range $topics }}
+            {{ $topic := . }}
+            {{ $topic_data := index $data.spells $topic }}
+            {{ $pages := partial "func/get-all-with-spell.html" (dict "context" $context "spell" $topic) }}
+            {{ $num_pages := (len $pages) }}
+            {{ $something_to_show := and (gt $num_pages 0) $topic_data }}
+            {{ if $something_to_show }}
+            <li><a href="/spell/{{ $topic }}" id="{{ $topic }}" title="{{ $topic_data.text | markdownify }}">{{ $topic_data.label }} ({{ $num_pages }})</a></li>
+            {{ else }}
+            <li><em>{{ $topic }}</em></li>
+            {{ end }}
+          {{ end }}
+        </ul>
+      </section>
+      {{ end }}
+    </div>
+  </section>
 {{ end }}
 
 {{ end }}

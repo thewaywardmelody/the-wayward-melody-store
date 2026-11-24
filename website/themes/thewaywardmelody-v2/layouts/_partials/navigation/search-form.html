@@ -1,6 +1,9 @@
-<form id="search" action="/info/search/" method="get" class="search-form">
-    <label class="visually-hidden" for="search-input">Search</label>
-    <input class="input" type="text" id="search-input" name="query"
+{{/* Shared search form (M07). The suffix parameter keeps ids unique when a
+    page renders its own form as well as the footer copy. */}}
+{{ $suffix := or .suffix "" }}
+<form id="search{{ $suffix }}" action="/info/search/" method="get" class="search-form">
+    <label class="visually-hidden" for="search-input{{ $suffix }}">Search</label>
+    <input class="input" type="text" id="search-input{{ $suffix }}" name="query"
     placeholder="Try anything: topic, theme, subject, ...">
     <input class="button button-size-m" type="submit" value="Search">
 </form>

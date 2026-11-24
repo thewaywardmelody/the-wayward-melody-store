@@ -5,12 +5,14 @@ import loadExternalProducts from "./externalProducts";
 import activateSparkTransitions from "./sparkTransition";
 import { loadDynamicPromotions } from "./promoLoader";
 import { loadLightDarkMode } from "./lightDarkMode";
+import activateNavigation from "./navigation";
 import applySectionFilter from "./sectionFilters";
 import activateStaffBanners from "./staffBanner";
 import { loadStyleguide } from "./styleguide";
 import activateVariantPickers from "./variantPicker";
 
 loadLightDarkMode();
+activateNavigation();
 loadStyleguide();
 activateStaffBanners();
 activateCharacterBubbles();

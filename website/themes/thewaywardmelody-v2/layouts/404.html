@@ -1,7 +1,13 @@
 {{ define "main" }}
-{{ partial "views/staff-banner.html" (dict "context" . "title" "Page not found" "subtitle" "404" "size" "s") }}
-{{ $recovery := `<p>The page you were looking for is not here. It may have moved, or the link may be wrong.</p><p>Try one of these instead:</p><ul><li><a href="/">Home</a></li><li><a href="/info/search/">Search the store</a></li><li><a href="/info/curriculum/">Full curriculum</a></li><li><a href="/info/free-resources/">Free resources</a></li></ul>` }}
+{{ partial "views/staff-banner.html" (dict "context" . "title" "Page not found" "subtitle" "404" "size" "m") }}
+
 <div class="section">
+    {{ $recovery := `<p>This page wandered off.</p><p>Try one of these instead:</p><ul><li><a href="/">Home</a></li><li><a href="/info/curriculum/">Curriculum</a></li><li><a href="/info/free-resources/">Free resources</a></li><li><a href="/info/the-helpful-hat/">Helpful Hat</a></li><li><a href="/info/library/">Library</a></li></ul>` }}
     {{ partial "views/character-bubble.html" (dict "context" . "id" "game-giraffe" "side" "right" "size" "m" "decorative" false "edge" true "content" $recovery) }}
+</div>
+
+<div class="section text-reader not-found-search">
+    <h2 class="heading-decorations">Search for it</h2>
+    {{ partial "navigation/search-form.html" (dict "suffix" "-404") }}
 </div>
 {{ end }}

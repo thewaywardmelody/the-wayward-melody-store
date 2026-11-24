@@ -8,8 +8,6 @@
 		{{ if $has_prev }}
 			<li><a class="pagination-item-first navigation-link" href="{{ $paginator.First.URL }}"><span>First Page</span></a></li>
 			<li><a class="pagination-item-prev navigation-link" href="{{ $paginator.Prev.URL }}"><span>Previous Page</span></a></li>
-		{{ else }}
-			<li><span class="pagination-status">No previous page :(</span></li>
 		{{ end }}
 
 		<li class="pagination-count">
@@ -21,8 +19,6 @@
 		{{ if $has_next }}
 			<li><a class="pagination-item-next navigation-link" href="{{ $paginator.Next.URL }}"><span>Next Page</span></a></li>
 			<li><a class="pagination-item-last navigation-link" href="{{ $paginator.Last.URL }}"><span>Last Page</span></a></li>
-		{{ else }}
-			<li><span class="pagination-status">No next page :(</span></li>
 		{{ end }}
 	</ul>
 </nav>

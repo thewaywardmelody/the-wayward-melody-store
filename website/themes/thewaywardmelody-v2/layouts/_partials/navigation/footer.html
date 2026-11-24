@@ -1,48 +1,80 @@
+{{/* Footer (M07).
+
+    Four groups: Explore, Learn, Store, About. The Faction list appears here
+    once and in the header dropdown, not three times as in V1. The owner's
+    "We're magic!" promises are kept verbatim in a collapsed block so the full
+    list no longer repeats at full size on every page.
+*/}}
 <footer class="site-footer">
     <div class="site-footer-inner">
         {{ partial "navigation/search-block.html" . }}
 
+        <div class="footer-intro">
+            <h2 class="heading-decorations">The Wayward Melody</h2>
+            <p class="text-style-italic text-color-accent">Once upon a time, a boy made many works of art. Activities that bring you joy, activities that make you smart. He opened a store to sell them all. When asked to play, will you answer the call?</p>
+            <p>What started as the dream of one person has grown into this massive online store innovating education. Join us on this adventure!</p>
+        </div>
+
         <div class="footer-grid">
-            <nav aria-labelledby="footer-shop">
-                <h2 class="footer-heading" id="footer-shop">Shop</h2>
-                <ul class="footer-list">
-                    <li><a href="{{ site.Home.RelPermalink }}">Home</a></li>
-                    <li><a href="/info/free-resources/">Free Resources</a></li>
-                    <li><a href="/info/search/">Search</a></li>
-                    <li><a href="#" title="Go to cart" class="snipcart-checkout"><span class="icon metadata-icon-cart" aria-hidden="true"></span>Cart (<span class="snipcart-items-count">0</span>)</a></li>
-                    <li><a href="#" title="Create or visit your account" class="snipcart-customer-signin"><span class="icon metadata-icon-account" aria-hidden="true"></span>Account</a></li>
-                </ul>
-            </nav>
+            <div class="footer-group">
+                <h2 class="footer-heading" id="footer-explore">Explore</h2>
+                {{ partial "navigation/faction-list.html" (dict "context" . "show_all" false "show_special" true "responsive" false "show_home" false "class" "faction-list-vertical") }}
+            </div>
 
             <nav aria-labelledby="footer-learn">
                 <h2 class="footer-heading" id="footer-learn">Learn</h2>
                 <ul class="footer-list">
-                    <li><a href="/info/curriculum/">Full Curriculum</a></li>
-                    <li><a href="/info/philosophy/">Philosophy</a></li>
+                    <li><a href="/info/curriculum/">Curriculum</a></li>
+                    <li><a href="/info/the-helpful-hat/">Helpful Hat</a></li>
+                    <li><a href="/info/free-resources/">Free Resources</a></li>
                     <li><a href="/info/library/">Library</a></li>
-                    <li><a href="/info/the-helpful-hat/">Help! What should I choose?</a></li>
+                    <li><a href="/subject/">Subjects</a></li>
                 </ul>
             </nav>
 
-            <nav aria-labelledby="footer-details">
-                <h2 class="footer-heading" id="footer-details">Fine details</h2>
+            <nav aria-labelledby="footer-store">
+                <h2 class="footer-heading" id="footer-store">Store</h2>
                 <ul class="footer-list">
-                    <li><a href="/info/about/"><span class="icon faction-icon-info" aria-hidden="true"></span>About</a></li>
-                    <li><a href="/info/contact/"><span class="icon faction-icon-info" aria-hidden="true"></span>Contact</a></li>
-                    <li><a href="/info/faq/"><span class="icon faction-icon-info" aria-hidden="true"></span>FAQ</a></li>
-                    <li><a href="/info/privacy-policy/"><span class="icon faction-icon-info" aria-hidden="true"></span>Privacy Policy</a></li>
-                    <li><a href="/info/terms-and-conditions/"><span class="icon faction-icon-info" aria-hidden="true"></span>Terms &amp; Conditions</a></li>
+                    <li><a href="/info/search/">Search</a></li>
+                    <li><a href="#" title="Go to cart" class="snipcart-checkout"><span class="icon metadata-icon-cart" aria-hidden="true"></span>Cart (<span class="snipcart-items-count">0</span>)</a></li>
+                    <li><a href="#" title="Create or visit your account" class="snipcart-customer-signin"><span class="icon metadata-icon-account" aria-hidden="true"></span>Account</a></li>
+                    <li><a href="/info/faq/">FAQ</a></li>
+                    <li><a href="/info/contact/">Contact</a></li>
                 </ul>
             </nav>
 
-            <div class="theme-toggle">
-                <h2 class="footer-heading" id="footer-mode">Reading mode</h2>
-                <button type="button" class="button button-secondary button-size-m" data-theme-toggle aria-pressed="false">
-                    <span class="icon metadata-icon-dark-light-mode" aria-hidden="true"></span>
-                    <span data-theme-toggle-label>Switch to light mode</span>
-                </button>
-            </div>
+            <nav aria-labelledby="footer-about">
+                <h2 class="footer-heading" id="footer-about">About</h2>
+                <ul class="footer-list">
+                    <li><a href="/info/about/">About</a></li>
+                    <li><a href="/info/philosophy/">Philosophy</a></li>
+                    <li><a href="/info/privacy-policy/">Privacy Policy</a></li>
+                    <li><a href="/info/terms-and-conditions/">Terms &amp; Conditions</a></li>
+                    <li>
+                        <button class="footer-theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                            <span class="icon metadata-icon-dark-light-mode" aria-hidden="true"></span>
+                            <span data-theme-toggle-label>Switch to light mode</span>
+                        </button>
+                    </li>
+                </ul>
+            </nav>
         </div>
+
+        <details class="footer-promise">
+            <summary class="footer-promise-summary">What we promise</summary>
+            <div class="footer-promise-body">
+                <h2 class="heading-decorations">We're magic!</h2>
+                <p class="align-center text-style-italic">Ever dreamed of education that's done entirely through play? Dreamed of education that doesn't tear kids down but actually builds them up? A curriculum away from screens or textbooks, and with a higher focus on practical and social skills? Then we share the same dream!</p>
+                <ul class="remove-list-styling text-weight-bold list-items-spaced">
+                    <li>✅ Make learning magical and playful again, for everyone involved.</li>
+                    <li>✅ Pay once, use forever. No restrictions, surprises, or dark magic sales tactics.</li>
+                    <li>✅ Education based on what's fun and what works&mdash;because those are the same thing.</li>
+                    <li>✅ Healthy and natural: social activities, limited screens, lots of exercise.</li>
+                    <li>✅ Independent and principled: no ads, no agenda, no waste, no privacy issues, no nonsense.</li>
+                    <li>✅ No account or subscription required. Most resources are digital and available immediately.</li>
+                </ul>
+            </div>
+        </details>
 
         <div class="footer-meta">
             <p><b>Rode Panda</b> 2025&mdash;{{ now.Year }} &middot; All rights reserved&copy;</p>

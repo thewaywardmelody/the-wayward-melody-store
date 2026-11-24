@@ -1,6 +1,8 @@
 {{- $all_factions := .context.Site.Sections -}}
+{{- $faction_keys := slice "explorers" "teachers" "quizmasters" "puzzlepages" "runaways" "gamiverses" "sneakpeeks" "magimerchants" -}}
 {{- $show_home := or .show_home false -}}
 {{- $show_all := or .show_all false -}}
+{{- $show_special := or .show_special false -}}
 {{- $make_responsive := or .responsive false -}}
 {{- $show_class := cond $make_responsive "show-m" "" -}}
 {{- $hide_class := cond $make_responsive "hide-m" "" -}}
@@ -18,7 +20,7 @@
         {{ range $all_factions }}
             {{- $page := . -}}
             {{- $faction_name := $page.Title | lower -}}
-            {{- $should_show := and (or $show_all (not $page.Params.special)) (ne $page.Section "dev") -}}
+            {{- $should_show := and (in $faction_keys $page.Section) (or $show_all $show_special (not $page.Params.special)) -}}
             {{- if $should_show -}}
             <li>
                 <a href="{{ $page.RelPermalink }}" class="theme-{{ $faction_name }} navigation-link" aria-label="Link to {{ $faction_name }} faction." title="Link to {{ $faction_name }} faction.">

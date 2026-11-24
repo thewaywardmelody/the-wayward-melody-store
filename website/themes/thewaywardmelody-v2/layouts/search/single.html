@@ -1,9 +1,28 @@
 {{ define "main" }}
-  {{ partial "views/staff-banner.html" (dict "context" . "size" "s") }}
-  <link href="/pagefind/pagefind-ui.css" rel="stylesheet">
-  <script defer src="/pagefind/pagefind-ui.js" type="text/javascript"></script>
-  <script defer src="/js/pagefind-custom.js" type="text/javascript"></script>
-  <div class="search-page">
-    <div id="search-results-container"></div>
-  </div>
+{{ partial "views/staff-banner.html" (dict "context" . "size" "m") }}
+
+<section class="section search-page">
+    <div class="text-reader align-center">
+        <h2 class="heading-decorations" id="search-heading">Search the store</h2>
+        <p>Type a topic, a subject or a product name into the box. Start broad and narrow down if you get too many results.</p>
+    </div>
+
+    <div id="search-results-container" aria-labelledby="search-heading"></div>
+
+    <div class="search-page-help">
+        <h2 class="heading-decorations">Not sure what to type?</h2>
+        <ul class="link-list">
+            <li><a href="/info/curriculum/">Browse the curriculum</a></li>
+            <li><a href="/info/the-helpful-hat/">Ask the Helpful Hat</a></li>
+            <li><a href="/info/free-resources/">Browse the free resources</a></li>
+            <li><a href="/info/library/">Read the library</a></li>
+        </ul>
+    </div>
+</section>
+
+{{ with resources.Get "js/search.ts" }}
+    {{ $options := dict "minify" true "targetPath" "js/search.js" "target" "es2019" }}
+    {{ $script := . | js.Build $options | fingerprint }}
+    <script defer src="{{ $script.RelPermalink }}"></script>
+{{ end }}
 {{ end }}

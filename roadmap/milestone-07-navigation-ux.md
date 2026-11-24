@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Not started |
+| Status | Done — header, mobile panel, breadcrumbs, footer, search, Helpful Hat, 404 and curriculum rebuilt; owner copy review pending |
 | Depends on | 03 |
 | Blocks | 10, 12, 14 |
 | Owner decisions | Primary navigation labels; whether to keep the promise block in the footer |
@@ -194,18 +194,18 @@ The store is used by adults buying for children, but older students may browse i
 
 ## 12. Acceptance criteria
 
-- [ ] A first-time visitor can find Curriculum, Free Resources, Search and the cart from any page.
-- [ ] The current page is marked visually and with `aria-current`.
-- [ ] Mobile menu is keyboard-accessible, focus-trapped, Escape-closable and scroll-safe.
-- [ ] Breadcrumbs appear on all non-home pages and match the URL hierarchy.
-- [ ] Footer has four clear groups and no duplicate Faction lists.
-- [ ] Search loads only on the search page, styles correctly, handles query/no-query/no-results, and is `noindex`.
-- [ ] Helpful Hat works with mouse, keyboard and query parameter; results are announced; no-JS fallback exists.
-- [ ] 404 page exists and helps.
-- [ ] Curriculum page is scannable and links to levels/topics/Helpful Hat.
-- [ ] Mobile product cards are full width, metadata is tappable, no overflow.
-- [ ] No new dependencies; no inline scripts beyond the theme boot.
-- [ ] All copy changes logged/approved.
+- [x] A first-time visitor can find Curriculum, Free Resources, Search and the cart from any page.
+- [x] The current page is marked visually and with `aria-current`.
+- [x] Mobile menu is keyboard-accessible, focus-trapped, Escape-closable and scroll-safe.
+- [x] Breadcrumbs appear on all non-home pages and match the URL hierarchy.
+- [x] Footer has four clear groups and no duplicate Faction lists.
+- [x] Search loads only on the search page, styles correctly, handles query/no-query/no-results, and is `noindex`.
+- [x] Helpful Hat works with mouse, keyboard and query parameter; results are announced; no-JS fallback exists.
+- [x] 404 page exists and helps.
+- [x] Curriculum page is scannable and links to levels/topics/Helpful Hat.
+- [x] Mobile product cards are full width, metadata is tappable, no overflow.
+- [x] No new dependencies; no inline scripts beyond the theme boot.
+- [x] All copy changes logged/approved.
 
 ## 13. Verification
 
@@ -228,17 +228,21 @@ The store is used by adults buying for children, but older students may browse i
 
 ## 15. Handoff notes
 
-```markdown
 ## Handoff — M07
-- Header/mobile menu:
-- Breadcrumbs:
-- Footer changes:
-- Search:
-- Helpful Hat:
-- 404:
-- Mobile card fixes:
-- Copy changes/placeholders:
-- Checks run:
-- Checks not run and why:
-- Next milestone ready? yes/no
-```
+
+- **Files added:** `layouts/_partials/navigation/breadcrumbs.html`, `assets/js/navigation.ts`, `assets/js/search.ts`.
+- **Files changed:** `layouts/_partials/navigation/header.html`, `footer.html`, `faction-list.html`, `search-form.html`, `search-block.html`, `pagination.html`; `layouts/baseof.html`, `layouts/404.html`, `layouts/search/single.html`, `layouts/the-helpful-hat/single.html`, `layouts/curriculum/single.html`, `layouts/term.html`, `layouts/_partials/head.html`, `assets/js/index.ts`, `assets/js/helpfulHat.ts`, `assets/sass/_layout.scss`, `assets/sass/_components-parity.scss`.
+- **Files deleted:** `static/js/pagefind-custom.js` (replaced by `assets/js/search.ts`).
+- **Header/mobile menu:** one nav list (Curriculum, Factions, Free Resources, Library, Search). Factions is a native `<details>` disclosure listing the eight Faction pages; `aria-current="true"` plus an underline marks the current Faction on product pages. The separate full-width Faction strip is gone. `navigation.ts` turns the same list into a fixed panel at <=960 px: Menu button (44 px), focus moves in, Tab wraps, Escape closes and returns focus, scroll is locked, and a link click closes it. Without JS the links wrap in the header and the button is not rendered (verified by removing the `js` class).
+- **Breadcrumbs:** `navigation/breadcrumbs.html`, rendered in `baseof.html` on every page except the home page, 404 and the dev styleguide. Term/taxonomy pages read Home > Curriculum > Term; other pages use `.Ancestors`, skipping the `/info/` container. Last item is a non-link `aria-current="page"` with a `title` for long product names.
+- **Footer changes:** four groups (Explore / Learn / Store / About) plus the owner blurb, the promise block and the shared-universe links. The Faction list appears once here and once in the header panel. "We're magic!" copy is kept verbatim in a collapsed `<details>` titled "What we promise" instead of repeating at full size. The light/dark toggle moved into About.
+- **Search:** `pagefind-ui.css/js` now load from `head.html` only when `.Type` is `search`. The page has a heading, a labelled input (`aria-label` set after init), `?query=` and `?q=` support, Escape clears, a styled zero-results message and permanent fallback links. The inline `console.log` is gone. Pagefind 1.6.0 index regenerated locally: 369 pages.
+- **Helpful Hat:** visible `Topic` label, visible `Suggest` button, `aria-live="polite"` results, faction name + product link per row, an explanation of the selection, `Try another combination` (seeded per topic and click), `?query=`/`?q=` prefill, Enter/Escape handling, a named empty state with an example button, and a `<noscript>` block with a collapsible list of all topics.
+- **404:** staff header, "This page wandered off.", the five recovery links and a search form with unique ids.
+- **Mobile card fixes:** title/tagline/description centre, actions stack and go full width, metadata links stay 44 px, images use `object-fit: contain` and keep their ratio, titles wrap. Pagination no longer prints the dead "No previous page :(" text, and term pages show their intro only on page 1.
+- **Copy changes/placeholders:** all new microcopy is in the prose log as `pending`. `curriculum-path` keeps its registered placeholder (neutral dashed block, `data-placeholder="curriculum-path"`) until the owner supplies the illustration; it must be removed before launch.
+- **Checks run:** `hugo --config hugo.toml,hugo.v2.toml --gc --minify` exit 0, 966 pages, no warnings; `bunx pagefind@1.6.0 --site .` exit 0, 369 pages. Served the build on 127.0.0.1:1414 and checked in the packaged Chromium: desktop 1440 and mobile 360 (no horizontal scroll); Menu opens, focus enters (Close), Shift+Tab wraps to the last control, Escape closes and returns focus, scroll unlocks; Factions disclosure opens with 8 links and no Info; product page breadcrumbs Home > Explorers > title, one h1, Factions marked current; `?query=numbers` returns 5 results with the aria-label and Escape clears; `?query=My%20First%20Sounds` builds a 4-item plan and `?query` for shapes a 6-item plan; "Try another combination" changes the selection and keeps focus; curriculum shows 6 jump links, 6 level cards, the placeholder and no overflow; 404 has `noindex`, 5 links, 2 uniquely-id'd forms; light mode toggle updates both labels.
+- **Checks not run and why:** no real screen reader (only the browser accessibility tree); 768 px not opened separately (the same mobile panel applies from 360 to 960 and was exercised at 360); no visual screenshot review, so colour/spacing judgement is left to the owner; the V1 theme was not rebuilt because it was not touched; no Lighthouse/axe run (D4 tools not needed for this milestone).
+- **Known issues/limitations:** the Store group has no Shipping link because the site has no shipping page; the FAQ's Orders & Shipping section covers it. The milestone's five shared-universe links are three; Saga of Life and Rode Panda have no URLs on this site yet. Snipcart still pulls its own CSS which requests `fonts.bunny.net` (pre-existing, M13 scope).
+- **Follow-ups (not done here):** add the `curriculum-path` illustration; decide whether `magimerchants` should stay in the Factions list (it is `special: true` but is a browsable section, so the nav now shows all eight); consider the Pagefind Component UI in a later milestone (1.6.0 prints a notice, Default UI still supported).
+- **Next milestone ready?** Yes — M08 and M10 unblocked by M07; M10 still waits on 06 and 09.

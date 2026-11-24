@@ -1,3 +1,13 @@
+// Helpful Hat (M07).
+//
+// Reads the server-rendered spell cache, then builds one lesson plan: one
+// resource per Faction, in the fixed curriculum order. The shuffle is seeded
+// from the topic and the click count, so "Try another combination" gives a
+// different plan every click while a reload of the same state looks the same.
+//
+// The native <input list> + <datalist> is the control; there is no custom
+// combobox and no ARIA beyond the live results region.
+
 interface SpellPage {
   url: string;
   title: string;
@@ -16,37 +26,33 @@ const factionOrder = [
   "gamiverses",
 ];
 
-const isValidDatalistValue = (datalistId: string, inputValue: string): boolean => {
-  const option = document.querySelector<HTMLOptionElement>(
-    `#${datalistId} option[value="${CSS.escape(inputValue)}"]`,
-  );
-  return option !== null && option.value.length > 0;
+const factionLabels: Record<string, string> = {
+  explorers: "Explorers",
+  teachers: "Teachers",
+  quizmasters: "Quizmasters",
+  puzzlepages: "Puzzlepages",
+  runaways: "Runaways",
+  gamiverses: "Gamiverses",
 };
 
-const refreshSuggestedProducts = (spell: string, library: SpellLibrary): void => {
-  const pages = library[spell] ?? [];
-  const outputNode = document.getElementById("spell-selector-results");
-  if (!outputNode) return;
-
-  const list = document.createElement("ol");
-  const selected: (SpellPage | null)[] = factionOrder.map(() => null);
-
-  for (const page of pages) {
-    if (page.index < 0 || selected[page.index] !== null) continue;
-    selected[page.index] = page;
+const hashSeed = (value: string): number => {
+  let hash = 2166136261;
+  for (let index = 0; index < value.length; index += 1) {
+    hash ^= value.charCodeAt(index);
+    hash = Math.imul(hash, 16777619);
   }
+  return hash >>> 0;
+};
 
-  for (const page of selected) {
-    if (page === null) continue;
-    const item = document.createElement("li");
-    const link = document.createElement("a");
-    link.href = page.url;
-    link.textContent = page.title;
-    item.append(`${page.faction} | `, link);
-    list.append(item);
-  }
-
-  outputNode.replaceChildren(list);
+const mulberry32 = (seed: number): (() => number) => {
+  let state = seed;
+  return () => {
+    state = (state + 0x6d2b79f5) >>> 0;
+    let value = state;
+    value = Math.imul(value ^ (value >>> 15), value | 1);
+    value ^= value + Math.imul(value ^ (value >>> 7), value | 61);
+    return ((value ^ (value >>> 14)) >>> 0) / 4294967296;
+  };
 };
 
 const readSpellLibrary = (): SpellLibrary => {
@@ -74,21 +80,151 @@ const readSpellLibrary = (): SpellLibrary => {
   return library;
 };
 
+const findSpell = (value: string, labels: string[]): string | null => {
+  const wanted = value.trim().toLowerCase();
+  if (!wanted) return null;
+  return labels.find((label) => label.toLowerCase() === wanted) ?? null;
+};
+
+const pickPlan = (pages: SpellPage[], spell: string, round: number): SpellPage[] => {
+  const rng = mulberry32(hashSeed(`${spell}:${round}`));
+  const grouped: SpellPage[][] = factionOrder.map(() => []);
+  for (const page of pages) {
+    if (page.index < 0) continue;
+    grouped[page.index].push(page);
+  }
+  const plan: SpellPage[] = [];
+  for (const group of grouped) {
+    if (!group.length) continue;
+    plan.push(group[Math.floor(rng() * group.length)]);
+  }
+  return plan;
+};
+
+const renderPlan = (
+  container: HTMLElement,
+  plan: SpellPage[],
+  spell: string,
+  round: number,
+  onReshuffle: () => void,
+): void => {
+  if (!plan.length) {
+    const message = document.createElement("p");
+    message.textContent = `We have no resources for "${spell}" yet. Try another topic.`;
+    container.replaceChildren(message);
+    return;
+  }
+
+  const list = document.createElement("ol");
+  list.className = "lesson-plan";
+
+  for (const page of plan) {
+    const item = document.createElement("li");
+    item.className = "lesson-plan-item";
+
+    const faction = document.createElement("span");
+    faction.className = "lesson-plan-faction";
+    faction.textContent = factionLabels[page.faction] ?? page.faction;
+
+    const link = document.createElement("a");
+    link.href = page.url;
+    link.textContent = page.title;
+
+    item.append(faction, link);
+    list.append(item);
+  }
+
+  const note = document.createElement("p");
+  note.className = "lesson-plan-note";
+  note.textContent =
+    "One resource from each Faction that has one for this topic, in the recommended teaching order.";
+
+  const again = document.createElement("button");
+  again.type = "button";
+  again.className = "button button-secondary button-size-m";
+  again.textContent = "Try another combination";
+  again.addEventListener("click", onReshuffle);
+
+  container.replaceChildren(list, note, again);
+};
+
 const activateHelpfulHat = (): void => {
   const input = document.getElementById("spell-selector-input") as HTMLInputElement | null;
-  if (!input) return;
+  const output = document.getElementById("spell-selector-results");
+  const suggest = document.querySelector<HTMLButtonElement>("[data-hat-suggest]");
+  const datalist = document.getElementById("spell-selector-datalist");
+  if (!input || !output || !datalist) return;
 
   const library = readSpellLibrary();
+  const labels = Array.from(datalist.options).map((option) => option.value);
+  let round = 0;
+
+  const show = (spell: string): void => {
+    const plan = pickPlan(library[spell] ?? [], spell, round);
+    renderPlan(output, plan, spell, round, () => {
+      round += 1;
+      show(spell);
+      const again = output.querySelector<HTMLButtonElement>("button");
+      again?.focus();
+    });
+  };
+
+  const submit = (): void => {
+    const spell = findSpell(input.value, labels);
+    if (!spell) {
+      const message = document.createElement("p");
+      message.textContent = `No topic matches "${input.value.trim()}". Check the spelling or pick a topic from the list.`;
+      output.replaceChildren(message);
+      input.focus();
+      return;
+    }
+    input.value = spell;
+    round = 0;
+    show(spell);
+  };
+
+  for (const button of Array.from(
+    document.querySelectorAll<HTMLButtonElement>("[data-hat-example]"),
+  )) {
+    button.addEventListener("click", () => {
+      const example = button.dataset.hatExample ?? "";
+      input.value = example;
+      round = 0;
+      show(example);
+      input.focus();
+    });
+  }
+
+  suggest?.addEventListener("click", submit);
 
   input.addEventListener("input", () => {
-    if (!isValidDatalistValue("spell-selector-datalist", input.value)) return;
-    refreshSuggestedProducts(input.value, library);
+    const spell = findSpell(input.value, labels);
+    if (!spell) return;
+    round = 0;
+    show(spell);
   });
 
-  const query = new URLSearchParams(window.location.search).get("query");
+  input.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+      event.preventDefault();
+      submit();
+      return;
+    }
+    if (event.key !== "Escape") return;
+    input.value = "";
+    output.replaceChildren();
+    input.focus();
+  });
+
+  const params = new URLSearchParams(window.location.search);
+  const query = params.get("query") ?? params.get("q");
   if (query) {
-    input.value = query;
-    input.dispatchEvent(new Event("input", { bubbles: true }));
+    const spell = findSpell(query, labels);
+    if (spell) {
+      input.value = spell;
+      round = 0;
+      show(spell);
+    }
   }
 };
 
