@@ -218,7 +218,7 @@ Tone check: would a real shop assistant say this out loud without sounding like 
 
 | Don't | Do |
 | --- | --- |
-| Unlock your child's potential with our revolutionary, gamified learning ecosystem. | Play a game. Learn a topic. That's the whole idea. |
+| Unlock your child's potential with our revolutionary, gamified learning ecosystem. | Play games. Learn naturally. |
 | Whether you're a teacher, a parent, or a lifelong learner, we've got you covered. | Teachers, homeschooling parents and curious students use the same resources. Start wherever you are. |
 | Our innovative curriculum leverages game-based learning to drive engagement. | Our resources are games and activities first. The learning is built into how they work. |
 | Don't miss out! Limited time offer! | Everything is pay-once. There are no subscriptions, no ads and no countdown timers. |

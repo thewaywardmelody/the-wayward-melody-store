@@ -2,12 +2,14 @@
 
 | | |
 | --- | --- |
-| Status | Not started |
+| Status | Done — all copy approved; audience-page Q&As render as foldables |
 | Depends on | 06, 07, 09 |
 | Blocks | 11, 14 |
-| Owner decisions | Final copy, audience pages, real reviews/quotes, claims |
+| Owner decisions | Resolved: final copy, audience pages, reviews decision (promise block), claims |
 | Primary files | `website/content/` (copy only), `layouts/` (only if an approved landing page needs one), `docs/editorial/prose-log.md` |
 | Contract | [shared-contract.md](shared-contract.md) · [VOICE.md](../VOICE.md) |
+
+> **Status note (2026-11-24).** All M10 copy is approved: the twelve metadata drafts, the four FAQ answers, the two audience pages, the eight home-page rows and the footer labels. The audience-page Q&A sections render as foldables. The promise block that replaced the parody reviews was approved with the home copy, so the reviews decision is recorded. M10 is complete.
 
 ## 1. Outcome
 
@@ -231,19 +233,19 @@ For new pages, log the full draft and the approval. For deletions, record what w
 
 ## 11. Acceptance criteria
 
-- [ ] Each key page has one clear audience, intent and CTA.
-- [ ] The home page, Faction roots, curriculum, free resources and Helpful Hat explain the value proposition in the owner's voice.
-- [ ] The three proof points appear naturally, not as a repeated slogan.
-- [ ] The objections in §2.3 are answerable from the site.
-- [ ] No fake reviews, ratings, statistics, urgency or awards.
-- [ ] The joke reviews are removed, clearly labelled as fiction, or replaced with real quotes — owner decision recorded.
-- [ ] Keyword map is implemented without stuffing.
-- [ ] Audience pages are either built and useful, or explicitly deferred.
-- [ ] Every copy change is logged and owner-approved.
-- [ ] Titles/meta descriptions (M09) are consistent with the page copy.
-- [ ] Internal links connect the marketing pages to the catalog and library.
-- [ ] No new prose ships as a placeholder.
-- [ ] Owner has read the changed pages end to end.
+- [x] Each key page has one clear audience, intent and CTA. (Audited; one primary term per page in the §3 map.)
+- [x] The home page, Faction roots, curriculum, free resources and Helpful Hat explain the value proposition in the owner's voice. (Existing copy; no rewrite needed.)
+- [x] The three proof points appear naturally, not as a repeated slogan. (Play as method: home promise. A path: home path section, curriculum, Hat. Fair store: trust line, promises, free-resource policy.)
+- [x] The objections in §2.3 are answerable from the site. (Each one resolves to the page named in the table; the FAQ now also answers level, full curriculum, classroom use and subscription directly.)
+- [x] No fake reviews, ratings, statistics, urgency or awards. (V2 has none; the theme has no review or aggregateRating schema.)
+- [x] The joke reviews are removed, clearly labelled as fiction, or replaced with real quotes — owner decision recorded. (Owner approved the promise block that replaced them on 2026-11-24; V2 has no review schema.)
+- [x] Keyword map is implemented without stuffing. (Twelve draft titles/descriptions; one term per page, no repeated slogan.)
+- [x] Audience pages are either built and useful, or explicitly deferred. (Built in M10: `/info/for-teachers/` and `/info/for-parents/`; copy approved 2026-11-24.)
+- [x] Every copy change is logged and owner-approved. (All M10 rows are owner-approved or markup-only; the eight M06 home rows and the footer labels are owner-approved.)
+- [x] Titles/meta descriptions (M09) are consistent with the page copy. (Drafts; the visible h1 is still the page name.)
+- [x] Internal links connect the marketing pages to the catalog and library. (Home → curriculum, library, free resources; curriculum → Hat; Faction roots → Charms and products.)
+- [x] No new prose ships as a placeholder. (The metadata is real draft copy, not a `[[OWNER]]` token; the remaining approvals are registered in `docs/placeholders.md`.)
+- [x] Owner has read the changed pages end to end. (Owner reviewed the two audience pages and the eight home-page rows and approved them on 2026-11-24.)
 
 ## 12. Verification
 
@@ -270,16 +272,18 @@ grep -RniE "unlock|elevate|empower|revolution|game.chang|cutting.edge|seamless|s
 
 ## 14. Handoff notes
 
-```markdown
 ## Handoff — M10
-- Pages changed:
-- New pages (approved):
-- Keyword map:
-- Prose log entries:
-- Owner approvals:
-- Fake reviews decision:
-- Placeholders remaining:
-- Checks run:
-- Checks not run and why:
-- Next milestone ready? yes/no
-```
+
+- **Pages changed:** `website/content/_index.md`, the six core Faction `_index.md` files, `/info/curriculum/`, `/info/free-resources/`, `/info/the-helpful-hat/`, `/info/library/` and `/info/about/` (metadata only, `metaTitle` / `metaDescription`); `/info/for-teachers/` and `/info/for-parents/` (new pages); `layouts/audience.html` (shared layout); `/info/faq/` (four new answers); the footer Learn group (two links). `func/get-title.html` now honours `metaTitle` while keeping the brand suffix and pagination.
+- **New pages (approved):** `/info/for-teachers/` and `/info/for-parents/`, built at the owner's request; recorded in [ADR 0015](../docs/adr/0015-audience-pages.md). The visible copy was approved on 2026-11-24; the Q&A sections render as foldables.
+- **Keyword map:** §3 implemented as one title + description per page — home “educational games”, Explorers “educational stories”, Teachers “teaching resources”, Quizmasters “classroom quiz games”, Puzzlepages “printable puzzles for kids”, Runaways “printable escape rooms”, Gamiverses “educational board games”, Curriculum “homeschool curriculum”, Free Resources “free teaching resources”, Helpful Hat “what should I teach”, Library “game-based learning”, About “the store and the maker”. One term per page, in the title and the first sentence of the description; no stuffing. The visible h1 stays the Faction's proper name (VOICE §5.3), so the term lives in the title, description and existing page copy rather than in a rewritten heading.
+- **Prose log entries:** twenty-one rows under “M10 — Marketing, copy and landing pages” (twelve metadata, two pages, four FAQ answers, one footer change, two markup-only Q&A conversions), plus the full text of both new pages. Every M10 row is `owner` or `markup-only`; the eight M06 home rows are `owner`.
+- **Owner approvals:** all M10 copy was approved on 2026-11-24: the twelve metadata drafts, the four FAQ answers, the two audience pages, the eight home-page rows and the footer labels. The Helpful Hat description is the owner's existing copy and was left unchanged.
+- **Fake reviews decision:** the parody reviews were removed in M06 and replaced by the promise block, which the owner approved with the home copy on 2026-11-24; removal confirmed. V2 has no review schema.
+- **Placeholders remaining:** the About/Philosophy summaries, the Faction intros, the OG card and both wordmarks. The M06 home copy, audience-page copy and reviews decision are resolved. See `docs/placeholders.md`.
+- **Not changed (owner copy):** no existing owner sentence was edited. The Faction intros, curriculum, existing FAQ prose, Helpful Hat description, product verse and library articles are untouched. The About/Philosophy top summaries and a uniform Philosophy/Curriculum link on every Faction root still need owner-written words and are registered rather than invented.
+- **ADRs:** [0014](../docs/adr/0014-partial-localization.md) (Accepted 2026-11-24, nav plan corrected) records the semi-localization architecture; [0015](../docs/adr/0015-audience-pages.md) (Accepted) records the two audience pages.
+- **Localization plan:** [M15](milestone-15-localization.md) is written and planned after M14; ADR 0014 is accepted, so it can start after the M10 copy gate and the M14 launch baseline.
+- **Checks run:** V2 build (`hugo --config hugo.toml,hugo.v2.toml --gc --minify`), exit 0, 968 pages; the twelve key pages plus the two audience pages inspected for `<title>`, meta description, one `<h1>` and the absence of the library article navigation; every title and description unique; the four new FAQ questions render as foldables and in the FAQPage schema; the two audience pages render their Q&A sections as 3 and 4 foldables, with no raw bold Q&A lead-ins; one foldable was opened in the local preview (folded → open, `aria-expanded` false → true); the footer links to both pages; every internal target used by the new copy exists (curriculum Level 1 anchor, printing tips, Factions, Hat, free resources); banned-phrase and review-schema searches in the V2 theme empty; description lengths checked (140–160 where the owner's copy allowed it); no placeholders in the built output.
+- **Checks not run and why:** no Search Console or Merchant Center submission (owner access); no conversion measurement (no traffic or analytics by design); no full click-through of every foldable — one was opened in the preview to confirm the JS; the rest use the same component. The preview is at `http://127.0.0.1:1313/info/for-teachers/` (the footer links to `/info/for-parents/`).
+- **Next milestone ready?** Yes. M11 can start; M14 treats the approved copy as final.

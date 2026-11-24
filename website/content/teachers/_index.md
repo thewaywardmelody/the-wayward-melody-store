@@ -1,5 +1,7 @@
 ---
 title: "Teachers"
+metaTitle: "Teaching Resources for Teachers"
+metaDescription: "Printable teaching resources for teachers and homeschooling parents: worksheets, busy books and lesson material mapped to levels and topics."
 weight: 3
 ---
 

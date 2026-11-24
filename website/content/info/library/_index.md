@@ -1,5 +1,7 @@
 ---
 title: "Library"
+metaTitle: "Game-Based Learning Library"
+metaDescription: "Essays and devlogs about game-based learning: how games teach, how the resources are made, and what works in a classroom or at home with children."
 type: "library"
 ---
 

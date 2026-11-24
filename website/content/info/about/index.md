@@ -1,5 +1,7 @@
 ---
 title: "About"
+metaTitle: "About the Store and the Maker"
+metaDescription: "The story behind The Wayward Melody: an independent store of educational games, stories and teaching resources, made by Tiamo Pastoor in the Netherlands."
 ---
 
 ## Prologue

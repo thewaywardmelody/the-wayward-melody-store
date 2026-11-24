@@ -255,6 +255,40 @@ Does that answer your question? (You can read about AI in more detail, and more 
 
 {{% /section-foldable %}}
 
+## Teaching & Using the Resources
+
+{{% section-foldable header="What level is my child?" %}}
+
+Start with the age, then ignore it if it does not fit. Every resource lists a level and an age range, and the [Curriculum](/info/curriculum/) page maps all six levels to the school years used in the US, UK, Australia and the Netherlands.
+
+Children develop at different speeds, so a level is a starting point, not a test. If you are still unsure, pick a topic in the [Helpful Hat](/info/the-helpful-hat/) and start with the first resource it suggests, or try a [free resource](/info/free-resources/) first. The [For Parents and Homeschoolers](/info/for-parents/) page walks through the same choice in more detail.
+
+{{% /section-foldable %}}
+
+{{% section-foldable header="Is this a full curriculum?" %}}
+
+No. It is a curriculum guide and a growing library of resources, not a complete programme with daily lesson plans, tests and record-keeping.
+
+The [Curriculum](/info/curriculum/) page shows the topics in the recommended order and maps them to ages and school years, so you can use it as a reference or to fill gaps in another curriculum. If you need a complete package for every subject and every day, this store is not that. The [For Parents and Homeschoolers](/info/for-parents/) page explains how to use it at home.
+
+{{% /section-foldable %}}
+
+{{% section-foldable header="Can I use this in a classroom?" %}}
+
+Yes. Print or open a resource and use it with a whole class, a small group or one student. You do not need a special license, and you can print the material again for another class or group.
+
+The [Teachers](/teachers/) faction collects the worksheets and lesson material; [Quizmasters](/quizmasters/), [Puzzlepages](/puzzlepages/) and [Runaways](/runaways/) have the quizzes, puzzles and escape rooms. The [For Teachers](/info/for-teachers/) page covers printing, group sizes, setup time and reuse, and the [printing tips](/info/library/wisdom/printing-tips/) cover cheaper settings.
+
+{{% /section-foldable %}}
+
+{{% section-foldable header="Is there a subscription?" %}}
+
+No. Everything is pay once. There is no subscription, no membership, no recurring charge, and no account required to browse.
+
+Paid resources are one-time purchases; free resources stay free, and older products become free over time. If a product is updated, the update is included. The [free resources](/info/free-resources/) page explains the rule and what is free right now.
+
+{{% /section-foldable %}}
+
 ## The Essential Questions
 
 {{% section-foldable header="Pizza or Pancake?" %}}

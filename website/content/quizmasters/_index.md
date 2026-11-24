@@ -1,5 +1,7 @@
 ---
 title: "Quizmasters"
+metaTitle: "Classroom Quiz Games and Trivia"
+metaDescription: "Classroom quiz games and trivia kits for any group size, from pub-style quiz nights to educational quizzes that test what students already know."
 weight: 4
 ---
 

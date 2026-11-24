@@ -1,5 +1,6 @@
 ---
 title: "Home Page"
+metaDescription: "Educational games, stories, puzzles and teaching resources for teachers, homeschooling parents and curious children. Pay once, with no subscription or tracking."
 ---
 
 {{< character-bubble id="professor-panda" side="left" size="xl" edge="true" decorative="false" >}}

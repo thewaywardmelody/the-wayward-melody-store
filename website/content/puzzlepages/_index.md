@@ -1,5 +1,7 @@
 ---
 title: "Puzzlepages"
+metaTitle: "Printable Puzzles for Kids"
+metaDescription: "Printable puzzles for kids that practice logic, counting and vocabulary. Each puzzle pack adds a new rule and a new challenge to solve at home or in class."
 weight: 5
 ---
 

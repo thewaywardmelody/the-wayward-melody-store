@@ -34,7 +34,7 @@ Start with the [shared contract](roadmap/shared-contract.md). Every milestone as
 | 07 | [Navigation, Search & UX](roadmap/milestone-07-navigation-ux.md) | 03 | Done — nav, mobile panel, breadcrumbs, footer, search, Helpful Hat, 404, curriculum path; owner copy review pending |
 | 08 | [Product & Catalog Experience](roadmap/milestone-08-product-experience.md) | 03 | Done — gallery, compact cards, buy box, optional fields; owner data and final audit pending |
 | 09 | [Technical SEO & Structured Data](roadmap/milestone-09-technical-seo.md) | 03 | Done — metadata, schema, sitemap, robots, zero orphans/deep pages, Merchant feed; 75 pre-existing broken content links remain |
-| 10 | [Marketing, Copy & Landing Pages](roadmap/milestone-10-marketing-copy.md) | 06, 07, 09 | Not started |
+| 10 | [Marketing, Copy & Landing Pages](roadmap/milestone-10-marketing-copy.md) | 06, 07, 09 | Done |
 
 ### Phase 3 — Quality, Store & Launch
 
@@ -44,6 +44,12 @@ Start with the [shared contract](roadmap/shared-contract.md). Every milestone as
 | 12 | [Accessibility & Progressive Enhancement](roadmap/milestone-12-accessibility.md) | 03, 06, 07, 08 | Not started |
 | 13 | [Store & Snipcart Readiness](roadmap/milestone-13-store-snipcart.md) | 03, 08 | Not started |
 | 14 | [QA, Cutover & Launch](roadmap/milestone-14-qa-launch.md) | All milestones | Not started |
+
+### Phase 4 — Localization (after launch)
+
+| # | Milestone | Depends on | Status |
+| --- | --- | --- | --- |
+| 15 | [Localization (English and Dutch)](roadmap/milestone-15-localization.md) | 10, 14 | Planned — ADR 0014 accepted; not started |
 
 ## Supporting documents
 

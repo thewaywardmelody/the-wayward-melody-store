@@ -1,5 +1,7 @@
 ---
 title: "Gamiverses"
+metaTitle: "Educational Board Games"
+metaDescription: "Educational board games and video games that teach a topic through play, from cooperative games for young children to competitive classroom games."
 weight: 7
 ---
 

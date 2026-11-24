@@ -1,5 +1,7 @@
 ---
 title: "Explorers"
+metaTitle: "Educational Stories for Children"
+metaDescription: "Educational stories, music and art for children: picture books, novels, songs and games that spark curiosity before the lessons begin in the Explorers Faction."
 weight: 1
 ---
 

@@ -1,5 +1,7 @@
 ---
 title: "Curriculum"
+metaTitle: "Homeschool Curriculum by Level"
+metaDescription: "A homeschool curriculum guide by level and subject, mapped to ages and school years in the US, UK, Australia and the Netherlands. Start anywhere."
 type: "curriculum"
 aliases: ["/info/curriculum-old/"]
 ---

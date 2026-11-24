@@ -1,5 +1,7 @@
 ---
 title: "Runaways"
+metaTitle: "Printable Escape Rooms"
+metaDescription: "Printable escape rooms for classrooms and families. Download the kit, print the pages, and play a one to two hour collaborative puzzle adventure."
 weight: 6
 ---
 

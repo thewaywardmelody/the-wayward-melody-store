@@ -259,6 +259,8 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Add a product card variant | `layouts/_partials/products/product-summary.html` |
 | Change the product page | `layouts/single.html` |
 | Change the home page | `layouts/home.html`, `assets/sass/_home.scss` |
+| Change an audience landing page | `layouts/audience.html`, `content/info/for-teachers/`, `content/info/for-parents/` (ADR 0015) |
+| Plan the Dutch edition | `roadmap/milestone-15-localization.md`, ADR 0014 |
 | Change the banner | `layouts/_partials/views/banner-image.html` (V1) / `staff-banner.html` (V2) |
 | Change the search | `layouts/search/single.html`, `assets/js/search.ts` |
 | Change the Helpful Hat | `layouts/the-helpful-hat/single.html`, `assets/js/helpful-hat.ts` |

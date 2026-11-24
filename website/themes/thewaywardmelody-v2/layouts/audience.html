@@ -1,0 +1,14 @@
+{{ define "main" }}
+
+{{/* M10: audience landing pages (For Teachers, For Parents and Homeschoolers).
+     They use the normal staff banner and reading column, but not the library
+     article navigation, which belongs to /info/library/. */}}
+{{ partial "views/staff-banner.html" (dict "context" . "size" "m") }}
+
+<article class="text-reader section" data-pagefind-body>
+    <div data-pagefind-weight="3">
+        {{ .Content }}
+    </div>
+</article>
+
+{{ end }}

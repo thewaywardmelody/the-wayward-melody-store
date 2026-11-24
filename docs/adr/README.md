@@ -29,6 +29,8 @@ The process and triggers are in [docs/agents/60-decisions-and-adrs.md](../agents
 | [0011](0011-spark-transitions-and-transparent-header.md) | Long footer dissolve, short top fallout and transparent header | Accepted; footer field superseded by 0012, then 0013 | 2026-11-24 | Owner (M05 shell revision) |
 | [0012](0012-lattice-footer-dither-background-layer.md) | Lattice footer dither as a background layer | Accepted; footer field superseded by 0013 | 2026-11-24 | Owner (M05 shell revision) |
 | [0013](0013-hard-edged-footer-field.md) | Hard-edged sparkle dither into the footer | Accepted | 2026-11-24 | Owner (M05 shell revision) |
+| [0014](0014-partial-localization.md) | Partial (per-page) Dutch localization | Accepted | 2026-11-24 | M10 |
+| [0015](0015-audience-pages.md) | Audience landing pages for teachers and parents | Accepted | 2026-11-24 | M10 |
 
 The plan's expected decisions (D1–D5) are listed in the [decision log](../agents/60-decisions-and-adrs.md#6-decision-log). ADR 0002 records the owner's choice of **B — Storybook Parchment**. Do not pre-fill an ADR with a decision the owner has not made; create it as **Proposed** with options and a recommendation.
 

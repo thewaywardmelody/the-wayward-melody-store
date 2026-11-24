@@ -1,5 +1,7 @@
 ---
 title: "Free Resources"
+metaTitle: "Free Teaching Resources"
+metaDescription: "Free teaching resources and printable games to try before you buy. No account, no newsletter and no subscription required, and no tracking at all."
 type: "free-resources"
 ---
 

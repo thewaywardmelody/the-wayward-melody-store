@@ -56,28 +56,32 @@ The eight existing character WebPs are 512×512, enough for the largest 420px pl
 
 | ID | Where | What is needed | Owner action | Status |
 | --- | --- | --- | --- | --- |
-| `home-h1` | Home hero | The promise, with the primary intent, in the owner's voice. 3 options may be proposed. | Choose/write | Open |
-| `home-subhead` | Home hero | Who it is for + what they get, 1–2 sentences. | Write/approve | Open |
-| `home-cta-primary` | Home hero | Label for the main action ("Find your first lesson" is a placeholder). | Approve | Open |
-| `home-cta-secondary` | Home hero | Label for the free-resource action. | Approve | Open |
-| `home-topic-intro` | Topic section | One sentence explaining the topic picker. | Write/approve | Open |
-| `home-path-heading` | Faction path | "A path, not a pile" is a placeholder. | Write/approve | Open |
-| `home-path-intro` | Faction path | Explain the progression in 2–3 sentences; an existing Philosophy excerpt may be used with permission. | Approve | Open |
-| `home-level-heading` | Levels | "Start where they are" is a placeholder. | Write/approve | Open |
-| `home-promise-*` | Promise section | 3–4 concrete promises, reusing footer/FAQ copy where possible. | Approve | Open |
-| `home-free-intro` | Free resources | One sentence on the free-over-time rule. | Approve | Open |
-| `home-library-intro` | Library | One sentence. | Write/approve | Open |
-| `home-final-cta` | Final CTA | One line + two button labels. | Write/approve | Open |
+| `home-h1` | Home hero | The promise, with the primary intent, in the owner's voice. 3 options may be proposed. | Choose/write | Done — Owner approved `Games that teach` (2026-11-24). |
+| `home-subhead` | Home hero | Who it is for + what they get, 1–2 sentences. | Write/approve | Done — Owner approved 2026-11-24. |
+| `home-cta-primary` | Home hero | Label for the main action ("Find your first lesson" is a placeholder). | Approve | Done — Owner approved 2026-11-24. |
+| `home-cta-secondary` | Home hero | Label for the free-resource action. | Approve | Done — Owner approved 2026-11-24. |
+| `home-topic-intro` | Topic section | One sentence explaining the topic picker. | Write/approve | Done — Owner approved 2026-11-24. |
+| `home-path-heading` | Faction path | "A path, not a pile" is a placeholder. | Write/approve | Done — Owner approved 2026-11-24. |
+| `home-path-intro` | Faction path | Explain the progression in 2–3 sentences; an existing Philosophy excerpt may be used with permission. | Approve | Done — Owner approved 2026-11-24. |
+| `home-level-heading` | Levels | "Start where they are" is a placeholder. | Write/approve | Done — Owner approved 2026-11-24. |
+| `home-promise-*` | Promise section | 3–4 concrete promises, reusing footer/FAQ copy where possible. | Approve | Done — Owner approved 2026-11-24. |
+| `home-free-intro` | Free resources | One sentence on the free-over-time rule. | Approve | Done — Owner approved 2026-11-24. |
+| `home-library-intro` | Library | One sentence. | Write/approve | Done — Owner approved 2026-11-24. |
+| `home-final-cta` | Final CTA | One line + two button labels. | Write/approve | Done — Owner approved 2026-11-24. |
 | `faction-intro-*` | 8 Faction roots | A short intro per Faction: what it is, who it is for, what you get. Some exist; fill only the gaps. | Write/approve | Open |
 | `character-canon` | `data/characters.toml` | Confirm/rename the 8 characters and their roles; decide if captions/lore exist. | Approved in ADR 0003 (2026-11-23); no captions or lore requested. | Done |
-| `reviews-decision` | Home | Decide: remove the parody "Radiant Reviews", label them as fiction, or supply real quotes with permission. | Decide | Open |
-| `meta-description-*` | Key pages | Plain 140–160 character descriptions for home, Factions, curriculum, free resources, Helpful Hat, about. Agents may draft; owner approves. | Approve | Draft — M09 generates unique descriptions from each page's own summary/content (product pages use plain prose, never the verse). The generated set is live for review; add `metaDescription` frontmatter to any key page to replace one. |
+| `reviews-decision` | Home | Decide: remove the parody "Radiant Reviews", label them as fiction, or supply real quotes with permission. | Decide | Done — Owner approved the promise block that replaced the parody reviews (2026-11-24). |
+| `meta-description-*` | Key pages | Plain 140–160 character descriptions for home, Factions, curriculum, free resources, Helpful Hat, about. Agents may draft; owner approves. | Approve | Done — Owner approved the twelve key-page drafts on 2026-11-24; wired through `metaTitle` / `metaDescription` and verified in the V2 build. M09's generated descriptions remain for every other page. |
 | `ai-label-policy` | Product pages | Decide whether to show AI usage labels, the wording, and which products have which value. | Decide | Open |
 | `product-changelog-*` | Product pages | Version/updated/changelog values for products that have real update history. | Supply | Open |
 | `brand-data` | Brand pages | Real brand names/descriptions/logos, if brands are used. | Supply | Open |
-| `audience-pages` | Navigation | Decide whether to build "For Teachers" and "For Parents/Homeschoolers" pages; if yes, approve the copy. | Decide | Open |
+| `audience-pages` | Navigation | Decide whether to build "For Teachers" and "For Parents/Homeschoolers" pages; if yes, approve the copy. | Decide | Done — Built in M10 (ADR 0015); owner approved the copy on 2026-11-24. |
+| `for-teachers-copy` | `/info/for-teachers/` | Full page: who it is for, what you get, how to start, classroom logistics, licensing/reuse questions, CTA. | Approve/edit | Done — Owner approved 2026-11-24; the Q&As render as foldables. |
+| `for-parents-copy` | `/info/for-parents/` | Full page: who it is for, what you get, how to start, home logistics, parent questions, CTA. | Approve/edit | Done — Owner approved 2026-11-24; the Q&As render as foldables. |
+| `faq-objection-questions` | FAQ | M10 §5.5 asks the FAQ to answer level, full curriculum, classroom use and subscription directly. Three are answered elsewhere; the FAQ has no entry for them. | Write/approve four short Q&As, or approve the current cross-links. | Done — Owner approved the four answers on 2026-11-24; they live under "Teaching & Using the Resources" and are verified in the FAQPage schema. |
 | `curriculum-summary` | Curriculum | A short intro for the curriculum page (existing copy may be reused). | Approve | Open |
 | `philosophy-summary` | Philosophy | A short top summary for scanning/GEO (existing copy may be reused). | Approve | Open |
+| `about-summary` | About | A short plain summary at the top of the About page for scanning and search, before the poem. | Write/approve | Open |
 | `alt-text-*` | New images | Alt text for every owner-supplied meaningful image. Agents can draft, owner confirms. | Approve | Open |
 | `merchant-categories` | Merchant Center | Product feed | The owner's `google_product_category` mapping (Google's taxonomy ID or path) for each product type. The column ships blank until supplied; a blank category is allowed. | Supply | Open |
 | `search-console` | Measurement | Google Search Console | Owner access to verify the property and submit `sitemap.xml`; Bing Webmaster Tools optional. No code change. | Owner action | Open |
@@ -90,10 +94,10 @@ These are deliberate shells inside the V2 theme while the owning milestone is un
 | --- | --- | --- | --- | --- |
 | `staff-banner-shell` | Component | `views/staff-banner.html` and the `banner-image` shortcode | Static M03 staff behind the title. Replaced in M04 by the generated, seeded staff engine (`staff-banner.ts`); no artwork is needed. | Resolved (M04) |
 | `character-shell` | Component | Style tile (`/dev/styleguide/`) | Neutral dashed block with a star, no image. Replaced by the M05 character registry; the style tile now shows the real component and the placeholder state. | Resolved (M05) |
-| `home-copy` | Prose | Home page: h1, kicker, subhead, section ledes, eight Faction one-liners, four promise cards, Helpful Hat explanation, closing line | Agent-written in VOICE.md from the milestone brief. Owner to approve, edit or replace. Every sentence is in the prose log. H1 alternatives proposed in the M06 handoff. | Pending (M06) |
-| `home-cta-labels` | Prose | Home page | `Find your first lesson`, `Try a free resource`, `Browse the curriculum`, `Ask the Helpful Hat`, `Browse all free resources`, `Read the library`, `Read all questions`. Build defaults; the owner approves the final wording and destinations. | Pending (M06) |
-| `home-faq-labels` | Prose | Home page: Questions section | Six short question labels, each a link to `/info/curriculum/`, `/info/faq/`, `/info/philosophy/#our-graceful-guarantees` or `/teachers/`. No new answers were written. Owner to confirm or replace. | Pending (M06) |
-| `home-catalog-link` | Decision | Home page: Latest resources | The milestone asks for a "Browse the full catalog" link, but the site has no all-products page. The link ships as `Browse the full curriculum` → `/info/curriculum/`. A real catalog page is an M08/M10 candidate. | Pending (M06) |
+| `home-copy` | Prose | Home page: h1, kicker, subhead, section ledes, eight Faction one-liners, four promise cards, Helpful Hat explanation, closing line | Agent-written in VOICE.md from the milestone brief. Owner to approve, edit or replace. Every sentence is in the prose log. H1 alternatives proposed in the M06 handoff. | Done — Owner approved the M06 home copy on 2026-11-24. |
+| `home-cta-labels` | Prose | Home page | `Find your first lesson`, `Try a free resource`, `Browse the curriculum`, `Ask the Helpful Hat`, `Browse all free resources`, `Read the library`, `Read all questions`. Build defaults; the owner approves the final wording and destinations. | Done — Owner approved the labels on 2026-11-24. |
+| `home-faq-labels` | Prose | Home page: Questions section | Six short question labels, each a link to `/info/curriculum/`, `/info/faq/`, `/info/philosophy/#our-graceful-guarantees` or `/teachers/`. No new answers were written. Owner to confirm or replace. | Done — Owner approved the labels on 2026-11-24. |
+| `home-catalog-link` | Decision | Home page: Latest resources | The milestone asks for a "Browse the full catalog" link, but the site has no all-products page. The link ships as `Browse the full curriculum` → `/info/curriculum/`. A real catalog page is an M08/M10 candidate. | Done — Owner approved `Browse the full curriculum` → `/info/curriculum/` (2026-11-24); no catalog page in V2. |
 
 ## Image briefs in one paragraph
 

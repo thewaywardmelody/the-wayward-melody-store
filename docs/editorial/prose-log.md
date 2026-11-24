@@ -25,7 +25,7 @@ Every visible sentence an agent adds, changes, moves or removes goes here. The o
 
 | Date | Milestone | File | Before | After | Reason | Approved by |
 | --- | --- | --- | --- | --- | --- | --- |
-| 2026-11-23 | M06 | `website/content/_index.md` | `Welcome!` | `Play a game. Learn a topic. That's the whole idea.` | Replace the generic welcome with the value proposition. | pending |
+| 2026-11-23 | M06 | `website/content/_index.md` | `Welcome!` | `Play games. Learn naturally.` | Replace the generic welcome with the value proposition. | pending |
 
 ## Current log
 
@@ -57,14 +57,14 @@ Every visible sentence an agent adds, changes, moves or removes goes here. The o
 | 2026-11-24 | M05 | `website/themes/thewaywardmelody-v2/layouts/404.html` | recovery paragraphs and link list in the normal flow | the same copy inside Game Giraffe's speech bubble | Give the error page a friendly speaker; wording unchanged. | markup-only |
 | 2026-11-24 | M05 | `website/themes/thewaywardmelody-v2/layouts/free-resources/single.html` | Direct Links paragraph in the normal flow | the same paragraph inside Activipaca's speech bubble | Give the free-resources section a speaking guide; wording unchanged. | markup-only |
 
-| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — (new home template) | `Games that teach` (h1)<br>`A curriculum of games, stories, puzzles and quests` (banner subtitle) | Hero promise plus the one-line breadth statement. Alternatives are listed in the milestone handoff. | pending |
-| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `Teaching resources for teachers and homeschooling parents, plus games and stories for curious children. Pick a topic, follow the path and learn by playing.` | Hero subhead: audience, product and first action in two sentences. | pending |
-| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `Find your first lesson`<br>`Try a free resource`<br>`Browse the curriculum`<br>`Ask the Helpful Hat`<br>`Browse all free resources`<br>`Read the philosophy`<br>`Read the library`<br>`Read all questions`<br>`Search for a topic`<br>`Browse the full curriculum` | Link labels. The CTAs are the milestone's build defaults; the rest name the destination. | pending |
-| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `Pick a subject, or jump straight into a topic.`<br>`A path, not a pile`<br>`Every Faction is a step on the same path: spark an interest, practise it, test it, puzzle over it, escape into it, and finally play a game that uses it. Start wherever you are comfortable.`<br>`Start where they are`<br>`Six levels, from first steps to independent exploration. Each one lists the ages and the school years it roughly covers.`<br>`Why this store exists`<br>`Try before you buy`<br>`From the library`<br>`Devlogs, updates and longer pieces about games, learning and how the store is made.`<br>`Questions` | Section headings and ledes. `What do you want to teach today?` and the Free Resources rule are the owner's existing wording, reused unchanged. | pending |
-| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `Stories, music and art to spark an interest.`<br>`Worksheets, lesson material and practice.`<br>`Quizzes and trivia to test what you know.`<br>`Puzzles and logic challenges.`<br>`Escape rooms that combine it all.`<br>`Board games and video games.`<br>`The source files behind the work.`<br>`Physical goods and merchandise.` | One line per Faction on the path. The six core purposes follow the milestone's own wording. | pending |
-| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `Learning through play` / `The resources are games and activities first. The learning is built into how they work.`<br>`A real path` / `Every topic connects to the next, from first sounds to full games.`<br>`Pay once` / `No subscription, no ads, no tracking, and no account needed to browse.`<br>`Made by one person` / `One independent maker designs the stories, games and worksheets. Nothing here is mass-produced.` | The promise block that replaces the joke reviews. | pending |
-| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `The Helpful Hat takes a topic and picks a varied bundle of resources for it, in the order we recommend teaching them. Useful when you do not know where to start.` | Helpful Hat explanation; the tool itself stays on its own page. | pending |
-| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `What ages is this for?`<br>`Is this a full curriculum?`<br>`Do I need to print things?`<br>`What do I get for the price?`<br>`Is there a subscription?`<br>`Can I use this in a classroom?`<br>`Pick a topic and begin.`<br>`Paid resources are one-time purchases. The free ones stay free.` | FAQ labels, each linked to the page that answers it, and the closing call to action. | pending |
+| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — (new home template) | `Games that teach` (h1)<br>`A curriculum of games, stories, puzzles and quests` (banner subtitle) | Hero promise plus the one-line breadth statement. Alternatives are listed in the milestone handoff. | owner |
+| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `Teaching resources for teachers and homeschooling parents, plus games and stories for curious children. Pick a topic, follow the path and learn by playing.` | Hero subhead: audience, product and first action in two sentences. | owner |
+| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `Find your first lesson`<br>`Try a free resource`<br>`Browse the curriculum`<br>`Ask the Helpful Hat`<br>`Browse all free resources`<br>`Read the philosophy`<br>`Read the library`<br>`Read all questions`<br>`Search for a topic`<br>`Browse the full curriculum` | Link labels. The CTAs are the milestone's build defaults; the rest name the destination. | owner |
+| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `Pick a subject, or jump straight into a topic.`<br>`A path, not a pile`<br>`Every Faction is a step on the same path: spark an interest, practise it, test it, puzzle over it, escape into it, and finally play a game that uses it. Start wherever you are comfortable.`<br>`Start where they are`<br>`Six levels, from first steps to independent exploration. Each one lists the ages and the school years it roughly covers.`<br>`Why this store exists`<br>`Try before you buy`<br>`From the library`<br>`Devlogs, updates and longer pieces about games, learning and how the store is made.`<br>`Questions` | Section headings and ledes. `What do you want to teach today?` and the Free Resources rule are the owner's existing wording, reused unchanged. | owner |
+| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `Stories, music and art to spark an interest.`<br>`Worksheets, lesson material and practice.`<br>`Quizzes and trivia to test what you know.`<br>`Puzzles and logic challenges.`<br>`Escape rooms that combine it all.`<br>`Board games and video games.`<br>`The source files behind the work.`<br>`Physical goods and merchandise.` | One line per Faction on the path. The six core purposes follow the milestone's own wording. | owner |
+| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `Learning through play` / `The resources are games and activities first. The learning is built into how they work.`<br>`A real path` / `Every topic connects to the next, from first sounds to full games.`<br>`Pay once` / `No subscription, no ads, no tracking, and no account needed to browse.`<br>`Made by one person` / `One independent maker designs the stories, games and worksheets. Nothing here is mass-produced.` | The promise block that replaces the joke reviews. | owner |
+| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `The Helpful Hat takes a topic and picks a varied bundle of resources for it, in the order we recommend teaching them. Useful when you do not know where to start.` | Helpful Hat explanation; the tool itself stays on its own page. | owner |
+| 2026-11-24 | M06 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — | `What ages is this for?`<br>`Is this a full curriculum?`<br>`Do I need to print things?`<br>`What do I get for the price?`<br>`Is there a subscription?`<br>`Can I use this in a classroom?`<br>`Pick a topic and begin.`<br>`Paid resources are one-time purchases. The free ones stay free.` | FAQ labels, each linked to the page that answers it, and the closing call to action. | owner |
 | 2026-11-24 | M07 | `website/themes/thewaywardmelody-v2/layouts/_partials/navigation/header.html` | `Full Curriculum`<br>`Help! What should I choose?` (top-level links) | `Curriculum`<br>`Factions` (a disclosure listing the eight Faction pages) | Teacher-first primary navigation from the milestone; the long Help question moves to the footer as `Helpful Hat`. | pending |
 | 2026-11-24 | M07 | `website/themes/thewaywardmelody-v2/layouts/_partials/navigation/header.html` | — | `Menu` (button and panel title)<br>`Close`<br>`You are in {{ Faction }}.` | Mobile menu controls and the context line inside the Factions list. | pending |
 | 2026-11-24 | M07 | `website/themes/thewaywardmelody-v2/layouts/_partials/navigation/footer.html` | `Shop`<br>`Fine details`<br>`Reading mode` (group headings) | `Explore`<br>`Learn`<br>`Store`<br>`About`<br>`What we promise` (collapsed summary) | Four footer groups from the milestone; the promise list is kept verbatim but collapsed. | pending |
@@ -105,10 +105,151 @@ Every visible sentence an agent adds, changes, moves or removes goes here. The o
 | 2026-11-24 | M09 | `website/content/teachers/themed/summer/busy-book-level-1/index.md`<br>`website/content/teachers/themed/summer/busy-book-level-2/index.md` | `Summer Busy Book` (both) | `Summer Busy Book (Level 1)` / `Summer Busy Book (Level 2)` | Owner decision: the two products had identical titles. | owner |
 | 2026-11-24 | M09 | `website/content/info/curriculum-old/index.md` | `Curriculum` legacy page and its body | removed; `/info/curriculum-old/` redirects to `/info/curriculum/` | Owner decision: remove the outdated duplicate curriculum page without breaking old links. | owner |
 
+### M10 — Marketing, copy and landing pages
+
+The first twelve rows change the search-facing title or description, never a visible sentence. The rows after them add the two audience pages, the four FAQ answers, the footer links and the foldable Q&A conversion. Every M10 row is now **approved by the owner (2026-11-24)**; the two Q&A conversion rows are markup-only.
+
+| Date | Milestone | File | Before | After | Reason | Approved by |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-24 | M10 | `website/content/_index.md` | title unchanged<br>description: `Welcome to The Wayward Melody. Take a seat, one that doesn’t growl at you. Browse the magical library with walking books.` | description: `Educational games, stories, puzzles and teaching resources for teachers, homeschooling parents and curious children. Pay once, with no subscription or tracking.` | Home targets “educational games” in the §3 map. The welcome stays as the page body. | owner |
+| 2026-11-24 | M10 | `website/content/explorers/_index.md` | title: `Explorers \| The Wayward Melody`<br>description: `All of life and learning starts by exploring. Exploring the world, being nosy, getting inspired by what others are doing or making. Get inspired. Get curious.` | title: `Educational Stories for Children \| The Wayward Melody`<br>description: `Educational stories, music and art for children: picture books, novels, songs and games that spark curiosity before the lessons begin in the Explorers Faction.` | Explorers targets “educational stories”. The visible h1 and intro are unchanged. | owner |
+| 2026-11-24 | M10 | `website/content/teachers/_index.md` | title: `Teachers \| The Wayward Melody`<br>description: `Check out all the educational materials and activities this webshop has to offer!` | title: `Teaching Resources for Teachers \| The Wayward Melody`<br>description: `Printable teaching resources for teachers and homeschooling parents: worksheets, busy books and lesson material mapped to levels and topics.` | Teachers targets “teaching resources”. The visible h1 and intro are unchanged. | owner |
+| 2026-11-24 | M10 | `website/content/quizmasters/_index.md` | title: `Quizmasters \| The Wayward Melody`<br>description: `Check out our trivia experiences! These include pub quizzes, educational quizzes, and general trivia games.` | title: `Classroom Quiz Games and Trivia \| The Wayward Melody`<br>description: `Classroom quiz games and trivia kits for any group size, from pub-style quiz nights to educational quizzes that test what students already know.` | Quizmasters targets “classroom quiz games”. The visible h1 and intro are unchanged. | owner |
+| 2026-11-24 | M10 | `website/content/puzzlepages/_index.md` | title: `Puzzlepages \| The Wayward Melody`<br>description: `Check out our engaging and educational puzzle experiences in the Book of Puzzlepages!` | title: `Printable Puzzles for Kids \| The Wayward Melody`<br>description: `Printable puzzles for kids that practice logic, counting and vocabulary. Each puzzle pack adds a new rule and a new challenge to solve at home or in class.` | Puzzlepages targets “printable puzzles for kids”. The visible h1 and intro are unchanged. | owner |
+| 2026-11-24 | M10 | `website/content/runaways/_index.md` | title: `Runaways \| The Wayward Melody`<br>description: `This Faction contains group activities (that are not necessarily a game).` | title: `Printable Escape Rooms \| The Wayward Melody`<br>description: `Printable escape rooms for classrooms and families. Download the kit, print the pages, and play a one to two hour collaborative puzzle adventure.` | Runaways targets “classroom escape room”. The visible h1 and intro are unchanged. | owner |
+| 2026-11-24 | M10 | `website/content/gamiverses/_index.md` | title: `Gamiverses \| The Wayward Melody`<br>description: `This category is the “final boss” of this online store, because it contains board games and video games!` | title: `Educational Board Games \| The Wayward Melody`<br>description: `Educational board games and video games that teach a topic through play, from cooperative games for young children to competitive classroom games.` | Gamiverses targets “educational board games”. The visible h1 and intro are unchanged. | owner |
+| 2026-11-24 | M10 | `website/content/info/curriculum/index.md` | title: `Curriculum \| The Wayward Melody`<br>description: `Curriculum Welcome to the curriculum page. It displays all the topics to teach, in the recommended order, split up by subject.` | title: `Homeschool Curriculum by Level \| The Wayward Melody`<br>description: `A homeschool curriculum guide by level and subject, mapped to ages and school years in the US, UK, Australia and the Netherlands. Start anywhere.` | Curriculum targets “homeschool curriculum”. “Guide” keeps the claim honest. The duplicated heading prefix is gone. | owner |
+| 2026-11-24 | M10 | `website/content/info/free-resources/index.md` | title: `Free Resources \| The Wayward Melody`<br>description: `Free Resources Our goal is to improve education for all. We would give all our work away for free … if we did not need money to survive!` | title: `Free Teaching Resources \| The Wayward Melody`<br>description: `Free teaching resources and printable games to try before you buy. No account, no newsletter and no subscription required, and no tracking at all.` | Free Resources targets “free teaching resources”. The duplicated heading prefix is gone. | owner |
+| 2026-11-24 | M10 | `website/content/info/the-helpful-hat/index.md` | title: `The Helpful Hat \| The Wayward Melody`<br>description: `Unsure where to start? Unsure which resources to pick when exploring a topic? No problem! The Helpful Hat is here to help!` | title: `What Should I Teach? The Helpful Hat \| The Wayward Melody`<br>description unchanged | Helpful Hat targets “what should I teach”. The owner's description is left exactly as written. | owner |
+| 2026-11-24 | M10 | `website/content/info/library/_index.md` | title: `Library \| The Wayward Melody`<br>description: `Welcome to the Library! It contains both our blog and words of wisdom.` | title: `Game-Based Learning Library \| The Wayward Melody`<br>description: `Essays and devlogs about game-based learning: how games teach, how the resources are made, and what works in a classroom or at home with children.` | Library targets “game-based learning”. The visible intro is unchanged. | owner |
+| 2026-11-24 | M10 | `website/content/info/about/index.md` | title: `About \| The Wayward Melody`<br>description: `Once upon a time, there was a boy who liked to play. He made nice games, he wrote fun books, and he's still doing that today.` | title: `About the Store and the Maker \| The Wayward Melody`<br>description: `The story behind The Wayward Melody: an independent store of educational games, stories and teaching resources, made by Tiamo Pastoor in the Netherlands.` | About names the store and the maker plainly; the prologue remains the page's opening. | owner |
+| 2026-11-24 | M10 | `website/content/info/for-teachers/index.md` | — | New page: **For Teachers: Classroom Resources** (`metaTitle`: `Classroom Teaching Resources`; `metaDescription`: `Practical teaching resources for the classroom: printable lesson material, quizzes, puzzles and escape rooms, with advice on printing, group sizes and reuse.`). Full draft below. | M10 §4 audience page, built at the owner's request (ADR 0015). | owner |
+| 2026-11-24 | M10 | `website/content/info/for-parents/index.md` | — | New page: **For Parents and Homeschoolers** (`metaTitle`: `Homeschool Resources and Activities`; `metaDescription`: `Homeschool resources and low-prep activities for learning at home: a path through topics, stories, games and printables for curious children.`). Full draft below. | M10 §4 audience page, built at the owner's request (ADR 0015). | owner |
+| 2026-11-24 | M10 | `website/content/info/faq/index.md` | — (no entry) | New answer under **Teaching & Using the Resources**: `Start with the age, then ignore it if it does not fit. Every resource lists a level and an age range, and the Curriculum page maps all six levels to the school years used in the US, UK, Australia and the Netherlands.`<br><br>`Children develop at different speeds, so a level is a starting point, not a test. If you are still unsure, pick a topic in the Helpful Hat and start with the first resource it suggests, or try a free resource first. The For Parents and Homeschoolers page walks through the same choice in more detail.` | M10 §5.5: the FAQ had no direct answer to the level question. | owner |
+| 2026-11-24 | M10 | `website/content/info/faq/index.md` | — (no entry) | New answer under **Teaching & Using the Resources**: `No. It is a curriculum guide and a growing library of resources, not a complete programme with daily lesson plans, tests and record-keeping.`<br><br>`The Curriculum page shows the topics in the recommended order and maps them to ages and school years, so you can use it as a reference or to fill gaps in another curriculum. If you need a complete package for every subject and every day, this store is not that. The For Parents and Homeschoolers page explains how to use it at home.` | M10 §5.5: the FAQ had no direct answer to the full-curriculum objection. | owner |
+| 2026-11-24 | M10 | `website/content/info/faq/index.md` | — (no entry) | New answer under **Teaching & Using the Resources**: `Yes. Print or open a resource and use it with a whole class, a small group or one student. You do not need a special license, and you can print the material again for another class or group.`<br><br>`The Teachers faction collects the worksheets and lesson material; Quizmasters, Puzzlepages and Runaways have the quizzes, puzzles and escape rooms. The For Teachers page covers printing, group sizes, setup time and reuse, and the printing tips cover cheaper settings.` | M10 §5.5: classroom use was only answered inside the Faction pages. | owner |
+| 2026-11-24 | M10 | `website/content/info/faq/index.md` | — (no entry) | New answer under **Teaching & Using the Resources**: `No. Everything is pay once. There is no subscription, no membership, no recurring charge, and no account required to browse.`<br><br>`Paid resources are one-time purchases; free resources stay free, and older products become free over time. If a product is updated, the update is included. The free resources page explains the rule and what is free right now.` | M10 §5.5: the subscription objection had no FAQ entry. | owner |
+| 2026-11-24 | M10 | `website/themes/thewaywardmelody-v2/layouts/_partials/navigation/footer.html` | Learn group: `Curriculum`, `Helpful Hat`, `Free Resources`, `Library` | adds `For Teachers` and `For Parents` after `Library` | Make the approved audience pages reachable without adding two more items to the primary header. | owner |
+| 2026-11-24 | M10 | `website/content/info/for-teachers/index.md` | three Q&As as bold lead-in paragraphs | the same three Q&As inside `section-foldable` shortcodes | Owner requested FAQ-style fold/unfold for the question-answer sections; wording unchanged. | markup-only |
+| 2026-11-24 | M10 | `website/content/info/for-parents/index.md` | four Q&As as bold lead-in paragraphs | the same four Q&As inside `section-foldable` shortcodes | Owner requested FAQ-style fold/unfold for the question-answer sections; wording unchanged. | markup-only |
+
+#### M10 new-page drafts (full visible text)
+
+The Q&A sections below now render as `section-foldable` blocks; the wording is unchanged.
+
+**`/info/for-teachers/` — For Teachers: Classroom Resources**
+
+```markdown
+Everything here is made to be used in a real classroom: printable lesson material, quizzes, puzzles and escape rooms. Pick a topic, print what you need, and teach it. Pay once; there is no subscription and no extra license to buy.
+
+[Browse teaching resources] [Try a free resource]
+
+## Who this is for
+
+Classroom teachers, supply teachers, after-school clubs and anyone who teaches a group. The same resources also work for one student at a kitchen table; the group size changes how you use them, not what they teach.
+
+## What you get
+
+- Printable lesson material that practices one topic, mapped to a level and a subject.
+- Quizzes, puzzles and escape rooms that revisit the same topic in a different way.
+- Games for the end of a lesson, a rainy break or a whole afternoon.
+- Age ranges on every product page, plus durations, group sizes and printing notes where they apply.
+
+## How to start
+
+1. Choose a level or a subject on the Curriculum page.
+2. Open a topic and see what is available.
+3. Try a free resource first if you want to check the quality.
+4. Use the Helpful Hat if you want a ready-made selection for one topic.
+
+## In the classroom
+
+**Printing.** Most printable resources are PDFs. Print in grayscale to save ink, and check the page count before you print a class set. The printing tips explain the settings that save the most.
+
+**Group size.** Quizzes and escape rooms are built for teams. Worksheets work for one student or a whole class.
+
+**Time.** Short activities fit inside a lesson. Escape rooms are designed for one to two hours, and games can fill an afternoon.
+
+**Setup.** Printable escape kits need printing, cutting and a little preparation. Digital kits need one device. The product page lists what each one needs.
+
+**Reuse.** Print the same resource again for another class. You do not need a new license or a per-student fee.
+
+## Printing, licenses and reuse
+
+**Can I photocopy a resource for my class?**
+Yes. Print or copy the material for your own class or group. You do not need a special license; the Teachers faction explains the usage rules in its own words.
+
+**Can I use one resource with several classes?**
+Yes. Print it again for the next group. There is no per-student fee.
+
+**Do I need to buy a whole topic?**
+No. Resources are sold on their own, and bundles group related ones together. The Helpful Hat can suggest a small set if you want a starting point.
+
+## More for teachers
+
+The Teachers faction is the catalogue: worksheets, busy books and lesson material. Quizmasters, Puzzlepages and Runaways have the quizzes, puzzles and escape rooms. If you are also supporting learning at home, the For Parents and Homeschoolers page covers the home side.
+```
+
+**`/info/for-parents/` — For Parents and Homeschoolers**
+
+```markdown
+Learning at home does not need a timetable, a subscription or a screen. Start with something your child is curious about, play it together, and follow the path from there.
+
+[Start at Level 1] [Ask the Helpful Hat]
+
+## Who this is for
+
+Homeschooling parents, parents who want to support what school is doing, and families who want something better to do on a rainy afternoon. You do not need to be a teacher. Start with the age range on the product page, and check the preparation notes before you print.
+
+## What you get
+
+- A path through topics: first sounds, first numbers, shapes and stories, then further on.
+- Stories and games that introduce a topic before the worksheets do.
+- Low-prep printables for a quiet hour, and bigger games for a family afternoon.
+- Clear age ranges on every product page, plus durations, group sizes and materials where they apply.
+
+## How to start
+
+1. Find the level that matches your child's age on the Curriculum page.
+2. Pick one topic. Do not try to do everything at once.
+3. Try a free resource before you buy.
+4. Use the Helpful Hat for a ready-made plan for one topic.
+
+## At home
+
+**Printing.** A home printer is enough. Grayscale saves ink, and some resources can be used on a tablet or computer instead of printed. The printing tips cover the settings.
+
+**Time.** A short activity can fill half an hour. A game or escape room can take an afternoon.
+
+**Siblings.** Quizzes and escape rooms work with a group of mixed ages, and the parallel puzzles let everyone take part at their own level.
+
+**Screens.** Many resources are print-only. The board games and printable escape kits are played away from a screen. The store also sells video games, so check the format on the product page.
+
+## Questions parents ask
+
+**Is this a full curriculum?**
+No. It is a guide and a growing library of resources, not a complete programme with daily lesson plans and tests. Use it as a path or as a supplement to what you already do. The Curriculum page explains how the levels map to ages and school years.
+
+**How much time per day?**
+As much as fits your family. One short activity is enough to practice a topic; a game or escape room is a whole-afternoon thing. The store does not prescribe a schedule.
+
+**Do I need to buy everything?**
+No. Start with one topic and one resource. The free resources are there to try before you buy, and older products become free over time.
+
+**What if my child is ahead or behind?**
+Use the level as a starting point, not a rule. The Curriculum page maps levels to ages and school years, and you can move up or down by topic.
+
+## More for parents
+
+The Curriculum is the map. The Helpful Hat builds a small plan for one topic. The Library has articles about learning, printing and how the resources are made. If you teach a class as well, the For Teachers page covers the classroom side.
+```
+
 ## Review checklist
 
 - [ ] Every visible change has a row.
 - [ ] M06 home copy (eight rows above) is reviewed or replaced before launch.
+- [x] M10 key-page titles and descriptions are approved (owner, 2026-11-24).
+- [ ] M10 audience-page copy and footer labels are approved or replaced before launch.
 - [ ] The after text matches the file.
 - [ ] The owner has approved every agent-written row.
 - [ ] No product verse is changed.

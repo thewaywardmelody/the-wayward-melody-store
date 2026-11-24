@@ -5,7 +5,11 @@
 {{ $page_number := int (or (.Store.Get "seo_page_number") 1) }}
 {{ $title := .Title }}
 
-{{ if .IsHome }}
+{{/* M10: a page may carry a shorter search-facing title without changing its
+    visible heading. The brand suffix and pagination still apply. */}}
+{{ if .Params.metaTitle }}
+    {{ $title = .Params.metaTitle }}
+{{ else if .IsHome }}
     {{ $title = "Educational Games & Teaching Resources" }}
 {{ else if or (eq .Kind "taxonomy") (eq .Kind "term") }}
     {{ $key := .Data.Plural }}
