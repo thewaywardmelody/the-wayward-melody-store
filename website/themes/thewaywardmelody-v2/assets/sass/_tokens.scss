@@ -52,36 +52,40 @@ $level-hue: (
     --font-accent: #{$font-family-accent};
     --font-code: #{$font-family-code};
 
-    // Spacing scale
-    --space-xxxs: 0.1rem;
-    --space-xxs: 0.15rem;
-    --space-xs: 0.4rem;
-    --space-s: 0.66rem;
-    --space-m: 1rem;
-    --space-l: 2rem;
-    --space-xl: 3.33rem;
-    --space-xxl: 5rem;
-    --space-xxxl: 8rem;
+    // Spacing scale. Owner revision 2026-11-24: opened up roughly 25% so
+    // sections, cards and prose have room to breathe.
+    --space-xxxs: 0.15rem;
+    --space-xxs: 0.25rem;
+    --space-xs: 0.5rem;
+    --space-s: 0.85rem;
+    --space-m: 1.35rem;
+    --space-l: 2.25rem;
+    --space-xl: 3.75rem;
+    --space-xxl: 5.5rem;
+    --space-xxxl: 9rem;
 
-    // V1 size names, kept so ported templates keep working.
-    --size-xxxs: 0.1rem;
-    --size-xxs: 0.15rem;
-    --size-xs: 0.4rem;
-    --size-s: 0.66rem;
-    --size-m: 1rem;
-    --size-l: 2rem;
-    --size-xl: 3.33rem;
-    --size-xxl: 5rem;
+    // V1 size names, retuned to the V2 display scale so ported utility classes
+    // follow the same hierarchy as headings.
+    --size-xxxs: 0.15rem;
+    --size-xxs: 0.25rem;
+    --size-xs: 0.5rem;
+    --size-s: 0.9rem;
+    --size-m: 1.2rem;
+    --size-l: 2.9rem;
+    --size-xl: 4.8rem;
+    --size-xxl: 7.2rem;
     --size-xxxl: 8rem;
 
-    // Type
-    --text-s: 0.875rem;
-    --text-base: clamp(1rem, 0.95rem + 0.35vw, 1.125rem);
-    --text-l: clamp(1.55rem, 1.3rem + 1.05vw, 2.15rem);
-    --text-xl: clamp(2.1rem, 1.55rem + 2.2vw, 3.5rem);
-    --text-xxl: clamp(3rem, 2.1rem + 4.5vw, 5.5rem);
-    --leading-body: 1.65;
-    --leading-display: 1.12;
+    // Type. Astral Flourish is optically small and single-weight, so display
+    // sizes carry the hierarchy far above the body size instead of faux bold.
+    --text-s: 0.9rem;
+    --text-base: clamp(1.05rem, 0.98rem + 0.4vw, 1.2rem);
+    --text-l: clamp(1.9rem, 1.5rem + 1.5vw, 2.9rem);
+    --text-card-title: clamp(1.6rem, 1.35rem + 1vw, 2.4rem);
+    --text-xl: clamp(2.7rem, 2rem + 3vw, 4.8rem);
+    --text-xxl: clamp(3.7rem, 2.7rem + 5vw, 7.2rem);
+    --leading-body: 1.7;
+    --leading-display: 1.06;
     --measure: 65ch;
 
     // Shape
@@ -92,7 +96,7 @@ $level-hue: (
     --radius-pill: 999px;
     --border-width: 2px;
 
-    // Height utilities, ten times the spacing scale (V1 compatibility).
+    // Height utilities, frozen at the V1 scale for ported layouts.
     --height-xs: 4rem;
     --height-s: 6.6rem;
     --height-m: 10rem;
@@ -107,15 +111,16 @@ $level-hue: (
     --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
     --ease-spring: cubic-bezier(0.34, 1.56, 0.64, 1);
 
-    // Direction knobs. Storybook Parchment remains the base, warmed toward the
-    // darker, quieter Cozy Astral surfaces: the page sits closer to the old
-    // header, while raised/sunken keep a 4–5% step so cards and bands separate.
-    --dark-surface-l: 17.5%;
-    --dark-surface-chroma: 0.034;
-    --dark-raised-l: 23%;
-    --dark-raised-chroma: 0.045;
-    --dark-sunken-l: 13%;
-    --dark-sunken-chroma: 0.026;
+    // Direction knobs. The neutral dark page now uses the old header tone: a
+    // deep, rich brown at 13% L, with the header/footer one step deeper at
+    // 9.5% and cards raised to 18.5%. Chroma is higher than the old header so
+    // the brown reads as warm rather than flat black.
+    --dark-surface-l: 13%;
+    --dark-surface-chroma: 0.038;
+    --dark-raised-l: 18.5%;
+    --dark-raised-chroma: 0.048;
+    --dark-sunken-l: 9.5%;
+    --dark-sunken-chroma: 0.032;
     --light-surface-l: 94.5%;
     --light-surface-chroma: 0.025;
     --light-raised-l: 89.5%;

@@ -29,7 +29,8 @@
 
 <section class="text-reader section">
     <h2 id="direct-links" class="heading-decorations">Direct Links</h2>
-    <p>The links below directly lead to files hosted on a server. This means you don't need to add them to the cart and "buy" them, you can just immediately download them. (Some might be hosted on a different server than the store; these represent older work from before the store was launched.)</p>
+    {{ $direct_links := `<p>The links below directly lead to files hosted on a server. This means you don't need to add them to the cart and "buy" them, you can just immediately download them. (Some might be hosted on a different server than the store; these represent older work from before the store was launched.)</p>` }}
+    {{ partial "views/character-bubble.html" (dict "context" . "id" "activipaca" "side" "left" "size" "m" "decorative" false "content" $direct_links) }}
     <ul>
         <li>SHORT STORY (SciFi): <a href="/free-resources-hosted/i-shall-erase-you.docx">I Shall Erase You</a></li>
         <li>SHORT STORY (Fantasy): <a href="/free-resources-hosted/a-second-life.pdf">A Second Life</a></li>

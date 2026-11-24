@@ -211,7 +211,7 @@ Rules:
 
 ### Generated output
 
-`website/public/` and `website/resources/` are generated. `_gen/` is for benchmark output. Never edit or commit any of them.
+`website/public/` and `website/resources/` are generated. `_gen/` is for benchmark output. Never edit or commit any of them. `hugo --gc` is the normal cleanup: it removes unused cache, and `website/resources/` is ignored. Do not re-add the old tracked `resources/_gen` cache.
 
 ## 6. Content model quick reference
 
@@ -240,6 +240,7 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | `languages.json` | Language names | Safe to extend with real languages |
 | `metadata.toml` | Metadata descriptions/units | Extend with new keys only |
 | `promo.toml` | Seasonal promos | Keep dates/titles/descriptions; no fake urgency |
+| `characters.toml` | Character registry: names, roles, images, alt text, sizes, factions (M05) | Add or rename only with owner approval; captions are owner copy; no lore |
 
 ## 8. Forbidden paths
 
@@ -266,7 +267,8 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Change the light/dark mode | `assets/js/lightDarkMode.ts`, `head.html`, base template |
 | Change product data logic | `layouts/_partials/func/get-product-data.html` |
 | Change curriculum navigation | `layouts/_partials/func/get-curriculum-data.html` |
-| Add a character | `website/data/characters.toml`, `views/character.html` (M05) |
+| Add a character or speech bubble | `website/data/characters.toml`, `views/character.html`, `views/character-bubble.html`, `_shortcodes/character-bubble.html`, `assets/js/characterBubble.ts`, `assets/js/seeded.ts` (M05) |
+| Change the spark transitions, transparent header or finale | `views/spark-transition.html`, `assets/js/sparkTransition.ts`, `layouts/baseof.html`, `_partials/navigation/header.html`, `_partials/navigation/footer.html`, `views/staff-banner.html`, `assets/sass/_layout.scss` (M05, ADR 0011, ADR 0012, ADR 0013) |
 | Add a document | `docs/`, then link it from `AGENTS.md`/`ROADMAP.md` |
 
 ## 10. Environment notes

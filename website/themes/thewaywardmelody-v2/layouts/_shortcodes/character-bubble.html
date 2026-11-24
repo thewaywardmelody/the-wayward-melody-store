@@ -1,0 +1,19 @@
+{{- $id := .Get "id" | default "" -}}
+{{- $side := .Get "side" | default "left" -}}
+{{- $size := .Get "size" | default "" -}}
+{{- $label := .Get "label" | default "" -}}
+{{- $compact := eq (.Get "compact" | default "false") "true" -}}
+{{- $decorative := eq (.Get "decorative" | default "false") "true" -}}
+{{- $content := .InnerDeindent | markdownify -}}
+{{- $html := partial "views/character-bubble.html" (dict
+    "context" .Page
+    "id" $id
+    "side" $side
+    "size" $size
+    "label" $label
+    "compact" $compact
+    "decorative" $decorative
+    "content" $content
+) -}}
+{{- $html = replaceRE `(\r?\n[ \t]*){2,}` "\n" $html -}}
+{{- $html | safeHTML -}}

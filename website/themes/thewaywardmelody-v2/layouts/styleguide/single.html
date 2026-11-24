@@ -249,12 +249,12 @@
         {{ partial "views/staff-banner.html" (dict "context" . "title" "The Wayward Melody" "subtitle" "Seeded staff, generated notes" "size" "m" "level" 3 "density" 1.2 "seed" "styleguide-staff") }}
 
         <div class="styleguide-row margin-top-l">
-            <div class="character character-size-l">
-                <span class="character-placeholder" aria-hidden="true" data-placeholder="character-shell">✦</span>
-                <span class="character-caption">Character shell · M05</span>
+            {{ partial "views/character.html" (dict "context" . "id" "wisdom-witch" "size" "m" "decorative" false "caption" "Wisdom Witch") }}
+            <div class="character character-size-s character-placeholder" aria-hidden="true" data-placeholder="character-shell">
+                <div class="character-placeholder-box">Missing pose · 96×96</div>
             </div>
-            <p class="styleguide-note">The staff sits behind the title and never competes with it. The character is a neutral placeholder, not AI art, until the M05 registry wires the real cast.</p>
         </div>
+        <p class="styleguide-note">The registry in <code>data/characters.toml</code> supplies the image, alt text and default size. The dashed block is the neutral placeholder used when art is missing; it is never a broken image and never AI art.</p>
     </section>
 
     <section class="styleguide-section" id="product-card">

@@ -6,10 +6,12 @@
 {{ if $is_taxonomy }}{{ $section = "general" }}{{ end }}
 <body class="theme-{{ $section }} background-texture">
     {{ partial "snipcart.html" . }}
+    {{ partial "views/spark-transition.html" (dict "context" . "variant" "top") }}
     {{ partial "skip-link.html" . }}
     {{ partial "navigation/header.html" . }}
     <main id="main" class="page" tabindex="-1">
         {{ block "main" . }}{{ end }}
+        {{ partial "views/spark-transition.html" (dict "context" . "variant" "footer") }}
     </main>
     {{ partialCached "navigation/footer.html" . }}
     {{ partialCached "foot.html" . }}

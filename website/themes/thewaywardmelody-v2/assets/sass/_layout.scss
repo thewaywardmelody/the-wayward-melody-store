@@ -1,26 +1,30 @@
 @use "tokens" as *;
 
 @layer layout {
+  // The header sits directly on the page. The top spark fallout and the paper
+  // texture show through it; the staff banner below is the only band.
   .site-header {
-    background-color: var(--surface-sunken);
-    border-bottom: var(--border-width) solid var(--border);
+    position: relative;
+    z-index: 1;
+    background: none;
+    border: 0;
   }
 
   .site-header-inner {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-s) var(--space-m);
+    gap: var(--space-m) var(--space-l);
     max-width: 1280px;
     margin-inline: auto;
-    padding: var(--space-s) var(--space-m);
+    padding: var(--space-m) var(--space-l);
   }
 
   .site-brand {
     display: inline-flex;
     align-items: center;
-    gap: var(--space-s);
-    min-height: 2.75rem;
+    gap: var(--space-m);
+    min-height: 3rem;
   }
 
   .site-brand img {
@@ -35,7 +39,7 @@
 
   .site-brand-name {
     font-family: var(--font-heading);
-    font-size: clamp(1.1rem, 0.9rem + 0.8vw, 1.6rem);
+    font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);
     line-height: 1;
     color: var(--text);
   }
@@ -48,7 +52,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-xs) var(--space-m);
+    gap: var(--space-s) var(--space-l);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -76,36 +80,40 @@
   .site-actions {
     display: flex;
     align-items: center;
-    gap: var(--space-s);
+    gap: var(--space-m);
   }
 
   .site-cart {
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
-    padding: var(--space-xs) var(--space-s);
+    padding: var(--space-s) var(--space-m);
     font-family: var(--font-accent);
     font-size: var(--text-s);
     font-weight: 700;
     color: var(--text);
-    border: 1px solid var(--border-strong);
+    border: 0;
     border-radius: var(--radius-pill);
   }
 
   .site-cart:hover {
-    border-color: var(--accent);
     color: var(--accent);
+    background-color: var(--surface-raised);
   }
 
+  // Own stacking context: the footer field sits at z-index -1, behind the
+  // content but still in front of the page background.
   .page {
+    position: relative;
+    isolation: isolate;
     max-width: 1280px;
     margin-inline: auto;
-    padding: var(--space-xl) var(--space-m) var(--space-xxxl);
+    padding: var(--space-xl) var(--space-l) calc(var(--space-xxxl) + var(--space-l));
   }
 
   .page-header {
-    max-width: 52rem;
-    margin: 0 auto var(--space-xl);
+    max-width: 56rem;
+    margin: 0 auto var(--space-xxl);
     text-align: center;
   }
 
@@ -132,10 +140,85 @@
     margin: auto;
   }
 
+  // The spark field ends on this hard edge. The footer keeps its border and
+  // its own surface; nothing fades across the seam.
   .site-footer {
-    padding: var(--space-xl) var(--space-m);
+    padding: var(--space-xxl) var(--space-l);
     background-color: var(--surface-sunken);
     border-top: var(--border-width) solid var(--border);
+  }
+
+  .spark-transition {
+    position: relative;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  // A background layer, not an empty strip: the field is full-bleed and sits
+  // behind the page copy, so the last sections run over the sparse top of the
+  // drift and only the foot of the page is pure starfield.
+  .spark-transition--footer {
+    position: absolute;
+    z-index: -1;
+    bottom: 0;
+    left: 50%;
+    width: 100vw;
+    height: clamp(26rem, 60vh, 48rem);
+    margin: 0;
+    transform: translateX(-50%);
+  }
+
+  // A short fallout, not a second footer. It sits behind the transparent header
+  // so the page opens with a few sparks and then gets out of the way.
+  .spark-transition--top {
+    position: absolute;
+    top: 0;
+    left: 0;
+    z-index: 0;
+    width: 100%;
+    height: clamp(5rem, 11vh, 8rem);
+    opacity: 0.62;
+  }
+
+  // The optional dark line has to carry the footer colour at full strength, so
+  // the whole band stops being dimmed when the fade is turned on.
+  .spark-transition--top[data-fade="true"] {
+    opacity: 1;
+  }
+
+  .spark-transition-svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  // One flat colour for the whole field: the sparks are the footer's own
+  // surface, so they blend into it wherever they cross the hard edge.
+  .spark-transition-bed,
+  .spark-transition-spark {
+    fill: var(--surface-sunken);
+  }
+
+  // A few sparks keep a colour in the upper half; the rest are the footer
+  // colour and carry the drift by size alone.
+  .spark-transition-spark--star {
+    fill: var(--star);
+    opacity: 0.9;
+  }
+
+  .spark-transition-spark--accent {
+    fill: var(--accent);
+    opacity: 0.65;
+  }
+
+  .spark-transition-spark--muted {
+    fill: var(--text-muted);
+    opacity: 0.5;
+  }
+
+  .footer-finale {
+    margin-top: var(--space-xl);
+    margin-bottom: calc(var(--space-xxl) * -1);
   }
 
   .site-footer-inner {
@@ -146,7 +229,7 @@
   .footer-grid {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
-    gap: var(--space-l);
+    gap: var(--space-xl);
   }
 
   .footer-heading {
@@ -161,7 +244,7 @@
 
   .footer-list {
     display: grid;
-    gap: var(--space-xs);
+    gap: var(--space-s);
     list-style: none;
     margin: 0;
     padding: 0;
@@ -185,9 +268,9 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--space-m);
-    margin-top: var(--space-xl);
-    padding-top: var(--space-m);
+    gap: var(--space-l);
+    margin-top: var(--space-xxl);
+    padding-top: var(--space-l);
     border-top: 1px solid var(--border);
     font-size: var(--text-s);
     color: var(--text-muted);
@@ -195,7 +278,7 @@
 
   .theme-toggle {
     display: grid;
-    gap: var(--space-xs);
+    gap: var(--space-s);
   }
 
   @media all and (max-width: $viewport-l) {
@@ -216,6 +299,10 @@
       padding: var(--space-m) var(--space-s) var(--space-xxl);
     }
 
+    .site-nav ul {
+      gap: var(--space-s) var(--space-m);
+    }
+
     .site-nav li {
       flex: 0 0 auto;
     }
@@ -225,7 +312,7 @@
     }
 
     .site-notice {
-      padding: var(--space-xs) var(--space-s);
+      padding: var(--space-s) var(--space-m);
     }
 
     .site-notice p {
@@ -233,19 +320,20 @@
     }
 
     .site-header-inner {
-      padding: var(--space-s);
+      gap: var(--space-s) var(--space-m);
+      padding: var(--space-m) var(--space-s);
     }
 
     .site-brand-name {
-      font-size: 1.15rem;
+      font-size: 1.3rem;
     }
 
     .footer-grid {
-      gap: var(--space-m);
+      gap: var(--space-l);
     }
 
     .site-footer {
-      padding: var(--space-l) var(--space-s);
+      padding: var(--space-xl) var(--space-s);
     }
   }
 
@@ -259,10 +347,10 @@
 
 @layer layout {
   .site-notice {
-    padding: var(--space-s) var(--space-m);
-    background-color: var(--action);
-    color: var(--action-text);
-    border-bottom: var(--border-width) solid var(--action-border);
+    padding: var(--space-m) var(--space-l);
+    background: none;
+    color: var(--text);
+    border: 0;
   }
 
   .site-notice p {
@@ -275,24 +363,24 @@
   }
 
   .site-notice a {
-    color: inherit;
+    color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 0.18em;
   }
 
   .site-factions {
-    border-top: 1px solid var(--border);
-    background-color: var(--surface-sunken);
+    border: 0;
+    background: none;
   }
 
   .site-spell-nav {
     display: flex;
     flex-wrap: wrap;
     justify-content: space-between;
-    gap: var(--space-s);
-    padding: var(--space-xs) var(--space-m);
-    border-top: 1px solid var(--border);
-    background-color: var(--surface);
+    gap: var(--space-m);
+    padding: var(--space-s) var(--space-m);
+    border: 0;
+    background: none;
     font-family: var(--font-accent);
     font-size: var(--text-s);
   }
@@ -313,8 +401,8 @@
   }
 
   .search-block {
-    max-width: 52rem;
-    margin: 0 auto var(--space-xl);
+    max-width: 56rem;
+    margin: 0 auto var(--space-xxl);
     text-align: center;
   }
 
@@ -322,7 +410,7 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-s);
+    gap: var(--space-m);
     max-width: 44rem;
     margin-inline: auto;
   }

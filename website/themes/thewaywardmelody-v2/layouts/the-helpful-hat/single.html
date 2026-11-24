@@ -4,8 +4,11 @@
 
 {{ $spell_library := dict }}
 
-<section class="text-reader section">
-    <p>Unsure where to start? Unsure which resources to pick when exploring a topic? No problem! The Helpful Hat is here to help!</p>
+<section class="section">
+    {{ $helpful_hat_intro := `<p>Unsure where to start? Unsure which resources to pick when exploring a topic? No problem! The Helpful Hat is here to help!</p>` }}
+    {{ partial "views/character-bubble.html" (dict "context" . "id" "wisdom-witch" "side" "left" "size" "m" "decorative" false "edge" true "content" $helpful_hat_intro) }}
+
+    <div class="text-reader">
     <p>Type into the box below to find your topic. The website will randomly select a varied bundle of teaching resources for you.</p>
     <p>They are listed in the "recommended order": moving from the first Faction (mostly stories) to the last (mostly games).</p>
 
@@ -24,6 +27,7 @@
     <h2 class="heading-decorations" id="your-lesson-plan">Your Lesson Plan</h2>
     <div id="spell-selector-results">
         <em>No valid topic selected yet ...</em>
+    </div>
     </div>
 </section>
 

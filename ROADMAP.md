@@ -1,6 +1,6 @@
 # Roadmap — Version 2
 
-This is the table of contents for the Version 2 plan. The plan is complete; implementation has not started.
+This is the table of contents for the Version 2 plan. The plan is complete; implementation is in progress. See the status column for the current milestone state.
 
 Start with the [shared contract](roadmap/shared-contract.md). Every milestone assumes it.
 
@@ -29,7 +29,7 @@ Start with the [shared contract](roadmap/shared-contract.md). Every milestone as
 | # | Milestone | Depends on | Status |
 | --- | --- | --- | --- |
 | 04 | [Music Staff Banner Engine](roadmap/milestone-04-staff-banner.md) | 02, 03 | In progress — fifth owner revision done, sign-off pending |
-| 05 | [Characters & Brand System](roadmap/milestone-05-characters.md) | 02 | Not started |
+| 05 | [Characters & Brand System](roadmap/milestone-05-characters.md) | 02 | Done — cast, registry, partial and placements shipped; visual review pending |
 | 06 | [Home Page Experience](roadmap/milestone-06-home-page.md) | 03, 04, 05 | Not started |
 | 07 | [Navigation, Search & UX](roadmap/milestone-07-navigation-ux.md) | 03 | Not started |
 | 08 | [Product & Catalog Experience](roadmap/milestone-08-product-experience.md) | 03 | Not started |

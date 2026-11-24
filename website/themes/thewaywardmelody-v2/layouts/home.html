@@ -12,8 +12,8 @@
 
 {{ partial "views/staff-banner.html" (dict "context" . "title" "Welcome!" "size" "hero" "density" 1.15 "interactive" true) }}
 
-<div class="text-reader section">
-{{ .Content }}
+<div class="section">
+    {{ .Content }}
 </div>
 
 {{ partial "views/staff-banner.html" (dict "context" . "title" "The Magical Way" "level" 2 "size" "s" "density" 0.7 "class" "section") }}

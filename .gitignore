@@ -22,3 +22,6 @@ ai/
 hugo-website/
 hugo-website-for-story-export/
 inspiration/
+
+# Hugo-generated resource cache (rebuild with hugo --gc)
+website/resources/

@@ -2,7 +2,9 @@
 title: "Contact"
 ---
 
+{{< character-bubble id="professor-parrot" side="left" size="m" decorative="false" >}}
 Below are the official contact details for this webshop, owned by the company Rode Panda.
+{{< /character-bubble >}}
 
 <div class="text-style-italic align-center">
 <p>

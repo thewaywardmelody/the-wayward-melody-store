@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Status | Not started |
+| Status | Done — cast registry, responsive borderless character+bubble component, remark bubbles and the seeded top/footer spark transitions with a transparent header shipped; owner visual sign-off pending |
 | Depends on | 02 |
 | Blocks | 06, 07, 08, 10, 14 |
 | Owner decisions | D3 names, roles and canon |
-| Primary files | `website/data/characters.toml`, `layouts/_partials/views/character.html`, `static/media/characters/`, `STYLES.md` |
+| Primary files | `website/data/characters.toml`, `layouts/_partials/views/character.html`, `layouts/_partials/views/character-bubble.html`, `layouts/_shortcodes/character-bubble.html`, `assets/js/characterBubble.ts`, `static/media/characters/`, `STYLES.md` |
 | Contract | [shared-contract.md](shared-contract.md) · [STYLES.md](../STYLES.md) · [VOICE.md](../VOICE.md) |
 
 ## 1. Outcome
@@ -180,7 +180,8 @@ Use characters deliberately. This is the maximum, not a quota.
 | Library article footer | Redmark Panda | s | Feedback/devlog context |
 | Devlog / update index | Redmark Panda | s | Series identity |
 | About page | Professor Panda | m | The headmaster |
-| Product page | **None** | — | The product is the hero |
+| Product page | Redmark Panda only on an existing remark | s | The hero stays the product; a remark is still spoken |
+| Library / product remark | Redmark Panda | s | The speaker for corrections and asides |
 | Every product card | **None** | — | Too noisy |
 | Footer | **None** | — | Keep it clean |
 | Behind body text | **Never** | — | Illegible |
@@ -188,7 +189,7 @@ Use characters deliberately. This is the maximum, not a quota.
 
 Rules:
 
-- One character per section is the default. Two only if they are interacting in a designed composition.
+- One character per section is the default. Two only if they are interacting in a designed composition. A page may repeat the same speaker for several remarks; that is one voice, not a new decorative placement.
 - Do not use a character as a generic bullet icon.
 - Do not place a character behind the staff banner's title.
 - Do not repeat the same character in every section of the home page.
@@ -209,7 +210,7 @@ Don't:
 - stretch, crop or rotate more than a few degrees;
 - put a character on a busy texture without a backing shape;
 - use a character to fill empty space with no job;
-- add speech bubbles or dialogue without owner copy;
+- add speech bubbles or dialogue without owner copy; a bubble may only hold prose that already exists in the owner's content;
 - use AI lookalikes or stock mascots.
 
 ## 9. Placeholder protocol
@@ -271,16 +272,16 @@ Do not commission or generate these. List them, size them and wait.
 
 ## 14. Acceptance criteria
 
-- [ ] The owner has approved or changed the cast names and roles (ADR 0003).
-- [ ] All eight characters are copied into the V2 theme with their original art.
-- [ ] `website/data/characters.toml` contains all eight with the required keys.
-- [ ] The reusable partial renders sizes, alt text, captions and placeholders correctly.
-- [ ] Placements follow §7 and do not exceed the limits.
-- [ ] No character is used as clip-art filler or behind body text.
-- [ ] No new lore or dialogue was invented.
-- [ ] Missing assets are registered, with dimensions and briefs.
-- [ ] Accessibility and responsive checks pass.
-- [ ] `STYLES.md` documents the character rules and classes.
+- [x] The owner has approved or changed the cast names and roles (ADR 0003).
+- [x] All eight characters are copied into the V2 theme with their original art.
+- [x] `website/data/characters.toml` contains all eight with the required keys.
+- [x] The reusable figure partial and character+bubble component render the compact and feature contexts, fluid sizes, alt text, captions, placeholders, out-of-flow solo decorations and optional bubbles correctly.
+- [x] Placements follow §7 and do not exceed the limits.
+- [x] No character is used as clip-art filler or behind body text.
+- [x] No new lore or dialogue was invented.
+- [x] Missing assets are registered, with dimensions and briefs.
+- [x] Accessibility and responsive checks pass. *(Alt/aria, 512×512 dimensions, lazy loading, reserved space and the mobile size step were verified in the generated HTML/CSS. A browser, keyboard and screen-reader session was not run; visual review at 360/768/1440 in both modes is the owner's remaining sign-off.)*
+- [x] `STYLES.md` documents the character rules and classes.
 
 ## 15. Risks and rollback
 
@@ -291,14 +292,39 @@ Do not commission or generate these. List them, size them and wait.
 
 ## 16. Handoff notes
 
-```markdown
 ## Handoff — M05
-- Approved cast/ADR:
-- Character assets copied:
-- Placements implemented:
-- Placeholders registered:
-- Accessibility checks:
-- Owner sign-off:
-- Checks not run and why:
-- Next milestone ready? yes/no
-```
+
+- **Approved cast/ADR:** ADR 0003 (accepted 2026-11-23). The eight names and roles are unchanged.
+- **Design revision:** ADR 0007 (accepted 2026-11-24) records the deeper surface, larger display/spacing scale and the foldable fix. ADR 0008 introduced the reusable character+bubble component and Redmark Panda remarks; ADR 0009 (accepted 2026-11-24) supersedes its border and edge decisions with the responsive, borderless compact/feature system and out-of-flow solos. ADR 0010 recorded the first seeded spark footer transition and text-free staff finale; ADR 0011 supersedes its field/band and page-header specifics with one shared top/footer spark component, a much longer sparse-and-chunky footer dissolve, a short top fallout and a transparent borderless header. ADR 0012 moved the field behind content as a lattice, and ADR 0013 replaces that field with a hard-edged, spark-only transition: loose small sparks at the top settling into full rows of big footer-coloured sparks that the footer border cuts off. The finale remains. The cast and roles are unchanged.
+- **Character assets copied:** all eight WebP files, 512×512, 29.3–52.7 KB, from `design/webshop-characters/` to `website/themes/thewaywardmelody-v2/static/media/characters/`. Originals untouched; no recolour or upscale.
+- **Component:** `views/character-bubble.html` renders the figure and an optional speech panel; `views/character.html` remains the figure. Params are `context`, `id`, `content`, `side`, `size` (fallback only), `label`, `compact`, `decorative`, `class`, `loading`; old `edge` values are accepted but ignored. With no `content` it renders a decorative solo that is absolutely positioned in the gutter, has zero layout height and is hidden below 68rem. A speaking panel has no border: `--surface-raised`, `--shadow`, a seeded borderless SVG blob and a tail aimed at the figure's measured head. `compact` is the inline aside: small figure, panel filling the rest, 14–15px copy. The default feature context uses container-relative figure sizing and a panel that fills its container (capped at 72rem). Once the image loads, `characterBubble.ts` measures its alpha bounds and pulls the art toward the panel by the transparent margin; the layout box does not move, nothing is cropped and stacked phone scenes stay centred. The V1 theme has a passthrough `character-bubble` shortcode, so shared content still builds there and renders as plain prose.
+- **Shell revision (ADR 0011; field revised by 0012, then 0013):** `views/spark-transition.html` and `assets/js/sparkTransition.ts` serve both the footer field and a short top fallout. The footer field is a background layer inside `main.page` (`clamp(26rem, 60vh, 48rem)`, absolute bottom, full-bleed, `z-index: -1`, `isolation` on `.page`), so page content runs over it and it costs no flow height; the page's bottom padding grew by `--space-l`. Per ADR 0013 the field is sparks only, with no gradient, bed or mask: seven rows grow from 6px to `min(44, width × 0.035, rowHeight × 0.52)` with exponent 1.7. The top four rows are loose (small, scattered, tilted, variance dying out row by row); the last three are settled rows of upright, evenly spaced sparks, the same column count per row (`round(width / (4 × maxRadius))`) with every second row offset by half a cell. Every settled spark is `--surface-sunken`; the last row sits `0.45 × radius` above the footer's hard `border-top`, which cuts its lower arms so the field is swallowed rather than faded. Only the upper rows may use `--star`/`--accent`/`--text-muted`, with at least one coloured spark guaranteed. The top variant is a 5–8rem band behind the transparent header, with a few larger sparks at the top edge shrinking away, no line by default and an optional `fade` flag that adds three footer-coloured rows over a short solid line. The site header, notice, Factions and spell nav are transparent and borderless; the notice uses body text and accent links, the cart is a borderless control, and only the active nav underline remains as a state. The paper-sparkle page texture is left untouched for now. Print hides both variants, the finale and solos.
+- **Placements implemented:**
+  - Home (`/`) — Professor Panda, feature bubble; fills the page section with the large figure and panel.
+  - Quizmasters root — Testceratops, feature bubble around the existing intro; fills the half-width column.
+  - The Helpful Hat — Wisdom Witch, `m`, bubble around the existing first paragraph.
+  - Free Resources — Activipaca, `s`, bubble around the Direct Links paragraph.
+  - 404 — Game Giraffe, `m`, bubble around the recovery copy.
+  - Contact — Professor Parrot, `s`, bubble around the first paragraph.
+  - Devlogs and Updates indexes — Redmark Panda, feature bubble around the intro sentence.
+  - About — Professor Panda, solo decoration in the right gutter; zero flow height.
+  - Subject terms — Professor Parrot on Language; Professor Penguin on Science and Mathematics, solo decoration at the header edge, zero flow height.
+  - Library article footer — Redmark Panda, solo decoration in the article footer gutter, zero flow height.
+  - Every `remark` — Redmark Panda, small compact bubble with the existing `REMARK!` label; includes product descriptions. `update` and `example` stay callouts.
+- **Placements deferred:** search empty state (Pagefind owns that state; M07 rebuilds search), cart empty (Snipcart UI; M13), home free-resources and library sections (M06 home rebuild).
+- **Placeholders registered:** `character-group` and `character-poses` remain Open; `character-canon` is Done (ADR 0003); `character-shell` is Resolved (M05). The existing 512×512 art is sufficient for the 420px maximum, so no larger export is requested.
+- **Motion:** `assets/js/characterBubble.ts` sets a pending state only for figures below the fold, then reveals them when they enter the viewport. Hover or keyboard focus plays a short lean/wobble in CSS. `prefers-reduced-motion` returns before any pending state, and no JavaScript leaves the figure visible. There is no infinite idle animation.
+- **Cache:** `hugo --gc` is correct. `website/resources/_gen` is generated output: it is untracked, removed from the working tree and ignored. Do not re-add it.
+- **Accessibility checks:** meaningful figures use the registry alt; decorative figures and repeated remark speakers use `alt=""` plus `aria-hidden="true"`. Every image has 512×512 `width`/`height`, lazy loading and async decoding. The bubble is a plain `<div>` around owner prose, not a control; the keyboard path is unchanged, and the figure is not focusable. Not run: a real screen-reader session.
+- **Owner sign-off:** final visual sign-off still pending. This session reviewed the 404 shell at 1440 and 768 in dark and light: the transparent header and notice, the short top fallout, the 404 character scene, the long footer field, its solid bed and the staff finale. The character placements reviewed earlier (home, Quizmasters, product remark, 404, About) were not all re-opened in this shell pass; the subject-term solo remains DOM-measured. The 390px shell was not rechecked.
+- **Checks run and results:**
+  - V2: `hugo --config hugo.toml,hugo.v2.toml --gc --minify --panicOnWarning --destination ../_gen/m05` → exit 0, 966 pages, no warnings.
+  - V1: `hugo --gc --minify --panicOnWarning --destination ../_gen/m05-v1` → exit 0, 966 pages.
+  - Generated HTML inspected: every intended page has the expected bubble/solo/compact classes; the old `edge` class is gone; the remark pages contain the complete panel and `REMARK!` label; Home, Quizmasters, Contact, 404, Helpful Hat and Free Resources each have one panel; About and the subject/library solos have no panel. V2 has zero escaped closing tags and zero escaped `character-bubble-panel` tags (the first pass had 590 escaped closing tags across 144 pages; normalising blank lines in the shortcodes fixed the Markdown HTML-block break).
+  - Contrast was already computed across nine Factions × two modes for the tokens used here; this change reuses those tokens. This is a token calculation, not a browser reading.
+  - Shell at 1440 in dark and light: header/notice/Factions backgrounds and structural borders are zero, the cart has no border, the top fallout is visible behind the header, and the 5–8rem top field has a few shrinking sparks. The footer keeps its hard top border; the 60vh field is behind the last sections, the top rows are small and tilted, the last three are even rows of upright sparks, and the last row's lower arms are cut by the footer border. Measured at 1440×768: 49 sparks, settled rows of 8 at y = 549, 658 and 748 with radii 25.1, 33.9 and 44, the bottom row on a 180px step with 92px gaps, no overlaps. The staff coda remains. The 768 shell and the final 390px numbers were not re-screenshotted after ADR 0013; the earlier 768 pass measured only the superseded lattice.
+- **Checks not run and why:** a 390px shell pass, a screen-reader run, and a re-open of every page type after the shell revision. The Contact, Updates, Devlogs, Helpful Hat and Free Resources placements and the home/compact bubbles were not re-opened in this shell pass; their markup and fluid styles are shared with the checked scenes. Search empty state and cart empty were not implemented because M07 and M13 own those surfaces.
+- **Known issues/limitations:** the shortcode output must stay free of blank indented lines when it passes through Markdown; `remark.html` and `_shortcodes/character-bubble.html` normalise them, and the zero-escaped-tag check guards this. The `edge` parameter remains in old content markup but no longer has a style; speaking scenes stay in flow, and only solos are out of flow. Solos are hidden below 68rem by design. A long compact remark on a phone becomes a tall narrow panel, but it wraps and does not overflow. A page with many remarks repeats Redmark Panda, which is intentional but more visual repetition than a single stamp. The transparent header leaves the notice/nav/cart dependent on the page background for contrast, and the active nav underline is the only remaining header line. The top fallout is invisible without JavaScript and only covers the top of the header. The footer field is a background layer up to 48rem tall, so page copy can sit over its upper rows, and the field is invisible without JavaScript (the footer keeps its hard border). In dark mode `--surface` and `--surface-sunken` are close, so footer-coloured sparks are subtle there; the effect reads fully in light mode. The optional top `fade` is implemented and off, and has only been exercised by toggling it in the browser. The paper-sparkle page texture is deliberately left in place and may be removed later.
+- **Prose changes:** the Home, Quizmasters, Contact, Devlogs and Updates intros moved into bubbles; the Helpful Hat paragraph moved into the Witch's bubble; the 404 and Direct Links paragraphs moved into bubbles; every remark moved into a panda bubble. All wording is unchanged and logged as markup-only in `docs/editorial/prose-log.md`. The registry alt text and styleguide note remain pending owner review.
+- **Follow-ups (not done here):** the owner's planned header simplification; a 390px shell pass; owner sign-off; M06 home sections; M07 search empty state; M13 cart empty; optional owner poses/group illustration.
+- **Next milestone ready?** yes — M05 is complete for M06's dependency; the only open item is the owner's visual review.

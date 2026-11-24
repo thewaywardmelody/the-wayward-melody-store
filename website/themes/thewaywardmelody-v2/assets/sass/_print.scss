@@ -73,5 +73,44 @@
     h4 {
       break-after: avoid;
     }
+
+    // Keep the new display scale from overwhelming a printed page, and keep
+    // component-specific title clamps in check too.
+    h1,
+    .staff-banner-title,
+    .product-title {
+      font-size: 2.5rem;
+    }
+
+    h2,
+    h2.staff-banner-title,
+    .staff-banner-size-s .staff-banner-title {
+      font-size: 1.9rem;
+    }
+
+    h3,
+    .product-summary-title {
+      font-size: 1.5rem;
+    }
+
+    .character-image {
+      filter: none;
+    }
+
+    .spark-transition,
+    .footer-finale,
+    .character-bubble-solo {
+      display: none;
+    }
+
+    .character-bubble-panel {
+      border: 0;
+      background: Canvas;
+      box-shadow: none;
+    }
+
+    .character-bubble-panel::before {
+      display: none;
+    }
   }
 }

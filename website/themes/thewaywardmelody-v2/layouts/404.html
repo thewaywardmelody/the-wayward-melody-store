@@ -1,13 +1,7 @@
 {{ define "main" }}
 {{ partial "views/staff-banner.html" (dict "context" . "title" "Page not found" "subtitle" "404" "size" "s") }}
-<div class="text-reader section">
-    <p>The page you were looking for is not here. It may have moved, or the link may be wrong.</p>
-    <p>Try one of these instead:</p>
-    <ul>
-        <li><a href="/">Home</a></li>
-        <li><a href="/info/search/">Search the store</a></li>
-        <li><a href="/info/curriculum/">Full curriculum</a></li>
-        <li><a href="/info/free-resources/">Free resources</a></li>
-    </ul>
+{{ $recovery := `<p>The page you were looking for is not here. It may have moved, or the link may be wrong.</p><p>Try one of these instead:</p><ul><li><a href="/">Home</a></li><li><a href="/info/search/">Search the store</a></li><li><a href="/info/curriculum/">Full curriculum</a></li><li><a href="/info/free-resources/">Free resources</a></li></ul>` }}
+<div class="section">
+    {{ partial "views/character-bubble.html" (dict "context" . "id" "game-giraffe" "side" "right" "size" "m" "decorative" false "edge" true "content" $recovery) }}
 </div>
 {{ end }}

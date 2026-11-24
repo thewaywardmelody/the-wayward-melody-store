@@ -22,6 +22,13 @@ The process and triggers are in [docs/agents/60-decisions-and-adrs.md](../agents
 | [0004](0004-tooling.md) | Pinned Pagefind, link checker, Lighthouse/axe | Accepted | 2026-11-23 | D4 (M01) |
 | [0005](0005-store-timing.md) | Store stays closed during the build (interim) | Accepted | 2026-11-23 | D5 (M01) |
 | [0006](0006-staff-banner-click-only-audio.md) | Staff-banner audio is click-only with no visible mute control | Accepted | 2026-11-24 | Owner (M04) |
+| [0007](0007-deeper-surface-and-anchored-cast.md) | Deeper dark surface, display scale and anchored cast | Accepted; character placement superseded by 0008 | 2026-11-24 | Owner (M05 revision) |
+| [0008](0008-character-speech-bubbles.md) | Character speech bubbles and optional edge lean | Superseded by 0009 | 2026-11-24 | Owner (M05 revision) |
+| [0009](0009-responsive-borderless-character-bubbles.md) | Responsive, borderless character bubbles | Accepted | 2026-11-24 | Owner (M05 revision) |
+| [0010](0010-seeded-spark-footer-transition.md) | Seeded spark footer transition and staff finale | Superseded by 0011; staff finale retained | 2026-11-24 | Owner (M05 shell revision) |
+| [0011](0011-spark-transitions-and-transparent-header.md) | Long footer dissolve, short top fallout and transparent header | Accepted; footer field superseded by 0012, then 0013 | 2026-11-24 | Owner (M05 shell revision) |
+| [0012](0012-lattice-footer-dither-background-layer.md) | Lattice footer dither as a background layer | Accepted; footer field superseded by 0013 | 2026-11-24 | Owner (M05 shell revision) |
+| [0013](0013-hard-edged-footer-field.md) | Hard-edged footer field made of sparks | Accepted | 2026-11-24 | Owner (M05 shell revision) |
 
 The plan's expected decisions (D1–D5) are listed in the [decision log](../agents/60-decisions-and-adrs.md#6-decision-log). ADR 0002 records the owner's choice of **B — Storybook Parchment**. Do not pre-fill an ADR with a decision the owner has not made; create it as **Proposed** with options and a recommendation.
 

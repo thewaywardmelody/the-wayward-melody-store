@@ -10,6 +10,8 @@
       interactive  true only on the home hero: hover jiggle and click-to-play
       seed         string; the client hashes it for deterministic notes
       level        heading level; 1 for the page h1, 2+ for section banners
+      decorative   true renders only the staff, with no heading; used at the
+                   very end of the footer as a visual coda
       class        extra class
 
     The SVG is a static five-line staff with the same fixed 13px line gap as the
@@ -25,16 +27,29 @@
 {{ if not (in (slice "s" "m" "l" "hero") $size) }}{{ $size = "m" }}{{ end }}
 {{ $density := or .density 1.0 }}
 {{ $interactive := eq (printf "%v" (.interactive | default false)) "true" }}
+{{ $decorative := eq (printf "%v" (.decorative | default false)) "true" }}
 {{ $level := int (or .level 1) }}
 {{ if or (lt $level 1) (gt $level 6) }}{{ $level = 1 }}{{ end }}
 {{ $extra_class := or .class "" }}
 {{ $seed := .seed }}
 {{ if not $seed }}{{ $seed = printf "%s#%s" $context.RelPermalink $title }}{{ end }}
-<header class="staff-banner staff-banner-size-{{ $size }}{{ with $extra_class }} {{ . }}{{ end }}"
+{{ $banner_class := printf "staff-banner staff-banner-size-%s" $size }}
+{{ if $decorative }}{{ $banner_class = printf "%s staff-banner-decorative" $banner_class }}{{ end }}
+{{ with $extra_class }}{{ $banner_class = printf "%s %s" $banner_class . }}{{ end }}
+{{ if $decorative }}
+<div class="{{ $banner_class }}"
+     data-staff-banner
+     data-seed="{{ $seed }}"
+     data-density="{{ $density }}"
+     data-interactive="false"
+     aria-hidden="true">
+{{ else }}
+<header class="{{ $banner_class }}"
         data-staff-banner
         data-seed="{{ $seed }}"
         data-density="{{ $density }}"
         data-interactive="{{ if $interactive }}true{{ else }}false{{ end }}">
+{{ end }}
     <svg class="staff-banner-svg" viewBox="0 0 1600 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
         <g fill="none" stroke="var(--staff-line)" style="stroke-width: var(--staff-stroke)" stroke-linecap="round" opacity="0.62">
             <path transform="translate(0 -26)" d="M0 80 C 220 58, 420 104, 620 80 S 980 54, 1180 80 S 1440 108, 1600 80"></path>
@@ -49,8 +64,10 @@
             <line x1="1200" y1="54" x2="1200" y2="106"></line>
         </g>
     </svg>
+    {{ if not $decorative }}
     <div class="staff-banner-content">
         <h{{ $level }} class="staff-banner-title">{{ $title }}</h{{ $level }}>
         {{ with $subtitle }}<p class="staff-banner-subtitle">{{ . }}</p>{{ end }}
     </div>
-</header>
+    {{ end }}
+{{ if $decorative }}</div>{{ else }}</header>{{ end }}

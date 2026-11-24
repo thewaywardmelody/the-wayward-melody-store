@@ -19,9 +19,11 @@
 {{ $paginator := .Paginate $pages }}
 
 {{ if eq $paginator.PageNumber 1 }}
-<div class="text-reader section">
-    {{ .Content }}
-</div>
+    {{ if eq .RelPermalink "/quizmasters/" }}
+    <div class="section">{{ .Content }}</div>
+    {{ else }}
+    <div class="text-reader section">{{ .Content }}</div>
+    {{ end }}
 {{ end }}
 
 {{ if $is_bundle }}

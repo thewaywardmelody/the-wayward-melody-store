@@ -1,4 +1,4 @@
-<div class="callout callout-remark">
-    <span class="callout-label">REMARK!</span>
-    <div class="callout-body">{{ .InnerDeindent | markdownify }}</div>
-</div>
+{{- $content := .InnerDeindent | markdownify -}}
+{{- $html := partial "views/character-bubble.html" (dict "context" .Page "id" "redmark-panda" "side" "left" "size" "s" "label" "REMARK!" "compact" true "decorative" true "content" $content) -}}
+{{- $html = replaceRE `(\r?\n[ \t]*){2,}` "\n" $html -}}
+{{- $html | safeHTML -}}

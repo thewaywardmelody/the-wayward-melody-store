@@ -89,9 +89,17 @@
             "id" (printf "toc-%s" (anchorize .Title))
             "folded" true
         ) }}
+        {{ if eq .RelPermalink "/info/about/" }}
+            {{ partial "views/character-bubble.html" (dict "context" . "id" "professor-panda" "side" "right" "size" "m" "decorative" false "edge" true) }}
+        {{ end }}
         <div data-pagefind-weight="3">
             {{ .Content }}
         </div>
+        {{ if hasPrefix .RelPermalink "/info/library/" }}
+        <footer>
+            {{ partial "views/character-bubble.html" (dict "context" . "id" "redmark-panda" "side" "right" "size" "s" "decorative" false "edge" true) }}
+        </footer>
+        {{ end }}
         </div>
     {{ end }}
 

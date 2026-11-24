@@ -1,0 +1,66 @@
+{{/*
+    Character + speech bubble (M05 revision).
+
+    One reusable composition for the cast: a character figure beside a panel
+    holding what that character is saying. The panel is optional, so the same
+    partial also renders a character on its own.
+
+    Params:
+      context     the page; supplies site data and the development warning
+      id          registry key in website/data/characters.toml
+      content     optional HTML the character is saying; omit for a solo figure
+      side        left | right; the side the character stands on (default left)
+      size        s | m | l | xl; fallback only. The bubble scales the figure
+                  with its own width; the registry size is used by old browsers
+                  that cannot resolve container-query units
+      label       optional short label above the bubble (for example REMARK!)
+      edge        accepted for compatibility; a bubble scene always stays in
+                  the flow, while a solo figure hangs outside it
+      compact     true for in-article asides; false for page-level scenes
+      decorative  true (default) renders alt="" and hides the figure; a solo
+                  with no line is always decorative
+      class       extra class
+      loading     lazy (default) or eager
+*/}}
+{{- $context := .context -}}
+{{- $id := .id | default "" -}}
+{{- $side := .side | default "left" -}}
+{{- if not (in (slice "left" "right") $side) }}{{ $side = "left" }}{{ end -}}
+{{- $content := .content | default "" -}}
+{{- $content_text := printf "%v" $content -}}
+{{- $has_bubble := ne (strings.TrimSpace $content_text) "" -}}
+{{- $label := .label | default "" -}}
+{{- $compact := eq (printf "%v" (.compact | default false)) "true" -}}
+{{- $decorative := true -}}
+{{- if isset . "decorative" }}{{ $decorative = eq (printf "%v" .decorative) "true" }}{{ end -}}
+{{- if not $has_bubble }}{{ $decorative = true }}{{ end -}}
+{{- $class := .class | default "" -}}
+
+{{- $classes := printf "character-bubble character-bubble-side-%s" $side -}}
+{{- if not $has_bubble }}{{ $classes = printf "%s character-bubble-solo" $classes }}{{ end -}}
+{{- if $compact }}{{ $classes = printf "%s character-bubble-compact" $classes }}{{ end -}}
+{{- with $class }}{{ $classes = printf "%s %s" $classes . }}{{ end -}}
+
+<div class="{{ $classes }}" data-character-bubble="{{ $side }}" data-character-seed="{{ $id }}">
+    <div class="character-bubble-character">
+        {{ partial "views/character.html" (dict
+            "context" $context
+            "id" $id
+            "size" .size
+            "decorative" $decorative
+            "loading" .loading
+            "class" "character-bubble-figure"
+        ) }}
+    </div>
+    {{- if $has_bubble }}
+    <div class="character-bubble-panel">
+        <svg class="character-bubble-shape" aria-hidden="true" focusable="false" preserveAspectRatio="none"><path class="character-bubble-shape-path"></path></svg>
+        <div class="character-bubble-content">
+            {{- with $label }}
+            <p class="character-bubble-label">{{ . }}</p>
+            {{- end }}
+            <div class="character-bubble-body">{{ $content | safeHTML }}</div>
+        </div>
+    </div>
+    {{- end }}
+</div>

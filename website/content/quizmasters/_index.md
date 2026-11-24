@@ -7,9 +7,13 @@ weight: 4
 
 {{% double-view-item %}}
 
+{{< character-bubble id="testceratops" side="left" size="m" edge="true" decorative="false" >}}
+
 Check out our **trivia experiences**! These include pub quizzes, educational quizzes, and general trivia games. 
 
 Use them for a fun night with your friends. Use them to teach your kids about a topic while having fun. Or use them for a big event at your local pub.
+
+{{< /character-bubble >}}
 
 {{< metadata-navigation >}}
 

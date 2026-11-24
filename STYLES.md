@@ -10,7 +10,7 @@ This guide describes the design system that exists today and the V2 evolution of
 
 The store is a **cozy magical educational shop**. It should feel like walking into a warm, slightly strange library where the books are alive and the lessons are games.
 
-Working name for the V2 direction: **Cozy Astral**. The shipped default is **B — Storybook Parchment**, deepened toward **A — Cozy Astral** on 2026-11-24: the dark page moved from 20% to 17.5% L with A's deeper 13% sunken surface, while B's warm hue, type, borders and shape remain. See ADR 0002's addendum.
+Working name for the V2 direction: **Cozy Astral**. The shipped default is **B — Storybook Parchment**. On 2026-11-24 the owner deepened it toward **A — Cozy Astral**: the neutral dark page now uses the old header tone (13% L, 0.038 chroma), the transparent header sits on that page, the footer sits at 9.5%, cards at 18.5%, and the display/spacing scales opened up. B's warm hue, type, borders and shape remain. See ADR 0002's addendum and ADR 0007.
 
 | It is | It is not |
 | --- | --- |
@@ -75,8 +75,9 @@ Templates and components use these names:
 | --- | --- |
 | `--surface` | Page background |
 | `--surface-raised` | Cards, folded sections, inset panels |
-| `--surface-sunken` | Header/footer bands, wells |
+| `--surface-sunken` | Footer, wells and sunken bands |
 | `--text` | Primary text |
+| `--text-heading` | Display headings (brighter in dark, darker in light) |
 | `--text-muted` | Secondary text, captions, metadata |
 | `--text-on-accent` | Text on an accent fill |
 | `--accent` | Faction accent (links, active state, small highlights) |
@@ -90,6 +91,7 @@ Templates and components use these names:
 | `--border-strong` | Hover, emphasis and strong dividers |
 | `--focus` | Focus ring |
 | `--shadow` | Elevation shadow |
+| `--character-shadow` | Soft silhouette shadow under character art |
 | `--star` | Star/sparkle motif |
 | `--staff-line` | Music staff line |
 | `--staff-note` | Music note fill |
@@ -138,14 +140,15 @@ V2 separates **surface hue** (`SH`) from **accent hue** (`H`). SH is the Faction
 
 | Token | Value |
 | --- | --- |
-| surface | `oklch(17.5% 0.034 SH)` |
-| surface-raised | `oklch(23% 0.045 SH)` |
-| surface-sunken | `oklch(13% 0.026 SH)` |
+| surface | `oklch(13% 0.038 SH)` |
+| surface-raised | `oklch(18.5% 0.048 SH)` |
+| surface-sunken | `oklch(9.5% 0.032 SH)` |
 | text | `--parchment-100` |
+| text-heading | `--parchment-50` |
 | text-muted | `oklch(80% 0.05 82)` |
 | accent | `oklch(87% 0.16 H)` |
 | accent-contrast | `oklch(87% 0.16 H+60)` |
-| border | `oklch(36% 0.07 SH)` |
+| border | `oklch(38% 0.075 SH)` |
 | border-strong | `oklch(56% 0.095 SH)` |
 
 **Light mode**
@@ -156,13 +159,14 @@ V2 separates **surface hue** (`SH`) from **accent hue** (`H`). SH is the Faction
 | surface-raised | `oklch(89.5% 0.045 SH)` |
 | surface-sunken | `oklch(84.5% 0.055 SH)` |
 | text | `oklch(20% 0.04 SH)` |
+| text-heading | `oklch(16% 0.04 SH)` |
 | text-muted | `oklch(38% 0.05 SH)` |
 | accent | `oklch(44% 0.16 H)` |
 | accent-contrast | `oklch(44% 0.16 H+60)` |
 | border | `oklch(78% 0.05 SH)` |
 | border-strong | `oklch(58% 0.085 SH)` |
 
-The `0.16` accent chroma stays just below B's original `0.175`, so the nine Factions remain visibly distinct while the darker page feels a little quieter. Surfaces keep the Faction tint instead of collapsing to one neutral. After the darker-surface blend, measured across all nine Factions and both modes: text 15.31–15.97:1, muted 8.33–10.19:1, accent 5.48–13.62:1, action button 5.01–7.95:1. Later components must re-check.
+The `0.16` accent chroma stays just below B's original `0.175`, so the nine Factions remain visibly distinct while the darker page feels a little quieter. Surfaces keep the Faction tint instead of collapsing to one neutral. After the deeper-surface revision, measured across all nine Factions and both modes: dark text 16.71–16.95:1, muted 10.64–10.79:1, headings 18.26–18.53:1, accent 11.09–14.42:1; light text 15.33–15.44:1, muted 8.39–8.67:1, headings 16.45–16.56:1; action button 5.01–7.95:1. The regular border is decorative at 1.79–1.92:1; border-strong is 4.13–4.50:1. Later components must re-check.
 
 ### 3.2 V2 base palette
 
@@ -228,39 +232,43 @@ Astral Flourish is a display face. Before using it everywhere, verify that it co
 
 ### 4.2 Scale
 
-V1 sizes:
+V1 size names (V2 retunes them to the display scale):
 
 | Token | Value | Typical use |
 | --- | --- | --- |
-| `--size-xxxs` | 0.1rem | Hairline offsets |
-| `--size-xxs` | 0.15rem | Small offsets |
-| `--size-xs` | 0.4rem | Tight padding |
-| `--size-s` | 0.66rem | Small text, metadata |
-| `--size-m` | 1rem | Base, h3 |
-| `--size-l` | 2rem | h2 |
-| `--size-xl` | 3.33rem | h1 on mobile, large display |
-| `--size-xxl` | 5rem | h1 |
+| `--size-xxxs` | 0.15rem | Hairline offsets |
+| `--size-xxs` | 0.25rem | Small offsets |
+| `--size-xs` | 0.5rem | Tight padding |
+| `--size-s` | 0.9rem | Small text, metadata |
+| `--size-m` | 1.2rem | Base |
+| `--size-l` | 2.9rem | h3 |
+| `--size-xl` | 4.8rem | h2 |
+| `--size-xxl` | 7.2rem | h1 |
 | `--size-xxxl` | 8rem | Hero display only |
 
 Body size is fluid: `calc(12px + 0.390625vw)`, with a forced minimum of 16px on small screens. V2 replaces this with `clamp()` so it never drops below 16px:
 
 ```
---text-base: clamp(1rem, 0.95rem + 0.35vw, 1.125rem);
---text-s: 0.875rem;
---text-l: clamp(1.55rem, 1.3rem + 1.05vw, 2.15rem);
---text-xl: clamp(2.1rem, 1.55rem + 2.2vw, 3.5rem);
---text-xxl: clamp(3rem, 2.1rem + 4.5vw, 5.5rem);
---leading-body: 1.65;
+--text-base: clamp(1.05rem, 0.98rem + 0.4vw, 1.2rem);
+--text-s: 0.9rem;
+--text-l: clamp(1.9rem, 1.5rem + 1.5vw, 2.9rem);
+--text-card-title: clamp(1.6rem, 1.35rem + 1vw, 2.4rem);
+--text-xl: clamp(2.7rem, 2rem + 3vw, 4.8rem);
+--text-xxl: clamp(3.7rem, 2.7rem + 5vw, 7.2rem);
+--leading-body: 1.7;
+--leading-display: 1.06;
 ```
 
-Heading rhythm: h1 bottom 1rem; h2 top 3.33rem / bottom 1rem; h3 top 2rem / bottom 0.66rem; h4 top 1rem / bottom 0.4rem. A heading that is the first child loses its top margin. Prose h2 top 5rem, h3 3.33rem, h4 2rem.
+Heading rhythm: h1 bottom 1.35rem; h2 top 3.75rem / bottom 1.35rem; h3 top 2.25rem / bottom 0.85rem; h4 top 1.35rem / bottom 0.5rem. A heading that is the first child loses its top margin. Prose h2 top 5.5rem, h3 3.75rem, h4 2.25rem.
+
+The display maximum is 7.2rem against a 1.2rem body: a six-times step. Astral Flourish is optically small and has one weight, so size and the brighter `--text-heading` colour carry the contrast; never synthesise bold. Product-card titles use `--text-card-title` (max 2.4rem) so a long word still fits the narrow card body; page h3s keep the full `--text-l` step.
 
 Heading ornaments use a 1.2em × 0.62em box showing the bottom band of the square asset, then `top: -0.05em`. This centres the visible curl, not the transparent canvas. Do not re-add a square box.
 
 Rules:
 
 - Body measure: 60–75 characters. Use `max-width: 65ch` for prose blocks.
-- Line height: 1.5–1.6 for body, 1.1–1.2 for display.
+- Line height: 1.7 for body and 1.06 for display. The tighter display leading makes large headings read as a block.
 - Do not use Astral Flourish below 24px; its detail disappears.
 - Headings are sentence case, not Title Case, unless they are proper nouns.
 - Do not use all caps for long strings. Signika Negative all caps is for short labels ("LEVEL 2", "LANGUAGES").
@@ -271,23 +279,23 @@ Rules:
 
 ## 5. Space, size and shape
 
-V1 spacing scale (kept):
+V2 spacing scale (the V1 names are kept):
 
 | Token | Value |
 | --- | --- |
-| `xxxs` | 0.1rem |
-| `xxs` | 0.15rem |
-| `xs` | 0.4rem |
-| `s` | 0.66rem |
-| `m` | 1rem |
-| `l` | 2rem |
-| `xl` | 3.33rem |
-| `xxl` | 5rem |
-| `xxxl` | 8rem |
+| `xxxs` | 0.15rem |
+| `xxs` | 0.25rem |
+| `xs` | 0.5rem |
+| `s` | 0.85rem |
+| `m` | 1.35rem |
+| `l` | 2.25rem |
+| `xl` | 3.75rem |
+| `xxl` | 5.5rem |
+| `xxxl` | 9rem |
 
 Breakpoints: `xs 160px`, `s 380px`, `m 640px`, `l 960px`, `xl 1280px`.
 
-Heights in the current utility set are ten times the spacing scale (`height-xs` = 4rem, `height-s` = 6.6rem, `height-m` = 10rem, `height-ml` = 15rem, `height-l` = 20rem, `height-xl` = 33.3rem), which is unusual. V2 may replace the height utilities with explicit values; if it does, document the mapping and migrate every use.
+Heights in the current utility set stay at the V1 values (`height-xs` = 4rem, `height-s` = 6.6rem, `height-m` = 10rem, `height-ml` = 15rem, `height-l` = 20rem, `height-xl` = 33.3rem). They are independent of the new spacing scale; do not use them for new layout work.
 
 Shape rules:
 
@@ -317,7 +325,7 @@ Shape rules:
 ### 6.2 Section rhythm
 
 - A page section starts with a full-bleed header (staff banner) or a plain `<h2>` with `heading-decorations`.
-- Section vertical rhythm: `margin-top: var(--section-space)` between major sections (8rem in A/C, 9.2rem in B), `var(--space-xl)` inside a section. Headings carry their own top space (h2 3.33rem, h3 2rem) so a heading never sits tighter to what precedes it than to what follows.
+- Section vertical rhythm: `margin-top: var(--section-space)` between major sections (10.35rem in V2), `var(--space-xl)` inside a section. Headings carry their own top space (h2 3.75rem, h3 2.25rem) so a heading never sits tighter to what precedes it than to what follows.
 - Alternate surfaces at most twice per page. A page of alternating dark/light bands is noise.
 - Do not put a card inside a card inside a card. One raised surface per idea.
 - Full-bleed elements are allowed for headers, the home hero and the footer. Content stays inside a container.
@@ -334,7 +342,9 @@ Shape rules:
 
 **Curriculum / philosophy:** staff header; a visual path through the Factions and levels; jump links; level cards; plain-language explanations. Illustrations are registered in `docs/placeholders.md`.
 
-**Footer:** one clear sitemap, not four competing link dumps. Keep search, cart, account, light/dark and the legal links. No fake badges.
+**Header:** the site header is transparent and has no structural border: the notice, brand, primary nav, Factions and spell nav sit directly on the page texture. The notice uses body text and accent links; the cart is a borderless control with a hover surface. The active nav underline is the one remaining state underline, not a band. A short spark fallout (the top variant of the seeded transition, 5–8rem tall) sits behind the top of the header; pass `fade` to let it end in three footer-coloured rows over a short solid dark line (off by default). The staff banner below remains the first full-bleed band. Further header simplification is planned.
+
+**Footer:** one clear sitemap, not four competing link dumps. Keep search, cart, account, light/dark and the legal links. No fake badges. The footer keeps its hard top border (`--border-width` of `--border`) and its own `--surface-sunken` surface; nothing fades across the seam. The footer variant of the seeded spark transition is a full-bleed background behind the last page sections (`clamp(26rem, 60vh, 48rem)`, pinned to the bottom of `main`, `z-index: -1`), so content runs over it and it adds no flow height. The transition is made of sparks only: seven rows grow from 6px to `min(44, width × 0.035, rowHeight × 0.52)` with exponent 1.7. The top four rows are loose — small, scattered, tilted, with variance that dies out row by row. The last three are settled: upright, evenly spaced, the same column count per row (`round(width / (4 × maxRadius))`, so eight at 1440 and seven at 390) and every second row offset by half a cell. Every settled spark is `--surface-sunken`, the footer's own colour, and the last row sits `0.45 × radius` above the footer border, which cuts its lower arms so the field ends by being swallowed rather than by fading. Only the upper rows may carry `--star`, `--accent` or `--text-muted`, and at least one coloured spark is guaranteed. There is no background gradient, no bed and no mask. The same partial and module render the short top fallout, with no line unless `fade` is passed. The section ends with a full-bleed, heading-free staff banner as a coda.
 
 ---
 
@@ -439,7 +449,7 @@ Implemented in Milestone 04 as `views/staff-banner.html` plus `assets/js/staffBa
 
 Rules:
 
-- Full-bleed, with no panel, border, radius or background: the staff sits directly on the page. Every banner reserves a `min-height` of `--height-m` (10rem / 160px); the size classes only add vertical padding (`s` `--space-xs`, `m` `--space-s`, `l` `--space-m`) and the hero uses `clamp(--space-l, 6vw, --space-xxl)`. A wrapped title can still grow the banner. This roughly doubles the old header height: 160px for sections and 259px for the 1440px hero.
+- Full-bleed, with no panel, border, radius or background: the staff sits directly on the page. Every banner reserves a `min-height` of `--height-m` (10rem / 160px); the size classes only add vertical padding (`s` `--space-xs`, `m` `--space-s`, `l` `--space-m`) and the hero uses `clamp(--space-l, 6vw, --space-xxl)`. A wrapped title can still grow the banner. The title now uses the full display scale (h1 `--text-xxl`, h2 `--text-xl`), so the banner grows with the title rather than the old fixed clamp; the 1440px hero is about 294px tall.
 - The artwork is fixed-size, not height-relative. Five lines use a 13px base gap, the treble clef is 64px tall, the bass clef 32px, noteheads are 25 x 16px, and stems are 4px wide and 16–25px long at every viewport and banner height. Local spacing runs 0.62×–1.38× (8–18px), so even the tightest pinch keeps an 8px gap. The SVG sets `viewBox="0 0 width height"` so one SVG unit is one CSS pixel, but a taller banner adds air around the artwork instead of enlarging it. The stage centres the artwork, not the staff: a seeded tilt lets the staff enter and leave up to 22px above or below centre, and is zero at the horizontal centre so the curve still passes behind the middle of the heading.
 - The title is real HTML and the page's only `h1`; section banners pass `level 2` and stay `h2`. There is no centre fade or SVG mask: the title carries a layered `--surface` halo (an eight-direction outline at 0.12em cardinal / 0.09em diagonal plus a 12px glow) so a line or note behind a letter is always cut clear. This is twice the previous stroke. The subtitle uses the same idea at 3px / 2px.
 - Staff and notes are generated from `data-seed`, so the same page always looks the same. Treble and bass clefs are inlined SVG Repo paths; the seed picks one, with bass about 30 % of the time. The clef uses the line colour; the treble is 64px tall and the bass is 32px, its proper relative size.
@@ -447,7 +457,7 @@ Rules:
 - Notes sit on that grid: 8 beats / 2 measures below 640px, 16 / 4 at 640–1023px, 24 / 6 at 1024–2199px, 32 / 8 at 2200–3399px and 40 / 10 at 3400px+. Barlines fall every 4 beats, so there are two per period (2/4/6/6/6/8 at 360/768/1024/1440/1920/2560; 8 at 2200 and 10 at 3400). Notes use every beat when a beat is at least 34px, otherwise every second beat. A seeded rhythm drops non-adjacent beats by width and density: about 22 % on medium stages, 42 % on wide stages, 10 % more for quiet banners and 5 % fewer for busy ones, with no drops when fewer than eight candidates remain. Measured after revision 5: 5–6 notes at 360, 9–10 at 768, 12–13 at 1024, 12–14 at 1440, 12–14 at 1920 and 17–18 at 2560. All notes are filled quarter notes with attached stems; a rare single flag (about 9 % of eligible singles) or a beam joining two adjacent one-beat notes (18 % per eligible pair, at most one per banner) adds punctuation. Dots appear on about 14 %, sharps on about 12 % where there is 50px of space, and two-note stacks on about 10 % where the staff is open enough for both heads to sit clear.
 - The staff dances on exactly the planned number of sine periods. The vertical wave keeps its half-period phase so barlines fall on neutral crossings and each measure owns one crest or trough, but the line spacing has its own seeded phase: it still pinches and explodes once per period, yet those points can land on a crest, a trough, a crossing or anywhere between. Spacing runs 0.62×–1.38× (8–18px on the 13px staff), and a slow amplitude breath varies the crest heights. The envelope is 40px: the outer line reaches 75.9px, the 64px treble clef 72px and a step-three notehead 74.9px inside the 80px half-stage. A seeded tilt moves the ends up to 22px off-centre; stems steer inward when a crest would otherwise push them out. Measured visual margins are at least 8.6px at 360/768/1024/1440/1920/2560. Stroke: `--staff-stroke`, which aliases `--border-width` (2px), opacity 0.62, round caps.
 - Heads lean between -22° and -9° and the whole figure sways ±4° around the head centre. Stems are 4 x 16–25px, drawn before the heads and started at the outer head's centre line, so down-stem notes stay visibly attached even when the head is rotated. Normal note spacing prevents collisions.
-- Staff lines and clefs use `--staff-line`; notes use `--staff-note`, the same colour. In dark mode the staff is a raised, brighter ink — `oklch(calc(var(--dark-surface-l) + 18%) calc(var(--dark-surface-chroma) * 1.2) SH)`, measured 35.5 % L on the 17.5 % page. In light mode it is a darker ink (`-24 %`, 70.5 % L on 94.5 %) because a lighter-than-parchment line would disappear. Stroke uses `--staff-stroke` = `--border-width` (2px), not the old 2.4px. Measured decorative contrast is 1.69:1 in dark and 2.23:1 in light; the staff is decorative, never body text. Titles use normal text tokens.
+- Staff lines and clefs use `--staff-line`; notes use `--staff-note`, the same colour. In dark mode the staff is a raised, brighter ink — `oklch(calc(var(--dark-surface-l) + 18%) calc(var(--dark-surface-chroma) * 1.2) SH)`, measured 31 % L on the 13 % page. In light mode it is a darker ink (`-24 %`, 70.5 % L on 94.5 %) because a lighter-than-parchment line would disappear. Stroke uses `--staff-stroke` = `--border-width` (2px), not the old 2.4px. Measured decorative contrast is 1.52:1 in dark and 2.23:1 in light; the staff is decorative, never body text. Titles use the heading token.
 - The staff draws once (seeded 700–1150ms). The seed also picks the direction: roughly half draw left to right and half right to left, so neighbouring banners alternate without a fixed pattern. Notes follow the same direction on a seeded window (480–900ms, plus 90–200ms base delay, 420–580ms each). The total entrance varies per banner, runs once per page view, and stays under 1.8s. Under `prefers-reduced-motion: reduce` the final state appears immediately.
 - Without JavaScript the server-rendered staff remains at a fixed size: five lines with the same 13px gap in a 160px-tall band, centred in a taller banner rather than stretched to its height, with barlines and the same `--staff-stroke` token. It has no clef or notes; those are the enhancement. The module sets `data-enhanced` only after a successful build and then fills the stage.
 - Only the home hero sets `data-interactive="true"`: notes lift on hover and a click plays a seeded pentatonic note. There is no sound toggle and no stored preference, and audio never starts without a click. Notes are decorations and never enter the tab order. This is the owner-approved exception recorded in [ADR 0006](docs/adr/0006-staff-banner-click-only-audio.md).
@@ -456,16 +466,53 @@ Rules:
 
 ### 8.6 Character
 
-New component:
+Implemented in Milestone 05 as `views/character.html` plus `website/data/characters.toml`:
 
 ```
 .character
 .character-size-s | -m | -l | -xl
 .character-image
 .character-caption
+.character-placeholder
+.character-placeholder-box
+.character-bubble
+.character-bubble-side-left | -right
+.character-bubble-character
+.character-bubble-figure
+.character-bubble-panel
+.character-bubble-shape
+.character-bubble-shape-path
+.character-bubble-content
+.character-bubble-label
+.character-bubble-body
+.character-bubble-solo
+.character-bubble-compact
 ```
 
-Rules: transparent WebP, preserve aspect ratio, no cropping the head, minimum width 48px, decorative by default (`alt=""`) unless it carries meaning. Do not place a character behind body text. One character per section is usually enough.
+Standalone figures use the registry sizes as maxima, not fixed widths: `s` 96px, `m` 180px, `l` 280px, `xl` 420px. Every image carries the registry's 512×512 intrinsic size as `width`/`height`; preserve the aspect ratio and never upscale. A speaking bubble overrides the figure with a container-relative size instead of trusting a per-page number: feature scenes use `clamp(7.5rem, 38cqw, 25rem)` with a viewport fallback, compact remarks use `clamp(4.5rem, 16cqw, 6rem)`, and a stacked phone scene uses `clamp(7rem, 42cqw, 11rem)`. The figure reserves 8% of its width as breathing room. No character or panel carries a fixed pixel width; the grid and the container decide.
+
+`views/character-bubble.html` is the one reusable speaking composition. It takes the registry `id`, an optional `content` HTML block, `side` (`left`/`right`), a fallback `size`, an optional short `label`, and the `compact` and `decorative` switches. With no `content` it renders a solo character: no panel, no tail and no invented line. `views/character.html` still owns the figure; the bubble only sizes it.
+
+The panel has **no border**. Its fill is `--surface-raised`, separated from the page by `--shadow` and the character's silhouette shadow. Once measured, `characterBubble.ts` replaces the server shape with a seeded SVG blob in the panel's pixel space: three low-frequency edge waves, per-corner radii, no stroke, and a tail cut from the speaker-facing edge. The tail is aimed at the speaker's measured head rather than a fixed fraction of the panel, so it stays attached on long remarks and short scenes. On a phone, where the figure stacks above the panel, the generated tail is omitted. The no-JavaScript fallback is the same fill with a rotated-square tail, also without a border.
+
+The art is square with transparent side padding. Once the image loads, `characterBubble.ts` measures its alpha bounds and shifts the image toward the panel by the panel-facing transparent margin, expressed as a percentage of the image's own width. The layout box does not move, no art is cropped, the panel padding still clears the copy, and stacked phone scenes keep the art centred. The remaining gap is the figure's 8% breathing room minus the panel overlap.
+
+`character-bubble-compact` is the inline aside used by `remark`. It keeps the small figure (the old `s` scale) and gives the rest of the measure to the panel; copy sits at a 14–15px fluid size, the figure is vertically centred, and the panel overlaps the figure's transparent padding so the two read as one composition. The default feature scene fills the width it is given (capped at 72rem), with a large figure, a large panel, a tight gap and the same negative overlap. `overflow-wrap: anywhere`, `min-width: 0`, scrollable `pre`/tables and `img { max-width: 100% }` keep copy inside either panel.
+
+A solo is decoration, so it leaves the flow: the wrapper is `height: 0`, the figure is absolutely positioned at the edge or in the article gutter, and `pointer-events: none` keeps it out of the way. It is hidden below 68rem, where there is no gutter to occupy, and forced decorative (`alt=""`, `aria-hidden="true"`). A speaking scene never uses an edge lean; it fills its container and stays in the flow. The old `edge` parameter may remain in content markup, but it has no style.
+
+Below the fold the figure settles in on first view; hover or keyboard focus plays a short lean/wobble. Under `prefers-reduced-motion` and without JavaScript the figure rests visible. The character image keeps the soft `--character-shadow` silhouette (`filter: drop-shadow`), removed in print.
+
+Placements use the component, not one-off grids or floats. A page-level scene uses the default feature treatment; a remark or any aside inside prose uses `compact`. Do not recreate the old anchor, float or scene classes, and do not add a border to a bubble to make it legible; use the fill and shadow.
+
+Rules:
+
+- `website/data/characters.toml` is the only source of names, roles, image paths, alt text and default sizes. Do not hard-code a character in a template.
+- Decorative is the default: `alt=""` and `aria-hidden="true"` on the figure. A meaningful placement uses the registry alt and no invented caption.
+- Captions are owner copy. The partial can render one, but it stays empty until the owner writes it. A visible character name is not required; do not invent a line to fill space.
+- One character per section; at most two per viewport. Never behind body text, on a product hero, on a product card, or in the site footer (the library article footer is the article's own footer, not the site footer). A product page may show Redmark Panda only where an existing remark appears in the product copy. Several remarks on one page are one speaker with several asides and are allowed. A solo character is decoration: it must not occupy flow or push content.
+- Preserve the transparent background, thick black outline and flat fills. Do not recolour, crop the head or prop, stretch, add gradients, or generate an AI lookalike. The resting tilt is ±1.6°; the hover wobble peaks below 3° and returns to rest.
+- Missing art renders the dashed `.character-placeholder` in development and nothing in production. Register the missing pose in `docs/placeholders.md`; never use a broken image or AI stand-in.
 
 ### 8.7 Badges
 
@@ -491,7 +538,7 @@ Product galleries use a real list of media, previous/next `<button>`s with label
 
 Ported from V1 for taxonomy and article content:
 
-- `.callout` with `.callout-example`, `.callout-remark` or `.callout-update`, plus `.callout-label` and `.callout-body`. Tokens only; no new colours.
+- `.callout` with `.callout-example` or `.callout-update`, plus `.callout-label` and `.callout-body`. Tokens only; no new colours. Remarks no longer use a callout; they render as a compact Redmark Panda bubble (`views/character-bubble.html`).
 - `.double-view` / `.double-view-item`: two equal columns that stack below 640 px.
 - `.staff-banner-size-s`: the compact vertical-padding variant of the staff banner for in-article and section headers.
 
@@ -542,13 +589,17 @@ The eight characters in `design/webshop-characters/` are the brand cast:
 
 Style: thick black outline, flat fills, no gradients, simple friendly shapes, transparent background, slightly chunky proportions. Preserve it. Do not redraw, recolour, add gradients or generate lookalikes.
 
+Names, roles, image paths, alt text and default sizes live in `website/data/characters.toml` (ADR 0003); `views/character.html` renders them. The source files are 512×512, enough for the largest 420px placement, so they are not upscaled. The registry and the placement map are the authority; do not add a character to a page just because a slot is empty.
+
 Usage rules:
 
 - Characters illustrate a feeling or role, not every heading.
-- One character per section, maximum two per viewport, never behind text.
-- Always include a name/caption in the surrounding copy if the character is doing something meaningful.
-- Decorative placement uses `alt=""`; if the character is the only content of a link, give the link an accessible name.
+- One character per section, maximum two per viewport, never behind text, never on a product page or product card, never in the site footer (the library article signature is the article's own footer).
+- A meaningful placement uses the registry alt; a visible caption is optional and remains owner copy. Do not invent a caption or dialogue.
+- Decorative placement uses `alt=""` and `aria-hidden="true"`; if the character is the only content of a link, give the link an accessible name.
 - New poses or expressions are owner-created assets; register them in `docs/placeholders.md`.
+
+Current placements: home intro (Panda feature bubble), Quizmasters intro (Testceratops feature bubble), Helpful Hat (Witch feature bubble), Free Resources Direct Links (Activipaca feature bubble), 404 (Giraffe feature bubble), Contact (Parrot feature bubble), Devlogs/Updates intros (Redmark feature bubble), About (Panda solo decoration in the gutter), Language/Science/Mathematics terms (Parrot/Penguin solo decoration at the header edge), library article footer (Redmark solo decoration in the article gutter), and every `remark` in articles and product descriptions (small compact Redmark bubble). Search empty, cart empty and the M06 home sections remain deferred.
 
 ### 10.2 Faction and subject art
 

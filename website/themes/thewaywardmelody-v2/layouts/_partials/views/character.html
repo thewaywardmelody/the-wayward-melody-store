@@ -1,0 +1,67 @@
+{{/*
+    Character figure (M05).
+
+    Params:
+      context     the page; supplies site data and the development warning
+      id          registry key in website/data/characters.toml
+      size        s | m | l | xl; defaults to the registry's default_size
+      decorative  true (default) renders alt="" and hides the figure;
+                  false uses the registry alt text
+      caption     optional visible caption; owner copy only, empty by default
+      class       extra class
+      loading     lazy (default) or eager
+
+    A missing registry entry renders nothing and warns only in local
+    development. Missing art renders the neutral placeholder in development and
+    nothing in production, never a broken image.
+*/}}
+{{ $context := .context }}
+{{ $id := .id | default "" }}
+{{ $characters := $context.Site.Data.characters }}
+{{ $character := false }}
+{{ with $characters }}{{ $character = index . $id }}{{ end }}
+
+{{ if not $character }}
+    {{ if not hugo.IsProduction }}
+        {{ warnf "character.html: no entry for %q in data/characters.toml (page %s)" $id $context.RelPermalink }}
+    {{ end }}
+{{ else }}
+    {{ $size := or .size $character.default_size "m" }}
+    {{ if not (in (slice "s" "m" "l" "xl") $size) }}{{ $size = "m" }}{{ end }}
+
+    {{ $decorative := true }}
+    {{ if isset . "decorative" }}{{ $decorative = eq (printf "%v" .decorative) "true" }}{{ end }}
+
+    {{ $caption := or .caption $character.caption "" }}
+    {{ $loading := or .loading "lazy" }}
+    {{ if not (in (slice "lazy" "eager") $loading) }}{{ $loading = "lazy" }}{{ end }}
+    {{ $class := or .class "" }}
+    {{ $width := or $character.width 512 }}
+    {{ $height := or $character.height 512 }}
+    {{ $alt := "" }}
+    {{ if not $decorative }}{{ $alt = or $character.alt $character.name }}{{ end }}
+
+    {{ $figure_class := printf "character character-size-%s" $size }}
+    {{ with $class }}{{ $figure_class = printf "%s %s" $figure_class . }}{{ end }}
+
+    {{ if not $character.image }}
+        {{ if not hugo.IsProduction }}
+<figure class="{{ $figure_class }} character-placeholder" aria-hidden="true" data-placeholder="{{ $id }}">
+    <div class="character-placeholder-box">{{ $character.name }} · {{ $width }}×{{ $height }}</div>
+</figure>
+        {{ end }}
+    {{ else }}
+<figure class="{{ $figure_class }}"{{ if $decorative }} aria-hidden="true"{{ end }} data-character="{{ $id }}">
+    <img class="character-image"
+         src="{{ $character.image | relURL }}"
+         alt="{{ $alt }}"
+         width="{{ $width }}"
+         height="{{ $height }}"
+         loading="{{ $loading }}"
+         decoding="async">
+    {{ if and (not $decorative) $caption }}
+    <figcaption class="character-caption">{{ $caption }}</figcaption>
+    {{ end }}
+</figure>
+    {{ end }}
+{{ end }}

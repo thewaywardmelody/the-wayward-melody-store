@@ -30,7 +30,15 @@
 {{ if or $is_subject $is_charm }}
     {{ $type := cond $is_subject "subject" "charm" }}
     {{ $icon_class := printf "%s-icon-%s" $type $value }}
+    {{ $subject_character := "" }}
+    {{ if $is_subject }}
+        {{ if eq $value "language" }}{{ $subject_character = "professor-parrot" }}{{ end }}
+        {{ if or (eq $value "science") (eq $value "mathematics") }}{{ $subject_character = "professor-penguin" }}{{ end }}
+    {{ end }}
     {{ partial "views/taxonomy-icon-line.html" (dict "class" $icon_class) }}
+    {{ if $subject_character }}
+        {{ partial "views/character-bubble.html" (dict "context" $ "id" $subject_character "side" "right" "size" "m" "decorative" false "edge" true) }}
+    {{ end }}
 {{ end }}
 
 {{ with .Content }}

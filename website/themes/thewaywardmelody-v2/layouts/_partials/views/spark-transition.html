@@ -1,0 +1,27 @@
+{{/*
+    Spark transition (M05 shell revision).
+
+    One seeded spark field for both ends of the page. The footer variant is a
+    drift that settles: loose, small sparks over the top, straightening and
+    growing into even rows of big footer-coloured sparks that the footer's hard
+    top edge cuts off. The top variant is a short, subtle fallout behind the
+    transparent header. sparkTransition.ts draws the field in pixel space, so
+    without JavaScript it is simply absent and the footer keeps its edge.
+
+    Options:
+      variant  footer | top      which end of the page
+      fade     true | false      top only: end the fallout in a short dark bed
+                                and a line of footer-coloured stars
+*/}}
+{{- $variant := .variant | default "footer" -}}
+{{- if not (in (slice "footer" "top") $variant) }}{{ $variant = "footer" }}{{ end -}}
+{{- $fade := and (eq $variant "top") (.fade | default false) -}}
+{{- $seed := printf "%s:%s" .context.RelPermalink $variant -}}
+<div class="spark-transition spark-transition--{{ $variant }}"
+     data-spark-transition
+     data-variant="{{ $variant }}"
+     {{- if $fade }} data-fade="true"{{ end }}
+     data-seed="{{ $seed }}"
+     aria-hidden="true">
+    <svg class="spark-transition-svg" viewBox="0 0 1600 180" preserveAspectRatio="none" focusable="false"></svg>
+</div>

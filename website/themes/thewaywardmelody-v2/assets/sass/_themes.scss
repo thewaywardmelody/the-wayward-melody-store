@@ -8,9 +8,10 @@
   --surface-raised: oklch(var(--dark-raised-l) var(--dark-raised-chroma) var(--surface-hue));
   --surface-sunken: oklch(var(--dark-sunken-l) var(--dark-sunken-chroma) var(--surface-hue));
   --text: var(--parchment-100);
+  --text-heading: var(--parchment-50);
   --text-muted: oklch(80% 0.05 var(--muted-hue));
   --text-on-accent: oklch(16% 0.03 var(--hue));
-  --border: oklch(36% 0.07 var(--surface-hue));
+  --border: oklch(38% 0.075 var(--surface-hue));
   --border-strong: oklch(56% 0.095 var(--surface-hue));
   --accent: oklch(var(--accent-l-dark) var(--accent-chroma) var(--hue));
   --accent-contrast: oklch(var(--accent-l-dark) var(--accent-chroma) var(--hue-contrast));
@@ -27,8 +28,9 @@
   --staff-note: var(--staff-line);
   --staff-glow: oklch(calc(var(--dark-surface-l) + 28%) calc(var(--dark-surface-chroma) * 1.2) var(--surface-hue) / 0.55);
   --staff-stroke: var(--border-width);
-  --shadow: 0 1px 2px oklch(8% 0.02 55 / 0.65), 0 16px 40px oklch(8% 0.02 55 / 0.35);
-  --overlay: oklch(6% 0.02 55 / 0.82);
+  --shadow: 0 1px 2px oklch(5% 0.02 55 / 0.7), 0 16px 40px oklch(5% 0.02 55 / 0.4);
+  --overlay: oklch(4% 0.02 55 / 0.85);
+  --character-shadow: oklch(5% 0.02 55 / 0.55);
 
   // Compatibility aliases for templates ported from V1 (STYLES.md §2.3).
   --color-light-xx: var(--text);
@@ -45,6 +47,7 @@
   --surface-raised: oklch(var(--light-raised-l) var(--light-raised-chroma) var(--surface-hue));
   --surface-sunken: oklch(var(--light-sunken-l) var(--light-sunken-chroma) var(--surface-hue));
   --text: oklch(20% 0.04 var(--surface-hue));
+  --text-heading: oklch(16% 0.04 var(--surface-hue));
   --text-muted: oklch(38% 0.05 var(--surface-hue));
   --text-on-accent: var(--parchment-50);
   --border: oklch(78% 0.05 var(--surface-hue));
@@ -66,6 +69,7 @@
   --staff-stroke: var(--border-width);
   --shadow: 0 1px 2px oklch(40% 0.03 85 / 0.18), 0 16px 40px oklch(40% 0.03 85 / 0.12);
   --overlay: oklch(20% 0.03 55 / 0.72);
+  --character-shadow: oklch(40% 0.03 85 / 0.2);
 
   --color-light-xx: var(--text);
   --color-light-x: var(--text-muted);

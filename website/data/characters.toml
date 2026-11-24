@@ -1,0 +1,93 @@
+# The V2 brand cast (M05). Names and roles are approved in ADR 0003.
+# Captions stay empty until the owner writes them; this file holds no lore,
+# dialogue or backstory. A caption renders only on meaningful placements
+# (decorative = false). width/height are the intrinsic size of the source
+# WebP, used to reserve space and to describe a missing-art placeholder.
+
+[professor-panda]
+name = "Professor Panda"
+role = "headmaster"
+image = "media/characters/professor_panda.webp"
+alt = "Professor Panda, a panda in a mortarboard, glasses, bow tie and blue jacket"
+default_size = "l"
+factions = ["teachers"]
+width = 512
+height = 512
+caption = ""
+
+[wisdom-witch]
+name = "Wisdom Witch"
+role = "guide"
+image = "media/characters/wisdom_witch.webp"
+alt = "Wisdom Witch, a grey-haired witch in a starry hat and robe holding a wand"
+default_size = "m"
+factions = []
+width = 512
+height = 512
+caption = ""
+
+[professor-parrot]
+name = "Professor Parrot"
+role = "language-and-stories"
+image = "media/characters/professor_parrot.webp"
+alt = "Professor Parrot, a red-and-blue parrot in a mortarboard holding a pointer"
+default_size = "s"
+factions = ["explorers"]
+width = 512
+height = 512
+caption = ""
+
+[professor-penguin]
+name = "Professor Penguin"
+role = "science-and-mathematics"
+image = "media/characters/professor_penguin.webp"
+alt = "Professor Penguin, a penguin in a mortarboard and bow tie holding a pointer"
+default_size = "s"
+factions = ["teachers"]
+width = 512
+height = 512
+caption = ""
+
+[activipaca]
+name = "Activipaca"
+role = "activities-and-energy"
+image = "media/characters/activipaca.webp"
+alt = "Activipaca, a pastel rainbow alpaca wearing a bell"
+default_size = "m"
+factions = ["teachers"]
+width = 512
+height = 512
+caption = ""
+
+[game-giraffe]
+name = "Game Giraffe"
+role = "games-and-fair-play"
+image = "media/characters/game_giraffe.webp"
+alt = "Game Giraffe, a giraffe holding a crossed-out sign"
+default_size = "m"
+factions = ["gamiverses"]
+width = 512
+height = 512
+caption = ""
+
+[testceratops]
+name = "Testceratops"
+role = "quizzes-and-practice"
+image = "media/characters/testceratops.webp"
+alt = "Testceratops, a green triceratops holding a checklist"
+default_size = "s"
+factions = ["quizmasters"]
+width = 512
+height = 512
+caption = ""
+
+[redmark-panda]
+name = "Redmark Panda"
+role = "feedback-and-corrections"
+image = "media/characters/redmark_panda.webp"
+alt = "Redmark Panda, a panda holding a red marking tool"
+default_size = "s"
+factions = []
+width = 512
+height = 512
+caption = ""

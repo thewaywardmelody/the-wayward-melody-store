@@ -1,6 +1,8 @@
 import activateBundledProducts from "./bundledProducts";
+import activateCharacterBubbles from "./characterBubble";
 import activateDynamicSections from "./dynamicSections";
 import loadExternalProducts from "./externalProducts";
+import activateSparkTransitions from "./sparkTransition";
 import { loadDynamicPromotions } from "./promoLoader";
 import { loadLightDarkMode } from "./lightDarkMode";
 import applySectionFilter from "./sectionFilters";
@@ -11,6 +13,8 @@ import activateVariantPickers from "./variantPicker";
 loadLightDarkMode();
 loadStyleguide();
 activateStaffBanners();
+activateCharacterBubbles();
+activateSparkTransitions();
 activateDynamicSections();
 activateVariantPickers();
 activateBundledProducts();

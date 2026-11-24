@@ -86,3 +86,15 @@ The owner reviewed B in use and asked for a darker page, closer to the existing 
 - the staff banner is now a raised, brighter ink in dark mode and a darker ink in light mode, with a 2px `--border-width` stroke; that component decision is recorded in STYLES.md and M04.
 
 This keeps B's warmth, type, 2px borders, corners and grain, and borrows A's deeper, quieter surface. Measured across nine Factions × two modes after the change: text 15.31–15.97:1, muted 8.33–10.19:1, accent 5.48–13.62:1, action button 5.01–7.95:1. The A/C tile overrides are unchanged.
+
+## Addendum — owner visual revision (2026-11-24)
+
+After reviewing M05, the owner asked the page surface to match the old header tone and the display/spacing scales to open up. B remains the direction; this supersedes the `17.5%` page value above:
+
+- neutral dark page `13%` L / `0.038` chroma, header/footer `9.5%` / `0.032`, raised `18.5%` / `0.048`, regular border `38%` / `0.075`;
+- `--text-heading` (parchment-50 in dark, `16%` L in light) and a soft `--character-shadow`;
+- display maxima `7.2 / 4.8 / 2.9rem`, body `1.2rem`, leading `1.7 / 1.06`;
+- spacing `0.15 / 0.25 / 0.5 / 0.85 / 1.35 / 2.25 / 3.75 / 5.5 / 9rem`, section space `10.35rem`;
+- anchored character compositions (grid anchor, float, speech bubble, taxonomy row, article signature) instead of centred stamps.
+
+See [ADR 0007](0007-deeper-surface-and-anchored-cast.md) for the decision and [STYLES.md](../../STYLES.md) for the measured contrast.

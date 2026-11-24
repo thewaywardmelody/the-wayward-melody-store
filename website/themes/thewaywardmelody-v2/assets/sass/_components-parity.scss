@@ -47,12 +47,12 @@
 
   .product-summary-body {
     min-width: 0;
-    padding-block: var(--space-s);
+    padding-block: var(--space-m);
   }
 
   .product-summary-title {
     margin: 0 0 var(--space-xxs);
-    font-size: var(--text-l);
+    font-size: var(--text-card-title);
     line-height: var(--leading-display);
   }
 
@@ -69,8 +69,8 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-xxs);
-    margin: 0 0 var(--space-s);
+    gap: var(--space-xs);
+    margin: 0 0 var(--space-m);
     font-family: var(--font-accent);
     font-size: var(--text-s);
     letter-spacing: 0.04em;
@@ -79,7 +79,7 @@
   }
 
   .product-summary-description {
-    margin: 0 0 var(--space-m);
+    margin: 0 0 var(--space-l);
     font-style: italic;
     white-space: pre-wrap;
   }
@@ -88,7 +88,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-s);
+    gap: var(--space-m);
   }
 
   .product-summary-note {
@@ -98,7 +98,7 @@
   }
 
   .product-summary-languages {
-    margin: var(--space-s) 0 0;
+    margin: var(--space-m) 0 0;
     font-family: var(--font-accent);
     font-size: var(--text-s);
     text-transform: uppercase;
@@ -138,7 +138,7 @@
     grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
     gap: var(--space-xl);
     align-items: start;
-    margin-top: var(--space-l);
+    margin-top: var(--space-xl);
   }
 
   .product-title {
@@ -157,10 +157,10 @@
   }
 
   .product-facts {
-    margin: 0 0 var(--space-m);
+    margin: 0 0 var(--space-l);
     font-family: var(--font-accent);
     font-size: var(--text-s);
-    line-height: 1.6;
+    line-height: 1.7;
     color: var(--text-muted);
   }
 
@@ -170,12 +170,12 @@
 
   .product-body {
     gap: var(--space-xl);
-    margin-top: var(--space-xl);
+    margin-top: var(--space-xxl);
     align-items: start;
   }
 
   .product-details-column {
-    max-width: 24rem;
+    max-width: 26rem;
   }
 
   .product-purchase {
@@ -228,7 +228,7 @@
   }
 
   .product-details .section-foldable {
-    margin-top: var(--space-s);
+    margin-top: var(--space-m);
   }
 
   .product-details table {
@@ -488,7 +488,7 @@
   .library-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(20rem, 1fr));
-    gap: var(--space-m);
+    gap: var(--space-l);
     margin-block: var(--space-l);
   }
 
@@ -503,7 +503,7 @@
     gap: var(--space-m);
     align-items: start;
     width: 100%;
-    padding: var(--space-m);
+    padding: var(--space-l);
     border: var(--border-width) solid var(--border);
     border-radius: var(--radius-s);
     background-color: var(--surface-raised);
@@ -529,7 +529,7 @@
 
   .library-card-body {
     display: grid;
-    gap: var(--space-xxs);
+    gap: var(--space-xs);
     min-width: 0;
   }
 
@@ -549,6 +549,7 @@
 
   .library-card-excerpt {
     font-size: var(--text-s);
+    line-height: 1.6;
   }
 
   // Home and taxonomy lists -------------------------------------------------
@@ -569,8 +570,8 @@
 
   .subject-list {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
-    gap: var(--space-s);
+    grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+    gap: var(--space-m);
     margin-block: var(--space-l);
     padding: 0;
     list-style: none;
@@ -579,9 +580,9 @@
   .subject-list-item a {
     display: flex;
     align-items: center;
-    gap: var(--space-xs);
-    min-height: 3.5rem;
-    padding: var(--space-s) var(--space-m);
+    gap: var(--space-s);
+    min-height: 4rem;
+    padding: var(--space-m) var(--space-l);
     border: var(--border-width) solid var(--border);
     border-radius: var(--radius-s);
     background-color: var(--surface-raised);
@@ -599,18 +600,18 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-s);
+    gap: var(--space-m);
   }
 
   .review {
-    max-width: 20rem;
+    max-width: 22rem;
   }
 
   .taxonomy-icon-line {
     display: flex;
     align-items: center;
-    gap: var(--space-l);
-    padding-block: var(--space-s);
+    gap: var(--space-xl);
+    padding-block: var(--space-m);
   }
 
   .taxonomy-icon-line span {
@@ -627,7 +628,7 @@
   .curriculum-subjects {
     display: grid;
     grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr));
-    gap: var(--space-l);
+    gap: var(--space-xl);
     max-width: 72rem;
     margin-inline: auto;
   }
@@ -637,7 +638,7 @@
   }
 
   .curriculum-subject li {
-    margin-block: var(--space-xs);
+    margin-block: var(--space-s);
   }
 
   .bundle-actions,
@@ -645,8 +646,8 @@
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
-    gap: var(--space-s);
-    margin-block: var(--space-m);
+    gap: var(--space-m);
+    margin-block: var(--space-l);
     padding: 0;
     list-style: none;
   }

@@ -2,7 +2,7 @@
 
 Everything the owner must create, supply or approve before V2 can ship without a placeholder.
 
-**No image files have been added to the site yet.** This is the request list and the brief for each item. When an item is supplied, the implementing agent wires it in, adds alt text, tests the layout, and marks it **Provided** here.
+**No owner-supplied image files have been added to the site yet, except the eight existing character WebPs copied into the V2 theme for M05.** This is the request list and the brief for each item. When an item is supplied, the implementing agent wires it in, adds alt text, tests the layout, and marks it **Provided** here.
 
 ## Status
 
@@ -40,6 +40,8 @@ Everything the owner must create, supply or approve before V2 can ship without a
 | `product-video-poster-*` | Image | Product pages with video | A real poster frame for each video, 16:9, legible at small sizes. Required if video is added; no autoplay. | 1280×720, WebP | Open |
 | `media-captions` | Text | Product audio/video | Captions/transcripts for any media that contains speech or essential instructions. | WebVTT / plain text | Open |
 
+The eight existing character WebPs are 512×512, enough for the largest 420px placement at standard density. M05 does not need a larger export; a future hero larger than 420px would need one.
+
 ## Priority 3 — optional / only if desired
 
 | ID | Type | Where | Brief | Spec | Status |
@@ -67,7 +69,7 @@ Everything the owner must create, supply or approve before V2 can ship without a
 | `home-library-intro` | Library | One sentence. | Write/approve | Open |
 | `home-final-cta` | Final CTA | One line + two button labels. | Write/approve | Open |
 | `faction-intro-*` | 8 Faction roots | A short intro per Faction: what it is, who it is for, what you get. Some exist; fill only the gaps. | Write/approve | Open |
-| `character-canon` | `data/characters.toml` | Confirm/rename the 8 characters and their roles; decide if captions/lore exist. | Approve | Open |
+| `character-canon` | `data/characters.toml` | Confirm/rename the 8 characters and their roles; decide if captions/lore exist. | Approved in ADR 0003 (2026-11-23); no captions or lore requested. | Done |
 | `reviews-decision` | Home | Decide: remove the parody "Radiant Reviews", label them as fiction, or supply real quotes with permission. | Decide | Open |
 | `meta-description-*` | Key pages | Plain 140–160 character descriptions for home, Factions, curriculum, free resources, Helpful Hat, about. Agents may draft; owner approves. | Approve | Open |
 | `ai-label-policy` | Product pages | Decide whether to show AI usage labels, the wording, and which products have which value. | Decide | Open |
@@ -85,7 +87,7 @@ These are deliberate shells inside the V2 theme while the owning milestone is un
 | ID | Type | Where | Brief | Status |
 | --- | --- | --- | --- | --- |
 | `staff-banner-shell` | Component | `views/staff-banner.html` and the `banner-image` shortcode | Static M03 staff behind the title. Replaced in M04 by the generated, seeded staff engine (`staffBanner.ts`); no artwork is needed. | Resolved (M04) |
-| `character-shell` | Component | Style tile (`/dev/styleguide/`) | Neutral dashed block with a star, no image. Replaced by the M05 character registry. | Draft (M05) |
+| `character-shell` | Component | Style tile (`/dev/styleguide/`) | Neutral dashed block with a star, no image. Replaced by the M05 character registry; the style tile now shows the real component and the placeholder state. | Resolved (M05) |
 
 ## Image briefs in one paragraph
 
