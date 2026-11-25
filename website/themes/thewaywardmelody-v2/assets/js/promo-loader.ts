@@ -1,3 +1,5 @@
+import { enhanceStaffHeading } from "./heading-staff";
+
 interface PromoData {
   title: string;
   desc: string;
@@ -106,6 +108,11 @@ export const loadDynamicPromotions = (): void => {
   for (const container of Array.from(
     document.getElementsByClassName("promo-dynamic"),
   ) as HTMLElement[]) {
-    container.append(promo.cloneNode(true));
+    const copy = promo.cloneNode(true) as HTMLElement;
+    container.append(copy);
+    // The promo is built after the page-wide scan, so its heading asks for the
+    // staff band itself. A promo in a narrow column keeps the plain heading.
+    const heading = copy.querySelector<HTMLHeadingElement>("h2");
+    if (heading) enhanceStaffHeading(heading);
   }
 };

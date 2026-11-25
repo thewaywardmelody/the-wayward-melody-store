@@ -40,6 +40,12 @@
       text-shadow: none;
     }
 
+    // The staff already prints; the ink-hungry ornaments would only double it.
+    html[data-heading-decorations="true"] main :where(h1, h2)::before,
+    html[data-heading-decorations="true"] main :where(h1, h2)::after {
+      display: none;
+    }
+
     .page {
       max-width: none;
       padding: 0;

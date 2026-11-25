@@ -823,6 +823,31 @@
     font-size: var(--text-xxl);
   }
 
+  // In-page staff bands (owner request, 2026-11-25). heading-staff.ts wraps a
+  // band around an h1/h2 that really is a band across the page. The band owns
+  // the stage, the z-order and the bleed; the heading keeps its tag, id and
+  // component typography inside .staff-banner-content.
+  //
+  // The bleed runs to both viewport edges from whatever container the heading
+  // lives in (a 65ch prose column, a grid column, a centred section), so the
+  // margins are measured by the module and set as custom properties. A plain
+  // calc(50% - 50vw) bleed only works when the wrapper is centred in the
+  // viewport, which most of these containers are not.
+  .staff-banner.staff-heading {
+    margin-block: var(--space-xxl) var(--space-m);
+    margin-inline: var(--staff-bleed-start, 0) var(--staff-bleed-end, 0);
+  }
+
+  .staff-banner.staff-heading.staff-banner-size-s {
+    margin-block: var(--space-xl) var(--space-m);
+  }
+
+  // A wider reading column than a page banner: an in-page title is often a
+  // whole question, and it now has the whole page width of staff behind it.
+  .staff-banner.staff-heading .staff-banner-content {
+    max-width: min(64rem, 100%);
+  }
+
   // Long Dutch compounds ("thuisonderwijzers", "lesmateriaal") are wider
   // than a 360px screen even at the xl display size. Step the title down to
   // the large size so the whole word fits without a mid-word break.
@@ -924,21 +949,30 @@
     text-underline-offset: 0.2em;
   }
 
-  .heading-decorations {
-    display: flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-s);
-  }
-
-  .heading-decorations::before,
-  .heading-decorations::after {
+  // Curly heading ornaments (owner request, 2026-11-25) ---------------------
+  //
+  // The pair lives in the page flow only (main), so the footer's headings stay
+  // plain: the ornament was drawn to match Astral Flourish and reads as a
+  // mistake beside any other face. The pair is inline-block, so a heading that
+  // wraps keeps one ornament at each end of its text rather than a squeezed
+  // middle column.
+  //
+  // heading-ornaments.ts measures each heading in its real font and marks it:
+  // data-heading-ornaments="off" removes the pair where the heading or its
+  // font cannot carry it, and "center" centres a long heading that wraps on
+  // its own so the block stays balanced between the two ornaments. The toggle
+  // is hugo.toml params.headingDecorations.
+  //
+  // State and skip conditions sit in :where() on purpose: the pair is
+  // near-zero specificity, so the light-mode filter below can override it
+  // without !important.
+  :where(html[data-heading-decorations="true"]) main :where(h1, h2):not(:where(.staff-banner, .staff-banner *)):not(:where([data-heading-ornaments="off"], [data-heading-ornaments="off"] *))::before,
+  :where(html[data-heading-decorations="true"]) main :where(h1, h2):not(:where(.staff-banner, .staff-banner *)):not(:where([data-heading-ornaments="off"], [data-heading-ornaments="off"] *))::after {
     content: "";
-    flex: none;
-    position: relative;
-    top: -0.05em;
-    width: 1.2em;
+    display: inline-block;
+    width: 1.25em;
     height: 0.62em;
+    vertical-align: -0.02em;
     background-image: url("/css/header_decoration.webp");
     background-size: 100% auto;
     background-position: center bottom;
@@ -947,23 +981,39 @@
     opacity: 0.85;
   }
 
-  .heading-decorations::before {
+  :where(html[data-heading-decorations="true"]) main :where(h1, h2):not(:where(.staff-banner, .staff-banner *))::before {
     transform: scaleX(-1);
+    margin-inline-end: 0.3em;
   }
 
-  html.light-mode .heading-decorations::before,
-  html.light-mode .heading-decorations::after,
-  .mode-light .heading-decorations::before,
-  .mode-light .heading-decorations::after {
+  :where(html[data-heading-decorations="true"]) main :where(h1, h2):not(:where(.staff-banner, .staff-banner *))::after {
+    margin-inline-start: 0.3em;
+  }
+
+  :where(html[data-heading-decorations="true"]) main :where(h1, h2)[data-heading-ornaments="center"] {
+    text-align: center;
+  }
+
+  :where(html.light-mode[data-heading-decorations="true"]) main :where(h1, h2)::before,
+  :where(html.light-mode[data-heading-decorations="true"]) main :where(h1, h2)::after,
+  .mode-light main :where(h1, h2)::before,
+  .mode-light main :where(h1, h2)::after {
     filter: none;
+  }
+
+  // The class keeps a heading centred; the ornaments themselves come from the
+  // rules above, so a section header needs no special markup.
+  .heading-decorations {
+    text-align: center;
   }
 
   // On a phone the two ornaments squeeze the heading text into a narrow middle
   // column, so a long title breaks into three short lines. The heading reads
-  // better full-width; the ornaments return above the tablet breakpoint.
+  // better full-width; the ornaments return above the tablet breakpoint. Narrow
+  // headings above that width are handled by the measuring module.
   @media all and (max-width: $viewport-m) {
-    .heading-decorations::before,
-    .heading-decorations::after {
+    :where(html[data-heading-decorations="true"]) main :where(h1, h2)::before,
+    :where(html[data-heading-decorations="true"]) main :where(h1, h2)::after {
       display: none;
     }
   }

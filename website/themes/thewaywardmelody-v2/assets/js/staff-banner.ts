@@ -941,14 +941,18 @@ function buildBanner(banner: HTMLElement): void {
   });
 }
 
+// One banner, for a page banner or for an in-page heading that heading-staff.ts
+// has just upgraded.
+export function activateStaffBanner(banner: HTMLElement): void {
+  try {
+    buildBanner(banner);
+  } catch {
+    // Keep the server-rendered static staff.
+  }
+}
+
 export default function activateStaffBanners(): void {
   const banners = document.querySelectorAll<HTMLElement>("[data-staff-banner]");
   if (!banners.length) return;
-  banners.forEach((banner) => {
-    try {
-      buildBanner(banner);
-    } catch {
-      // Keep the server-rendered static staff.
-    }
-  });
+  banners.forEach(activateStaffBanner);
 }

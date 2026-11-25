@@ -11,11 +11,15 @@ import activateNavigation from "./navigation";
 import activateProductPreviews from "./product-preview";
 import applySectionFilter from "./section-filters";
 import activateStaffBanners from "./staff-banner";
+import activateHeadingStaff from "./heading-staff";
+import activateHeadingOrnaments from "./heading-ornaments";
 
 loadLightDarkMode();
 activateNavigation();
 activateProductPreviews();
 activateStaffBanners();
+activateHeadingStaff();
+activateHeadingOrnaments();
 activateCharacterBubbles();
 activateSparkTransitions();
 activateDynamicSections();

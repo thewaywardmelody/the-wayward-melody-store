@@ -1,6 +1,10 @@
 <!DOCTYPE html>
 {{ $commerce_provider := partial "func/get-commerce-provider.html" . }}
-<html lang="{{ site.Language.LanguageCode | default "en" }}" data-commerce-provider="{{ $commerce_provider }}">
+{{/* The curly heading ornaments are on by default; hugo.toml
+     params.headingDecorations = false turns them off site-wide. */}}
+<html lang="{{ site.Language.LanguageCode | default "en" }}"
+      data-commerce-provider="{{ $commerce_provider }}"
+      data-heading-decorations="{{ if ne site.Params.headingDecorations false }}true{{ else }}false{{ end }}">
 {{/* M09: initialise the paginator before <head> so the metadata can use the
      pager's own page number and a self-referencing canonical. The collections
      match the layouts exactly; those layouts then read .Paginator instead of
