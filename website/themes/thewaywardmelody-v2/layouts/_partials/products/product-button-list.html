@@ -4,9 +4,9 @@
 {{ $select_id := printf "product-variant-%s" (or .Params.id "product") }}
 <div class="product-purchase">
     <div class="product-variants">
-        <noscript><p class="product-noscript"><em>Oh no! Your browser has JavaScript disabled. This webshop needs it to function properly!</em> You can still <a href="/info/contact/">send us an email to order</a>.</p></noscript>
+        <noscript><p class="product-noscript"><em>{{ i18n "product_noscript" }}</em> <a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/contact/") }}">{{ i18n "product_noscript_email" }}</a>.</p></noscript>
         {{ if $available_for_purchase }}
-        <label for="{{ $select_id }}" class="product-variant-label {{ $dropdown_class }}">PICK YOUR VARIANT</label>
+        <label for="{{ $select_id }}" class="product-variant-label {{ $dropdown_class }}">{{ i18n "product_variant_pick" }}</label>
         <select class="product-variant-dropdown input {{ $dropdown_class }}" id="{{ $select_id }}">
             {{ range $data.products }}
                 <option value="{{ .sku }}" data-id="{{ .sku }}">{{ .name }}</option>
@@ -15,7 +15,7 @@
         {{ end }}
         {{ if not $available_for_purchase }}
         <div>
-            <p class="product-unavailable">This product is currently unavailable, out of stock, or coming soon!</p>
+            <p class="product-unavailable">{{ i18n "product_unavailable" }}</p>
         </div>
         {{ end }}
         <div class="product-variant-dynamic-text"></div>

@@ -8,7 +8,7 @@
 {{ $factions := $data.curriculum.factions }}
 
 <section class="section curriculum-path">
-    <h2 class="heading-decorations">The path</h2>
+    <h2 class="heading-decorations">{{ i18n "curriculum_path" }}</h2>
 
     <ol class="curriculum-path-factions">
         {{ range $factions }}
@@ -22,7 +22,7 @@
     </ol>
 
     <div class="curriculum-path-levels">
-        <h3>Six levels</h3>
+        <h3>{{ i18n "curriculum_six_levels" }}</h3>
         <ol class="curriculum-level-jump">
             {{ range $index, $subjects := $levels }}
                 {{ $level_num := add $index 1 }}
@@ -35,7 +35,7 @@
         </ol>
     </div>
 
-    <p class="curriculum-path-help">Not sure where to start? The <a href="/info/the-helpful-hat/">Helpful Hat</a> picks a handful of resources for one topic.</p>
+    <p class="curriculum-path-help">{{ i18n "curriculum_help_before" }} <a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/the-helpful-hat/") }}">{{ i18n "curriculum_help_link" }}</a> {{ i18n "curriculum_help_after" }}</p>
 
     {{ with resources.Get "media/illustration-curriculum-path.webp" }}
     <div class="curriculum-path-illustration">
@@ -43,7 +43,7 @@
     </div>
     {{ else }}
     <div class="curriculum-path-illustration illustration-placeholder" data-placeholder="curriculum-path" aria-hidden="true">
-        <span>Curriculum path illustration</span>
+        <span>{{ i18n "curriculum_illustration" }}</span>
     </div>
     {{ end }}
 </section>
@@ -58,7 +58,7 @@
         <h2 id="level-{{ $level_num }}-overview" class="heading-decorations">
           {{ if $level_page }}<a href="{{ $level_page.RelPermalink }}" class="hover_underline">{{ $level_num }}. {{ $level_data.label }}</a>{{ else }}{{ $level_num }}. {{ $level_data.label }}{{ end }}
         </h2>
-        <p class="curriculum-level-ages">Ages: {{ $level_data.ages }}</p>
+        <p class="curriculum-level-ages">{{ i18n "curriculum_ages" $level_data.ages }}</p>
         <ul class="curriculum-level-mapping">
           {{ range $key, $value := $level_data.curriculae }}
           <li><b>{{ $key }}</b>: {{ $value }}</li>

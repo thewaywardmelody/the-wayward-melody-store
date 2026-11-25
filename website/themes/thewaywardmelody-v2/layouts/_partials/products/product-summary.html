@@ -24,7 +24,7 @@
         </a>
         <a href="{{ $level_data.url }}" class="hover_underline">
             <span class="icon metadata-icon-level" aria-hidden="true"></span>
-            <span>LEVEL {{ $level_data.string }}</span>
+            <span>{{ i18n "product_level_upper" $level_data.string }}</span>
         </a>
         <a href="/{{ $section }}/" class="hover_underline">
             <span class="icon faction-icon-{{ $section }}" aria-hidden="true"></span>
@@ -60,14 +60,14 @@
                 sizes="(max-width: 640px) 90vw, 250px"
                 loading="lazy" decoding="async"
                 src="{{ $img_data_small.RelPermalink }}"
-                alt="Product Image for {{ $page.Params.title }}"
+                alt="{{ i18n "product_image_alt" $page.Params.title }}"
                 width="{{ $img_data_small.Width }}" height="{{ $img_data_small.Height }}">
         {{ end }}
         {{ if not $img_processed }}
             <img class="product-summary-image"
                     loading="lazy" decoding="async"
                     src="{{ $img_url }}"
-                    alt="{{ cond $is_placeholder "" (printf "Product Image for %s" $page.Params.title) }}"
+                    alt="{{ cond $is_placeholder "" (i18n "product_image_alt" $page.Params.title) }}"
                     width="{{ cond $is_placeholder 512 1080 }}" height="{{ cond $is_placeholder 512 825 }}">
         {{ end }}
         </a>
@@ -95,7 +95,7 @@
         <p class="product-summary-description">{{ $page.Params.description | markdownify }}</p>
 
         <div class="product-summary-actions">
-            <a href="{{ $page.Permalink }}" class="button button-size-m">Explore "{{ $page.Title }}"</a>
+            <a href="{{ $page.Permalink }}" class="button button-size-m">{{ i18n "product_explore" $page.Title }}</a>
             {{ if gt (len $data.products) 0 }}
                 {{ if $data.single_button }}
                     {{ partial "products/product-button.html" (index $data.products 0) }}
@@ -105,17 +105,17 @@
                          skips every variant-only product. */}}
                     {{ partial "products/product-button-list.html" $page }}
                 {{ else }}
-                    <span class="product-summary-note">(Visit page to pick a variant.)</span>
+                    <span class="product-summary-note">{{ i18n "product_visit_variant" }}</span>
                 {{ end }}
             {{ else }}
-                <span class="product-summary-note">(Currently unavailable and/or coming soon.)</span>
+                <span class="product-summary-note">{{ i18n "product_unavailable_soon" }}</span>
             {{ end }}
         </div>
 
         {{ $languages := or $page.Params.language "en" }}
         {{ if not (reflect.IsSlice $languages) }}{{ $languages = slice $languages }}{{ end }}
         {{ if gt (len $languages) 1 }}
-            <p class="product-summary-languages">Languages: {{ delimit $languages " | " }}</p>
+            <p class="product-summary-languages">{{ i18n "product_languages" }} {{ delimit $languages " | " }}</p>
         {{ end }}
     </div>
 </article>

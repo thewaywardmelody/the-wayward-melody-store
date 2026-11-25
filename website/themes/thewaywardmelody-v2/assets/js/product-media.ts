@@ -60,10 +60,40 @@ const getMediaNodes = (gallery: HTMLElement) => ({
   audio: gallery.querySelector<HTMLAudioElement>("[data-gallery-audio]"),
 });
 
-const getStatusLabel = (type: MediaType): string => {
-  if (type === "video") return "Video";
-  if (type === "audio") return "Audio";
-  return "Image";
+interface GalleryLabels {
+  image: string;
+  video: string;
+  audio: string;
+  of: string;
+  enlarged: string;
+  close: string;
+  keyboard: string;
+  videoTitle: string;
+  audioTitle: string;
+  caption: string;
+}
+
+// The labels come from i18n through data attributes on the gallery. The
+// English fallbacks only apply to a template that forgot to pass them.
+const readLabels = (gallery: HTMLElement): GalleryLabels => ({
+  image: gallery.dataset.labelImage ?? "Image",
+  video: gallery.dataset.labelVideo ?? "Video",
+  audio: gallery.dataset.labelAudio ?? "Audio",
+  of: gallery.dataset.labelOf ?? "of",
+  enlarged: gallery.dataset.labelEnlarged ?? "Enlarged media",
+  close: gallery.dataset.labelClose ?? "Close",
+  keyboard:
+    gallery.dataset.labelKeyboard ??
+    "Product media. Use the left and right arrow keys to browse.",
+  videoTitle: gallery.dataset.labelVideoTitle ?? "Product video",
+  audioTitle: gallery.dataset.labelAudioTitle ?? "Product audio",
+  caption: gallery.dataset.labelCaption ?? "English",
+});
+
+const getTypeLabel = (labels: GalleryLabels, type: MediaType): string => {
+  if (type === "video") return labels.video;
+  if (type === "audio") return labels.audio;
+  return labels.image;
 };
 
 const addCaptions = (video: HTMLVideoElement, item: GalleryItem): void => {
@@ -92,6 +122,7 @@ const showItem = (gallery: HTMLElement, index: number): void => {
   const item = items[nextIndex];
   gallery.dataset.galleryIndex = String(nextIndex);
 
+  const labels = readLabels(gallery);
   const nodes = getMediaNodes(gallery);
   if (nodes.image) nodes.image.hidden = true;
   if (nodes.video) {
@@ -116,7 +147,7 @@ const showItem = (gallery: HTMLElement, index: number): void => {
     nodes.image.hidden = false;
   } else if (item.type === "video" && nodes.video) {
     nodes.video.replaceChildren();
-    nodes.video.setAttribute("aria-label", `${gallery.dataset.galleryAlt ?? "Product"} video`);
+    nodes.video.setAttribute("aria-label", labels.videoTitle);
     const source = document.createElement("source");
     source.src = item.src;
     source.type = `video/${getExtension(item.src) || "mp4"}`;
@@ -127,7 +158,7 @@ const showItem = (gallery: HTMLElement, index: number): void => {
     nodes.video.load();
   } else if (item.type === "audio" && nodes.audio) {
     nodes.audio.replaceChildren();
-    nodes.audio.setAttribute("aria-label", `${gallery.dataset.galleryAlt ?? "Product"} audio`);
+    nodes.audio.setAttribute("aria-label", labels.audioTitle);
     const source = document.createElement("source");
     source.src = item.src;
     source.type = `audio/${getExtension(item.src) || "mpeg"}`;
@@ -144,7 +175,7 @@ const showItem = (gallery: HTMLElement, index: number): void => {
 
   const status = gallery.querySelector<HTMLElement>("[data-gallery-status]");
   if (status) {
-    status.textContent = `${getStatusLabel(item.type)} ${nextIndex + 1} of ${items.length}`;
+    status.textContent = `${getTypeLabel(labels, item.type)} ${nextIndex + 1} ${labels.of} ${items.length}`;
   }
 
   const zoom = gallery.querySelector<HTMLButtonElement>("[data-gallery-zoom]");
@@ -158,6 +189,7 @@ export const setGalleryMedia = (gallery: HTMLElement, images: string[]): void =>
   const list = gallery.querySelector<HTMLElement>("[data-gallery-thumbs]");
   if (!list) return;
 
+  const labels = readLabels(gallery);
   const title = gallery.dataset.galleryAlt ?? "";
   const types = cleaned.map((src) => getMediaType(src));
   const firstImage = cleaned.find((src, index) => types[index] === "image") ?? "";
@@ -171,7 +203,7 @@ export const setGalleryMedia = (gallery: HTMLElement, images: string[]): void =>
     poster: types[index] === "video" ? firstImage : "",
     captions: "",
     captionsLang: "en",
-    captionsLabel: "English",
+    captionsLabel: labels.caption,
   }));
 
   list.replaceChildren();
@@ -188,7 +220,10 @@ export const setGalleryMedia = (gallery: HTMLElement, images: string[]): void =>
     button.dataset.captions = item.captions;
     button.dataset.captionsLang = item.captionsLang;
     button.dataset.captionsLabel = item.captionsLabel;
-    button.setAttribute("aria-label", `${getStatusLabel(item.type)} ${index + 1} of ${items.length}`);
+    button.setAttribute(
+      "aria-label",
+      `${getTypeLabel(labels, item.type)} ${index + 1} ${labels.of} ${items.length}`,
+    );
     button.setAttribute("aria-pressed", String(index === 0));
     button.tabIndex = index === 0 ? 0 : -1;
 
@@ -221,12 +256,10 @@ let lightboxReturnFocus: HTMLElement | null = null;
 const createLightbox = (): HTMLDialogElement => {
   const dialog = document.createElement("dialog");
   dialog.className = "lightbox";
-  dialog.setAttribute("aria-label", "Enlarged media");
 
   const close = document.createElement("button");
   close.type = "button";
   close.className = "lightbox-close";
-  close.textContent = "Close";
 
   const content = document.createElement("div");
   content.className = "lightbox-content";
@@ -246,9 +279,13 @@ const createLightbox = (): HTMLDialogElement => {
   return dialog;
 };
 
-const openLightbox = (dialog: HTMLDialogElement, item: GalleryItem): void => {
+const openLightbox = (dialog: HTMLDialogElement, item: GalleryItem, gallery: HTMLElement): void => {
   const content = dialog.querySelector<HTMLElement>("[data-lightbox-content]");
   if (!content) return;
+  const labels = readLabels(gallery);
+  dialog.setAttribute("aria-label", labels.enlarged);
+  const close = dialog.querySelector<HTMLButtonElement>(".lightbox-close");
+  if (close) close.textContent = labels.close;
   content.replaceChildren();
 
   if (item.type === "image") {
@@ -290,10 +327,7 @@ const activateGallery = (gallery: HTMLElement, dialog: HTMLDialogElement): void 
   const stage = gallery.querySelector<HTMLElement>("[data-gallery-stage]");
   if (stage) {
     stage.tabIndex = 0;
-    stage.setAttribute(
-      "aria-label",
-      "Product media. Use the left and right arrow keys to browse.",
-    );
+    stage.setAttribute("aria-label", readLabels(gallery).keyboard);
     const hint = gallery.querySelector<HTMLElement>("[data-gallery-hint]");
     if (hint && hint.id) stage.setAttribute("aria-describedby", hint.id);
   }
@@ -348,12 +382,12 @@ const activateGallery = (gallery: HTMLElement, dialog: HTMLDialogElement): void 
   const image = gallery.querySelector<HTMLImageElement>("[data-gallery-image]");
   image?.addEventListener("click", () => {
     const item = getCurrentItem(gallery);
-    if (item?.type === "image") openLightbox(dialog, item);
+    if (item?.type === "image") openLightbox(dialog, item, gallery);
   });
 
   gallery.querySelector<HTMLButtonElement>("[data-gallery-zoom]")?.addEventListener("click", () => {
     const item = getCurrentItem(gallery);
-    if (item?.type === "image") openLightbox(dialog, item);
+    if (item?.type === "image") openLightbox(dialog, item, gallery);
   });
 
   if (!stage) return;

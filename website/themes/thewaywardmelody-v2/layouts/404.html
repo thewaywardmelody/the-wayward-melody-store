@@ -1,13 +1,26 @@
 {{ define "main" }}
-{{ partial "views/staff-banner.html" (dict "context" . "title" "Page not found" "subtitle" "404" "size" "m") }}
+{{ partial "views/staff-banner.html" (dict "context" . "title" (i18n "not_found_title") "subtitle" (i18n "not_found_subtitle") "size" "m") }}
 
 <div class="section">
-    {{ $recovery := `<p>This page wandered off.</p><p>Try one of these instead:</p><ul><li><a href="/">Home</a></li><li><a href="/info/curriculum/">Curriculum</a></li><li><a href="/info/free-resources/">Free resources</a></li><li><a href="/info/the-helpful-hat/">Helpful Hat</a></li><li><a href="/info/library/">Library</a></li></ul>` }}
+    {{ $recovery := printf `<p>%s</p><p>%s</p><ul><li><a href="%s">%s</a></li><li><a href="%s">%s</a></li><li><a href="%s">%s</a></li><li><a href="%s">%s</a></li><li><a href="%s">%s</a></li></ul>`
+        (i18n "not_found_lead")
+        (i18n "not_found_try")
+        (partial "func/get-localized-url.html" (dict "context" . "path" "/"))
+        (i18n "not_found_home")
+        (partial "func/get-localized-url.html" (dict "context" . "path" "/info/curriculum/"))
+        (i18n "not_found_curriculum")
+        (partial "func/get-localized-url.html" (dict "context" . "path" "/info/free-resources/"))
+        (i18n "not_found_free")
+        (partial "func/get-localized-url.html" (dict "context" . "path" "/info/the-helpful-hat/"))
+        (i18n "not_found_hat")
+        (partial "func/get-localized-url.html" (dict "context" . "path" "/info/library/"))
+        (i18n "not_found_library")
+    }}
     {{ partial "views/character-bubble.html" (dict "context" . "id" "game-giraffe" "side" "right" "size" "m" "decorative" false "edge" true "content" $recovery) }}
 </div>
 
 <div class="section text-reader not-found-search">
-    <h2 class="heading-decorations">Search for it</h2>
+    <h2 class="heading-decorations">{{ i18n "not_found_search" }}</h2>
     {{ partial "navigation/search-form.html" (dict "suffix" "-404") }}
 </div>
 {{ end }}

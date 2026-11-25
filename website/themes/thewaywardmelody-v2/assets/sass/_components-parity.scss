@@ -1205,6 +1205,43 @@
     margin: var(--space-l) auto 0;
   }
 
+  // Pagefind ships a light-mode default palette. Without these overrides the
+  // result titles and excerpts are dark grey on the dark theme's near-black
+  // surface. Map the widget onto the site tokens in both themes.
+  .search-page .pagefind-ui {
+    --pagefind-ui-text: var(--text);
+    --pagefind-ui-background: var(--surface);
+    --pagefind-ui-border: var(--border-strong);
+    --pagefind-ui-tag: var(--surface-raised);
+    --pagefind-ui-primary: var(--accent);
+    --pagefind-ui-font: var(--font-body);
+    color: var(--text);
+  }
+
+  .search-page .pagefind-ui__result-title,
+  .search-page .pagefind-ui__result-title a {
+    color: var(--text);
+  }
+
+  .search-page .pagefind-ui__result-excerpt,
+  .search-page .pagefind-ui__message {
+    color: var(--text-muted);
+  }
+
+  .search-page .pagefind-ui__search-input {
+    border-color: var(--border-strong);
+    background-color: var(--surface-raised);
+    color: var(--text);
+  }
+
+  .search-page .pagefind-ui__search-input::placeholder {
+    color: var(--text-muted);
+  }
+
+  .search-page .pagefind-ui__result {
+    border-color: var(--border);
+  }
+
   .table-scroll {
     overflow-x: auto;
   }

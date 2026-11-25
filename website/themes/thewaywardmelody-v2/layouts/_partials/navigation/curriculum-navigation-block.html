@@ -5,21 +5,21 @@
 {{ end }}
 {{ if $spell_data_current }}
 <section class="section curriculum-navigation">
-    <h2 class="heading-decorations">Ready for the next step?</h2>
+    <h2 class="heading-decorations">{{ i18n "curriculum_next_title" }}</h2>
     <div class="text-reader align-center">
-        <p>The Spell (or "educational topic") of this product is <a href="/spell/{{ $curriculum_data.current }}/">{{ $spell_data_current.label }}</a>.</p>
-        <p>Use the buttons to <strong>navigate to the next or previous Spell</strong>. It selects a product of the same type if possible. Otherwise it brings you to the overview page.</p>
-        <p>Or visit the <a href="/info/curriculum/">Full Curriculum</a> overview.</p>
+        <p>{{ i18n "curriculum_next_before" }} <a href="/spell/{{ $curriculum_data.current }}/">{{ $spell_data_current.label }}</a>.</p>
+        <p>{{ i18n "curriculum_next_body" | safeHTML }}</p>
+        <p>{{ i18n "curriculum_next_full_before" }} <a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/curriculum/") }}">{{ i18n "curriculum_next_full_link" }}</a> {{ i18n "curriculum_next_full_after" }}</p>
     </div>
 
-    <nav aria-label="Previous and next spell">
+    <nav aria-label="{{ i18n "nav_previous_next_spell" }}">
         <ul class="curriculum-navigation-links remove-list-styling">
             {{ if $curriculum_data.current }}
                 {{ $spell_data := index .Site.Data.spells $curriculum_data.previous }}
                 {{ if $spell_data }}
                     <li><a href="{{ $curriculum_data.previous_url }}" class="button button-secondary button-size-m">&laquo; {{ $spell_data.label }}</a></li>
                 {{ else }}
-                    <li><span class="pagination-status">No Previous Topic :(</span></li>
+                    <li><span class="pagination-status">{{ i18n "curriculum_no_prev" }}</span></li>
                 {{ end }}
             {{ end }}
 
@@ -28,19 +28,19 @@
                 {{ if $spell_data }}
                     <li><a href="{{ $curriculum_data.next_url }}" class="button button-secondary button-size-m">{{ $spell_data.label }} &raquo;</a></li>
                 {{ else }}
-                    <li><span class="pagination-status">No Next Topic :(</span></li>
+                    <li><span class="pagination-status">{{ i18n "curriculum_no_next" }}</span></li>
                 {{ end }}
             {{ end }}
         </ul>
     </nav>
 
-    <h2 class="heading-decorations">Try another approach?</h2>
+    <h2 class="heading-decorations">{{ i18n "curriculum_other_title" }}</h2>
     <div class="text-reader align-center">
-        <p>The Faction (or "product type") of this product is <a href="/{{ .Section }}/">{{ .Section | humanize }}</a>.</p>
-        <p>This approach might work for some Apprentices but not for others! That's why we recommend <strong>exploring each topic in a variety of ways</strong>.</p>
-        <p>Maybe a (different) game works better? Or a quiz, story, or escape room? Below are some random suggestions.</p>
+        <p>{{ i18n "curriculum_other_before" }} <a href="/{{ .Section }}/">{{ .Section | humanize }}</a>.</p>
+        <p>{{ i18n "curriculum_other_body" | safeHTML }}</p>
+        <p>{{ i18n "curriculum_other_more" }}</p>
     </div>
-    <nav aria-label="Other products in this spell">
+    <nav aria-label="{{ i18n "curriculum_other_nav" }}">
         {{ $pages := partialCached "func/get-all-with-spell.html" (dict "context" . "spell" $curriculum_data.current) $curriculum_data.current }}
         {{ $pages = partial "func/pick-seeded.html" (dict "pages" $pages "seed" (printf "%s|other" .RelPermalink) "count" 5) }}
         <ul class="curriculum-navigation-links remove-list-styling">

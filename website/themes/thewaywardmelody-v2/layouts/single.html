@@ -7,7 +7,7 @@
      shared with the buy box, schema, metadata and related cards. */}}
 {{ $data := partialCached "func/get-product-data.html" . .RelPermalink }}
 {{ $data_curriculum := partialCached "func/get-curriculum-data.html" . .RelPermalink }}
-{{ $good_type_string := cond $data.physical "Physical" "Digital" }}
+{{ $good_type_string := cond $data.physical (i18n "product_kind_physical") (i18n "product_kind_digital") }}
 {{ $root_section := .FirstSection }}
 {{ $sub_section := .CurrentSection }}
 {{ $is_sub_section := ne $root_section $sub_section }}
@@ -27,11 +27,21 @@
 
 <header class="product-header" data-pagefind-body>
     <div class="product-level-band {{ $level_data.class }}">
-        <span>level {{ $level_data.string }} | {{ delimit $subjects " | " }} | {{ .Section }} | {{ $data_curriculum.same_spell }}</span>
+        <span>{{ i18n "product_level" $level_data.string }} | {{ delimit $subjects " | " }} | {{ .Section }} | {{ $data_curriculum.same_spell }}</span>
     </div>
 
     <div class="product-hero">
-        <div class="product-gallery" data-product-gallery data-gallery-index="0" data-gallery-alt="{{ .Title }}" role="group" aria-label="Product media">
+        <div class="product-gallery" data-product-gallery data-gallery-index="0" data-gallery-alt="{{ .Title }}" role="group" aria-label="{{ i18n "product_gallery_aria" }}"
+            data-label-image="{{ i18n "product_media_image" }}"
+            data-label-video="{{ i18n "product_media_video" }}"
+            data-label-audio="{{ i18n "product_media_audio" }}"
+            data-label-of="{{ i18n "product_media_of" }}"
+            data-label-enlarged="{{ i18n "product_media_enlarged" }}"
+            data-label-close="{{ i18n "product_media_close" }}"
+            data-label-keyboard="{{ i18n "product_media_keyboard_hint" }}"
+            data-label-video-title="{{ i18n "product_media_video_label" .Title }}"
+            data-label-audio-title="{{ i18n "product_media_audio_label" .Title }}"
+            data-label-caption="{{ i18n "product_media_caption_fallback" }}">
             <div class="product-gallery-stage" data-gallery-stage>
                 <img class="product-gallery-media" data-gallery-image
                     src="{{ $initial.src }}"
@@ -45,18 +55,18 @@
                 <audio class="product-gallery-media" data-gallery-audio controls preload="none" hidden></audio>
             </div>
 
-            <button class="product-gallery-prev" type="button" data-gallery-prev aria-label="Previous media"{{ if le $total_media 1 }} hidden{{ end }}>
+            <button class="product-gallery-prev" type="button" data-gallery-prev aria-label="{{ i18n "product_gallery_prev" }}"{{ if le $total_media 1 }} hidden{{ end }}>
                 <span aria-hidden="true">&laquo;</span>
             </button>
-            <button class="product-gallery-next" type="button" data-gallery-next aria-label="Next media"{{ if le $total_media 1 }} hidden{{ end }}>
+            <button class="product-gallery-next" type="button" data-gallery-next aria-label="{{ i18n "product_gallery_next" }}"{{ if le $total_media 1 }} hidden{{ end }}>
                 <span aria-hidden="true">&raquo;</span>
             </button>
 
             {{ if gt $total_media 1 }}
-            <p class="product-gallery-hint" id="product-gallery-hint" data-gallery-hint>Use the arrows, the arrow keys or a swipe to browse all media. Open an image to enlarge it.</p>
+            <p class="product-gallery-hint" id="product-gallery-hint" data-gallery-hint>{{ i18n "product_gallery_hint" }}</p>
             {{ end }}
 
-            <button class="product-gallery-zoom" type="button" data-gallery-zoom hidden>Enlarge image</button>
+            <button class="product-gallery-zoom" type="button" data-gallery-zoom hidden>{{ i18n "product_gallery_zoom" }}</button>
 
             <ul class="product-gallery-thumbs remove-list-styling" data-gallery-thumbs>
                 {{ range $index, $item := $media }}
@@ -83,13 +93,13 @@
             </ul>
 
             {{ if gt $total_media 0 }}
-            <p class="visually-hidden" data-gallery-status aria-live="polite">Media 1 of {{ $total_media }}</p>
+            <p class="visually-hidden" data-gallery-status aria-live="polite">{{ i18n "product_gallery_status" (dict "current" 1 "total" $total_media) }}</p>
             {{ end }}
 
             {{ if gt $total_media 0 }}
             <noscript>
                 <ul class="product-media-noscript font-size-s">
-                    {{ range $media }}{{ $item := . }}<li><a href="{{ $item.src }}">{{ $item.label }}</a>{{ with $item.captions }} &middot; <a href="{{ . }}">Captions ({{ $item.captionsLabel }})</a>{{ end }}</li>{{ end }}
+                    {{ range $media }}{{ $item := . }}<li><a href="{{ $item.src }}">{{ $item.label }}</a>{{ with $item.captions }} &middot; <a href="{{ . }}">{{ i18n "product_gallery_captions" $item.captionsLabel }}</a>{{ end }}</li>{{ end }}
                 </ul>
             </noscript>
             {{ end }}
@@ -97,13 +107,13 @@
 
         <div class="product-info-intro">
             <p class="product-facts">
-                <span>Faction: <a href="{{ $root_section.Permalink }}" data-pagefind-filter="faction" data-pagefind-meta="faction">{{ $root_section.Title }}</a></span>
+                <span>{{ i18n "product_faction" }} <a href="{{ $root_section.Permalink }}" data-pagefind-filter="faction" data-pagefind-meta="faction">{{ $root_section.Title }}</a></span>
                 {{ if $is_sub_section }}
-                &middot; <span>Further Faction: <a href="{{ $sub_section.Permalink }}">{{ $sub_section.Title }}</a></span>
+                &middot; <span>{{ i18n "product_faction_further" }} <a href="{{ $sub_section.Permalink }}">{{ $sub_section.Title }}</a></span>
                 {{ end }}
-                &middot; <span>Type: <span data-pagefind-filter="type" data-pagefind-meta="type">{{ $good_type_string }}</span></span>
+                &middot; <span>{{ i18n "product_type" }} <span data-pagefind-filter="type" data-pagefind-meta="type">{{ $good_type_string }}</span></span>
                 {{ with .Params.brand }}
-                &middot; <span>Brand: <a href="/brand/{{ . | urlize }}/">{{ . }}</a></span>
+                &middot; <span>{{ i18n "product_brand" }} <a href="/brand/{{ . | urlize }}/">{{ . }}</a></span>
                 {{ end }}
             </p>
 
@@ -121,14 +131,14 @@
             {{ end }}
 
             {{ if .Params.recommended }}
-            <p class="product-badge"><span aria-hidden="true">&#9733;</span> Tiamo's Pick</p>
+            <p class="product-badge"><span aria-hidden="true">&#9733;</span> {{ i18n "product_pick" }}</p>
             {{ end }}
 
             <h1 class="product-title" data-pagefind-meta="title">{{ .Title }}</h1>
 
             <p class="product-price"><span data-product-price data-tax-suffix="{{ $data.tax_suffix }}">{{ $data.price }}</span></p>
             {{ if and $data.physical (gt (len $data.zones) 0) }}
-            <p class="product-shipping">Ships to: {{ delimit $data.zone_names ", " }}</p>
+            <p class="product-shipping">{{ i18n "product_ships_to" }} {{ delimit $data.zone_names ", " }}</p>
             {{ end }}
 
             {{ partial "products/product-tagline.html" . }}
@@ -138,16 +148,16 @@
             {{ $updated := .Params.updated }}
             {{ if or $version $updated }}
             <p class="product-version">
-                {{ with $version }}Version {{ . }}{{ end }}
+                {{ with $version }}{{ i18n "product_version" . }}{{ end }}
                 {{ if and $version $updated }}<span aria-hidden="true"> &middot; </span>{{ end }}
-                {{ with $updated }}Updated {{ time.Format "2 January 2006" . }}{{ end }}
+                {{ with $updated }}{{ i18n "product_updated" (time.Format "2 January 2006" .) }}{{ end }}
             </p>
             {{ end }}
 
             {{ $ai_labels := dict
-                "none" "No AI was used in the creation of this product."
-                "assisted" "AI was used as a tool in parts of the creation process."
-                "some-assets" "Some assets were created with AI assistance."
+                "none" (i18n "product_ai_none")
+                "assisted" (i18n "product_ai_assisted")
+                "some-assets" (i18n "product_ai_some_assets")
             }}
             {{ with index .Params "ai-usage" }}
                 {{ with index $ai_labels . }}<p class="product-ai">{{ . }}</p>{{ end }}
@@ -159,27 +169,27 @@
                 {{ partial "products/product-button-list.html" . }}
 
                 <ul class="product-promises plain-list font-size-s">
-                    <li>✔️ Pay once, use forever, however.</li>
-                    <li>✔️ No hidden costs or data tracking.</li>
-                    <li>✔️ No sign-up required.</li>
-                    <li>✔️ No difficult licenses or restrictions.</li>
-                    <li>✔️ Instantly arrives in your inbox. (Check spam folder!)</li>
-                    <li>✔️ Fun and effective!</li>
+                    <li>{{ i18n "product_promise_pay" }}</li>
+                    <li>{{ i18n "product_promise_tracking" }}</li>
+                    <li>{{ i18n "product_promise_signup" }}</li>
+                    <li>{{ i18n "product_promise_licenses" }}</li>
+                    <li>{{ i18n "product_promise_inbox" }}</li>
+                    <li>{{ i18n "product_promise_fun" }}</li>
                 </ul>
             </div>
 
             {{ $has_curriculum := or (gt (len $data_curriculum.advances) 0) (gt (len $data_curriculum.shares) 0) (gt (len $data_curriculum.precedes) 0) }}
             {{ if $has_curriculum }}
-            <nav class="product-curriculum" aria-label="Curriculum links">
+            <nav class="product-curriculum" aria-label="{{ i18n "product_curriculum_nav" }}">
                 <ul class="list-reduced-offset font-size-s">
                     {{ if gt (len $data_curriculum.advances) 0 }}
-                    <li><span>Earlier Resources:</span> {{ partial "views/link-list.html" $data_curriculum.advances }}</li>
+                    <li><span>{{ i18n "product_earlier" }}</span> {{ partial "views/link-list.html" $data_curriculum.advances }}</li>
                     {{ end }}
                     {{ if gt (len $data_curriculum.shares) 0 }}
-                    <li><span>Same Spell As:</span> {{ partial "views/link-list.html" $data_curriculum.shares }}</li>
+                    <li><span>{{ i18n "product_same_spell" }}</span> {{ partial "views/link-list.html" $data_curriculum.shares }}</li>
                     {{ end }}
                     {{ if gt (len $data_curriculum.precedes) 0 }}
-                    <li><span>Later Resources:</span> {{ partial "views/link-list.html" $data_curriculum.precedes }}</li>
+                    <li><span>{{ i18n "product_later" }}</span> {{ partial "views/link-list.html" $data_curriculum.precedes }}</li>
                     {{ end }}
                 </ul>
             </nav>
@@ -198,7 +208,7 @@
         <div class="text-reader section">
         {{ partial "navigation/navigation-article.html" . }}
         {{ partial "views/section-foldable.html" (dict
-            "header" "Table of Contents"
+            "header" (i18n "product_toc")
             "content" .TableOfContents
             "id" (printf "toc-%s" (anchorize .Title))
             "folded" true
@@ -220,13 +230,13 @@
     {{ if $is_product }}
         <div class="double-view product-body">
             <div class="double-view-item text-reader">
-                <h2>Description</h2>
+                <h2>{{ i18n "product_description" }}</h2>
                 <div>
                     {{ .Content }}
                 </div>
             </div>
             <div class="double-view-item product-details-column">
-                <h2 class="heading-decorations">Details</h2>
+                <h2 class="heading-decorations">{{ i18n "product_details" }}</h2>
                 {{ partial "products/product-details.html" . }}
             </div>
         </div>
@@ -242,7 +252,7 @@
     {{ $related := partial "func/pick-seeded.html" (dict "pages" (where $faction_products "RelPermalink" "ne" .RelPermalink) "seed" (printf "%s|related" .RelPermalink) "count" 4) }}
     {{ if gt (len $related) 0 }}
     <section class="section product-related">
-        <h2 class="heading-decorations">More from this Faction</h2>
+        <h2 class="heading-decorations">{{ i18n "product_more_faction" }}</h2>
         <ul class="product-list-small remove-list-styling">
             {{ range $related }}
             <li>{{ partial "products/product-summary-small.html" . }}</li>

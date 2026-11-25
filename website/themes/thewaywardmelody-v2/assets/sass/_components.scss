@@ -749,7 +749,8 @@
   .staff-banner-content {
     position: relative;
     z-index: 1;
-    max-width: 56rem;
+    min-width: 0;
+    max-width: min(56rem, 100%);
     padding-inline: var(--space-m);
   }
 
@@ -795,7 +796,8 @@
     margin: 0;
     font-size: var(--text-xxl);
     line-height: var(--leading-display);
-    overflow-wrap: break-word;
+    overflow-wrap: anywhere;
+    hyphens: auto;
     text-shadow:
       0.12em 0 0 var(--surface),
       -0.12em 0 0 var(--surface),
@@ -819,6 +821,16 @@
 
   .staff-banner-size-hero .staff-banner-title {
     font-size: var(--text-xxl);
+  }
+
+  // Long Dutch compounds ("thuisonderwijzers", "lesmateriaal") are wider
+  // than a 360px screen even at the xl display size. Step the title down to
+  // the large size so the whole word fits without a mid-word break.
+  @media all and (max-width: 30rem) {
+    .staff-banner-title,
+    .staff-banner-size-hero .staff-banner-title {
+      font-size: var(--text-l);
+    }
   }
 
   .staff-banner-kicker {

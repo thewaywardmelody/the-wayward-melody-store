@@ -201,7 +201,7 @@ other = "Browse the free resources"
 other = "Read the library"
 
 [search_catalogue_note]
-other = "The catalogue is in English, so the results are in English."
+other = "The catalogue and most articles are in English; you can search in Dutch, but many results will be in English."
 
 [pagination_aria]
 other = "Pagination"
@@ -243,7 +243,7 @@ other = "Try a free resource"
 other = "More of the store"
 
 [home_nl_more_body]
-other = "The rest of the store is in English. These pages are a good start:"
+other = "The products and library articles are in English for now. These pages are a good start:"
 
 [home_nl_link_curriculum]
 other = "The curriculum"
@@ -256,3 +256,562 @@ other = "The library"
 
 [home_nl_link_contact]
 other = "Contact"
+
+# M15: product page, gallery, 404 and curriculum shell strings. English values
+# reproduce the visible text that used to be hard-coded in the templates.
+
+[product_level]
+other = "level {{ . }}"
+
+[product_faction]
+other = "Faction:"
+
+[product_faction_further]
+other = "Further Faction:"
+
+[product_type]
+other = "Type:"
+
+[product_brand]
+other = "Brand:"
+
+[product_kind_physical]
+other = "Physical"
+
+[product_kind_digital]
+other = "Digital"
+
+[product_ships_to]
+other = "Ships to:"
+
+[product_pick]
+other = "Tiamo's Pick"
+
+[product_gallery_aria]
+other = "Product media"
+
+[product_gallery_prev]
+other = "Previous media"
+
+[product_gallery_next]
+other = "Next media"
+
+[product_gallery_hint]
+other = "Use the arrows, the arrow keys or a swipe to browse all media. Open an image to enlarge it."
+
+[product_gallery_zoom]
+other = "Enlarge image"
+
+[product_gallery_status]
+other = "Media {{ .current }} of {{ .total }}"
+
+[product_gallery_captions]
+other = "Captions ({{ . }})"
+
+[product_version]
+other = "Version {{ . }}"
+
+[product_updated]
+other = "Updated {{ . }}"
+
+[product_ai_none]
+other = "No AI was used in the creation of this product."
+
+[product_ai_assisted]
+other = "AI was used as a tool in parts of the creation process."
+
+[product_ai_some_assets]
+other = "Some assets were created with AI assistance."
+
+[product_promise_pay]
+other = "✔️ Pay once, use forever, however."
+
+[product_promise_tracking]
+other = "✔️ No hidden costs or data tracking."
+
+[product_promise_signup]
+other = "✔️ No sign-up required."
+
+[product_promise_licenses]
+other = "✔️ No difficult licenses or restrictions."
+
+[product_promise_inbox]
+other = "✔️ Instantly arrives in your inbox. (Check spam folder!)"
+
+[product_promise_fun]
+other = "✔️ Fun and effective!"
+
+[product_description]
+other = "Description"
+
+[product_details]
+other = "Details"
+
+[product_more_faction]
+other = "More from this Faction"
+
+[product_curriculum_nav]
+other = "Curriculum links"
+
+[product_earlier]
+other = "Earlier Resources:"
+
+[product_same_spell]
+other = "Same Spell As:"
+
+[product_later]
+other = "Later Resources:"
+
+[product_toc]
+other = "Table of Contents"
+
+[product_explore]
+other = "Explore \"{{ . }}\""
+
+[product_image_alt]
+other = "Product Image for {{ . }}"
+
+[product_visit_variant]
+other = "(Visit page to pick a variant.)"
+
+[product_unavailable_soon]
+other = "(Currently unavailable and/or coming soon.)"
+
+[product_languages]
+other = "Languages:"
+
+[product_level_upper]
+other = "LEVEL {{ . }}"
+
+[product_media_image]
+other = "Image"
+
+[product_media_video]
+other = "Video"
+
+[product_media_audio]
+other = "Audio"
+
+[product_media_of]
+other = "of"
+
+[product_media_enlarged]
+other = "Enlarged media"
+
+[product_media_close]
+other = "Close"
+
+[product_media_keyboard_hint]
+other = "Product media. Use the left and right arrow keys to browse."
+
+[product_media_video_label]
+other = "{{ . }} video"
+
+[product_media_audio_label]
+other = "{{ . }} audio"
+
+[product_media_product]
+other = "Product"
+
+[product_media_caption_fallback]
+other = "English"
+
+[product_noscript]
+other = "Oh no! Your browser has JavaScript disabled. This webshop needs it to function properly!"
+
+[product_noscript_email]
+other = "send us an email to order"
+
+[product_variant_pick]
+other = "PICK YOUR VARIANT"
+
+[product_unavailable]
+other = "This product is currently unavailable, out of stock, or coming soon!"
+
+[product_details_contents]
+other = "Product Contents"
+
+[product_details_changed]
+other = "What changed"
+
+[product_details_languages]
+other = "Languages Supported"
+
+[product_details_languages_body]
+other = "This resource supports multiple languages:"
+
+[product_details_fine]
+other = "Fine Details"
+
+[product_details_fine_aria]
+other = "Fine details table"
+
+[product_details_detail]
+other = "Detail"
+
+[product_details_value]
+other = "Value"
+
+[product_details_subject]
+other = "Subject: {{ . }}"
+
+[product_details_subject_icon_alt]
+other = "Subject icon for {{ . }}"
+
+[product_details_subjects_body]
+other = "The curriculum is split into six main subjects that align with your typical school subjects."
+
+[product_details_part_of]
+other = "This resource is part of the"
+
+[product_details_subject_after]
+other = "subject. Below is a summary:"
+
+[product_details_faction_icon_alt]
+other = "Faction icon for {{ . }}"
+
+[product_details_faction_after]
+other = "Faction."
+
+[product_details_faction_one_way]
+other = "But that's just <em>one</em> way to teach and explore its topic(s)!"
+
+[product_details_faction_move]
+other = "You can always move to a <strong>different Faction</strong> to find a more effective way to teach the same topic."
+
+[product_details_faction_play]
+other = "<strong>Played a quiz? Try a game! Played a game? Try an escape room! And so on.</strong>"
+
+[product_details_example]
+other = "For example,"
+
+[product_details_charm]
+other = "Charm: {{ . }}"
+
+[product_details_charm_after]
+other = "charm."
+
+[product_details_charm_visit]
+other = "Visit its main page to learn more about what that means. Below is a summary:"
+
+[product_details_spell]
+other = "Spell: {{ . }}"
+
+[product_details_spell_after]
+other = 'topic (or "spell").'
+
+[product_details_spell_multiple]
+other = "This resource also covers other topics. To keep things simple, the curriculum always considers the first topic listed to be the most important."
+
+[product_details_spell_nav]
+other = "Use the buttons below to navigate to the previous or next topic in the curriculum."
+
+[product_details_external]
+other = "External Enchantments"
+
+[product_details_external_body]
+other = "We try to share the love and improve education, not be greedy goblins. That's why we <b>share source files</b> and <b>link related work of others</b> when possible. Check out the list below of what went into this project or what inspired it. If possible, support those people too!"
+
+[product_details_external_aria]
+other = "External links table"
+
+[product_details_link]
+other = "Link"
+
+[product_details_explanation]
+other = "Explanation"
+
+[product_details_source_name]
+other = "Source Code"
+
+[product_details_source_desc]
+other = "The full source code and raw assets for this product, available for free and to use as you wish!"
+
+[product_details_unnamed]
+other = "Unnamed"
+
+[product_details_no_desc]
+other = "No description provided."
+
+[not_found_title]
+other = "Page not found"
+
+[not_found_subtitle]
+other = "404"
+
+[not_found_lead]
+other = "This page wandered off."
+
+[not_found_try]
+other = "Try one of these instead:"
+
+[not_found_home]
+other = "Home"
+
+[not_found_curriculum]
+other = "Curriculum"
+
+[not_found_free]
+other = "Free resources"
+
+[not_found_hat]
+other = "Helpful Hat"
+
+[not_found_library]
+other = "Library"
+
+[not_found_search]
+other = "Search for it"
+
+[curriculum_path]
+other = "The path"
+
+[curriculum_six_levels]
+other = "Six levels"
+
+[curriculum_help_before]
+other = "Not sure where to start? The"
+
+[curriculum_help_link]
+other = "Helpful Hat"
+
+[curriculum_help_after]
+other = "picks a handful of resources for one topic."
+
+[curriculum_ages]
+other = "Ages: {{ . }}"
+
+[curriculum_illustration]
+other = "Curriculum path illustration"
+
+[gallery_aria]
+other = "Image gallery"
+
+[gallery_prev]
+other = "Previous image"
+
+[gallery_next]
+other = "Next image"
+
+[gallery_hint]
+other = "Click arrows/swipe to scroll through all images. Click an image to enlarge it."
+
+[gallery_show]
+other = "Show image {{ .current }} of {{ .total }}"
+
+[gallery_no_alt]
+other = "No description set."
+
+# M15: product curriculum navigation, free-resources list and Helpful Hat.
+[curriculum_next_title]
+other = "Ready for the next step?"
+
+[curriculum_next_before]
+other = "The Spell (or \"educational topic\") of this product is"
+
+[curriculum_next_body]
+other = "Use the buttons to <strong>navigate to the next or previous Spell</strong>. It selects a product of the same type if possible. Otherwise it brings you to the overview page."
+
+[curriculum_next_full_before]
+other = "Or visit the"
+
+[curriculum_next_full_link]
+other = "Full Curriculum"
+
+[curriculum_next_full_after]
+other = "overview."
+
+[curriculum_no_prev]
+other = "No Previous Topic :("
+
+[curriculum_no_next]
+other = "No Next Topic :("
+
+[curriculum_other_title]
+other = "Try another approach?"
+
+[curriculum_other_before]
+other = "The Faction (or \"product type\") of this product is"
+
+[curriculum_other_body]
+other = "This approach might work for some Apprentices but not for others! That's why we recommend <strong>exploring each topic in a variety of ways</strong>."
+
+[curriculum_other_more]
+other = "Maybe a (different) game works better? Or a quiz, story, or escape room? Below are some random suggestions."
+
+[curriculum_other_nav]
+other = "Other products in this spell"
+
+[free_demo_title]
+other = "Demo Products"
+
+[free_demo_body]
+other = "The products below were explicitly designed to be a \"demo\" or \"trial\" version. Our goal is to have one such product per Charm ( = product type). Use them to <strong>try out</strong> our work and see if you like it!"
+
+[free_store_title]
+other = "Store Products"
+
+[free_store_body]
+other = "This is a random selection of products that can be added to your cart for free!"
+
+[free_direct_title]
+other = "Direct Links"
+
+[free_direct_body]
+other = "The links below directly lead to files hosted on a server. This means you don't need to add them to the cart and \"buy\" them, you can just immediately download them. (Some might be hosted on a different server than the store; these represent older work from before the store was launched.)"
+
+[free_short_scifi]
+other = "SHORT STORY (SciFi):"
+
+[free_short_fantasy]
+other = "SHORT STORY (Fantasy):"
+
+[free_one_paper]
+other = "ONE PAPER GAME:"
+
+[free_board_math]
+other = "BOARD GAME (Math):"
+
+[free_board_language]
+other = "BOARD GAME (Language):"
+
+[free_web_game]
+other = "WEB GAME (Play in browser):"
+
+[free_external_title]
+other = "External Resources"
+
+[free_external_body]
+other = "The team behind The Wayward Melody maintains several large <em>completely free</em> websites that you might like."
+
+[free_external_more]
+other = "Additionally, we want to shout out other free resources by people unrelated to us."
+
+[free_sorted_title]
+other = "Sorted By Price"
+
+[free_sorted_body]
+other = "Below is a list of paid resources, from cheapest to most expensive. This gives an indication as to what resources will become free next. The store currently contains <strong>{{ .free }} free products</strong> and <strong>{{ .paid }} paid products</strong>."
+
+[hat_intro]
+other = "Unsure where to start? Unsure which resources to pick when exploring a topic? No problem! The Helpful Hat is here to help!"
+
+[hat_type_intro]
+other = "Type into the box below to find your topic. The website will randomly select a varied bundle of teaching resources for you."
+
+[hat_order_intro]
+other = "They are listed in the \"recommended order\": moving from the first Faction (mostly stories) to the last (mostly games)."
+
+[hat_topic]
+other = "Topic"
+
+[hat_suggest]
+other = "Suggest"
+
+[hat_help]
+other = "Start typing to see the topics we have, pick one, then choose Suggest."
+
+[hat_plan_heading]
+other = "Your Lesson Plan"
+
+[hat_empty_before]
+other = "Pick a topic above to see a lesson plan. For example, try"
+
+[hat_noscript_title]
+other = "The Helpful Hat needs JavaScript"
+
+[hat_noscript_body_before]
+other = "The hat builds your lesson plan in the browser. You can still browse the"
+
+[hat_noscript_link]
+other = "curriculum"
+
+[hat_noscript_after]
+other = "and open any topic below."
+
+[hat_all_topics]
+other = "All topics"
+
+[product_details_part_of_de]
+other = "This resource is part of the"
+
+[product_details_product_part_of_de]
+other = "This product is part of the"
+
+[hat_no_resources]
+other = "We have no resources for \"{spell}\" yet. Try another topic."
+
+[hat_note]
+other = "One resource from each Faction that has one for this topic, in the recommended teaching order."
+
+[hat_again]
+other = "Try another combination"
+
+[hat_no_match]
+other = "No topic matches \"{spell}\". Check the spelling or pick a topic from the list."
+
+[free_ext_pandaqi_games]
+other = "free board games and video games, for all ages."
+
+[free_ext_pandaqi_tutorials]
+other = "free high-quality tutorials (text + image + interactive examples) on many topics."
+
+[free_ext_pandaqi_blog]
+other = "contains the devlogs (or \"developer diaries\") for loads of projects, giving insight and nuggets of wisdom."
+
+[free_ext_saga]
+other = "free fantasy short stories all set within the same universe, for all ages."
+
+[free_ext_tiamo]
+other = "the author website of Tiamo Pastoor, which is another place where you can buy his books and read the diaries/progress on them."
+
+[free_ext_khan]
+other = "just a great resource for learning, mostly focused on maths."
+
+[free_ext_duolingo]
+other = "the famous app/website for learning languages."
+
+[free_ext_splashlearn]
+other = "a curriculum of digital games, it's completely free for <em>teachers</em>."
+
+[product_details_subject_body]
+other = "This resource is part of the {{ . }} subject. Below is a summary:"
+
+[product_details_spell_body]
+other = 'This resource is part of the {{ . }} topic (or "spell").'
+
+[product_meta_language]
+other = "Language"
+
+[product_meta_age]
+other = "Age"
+
+[product_meta_duration]
+other = "Duration"
+
+[product_meta_player_count]
+other = "Player Count"
+
+[product_meta_subject]
+other = "Subject"
+
+[product_meta_textless]
+other = "Textless"
+
+[product_meta_color]
+other = "Color"
+
+[product_meta_multiplayer_mode]
+other = "Multiplayer Mode"
+
+[product_meta_activity_structure]
+other = "Activity Structure"
+
+[product_meta_interactive_media]
+other = "Interactive Media"
+
+[product_meta_level]
+other = "Level"
+
+[product_meta_categories]
+other = "Categories"

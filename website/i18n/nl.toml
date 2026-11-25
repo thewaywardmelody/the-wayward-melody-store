@@ -202,7 +202,7 @@ other = "Bekijk het gratis materiaal"
 other = "Lees de bibliotheek"
 
 [search_catalogue_note]
-other = "De catalogus is Engelstalig, dus de resultaten zijn in het Engels."
+other = "De catalogus en de meeste artikelen zijn Engelstalig; je kunt in het Nederlands zoeken, maar veel resultaten zijn in het Engels."
 
 [pagination_aria]
 other = "Paginering"
@@ -244,7 +244,7 @@ other = "Probeer gratis materiaal"
 other = "Verder in de winkel"
 
 [home_nl_more_body]
-other = "De rest van de winkel is Engelstalig. Deze pagina's zijn een goed begin:"
+other = "De producten en de bibliotheekartikelen zijn voorlopig Engelstalig. Deze pagina's zijn een goed begin:"
 
 [home_nl_link_curriculum]
 other = "Het leerplan"
@@ -257,3 +257,562 @@ other = "De bibliotheek"
 
 [home_nl_link_contact]
 other = "Contact"
+
+# M15: product page, gallery, 404 and curriculum shell strings. Agent drafts,
+# pending owner review in docs/editorial/prose-log.md.
+
+[product_level]
+other = "niveau {{ . }}"
+
+[product_faction]
+other = "Faction:"
+
+[product_faction_further]
+other = "Subfaction:"
+
+[product_type]
+other = "Type:"
+
+[product_brand]
+other = "Merk:"
+
+[product_kind_physical]
+other = "Fysiek"
+
+[product_kind_digital]
+other = "Digitaal"
+
+[product_ships_to]
+other = "Verzending naar:"
+
+[product_pick]
+other = "Tiamo's keuze"
+
+[product_gallery_aria]
+other = "Productmedia"
+
+[product_gallery_prev]
+other = "Vorige media"
+
+[product_gallery_next]
+other = "Volgende media"
+
+[product_gallery_hint]
+other = "Gebruik de pijlen, de pijltoetsen of een veeg om alle media te bekijken. Klik op een afbeelding om hem te vergroten."
+
+[product_gallery_zoom]
+other = "Afbeelding vergroten"
+
+[product_gallery_status]
+other = "Media {{ .current }} van {{ .total }}"
+
+[product_gallery_captions]
+other = "Ondertitels ({{ . }})"
+
+[product_version]
+other = "Versie {{ . }}"
+
+[product_updated]
+other = "Bijgewerkt op {{ . }}"
+
+[product_ai_none]
+other = "Er is geen AI gebruikt bij het maken van dit product."
+
+[product_ai_assisted]
+other = "AI is als hulpmiddel gebruikt bij delen van het maakproces."
+
+[product_ai_some_assets]
+other = "Sommige onderdelen zijn met hulp van AI gemaakt."
+
+[product_promise_pay]
+other = "✔️ Eén keer betalen, voor altijd gebruiken, op elke manier."
+
+[product_promise_tracking]
+other = "✔️ Geen verborgen kosten of gegevensverzameling."
+
+[product_promise_signup]
+other = "✔️ Geen account nodig."
+
+[product_promise_licenses]
+other = "✔️ Geen ingewikkelde licenties of beperkingen."
+
+[product_promise_inbox]
+other = "✔️ Direct in je inbox. (Check je spamfolder!)"
+
+[product_promise_fun]
+other = "✔️ Leuk en effectief!"
+
+[product_description]
+other = "Beschrijving"
+
+[product_details]
+other = "Details"
+
+[product_more_faction]
+other = "Meer uit deze Faction"
+
+[product_curriculum_nav]
+other = "Leerplanlinks"
+
+[product_earlier]
+other = "Eerdere materialen:"
+
+[product_same_spell]
+other = "Zelfde onderwerp als:"
+
+[product_later]
+other = "Latere materialen:"
+
+[product_toc]
+other = "Inhoudsopgave"
+
+[product_explore]
+other = "Ontdek \"{{ . }}\""
+
+[product_image_alt]
+other = "Productafbeelding voor {{ . }}"
+
+[product_visit_variant]
+other = "(Bekijk de pagina om een variant te kiezen.)"
+
+[product_unavailable_soon]
+other = "(Momenteel niet beschikbaar en/of binnenkort.)"
+
+[product_languages]
+other = "Talen:"
+
+[product_level_upper]
+other = "NIVEAU {{ . }}"
+
+[product_media_image]
+other = "Afbeelding"
+
+[product_media_video]
+other = "Video"
+
+[product_media_audio]
+other = "Audio"
+
+[product_media_of]
+other = "van"
+
+[product_media_enlarged]
+other = "Vergrote media"
+
+[product_media_close]
+other = "Sluiten"
+
+[product_media_keyboard_hint]
+other = "Productmedia. Gebruik de linker- en rechterpijltoets om te bladeren."
+
+[product_media_video_label]
+other = "{{ . }} video"
+
+[product_media_audio_label]
+other = "{{ . }} audio"
+
+[product_media_product]
+other = "Product"
+
+[product_media_caption_fallback]
+other = "Nederlands"
+
+[product_noscript]
+other = "O nee! Je browser heeft JavaScript uitgeschakeld. Deze winkel heeft het nodig om goed te werken!"
+
+[product_noscript_email]
+other = "stuur ons een e-mail om te bestellen"
+
+[product_variant_pick]
+other = "KIES JE VARIANT"
+
+[product_unavailable]
+other = "Dit product is momenteel niet beschikbaar, uitverkocht of komt binnenkort!"
+
+[product_details_contents]
+other = "Inhoud van het product"
+
+[product_details_changed]
+other = "Wat is er veranderd"
+
+[product_details_languages]
+other = "Ondersteunde talen"
+
+[product_details_languages_body]
+other = "Dit materiaal ondersteunt meerdere talen:"
+
+[product_details_fine]
+other = "Fijne details"
+
+[product_details_fine_aria]
+other = "Tabel met fijne details"
+
+[product_details_detail]
+other = "Detail"
+
+[product_details_value]
+other = "Waarde"
+
+[product_details_subject]
+other = "Vak: {{ . }}"
+
+[product_details_subject_icon_alt]
+other = "Vakpictogram voor {{ . }}"
+
+[product_details_subjects_body]
+other = "Het leerplan is verdeeld in zes hoofdvakken die aansluiten bij de vakken op school."
+
+[product_details_part_of]
+other = "Dit materiaal hoort bij het"
+
+[product_details_subject_after]
+other = "vak. Hieronder volgt een samenvatting:"
+
+[product_details_faction_icon_alt]
+other = "Factionpictogram voor {{ . }}"
+
+[product_details_faction_after]
+other = "Faction."
+
+[product_details_faction_one_way]
+other = "Maar dat is slechts <em>één</em> manier om het onderwerp te behandelen en te verkennen!"
+
+[product_details_faction_move]
+other = "Je kunt altijd naar een <strong>andere Faction</strong> gaan voor een effectievere manier om hetzelfde onderwerp te behandelen."
+
+[product_details_faction_play]
+other = "<strong>Een quiz gedaan? Probeer een spel! Een spel gedaan? Probeer een escape room! Enzovoort.</strong>"
+
+[product_details_example]
+other = "Bijvoorbeeld:"
+
+[product_details_charm]
+other = "Charm: {{ . }}"
+
+[product_details_charm_after]
+other = "charm."
+
+[product_details_charm_visit]
+other = "Bezoek de hoofdpagina om te lezen wat dat betekent. Hieronder volgt een samenvatting:"
+
+[product_details_spell]
+other = "Onderwerp: {{ . }}"
+
+[product_details_spell_after]
+other = "onderwerp (of \"spell\")."
+
+[product_details_spell_multiple]
+other = "Dit materiaal behandelt ook andere onderwerpen. Om het overzichtelijk te houden, beschouwt het leerplan het eerstgenoemde onderwerp altijd als het belangrijkste."
+
+[product_details_spell_nav]
+other = "Gebruik de knoppen hieronder om naar het vorige of volgende onderwerp in het leerplan te gaan."
+
+[product_details_external]
+other = "Externe betoveringen"
+
+[product_details_external_body]
+other = "We delen graag en willen het onderwijs verbeteren; we zijn geen hebberige kobolden. Daarom <b>delen we bronbestanden</b> en <b>linken we naar verwant werk van anderen</b> waar dat kan. Bekijk hieronder wat er in dit project is gestopt of wat ervoor inspireerde. Steun die mensen als het kan!"
+
+[product_details_external_aria]
+other = "Tabel met externe links"
+
+[product_details_link]
+other = "Link"
+
+[product_details_explanation]
+other = "Uitleg"
+
+[product_details_source_name]
+other = "Broncode"
+
+[product_details_source_desc]
+other = "De volledige broncode en ruwe bestanden van dit product, gratis en naar wens te gebruiken!"
+
+[product_details_unnamed]
+other = "Naamloos"
+
+[product_details_no_desc]
+other = "Geen beschrijving opgegeven."
+
+[not_found_title]
+other = "Pagina niet gevonden"
+
+[not_found_subtitle]
+other = "404"
+
+[not_found_lead]
+other = "Deze pagina is verdwaald."
+
+[not_found_try]
+other = "Probeer een van deze plekken:"
+
+[not_found_home]
+other = "Home"
+
+[not_found_curriculum]
+other = "Leerplan"
+
+[not_found_free]
+other = "Gratis materiaal"
+
+[not_found_hat]
+other = "Helpful Hat"
+
+[not_found_library]
+other = "Bibliotheek"
+
+[not_found_search]
+other = "Zoek ernaar"
+
+[curriculum_path]
+other = "Het pad"
+
+[curriculum_six_levels]
+other = "Zes niveaus"
+
+[curriculum_help_before]
+other = "Weet je niet waar je moet beginnen? De"
+
+[curriculum_help_link]
+other = "Helpful Hat"
+
+[curriculum_help_after]
+other = "kiest een handvol materialen voor één onderwerp."
+
+[curriculum_ages]
+other = "Leeftijden: {{ . }}"
+
+[curriculum_illustration]
+other = "Illustratie van het leerplanpad"
+
+[gallery_aria]
+other = "Afbeeldingsgalerij"
+
+[gallery_prev]
+other = "Vorige afbeelding"
+
+[gallery_next]
+other = "Volgende afbeelding"
+
+[gallery_hint]
+other = "Klik op de pijlen of veeg om door alle afbeeldingen te bladeren. Klik op een afbeelding om hem te vergroten."
+
+[gallery_show]
+other = "Toon afbeelding {{ .current }} van {{ .total }}"
+
+[gallery_no_alt]
+other = "Geen beschrijving opgegeven."
+
+# M15: product curriculum navigation, free-resources list and Helpful Hat.
+[curriculum_next_title]
+other = "Klaar voor de volgende stap?"
+
+[curriculum_next_before]
+other = "Het onderwerp (de \"spell\") van dit product is"
+
+[curriculum_next_body]
+other = "Gebruik de knoppen om <strong>naar het volgende of vorige onderwerp te gaan</strong>. Waar mogelijk kiest het een product van hetzelfde type. Anders kom je op de overzichtspagina uit."
+
+[curriculum_next_full_before]
+other = "Of bekijk het"
+
+[curriculum_next_full_link]
+other = "volledige leerplan"
+
+[curriculum_next_full_after]
+other = "als overzicht."
+
+[curriculum_no_prev]
+other = "Geen vorig onderwerp :("
+
+[curriculum_no_next]
+other = "Geen volgend onderwerp :("
+
+[curriculum_other_title]
+other = "Een andere aanpak proberen?"
+
+[curriculum_other_before]
+other = "De Faction (het \"producttype\") van dit product is"
+
+[curriculum_other_body]
+other = "Deze aanpak werkt voor sommige apprentices wel en voor anderen niet! Daarom raden we aan om <strong>elk onderwerp op verschillende manieren te verkennen</strong>."
+
+[curriculum_other_more]
+other = "Misschien werkt een (ander) spel beter? Of een quiz, verhaal of escape room? Hieronder staan een paar willekeurige suggesties."
+
+[curriculum_other_nav]
+other = "Andere producten binnen dit onderwerp"
+
+[free_demo_title]
+other = "Demoproducten"
+
+[free_demo_body]
+other = "De producten hieronder zijn expres gemaakt als \"demo\" of \"proefversie\". We streven naar één zo'n product per Charm (= producttype). Gebruik ze om ons werk <strong>uit te proberen</strong> en te zien of het bij je past!"
+
+[free_store_title]
+other = "Winkelproducten"
+
+[free_store_body]
+other = "Dit is een willekeurige selectie producten die gratis aan je winkelwagen kunnen worden toegevoegd!"
+
+[free_direct_title]
+other = "Directe links"
+
+[free_direct_body]
+other = "De links hieronder leiden direct naar bestanden op een server. Je hoeft ze dus niet aan de winkelwagen toe te voegen en te \"kopen\"; je kunt ze meteen downloaden. (Sommige staan op een andere server dan de winkel; dat is ouder werk van vóór de opening van de winkel.)"
+
+[free_short_scifi]
+other = "KORT VERHAAL (SciFi):"
+
+[free_short_fantasy]
+other = "KORT VERHAAL (Fantasy):"
+
+[free_one_paper]
+other = "SPEL OP ÉÉN PAPIER:"
+
+[free_board_math]
+other = "BORDSPEL (Rekenen):"
+
+[free_board_language]
+other = "BORDSPEL (Taal):"
+
+[free_web_game]
+other = "WEBSITE-SPEL (Speel in de browser):"
+
+[free_external_title]
+other = "Extern materiaal"
+
+[free_external_body]
+other = "Het team achter The Wayward Melody beheert verschillende grote websites die <em>volledig gratis</em> zijn en misschien bij je passen."
+
+[free_external_more]
+other = "Daarnaast willen we graag ander gratis materiaal van mensen buiten ons noemen."
+
+[free_sorted_title]
+other = "Gesorteerd op prijs"
+
+[free_sorted_body]
+other = "Hieronder staat een lijst betaalde materialen, van goedkoopst naar duurst. Zo zie je ongeveer welke materialen als volgende gratis worden. De winkel bevat momenteel <strong>{{ .free }} gratis producten</strong> en <strong>{{ .paid }} betaalde producten</strong>."
+
+[hat_intro]
+other = "Weet je niet waar je moet beginnen? Weet je niet welk materiaal je bij een onderwerp moet kiezen? Geen probleem! De Helpful Hat helpt je graag!"
+
+[hat_type_intro]
+other = "Typ hieronder je onderwerp. De website kiest willekeurig een gevarieerd pakket lesmateriaal voor je."
+
+[hat_order_intro]
+other = "Ze staan in de \"aanbevolen volgorde\": van de eerste Faction (vooral verhalen) naar de laatste (vooral spellen)."
+
+[hat_topic]
+other = "Onderwerp"
+
+[hat_suggest]
+other = "Stel voor"
+
+[hat_help]
+other = "Begin met typen om de onderwerpen te zien, kies er een en klik daarna op Stel voor."
+
+[hat_plan_heading]
+other = "Jouw lesplan"
+
+[hat_empty_before]
+other = "Kies hierboven een onderwerp om een lesplan te zien. Probeer bijvoorbeeld"
+
+[hat_noscript_title]
+other = "De Helpful Hat heeft JavaScript nodig"
+
+[hat_noscript_body_before]
+other = "De hoed stelt je lesplan in de browser samen. Je kunt nog steeds het"
+
+[hat_noscript_link]
+other = "leerplan"
+
+[hat_noscript_after]
+other = "bekijken en hieronder elk onderwerp openen."
+
+[hat_all_topics]
+other = "Alle onderwerpen"
+
+[product_details_part_of_de]
+other = "Dit materiaal hoort bij de"
+
+[product_details_product_part_of_de]
+other = "Dit product hoort bij de"
+
+[hat_no_resources]
+other = "We hebben nog geen materiaal voor \"{spell}\". Probeer een ander onderwerp."
+
+[hat_note]
+other = "Eén materiaal uit elke Faction die iets voor dit onderwerp heeft, in de aanbevolen lesvolgorde."
+
+[hat_again]
+other = "Probeer een andere combinatie"
+
+[hat_no_match]
+other = "Geen onderwerp gevonden voor \"{spell}\". Controleer de spelling of kies een onderwerp uit de lijst."
+
+[free_ext_pandaqi_games]
+other = "gratis bordspellen en videospellen voor alle leeftijden."
+
+[free_ext_pandaqi_tutorials]
+other = "gratis hoogwaardige tutorials (tekst + beeld + interactieve voorbeelden) over allerlei onderwerpen."
+
+[free_ext_pandaqi_blog]
+other = "bevat de devlogs (of \"ontwikkelaarsdagboeken\") van talrijke projecten, met inzicht en wijze lesjes."
+
+[free_ext_saga]
+other = "gratis fantasyverhalen die zich allemaal in hetzelfde universum afspelen, voor alle leeftijden."
+
+[free_ext_tiamo]
+other = "de auteurswebsite van Tiamo Pastoor, met nog een plek waar je zijn boeken kunt kopen en de dagboeken/voortgang kunt lezen."
+
+[free_ext_khan]
+other = "gewoon een geweldige plek om te leren, vooral gericht op rekenen."
+
+[free_ext_duolingo]
+other = "de bekende app/website om talen te leren."
+
+[free_ext_splashlearn]
+other = "een leerplan van digitale spellen, volledig gratis voor <em>leerkrachten</em>."
+
+[product_details_subject_body]
+other = "Dit materiaal hoort bij het vak {{ . }}. Hieronder volgt een samenvatting:"
+
+[product_details_spell_body]
+other = 'Dit materiaal hoort bij het onderwerp {{ . }} (of "spell").'
+
+[product_meta_language]
+other = "Taal"
+
+[product_meta_age]
+other = "Leeftijd"
+
+[product_meta_duration]
+other = "Duur"
+
+[product_meta_player_count]
+other = "Aantal spelers"
+
+[product_meta_subject]
+other = "Onderwerp"
+
+[product_meta_textless]
+other = "Zonder tekst"
+
+[product_meta_color]
+other = "Kleur"
+
+[product_meta_multiplayer_mode]
+other = "Spelmodus"
+
+[product_meta_activity_structure]
+other = "Opbouw"
+
+[product_meta_interactive_media]
+other = "Interactieve media"
+
+[product_meta_level]
+other = "Niveau"
+
+[product_meta_categories]
+other = "Categorieën"

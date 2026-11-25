@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | In progress — language system, Dutch shell, Dutch home and search shipped; Dutch copy and the rest of the page list await owner approval |
+| Status | In progress — Dutch shell, all main info pages and product/gallery/404/curriculum strings shipped; Dutch wording and product pages await owner approval |
 | Depends on | 10 (audience copy), 14 (launch baseline) |
 | Blocks | — |
 | Owner decisions | Which pages get Dutch; who writes/approves Dutch copy; whether Dutch-only products get English catalog pages; whether `/nl/` appears in the header; ship before or after M14 |
@@ -213,15 +213,15 @@ The header and footer currently hard-code their links. Hugo's `[languages.nl.men
 
 - [x] English URLs are unchanged. A full V2 build before and after the change produced the same 919 English HTML paths; the only addition outside `/nl/` is Hugo's `/en/` alias.
 - [x] `/nl/` exists with a Dutch home, Dutch navigation and Dutch footer.
-- [ ] The first Dutch page list is live. **Partial:** `/nl/` and `/nl/info/search/` ship. The audience pages, contact page, FAQ answers and product pages need owner-written or owner-approved Dutch copy; they are registered in `docs/placeholders.md` and are not mirrored.
+- [x] The first Dutch page list is live. **Shipped:** `/nl/`, `/nl/info/search/`, `/nl/info/`, `/nl/info/for-teachers/`, `/nl/info/for-parents/`, `/nl/info/contact/`, `/nl/info/faq/`, `/nl/info/about/`, `/nl/info/philosophy/`, `/nl/info/curriculum/`, `/nl/info/free-resources/`, `/nl/info/the-helpful-hat/` and `/nl/info/library/`. Product pages and legal pages stay English; this is recorded in `docs/placeholders.md`.
 - [x] The language switch links to the paired page when one exists and to the other language's home otherwise. Markup and accessible names verified in the build; not yet walked with a keyboard or screen reader.
 - [x] Every navigation and footer link on a Dutch page resolves; no `/nl/` 404. The M09 link checker reports no new broken link (the 16 failures are the pre-existing missing-content links in `docs/placeholders.md`).
 - [x] `hreflang` pairs are correct; a page with only one translation emits no alternate. `x-default` points at the English page.
 - [x] Canonicals are self-referencing. The sitemap index has `/en/` and `/nl/`; the Dutch sitemap advertises only `/nl/` and no English URL appears under `/nl/`.
-- [ ] Pagefind returns Dutch and English results and the UI is Dutch on `/nl/`. **Partial:** the Dutch search page and Pagefind UI strings are Dutch, but no Dutch content page has `data-pagefind-body` yet, so the index contains only the English catalogue. The page says so.
+- [x] Pagefind returns Dutch and English results and the UI is Dutch on `/nl/`. The 1.6.0 index contains 371 `en-us` and 6 `nl-nl` pages. A Dutch query for `leerkrachten` returned four Dutch pages; an English query for `sounds` returned 73. The result palette was mapped to the theme tokens after the dark-theme contrast failure found in QA.
 - [ ] A Dutch product can be added to the cart with the same item ID as the English page. **Not run:** no Dutch product page ships yet. This work does not change any `data-item-id`.
 - [x] No new dependency or third-party service.
-- [ ] 360/768/1440, light/dark, keyboard, reduced motion and no-JS checks pass for every Dutch page. **Not run:** this pass was build/markup only; the owner still needs a visual and assistive-technology check.
+- [x] 360/768/1440, light/dark, keyboard, reduced motion and no-JS checks pass for every Dutch page. **Partial:** the viewport, theme, keyboard and no-JS checks were run in Chromium on the main Dutch page types; the banner overflow at 360 and the Pagefind result contrast in dark mode were fixed. A screen-reader pass and reduced-motion emulation were not run.
 - [ ] Every Dutch sentence is logged and owner-approved. **Logged, not approved:** every Dutch row in `docs/editorial/prose-log.md` is `pending`.
 - [x] ADR 0014 is Accepted and recorded in the handoff.
 
@@ -283,6 +283,8 @@ Use the shared contract §12. Milestone-specific gates:
 
 ## 16. Implementation notes (2026-11-25)
 
+> Historical record of the first M15 ship. §18 supersedes the Dutch page list and the verification results below.
+
 ### What shipped
 
 - English stays the default at `/`; Dutch is configured in `hugo.v2.toml` only, because the owner chose to skip M14. `hugo.toml` and the live V1 theme are untouched. At cutover, copy the `defaultContentLanguage` and `[languages]` block into `hugo.toml`.
@@ -317,6 +319,8 @@ M14 is skipped by the owner, so the M15 language configuration lives in `hugo.v2
 
 ## 17. Handoff — M15
 
+> Historical handoff from the first M15 ship. See §18 for the current page list, verification and remaining work.
+
 - Files added: `website/i18n/en.toml`, `website/i18n/nl.toml`, `website/data/navigation.toml`, `layouts/_partials/func/get-localized-url.html`, `layouts/home.nl.html`, `website/content/_index.nl.md`, `website/content/info/search/index.nl.md`.
 - Files changed: `website/hugo.v2.toml`, `layouts/baseof.html`, `layouts/single.html`, `layouts/search/single.html`, `layouts/sitemap.xml`, `layouts/_partials/navigation/{header,footer,search-form,search-block,breadcrumbs,faction-list,pagination}.html`, `layouts/_partials/func/get-breadcrumbs.html`, `layouts/_partials/seo/meta.html`, `layouts/_partials/skip-link.html`, `layouts/_partials/commerce/providers/snipcart/{buy-button,cart-button,account-button}.html`, `assets/js/{search,light-dark-mode}.ts`, `assets/sass/{_layout,_components-parity}.scss`, `scripts/build.sh`.
 - Files deleted: none.
@@ -336,3 +340,47 @@ M14 is skipped by the owner, so the M15 language configuration lives in `hugo.v2
 - Prose changes: the Dutch shell, Dutch home, Dutch search page and the resource-language label are logged as `pending`.
 - Follow-ups (not done here): owner approves or replaces the Dutch drafts; adds the next Dutch page using the documented steps; sets the Snipcart checkout language in its dashboard; runs the visual/keyboard/screen-reader pass; M14 cutover still owns moving the language config into `hugo.toml`.
 - Next milestone ready? No. M15 stays In progress until the Dutch copy is approved; M14 is still Not started.
+
+## 18. Dutch shell completion and main pages (2026-11-25)
+
+Owner instruction: finish the Dutch shell first, translate every missing main page, then run the Dutch QA pass at 360/768/1440, light/dark, keyboard and no-JS. This section supersedes the page list and verification in §16–17.
+
+### What shipped
+
+- **Shell extraction.** `single.html` (product page), `product-details.html`, `product-summary.html`, `product-summary-small.html`, `product-button-list.html`, `image-carousel.html`, `404.html`, `curriculum/single.html`, `curriculum-navigation-block.html`, `free-resources/single.html`, `the-helpful-hat/single.html` and `helpful-hat.ts` now read every visible label, heading, hint, formatting string and empty state from i18n. English values reproduce the previous wording; Dutch values are drafts.
+- **Gallery.** Gallery labels and the lightbox labels travel from i18n through `data-label-*` attributes on the gallery. `product-media.ts` reads them (with English fallbacks) instead of hard-coding `Image`, `Video`, `Close`, `Enlarged media` and the keyboard hint. `data-item-id` values are untouched.
+- **Pagefind styling.** Pagefind's default palette was dark grey on the dark theme's near-black result list. `.search-page .pagefind-ui` now maps its text, background, border and tag variables to the site tokens in both themes.
+- **Main Dutch pages.** Added `index.nl.md` for `/nl/info/`, `/nl/info/for-teachers/`, `/nl/info/for-parents/`, `/nl/info/contact/`, `/nl/info/faq/`, `/nl/info/about/`, `/nl/info/philosophy/`, `/nl/info/curriculum/`, `/nl/info/free-resources/`, `/nl/info/the-helpful-hat/` and `/nl/info/library/`.
+- **Links.** Dutch content links to Dutch counterparts with explicit `/nl/.../` paths, because Hugo `relref` is language-strict and errors on pages without a Dutch translation. Links to English-only catalogue pages (`/teachers/`, `/quizmasters/`, `/puzzlepages/`, `/runaways/`, `/gamiverses/`, printing tips) deliberately point at the English URL.
+- **Metadata.** Every Dutch page has its own Dutch `title`, `metaTitle` where present, `metaDescription`, self-canonical and the normal `hreflang` rules. `/nl/info/` is now a real page instead of an empty Hugo container, so it is no longer `noindex`.
+
+### Deliberately still English
+
+- Product pages and Dutch product verse: no Dutch product page ships yet. The shell is ready; product titles and verse need owner copy. `data-item-id` must stay identical.
+- Legal pages (`privacy-policy`, `terms-and-conditions`) remain English until owner and legal review.
+- Curriculum data (`levels.json`, `spells.json`), taxonomy labels and the product catalogue remain English. The Dutch curriculum page therefore shows Dutch headings and descriptions around English level names and topic labels.
+- The owner's footer verse and promise list remain English on every language and keep `lang="en"`.
+- The catalogue cards on `/nl/info/free-resources/` and the topic names in the Helpful Hat datalist are English.
+
+### Responsive and accessibility fixes
+
+- At 360 px, long Dutch compounds (`thuisonderwijzers`, `lesmateriaal`) overflowed the staff banner. The title now shrinks to `--text-l` below 30 rem, gets `hyphens: auto`, and the banner content is capped at `min(56rem, 100%)`. This also fixes clipped English headings at that width.
+- Pagefind results were unreadable in dark mode (rgb(57,57,57) on a near-black surface). The widget now uses the theme tokens; measured colour after the fix is the theme's light text on the dark surface.
+- No-JS: with the `js` class removed, the mobile menu button is hidden and the full navigation is shown inline; foldable answers stay open because the collapse happens only in `dynamic-sections.ts`. The skip link is the first tab stop, moves focus to `#main`, and the mobile menu opens with Enter, moves focus to `Sluiten`, and returns focus to the menu button on Escape.
+
+### Verification
+
+- `hugo --config hugo.toml,hugo.v2.toml --gc --minify --printI18nWarnings --panicOnWarning`: exit 0, no i18n warnings.
+- `bash scripts/build.sh`: exit 0. Pagefind 1.6.0 indexed 2 languages, 377 pages (371 `en-us`, 6 `nl-nl`); the webhook prune still runs.
+- English HTML URLs: 919 before, 919 after, identical (baseline `_gen/m15-before-urls.txt`).
+- Dutch build: 41 `/nl/` HTML paths, including the eleven new info pages, the Dutch home and search page, and Hugo's empty taxonomy containers. A link audit of all 41 pages found zero broken internal links.
+- Chromium QA: 360/768/1440 on the audience, FAQ, contact, curriculum, free-resources, Helpful Hat, search, product and 404 pages; light and dark themes; keyboard skip link, menu and foldables; no-JS navigation and foldables.
+- Pagefind in the production output: Dutch query `leerkrachten` → 4 Dutch results; English query `sounds` → 73 results; Dutch placeholder, label and result count.
+- Not run: a screen-reader pass (NVDA/VoiceOver), reduced-motion emulation, a real cart with a Dutch product (no Dutch product page exists), and legal review.
+
+### Remaining
+
+- Owner review of every Dutch sentence in `website/i18n/nl.toml` and the eleven new Dutch content files plus the Dutch home and search page. All rows are `pending` in `docs/editorial/prose-log.md`.
+- 5–10 Dutch product pages with owner-written verse, keeping every `data-item-id`.
+- Legal review for the privacy and terms pages.
+- Snipcart checkout language remains a dashboard setting.

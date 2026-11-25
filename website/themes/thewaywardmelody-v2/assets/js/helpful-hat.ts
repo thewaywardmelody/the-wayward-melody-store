@@ -110,7 +110,10 @@ const renderPlan = (
 ): void => {
   if (!plan.length) {
     const message = document.createElement("p");
-    message.textContent = `We have no resources for "${spell}" yet. Try another topic.`;
+    const noResources =
+      container.dataset.labelNoResources ??
+      `We have no resources for "{spell}" yet. Try another topic.`;
+    message.textContent = noResources.replace("{spell}", spell);
     container.replaceChildren(message);
     return;
   }
@@ -137,12 +140,13 @@ const renderPlan = (
   const note = document.createElement("p");
   note.className = "lesson-plan-note";
   note.textContent =
+    container.dataset.labelNote ??
     "One resource from each Faction that has one for this topic, in the recommended teaching order.";
 
   const again = document.createElement("button");
   again.type = "button";
   again.className = "button button-secondary button-size-m";
-  again.textContent = "Try another combination";
+  again.textContent = container.dataset.labelAgain ?? "Try another combination";
   again.addEventListener("click", onReshuffle);
 
   container.replaceChildren(list, note, again);
@@ -173,7 +177,10 @@ const activateHelpfulHat = (): void => {
     const spell = findSpell(input.value, labels);
     if (!spell) {
       const message = document.createElement("p");
-      message.textContent = `No topic matches "${input.value.trim()}". Check the spelling or pick a topic from the list.`;
+      const noMatch =
+        output.dataset.labelNoMatch ??
+        `No topic matches "{spell}". Check the spelling or pick a topic from the list.`;
+      message.textContent = noMatch.replace("{spell}", input.value.trim());
       output.replaceChildren(message);
       input.focus();
       return;

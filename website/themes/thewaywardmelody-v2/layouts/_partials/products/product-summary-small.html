@@ -35,7 +35,7 @@
             <span class="icon subject-icon-{{ $subject_data.single }}" aria-hidden="true"></span>
             {{ $subject_data.single | upper }}
             <span aria-hidden="true">&middot;</span>
-            <span>LEVEL {{ $level_data.string }}</span>
+            <span>{{ i18n "product_level_upper" $level_data.string }}</span>
         </p>
         <h3 class="product-summary-small-title"><a href="{{ .RelPermalink }}">{{ .Title }}</a></h3>
         <p class="product-summary-small-description">{{ $description }}</p>

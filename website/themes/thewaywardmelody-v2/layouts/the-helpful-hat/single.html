@@ -6,20 +6,20 @@
 {{ $example := "" }}
 
 <section class="section">
-    {{ $helpful_hat_intro := `<p>Unsure where to start? Unsure which resources to pick when exploring a topic? No problem! The Helpful Hat is here to help!</p>` }}
+    {{ $helpful_hat_intro := printf `<p>%s</p>` (i18n "hat_intro") }}
     {{ partial "views/character-bubble.html" (dict "context" . "id" "wisdom-witch" "side" "left" "size" "m" "decorative" false "edge" true "content" $helpful_hat_intro) }}
 
     <div class="text-reader">
-    <p>Type into the box below to find your topic. The website will randomly select a varied bundle of teaching resources for you.</p>
-    <p>They are listed in the "recommended order": moving from the first Faction (mostly stories) to the last (mostly games).</p>
+    <p>{{ i18n "hat_type_intro" }}</p>
+    <p>{{ i18n "hat_order_intro" }}</p>
 
     <div class="helpful-hat-form">
-        <label class="helpful-hat-label" for="spell-selector-input">Topic</label>
+        <label class="helpful-hat-label" for="spell-selector-input">{{ i18n "hat_topic" }}</label>
         <div class="helpful-hat-controls">
             <input class="input" type="text" list="spell-selector-datalist" id="spell-selector-input" name="query" autocomplete="off" aria-describedby="spell-selector-help">
-            <button class="button button-size-m" type="button" data-hat-suggest>Suggest</button>
+            <button class="button button-size-m" type="button" data-hat-suggest>{{ i18n "hat_suggest" }}</button>
         </div>
-        <p class="helpful-hat-help" id="spell-selector-help">Start typing to see the topics we have, pick one, then choose Suggest.</p>
+        <p class="helpful-hat-help" id="spell-selector-help">{{ i18n "hat_help" }}</p>
         <datalist id="spell-selector-datalist">
             {{ range $spell, $pages := .Site.Taxonomies.spell }}
                 {{ $spell_data := index $.Site.Data.spells $spell }}
@@ -32,19 +32,23 @@
         </datalist>
     </div>
 
-    <h2 class="heading-decorations" id="your-lesson-plan">Your Lesson Plan</h2>
-    <div id="spell-selector-results" class="helpful-hat-results" aria-live="polite">
-        <p>Pick a topic above to see a lesson plan. For example, try <button class="button-link" type="button" data-hat-example="{{ $example }}">{{ $example }}</button>.</p>
+    <h2 class="heading-decorations" id="your-lesson-plan">{{ i18n "hat_plan_heading" }}</h2>
+    <div id="spell-selector-results" class="helpful-hat-results" aria-live="polite"
+        data-label-no-resources="{{ i18n "hat_no_resources" }}"
+        data-label-note="{{ i18n "hat_note" }}"
+        data-label-again="{{ i18n "hat_again" }}"
+        data-label-no-match="{{ i18n "hat_no_match" }}">
+        <p>{{ i18n "hat_empty_before" }} <button class="button-link" type="button" data-hat-example="{{ $example }}">{{ $example }}</button>.</p>
     </div>
     </div>
 </section>
 
 <noscript>
     <section class="section text-reader">
-        <h2 class="heading-decorations">The Helpful Hat needs JavaScript</h2>
-        <p>The hat builds your lesson plan in the browser. You can still browse the <a href="/info/curriculum/">curriculum</a> and open any topic below.</p>
+        <h2 class="heading-decorations">{{ i18n "hat_noscript_title" }}</h2>
+        <p>{{ i18n "hat_noscript_body_before" }} <a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/curriculum/") }}">{{ i18n "hat_noscript_link" }}</a> {{ i18n "hat_noscript_after" }}</p>
         <details class="section-foldable">
-            <summary class="section-foldable-header">All topics</summary>
+            <summary class="section-foldable-header">{{ i18n "hat_all_topics" }}</summary>
             <div class="section-foldable-content">
                 <ul>
                     {{ range $spell, $pages := .Site.Taxonomies.spell }}

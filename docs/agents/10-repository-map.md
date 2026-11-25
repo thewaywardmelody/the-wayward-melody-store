@@ -306,6 +306,12 @@ M15 ships a partial Dutch edition. A page is translated only when a Dutch reader
 
 Dutch-only pages are allowed (`index.nl.md` with no English file); they are self-canonical and have no English alternate. The Dutch edition intentionally does not mirror the cart, checkout, search index or taxonomy catalogue until Dutch content exists.
 
+Shipped Dutch pages (2026-11-25): `/nl/`, `/nl/info/search/`, `/nl/info/`, `/nl/info/for-teachers/`, `/nl/info/for-parents/`, `/nl/info/contact/`, `/nl/info/faq/`, `/nl/info/about/`, `/nl/info/philosophy/`, `/nl/info/curriculum/`, `/nl/info/free-resources/`, `/nl/info/the-helpful-hat/` and `/nl/info/library/`. Product and legal pages remain English.
+
+Use explicit `/nl/.../` links inside Dutch content. Hugo `relref` is language-strict: it errors when the target has no Dutch translation, so it cannot be used for the shared English catalogue (`/teachers/`, printing tips, and so on). Template links keep using `func/get-localized-url.html`.
+
+The Dutch pages are part of the QA matrix in `roadmap/milestone-15-localization.md` §18: 360/768/1440, light/dark, keyboard and no-JS. The 360 px banner typography and the Pagefind dark-theme palette are the two fixes that pass produced.
+
 ## 11. Environment notes
 
 - Windows + Git Bash. Use POSIX syntax (`mv`, `rm`, `/dev/null`), not `cmd.exe` syntax.
