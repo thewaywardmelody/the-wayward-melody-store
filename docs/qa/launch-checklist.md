@@ -82,3 +82,19 @@ The audit sends a HEAD request, retries with GET when the server rejects HEAD, f
 4. Restore `theme = "thewaywardmelody-v2"` after the incident.
 
 The old theme directory is untouched.
+
+## M14 review — 2026-11-25
+
+This review started from HEAD `d8bac77` and added the `_headers` file and the `dev.sh` process fix; the content build is otherwise unchanged.
+
+| Check | Result |
+| --- | --- |
+| Stray dev servers | Stopped Hugo PIDs 2120 and 10824 on port 1314. A `bun serve.ts` process was present but belongs to Freebuff Desktop's bridge, not this project, so it was left alone. |
+| `scripts/dev.sh` | `PORT=0` now falls back to 1314. Hugo runs as a tracked child and the trap kills the process tree on Windows. Start/stop test: port 1314 became free and no `hugo.exe` remained. |
+| Security headers | `website/static/_headers` added and copied to `website/public/_headers`: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and HSTS. A CSP is deferred to the sign-off. |
+| Production smoke test | Served `website/public` on 127.0.0.1:1414. Home, the Sleigh product, search and a missing URL returned 200/200/200/404; `/nl/404.html` returned 200; Pagefind JS/CSS returned 200 with the right content types. |
+| Home in browser | Title correct, one `h1` ("Games that teach"), production canonical, CSS and main JS loaded. |
+| Product in browser | `Sleigh` title and `h1`, `data-item-id=sleigh`, `Add To Cart (€0)`, Product schema with `InStock`, production canonical; no first-party asset failures. |
+| Search in browser | Query "sleigh" returned 2 results (Sleigh, Sleighwell) and the full filter pane (25+ filter groups). |
+| 404 in browser | Missing URL returned HTTP 404, title "404 Page not found", `h1` "Page not found", recovery links and search form, `noindex`. |
+| Known third-party console noise | Snipcart requests `l10n/en-us.json` (404) and falls back to `en.json` (200); Pagefind emits the matching `en-us` → `en` fallback warning. This is third-party fallback behaviour, not a first-party failure. |

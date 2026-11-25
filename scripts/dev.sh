@@ -17,6 +17,11 @@ ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
 cd "$ROOT/website"
 
 PORT="${PORT:-1314}"
+# An exported PORT=0 (common in agent and CI shells) means "choose any free
+# port" to Hugo. The printed URL then lies and the process is hard to find.
+if [ "$PORT" = "0" ]; then
+  PORT=1314
+fi
 CONFIG_FILE=".dev-segments.toml"
 MODE="home"
 PATHS=()
@@ -42,7 +47,18 @@ if [ ${#PATHS[@]} -gt 0 ]; then
   MODE="paths"
 fi
 
+HUGO_PID=""
 cleanup() {
+  if [ -n "$HUGO_PID" ]; then
+    # Git Bash on Windows: the Chocolatey hugo shim starts a child process.
+    # Kill the tree, not just the shim, or the real server survives.
+    if command -v taskkill >/dev/null 2>&1; then
+      taskkill //PID "$HUGO_PID" //T //F >/dev/null 2>&1 || true
+    else
+      kill "$HUGO_PID" >/dev/null 2>&1 || true
+    fi
+    HUGO_PID=""
+  fi
   rm -f "$CONFIG_FILE"
 }
 trap cleanup EXIT INT TERM
@@ -52,7 +68,9 @@ if [ "$MODE" = "all" ]; then
   echo "http://127.0.0.1:${PORT}/"
   hugo server \
     --renderToMemory --navigateToChanged --buildDrafts \
-    --bind 127.0.0.1 --port "$PORT"
+    --bind 127.0.0.1 --port "$PORT" &
+  HUGO_PID=$!
+  wait "$HUGO_PID"
   exit 0
 fi
 
@@ -94,4 +112,6 @@ echo "Other pages 404 until named: bash scripts/dev.sh /path/to/page/"
 echo "Whole site: bash scripts/dev.sh --all"
 hugo server --config "hugo.toml,$CONFIG_FILE" \
   --renderSegments dev --renderToMemory --navigateToChanged --buildDrafts \
-  --bind 127.0.0.1 --port "$PORT"
+  --bind 127.0.0.1 --port "$PORT" &
+HUGO_PID=$!
+wait "$HUGO_PID"

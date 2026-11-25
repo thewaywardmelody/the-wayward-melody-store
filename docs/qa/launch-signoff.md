@@ -4,6 +4,21 @@
 
 The repository checks that already pass are recorded in [launch-checklist.md](launch-checklist.md). No production deployment was performed.
 
+## Launch-impact order
+
+The sections below stay grouped by workstream. If you can only do part of the list, this is the order that protects the store. **P1** means before taking money; **P2** means before calling the store large or professional; **P3** means after launch.
+
+| Rank | Workstream | Why it comes first |
+| --- | --- | --- |
+| 1 | **Legal truthfulness** (§5) | The Privacy Policy and Terms exist, but the privacy page says no personal data is stored while Snipcart and Mollie process orders, and the terms say all sales are final. Both need owner/legal review before money changes hands. |
+| 2 | **Sellable catalogue** (§4) | 62 products cannot be bought and 29 pages still show visible `@TODO`; that is the difference between a catalogue and a store. |
+| 3 | **Live commerce proof** (§6) | A test-mode checkout, delivery email, secure download and refund path must work before the store opens. |
+| 4 | **Publish, smoke and rollback** (§1) | Home, product, search and 404 on the real domain; a rehearsed rollback is the safety net. |
+| 5 | **Human accessibility and responsive pass** (§7) | Automated checks are clean; the remaining risk is the human experience. |
+| 6 | **Scale and school use** (§4) | Filters, classroom/school purchasing and curriculum gaps matter once traffic and class orders arrive. |
+| 7 | **Dutch breadth and assets** (§2–§3, §5) | The Dutch shell is live; product/legal translation and the remaining art are breadth, not launch blockers. |
+| 8 | **Post-launch operations** (§8) | Monitoring, backups, security and cleanup after stability. |
+
 ---
 
 ## 1. Publish the site
@@ -17,7 +32,7 @@ The repository checks that already pass are recorded in [launch-checklist.md](la
 
 ### Live checks, on the real HTTPS domain
 
-- [ ] Home renders; fonts load; the staff animates; the console is clean.
+- [ ] Home renders; fonts load; the staff animates; the console is clean apart from the known Snipcart/Pagefind `en-us` → `en` locale fallback (a third-party 404/warning, not a functional failure).
 - [ ] Every Faction root, one product, one term, one article, curriculum, free resources, search, Helpful Hat and 404 render.
 - [ ] The cart opens and a test item can be added in Snipcart test mode; the checkout handoff opens.
 - [ ] Light/dark persists across navigation and reload.
@@ -25,6 +40,8 @@ The repository checks that already pass are recorded in [launch-checklist.md](la
 - [ ] CSS, JS, fonts and images return 200 with the right content type and long-lived cache headers on fingerprinted assets.
 - [ ] `sitemap.xml`, `robots.txt` and `index.csv` are live and correct.
 - [ ] Canonical, Open Graph and JSON-LD point at `https://thewaywardmelody.com`, not a preview host.
+- [ ] Preview deployments are not indexed: confirm the `*.pages.dev` host is blocked (Cloudflare Access or a host-aware noindex), because `robots.txt` cannot distinguish preview from production.
+- [ ] Security headers are present: `X-Content-Type-Options`, `Referrer-Policy`, `X-Frame-Options`, `Permissions-Policy` and HSTS from `website/static/_headers`.
 - [ ] No mixed content and no `www`/non-`www` redirect loop.
 - [ ] Mobile Safari and Chrome spot check; desktop Chrome, Firefox and Edge spot check.
 - [ ] Performance spot check on the live URL with cache disabled and mobile throttling.
@@ -178,6 +195,11 @@ These targets do not exist, so their links were removed in M14 to keep the inter
 - [ ] Decide whether product pages show AI-usage labels, and supply the values per product.
 - [ ] Supply the Google Merchant Center `google_product_category` mapping for each product type; a blank category is allowed.
 
+### Scale and school use
+
+- [ ] **P2 — Decide the school purchasing path.** The FAQ and `/info/for-teachers/` already say one purchase may be printed for another class and no extra licence is needed; keep or revise that promise. The missing part is school purchasing: VAT invoice, purchase-order support and a bulk or multi-class discount policy.
+- [ ] **P3 — Add "complete the set" cross-sell.** Use the existing charm/spell data on product and bundle pages; this is the cheapest large-catalogue improvement in the commerce review.
+
 ---
 
 ## 5. Prose, metadata and Dutch
@@ -190,6 +212,14 @@ These targets do not exist, so their links were removed in M14 to keep the inter
 - [ ] Approve alt text for every owner-supplied meaningful image.
 - [ ] Approve the one-line shipping-cost/minimum-order sentence shown near a physical product's buy box.
 - [ ] Approve the final store-open or store-closed notice.
+
+### Legal pages (review, not creation)
+
+The Privacy Policy and Terms & Conditions exist and are linked from the footer. They are not missing. The work is accuracy and legal review:
+
+- [ ] **P1 — Review the Privacy Policy against the actual order flow.** It currently says the store "does not track, store or ask for any personal data", but Snipcart, Mollie and Cloudflare process order, payment and delivery data. Add the controller identity, purposes and legal bases, retention, processors, cookies/local storage, data-subject rights, complaint route and supervisory authority. Do not publish a "no personal data" claim while orders are fulfilled.
+- [ ] **P1 — Review the Terms and refund policy against EU consumer law.** The Terms say all sales are final, and the FAQ says there is no automatic refund or return. That includes physical goods. EU distance selling normally gives a 14-day withdrawal right, with a narrow digital-content waiver; physical goods also carry return and legal-guarantee rights. Have the owner/legal counsel confirm or correct the wording, the waiver and the two-year guarantee.
+- [ ] **P2 — Decide whether shipping, returns and refunds get one canonical policy page.** The rules are currently split across the FAQ, About and Terms; a larger store should link one policy page from the footer and the product page.
 
 ### Dutch edition
 
@@ -216,6 +246,16 @@ These targets do not exist, so their links were removed in M14 to keep the inter
 - [ ] Replace the three webhook `PRIVATE_TOKEN` placeholders with real secrets outside this repository: `connect-snipcart.ts`, `connect-printify.ts`, `connect-printful.ts`. The bundles are built but cannot authenticate until the secrets exist.
 - [ ] Decide whether to reopen the store. If yes, remove the "store is currently closed" notice and add the approved reopen copy; if no, keep the notice.
 
+### Physical goods, bundles and order operations
+
+These matter only once physical goods or bundles are part of the opening catalogue; there is no live physical or bundle product in the content today.
+
+- [ ] **P2 — Decide the opening catalogue: digital-only, or digital plus physical/merchandise.** If physical, publish one real physical product and exercise zone, weight, minimum order, Printful/Printify forwarding and the shipping-rate worker. If digital-only, say so in the store notice and keep the physical templates dormant.
+- [ ] **P2 — Decide how bundles sell.** The current bundle page is a curated cart, not a bundle price or SKU. Choose one bundle SKU with backend delivery, or cart lines with an automatic discount, before advertising a bundle.
+- [ ] **P1 — Confirm order-email deliverability and domain authentication.** Check SPF, DKIM and DMARC for `thewaywardmelody.com` and send a real test order to a mailbox you control; the FAQ already admits delivery emails can fail.
+- [ ] **P2 — Confirm order export, retention and backups.** Record where orders, invoices and customer data live, who can export them, how long they are retained, and how a restore is performed.
+- [ ] **P3 — Decide stock and limited-edition behaviour.** Print-on-demand forever, or real counts with a sold-out state; also confirm that `free: true` is not allowed on a physical item.
+
 ---
 
 ## 7. Accessibility and browser review
@@ -229,6 +269,7 @@ These targets do not exist, so their links were removed in M14 to keep the inter
 - [ ] Review the nine caption files when supplied and confirm the player shows them.
 - [ ] Decide what to do with the three remaining dead external links: the two retired GitHub repositories (`Pandaqi/pq-escape`, `Pandaqi/pq-puzzle`) and the removed `pandaqi.com/photomone-games/` page. The other external failures were bot blocks: BoardGameGeek returns 403, the Amazon author store returns 503, and two Google help URLs return 404 to the crawler but 200 to a browser.
 - [ ] Re-run the external-link audit after those fixes; the method and the 498-URL source list are in the [launch checklist](launch-checklist.md).
+- [ ] **P2 — Publish an accessibility statement after the manual pass.** Add `/info/accessibility/` with the WCAG 2.2 AA target, what was tested, known limitations, the contact route and the review date. Do not claim full conformance before the screen-reader, keyboard and zoom checks are done.
 
 ---
 
@@ -241,6 +282,9 @@ Recommended stability period: 14 days.
 - [ ] Decide whether to accept the 207.5 MiB build (204.9 MiB without Pagefind) against the 198.6 MiB M11 budget, or schedule a follow-up.
 - [ ] Write the short "Version 2" library article, in the owner's voice, only with approval.
 - [ ] Record the reopening date and any remaining D5 decision in ADR 0005 or a superseding ADR.
+- [ ] **P2 — Choose the production operations baseline.** At minimum: a no-tracking uptime/error check (or an explicit decision to run without one), a Cloudflare/Snipcart access review, and a quarterly order/customer-data export and restore check.
+- [ ] **P2 — Add a Content Security Policy after the third-party audit.** Baseline headers now ship in `website/static/_headers`; a CSP needs an allowlist for Snipcart, Mollie and Pagefind, so do it as a separate tested change rather than guessing.
+- [ ] **P3 — Decide how success is measured without tracking.** Search Console, Merchant Center, order counts and direct feedback are the available signals; do not add analytics that breaks the store's no-tracking promise without an explicit decision.
 
 ---
 

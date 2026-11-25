@@ -5,6 +5,7 @@ public/
 # it never serves this directory as static files.
 /website/functions/
 website/.dev-segments.toml
+website/.hugo_build.lock
 
 # too large, don't need to be tracked
 *.zip
