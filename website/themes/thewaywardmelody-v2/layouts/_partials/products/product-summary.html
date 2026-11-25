@@ -1,8 +1,10 @@
-{{ $data := partial "func/get-product-data.html" . }}
-{{ $level_data := partial "func/get-level.html" $data.level }}
-{{ $subject_data := partial "func/get-subject.html" . }}
+{{/* M11: these helpers run for every card on every listing, so each one is
+     cached against the page that defines its output. */}}
+{{ $data := partialCached "func/get-product-data.html" . .RelPermalink }}
+{{ $level_data := partialCached "func/get-level.html" $data.level (printf "%v" $data.level) }}
+{{ $subject_data := partialCached "func/get-subject.html" . .RelPermalink }}
 {{ $section := .Section }}
-{{ $tagline := partial "func/get-tagline.html" . }}
+{{ $tagline := partialCached "func/get-tagline.html" . .RelPermalink }}
 <article class="product-summary" data-section="{{ $section }}">
     <div class="product-summary-band {{ $level_data.class }}">
         <a href="{{ $subject_data.url }}" class="hover_underline">
@@ -33,23 +35,22 @@
     <div class="product-summary-media">
         <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
         {{ if $img_data }}
-            {{ $file_too_big := partial "func/is-asset-too-big.html" $img_data }}
-            {{ $img_url = $img_data.RelPermalink }}
-            {{ if not $file_too_big }}
-                {{ $img_data_small := $img_data.Process "resize 500x" }}
-                {{ $img_data_smallest := $img_data.Process "resize 250x" }}
-                {{ $img_data_large := $img_data }}
-                {{ if gt $img_data.Width 1080 }}{{ $img_data_large = $img_data.Process "resize 1080x" }}{{ end }}
-                {{ $img_processed = true }}
-                {{ $img_url = $img_data_small.RelPermalink }}
-                <img class="product-summary-image"
-                    srcset="{{ $img_data_smallest.RelPermalink }} {{ $img_data_smallest.Width }}w, {{ $img_data_small.RelPermalink }} {{ $img_data_small.Width }}w, {{ $img_data_large.RelPermalink }} {{ $img_data_large.Width }}w"
-                    sizes="(max-width: 640px) 90vw, 250px"
-                    loading="lazy" decoding="async"
-                    src="{{ $img_data_small.RelPermalink }}"
-                    alt="Product Image for {{ .Params.title }}"
-                    width="{{ $img_data_small.Width }}" height="{{ $img_data_small.Height }}">
-            {{ end }}
+            {{/* The card slot is 250 px wide, so 500 px covers a 2x screen. A
+                 1080 px variant here was never selected and only cost build
+                 time and bytes. Large sources are resized rather than shipped
+                 whole: the old 512 KB escape hatch sent a 542 KB original to a
+                 250 px card. */}}
+            {{ $img_data_small := $img_data.Process "resize 500x" }}
+            {{ $img_data_smallest := $img_data.Process "resize 250x" }}
+            {{ $img_processed = true }}
+            {{ $img_url = $img_data_small.RelPermalink }}
+            <img class="product-summary-image"
+                srcset="{{ $img_data_smallest.RelPermalink }} {{ $img_data_smallest.Width }}w, {{ $img_data_small.RelPermalink }} {{ $img_data_small.Width }}w"
+                sizes="(max-width: 640px) 90vw, 250px"
+                loading="lazy" decoding="async"
+                src="{{ $img_data_small.RelPermalink }}"
+                alt="Product Image for {{ .Params.title }}"
+                width="{{ $img_data_small.Width }}" height="{{ $img_data_small.Height }}">
         {{ end }}
         {{ if not $img_processed }}
             <img class="product-summary-image"

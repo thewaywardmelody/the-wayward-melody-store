@@ -1,7 +1,9 @@
 {{ $data := .Site.Data.promo }}
 {{ range $key,$content := $data }}
     {{ $spell := index $content "spell" }}
-    {{ $pages := (where $.Site.RegularPages "Params.spell" "eq" $spell) | shuffle | first 10 }}
+    {{/* M11: a deterministic pick keeps the build reproducible; the client still
+         decides which promo is live from the dates. */}}
+    {{ $pages := partial "func/pick-seeded.html" (dict "pages" (where site.RegularPages "Params.spell" "eq" $spell) "seed" (printf "%s|%s" $.RelPermalink $key) "count" 10) }}
     {{ if le (len $pages) 0 }}{{ continue }}{{ end }}
     {{ $title := index $content "title" }}
     {{ $dateStart := index $content "dateStart" }}
@@ -13,17 +15,14 @@
     {{ $prices := slice }}
     {{ range $pages }}
         {{ $urls = $urls | append .RelPermalink }}
-        {{ $page_data := partial "func/get-product-data.html" . }}
+        {{ $page_data := partialCached "func/get-product-data.html" . .RelPermalink }}
         {{ $prices = $prices | append $page_data.price }}
         {{ $first_image := cond (reflect.IsSlice .Params.image) (index .Params.image 0) .Params.image }}
         {{ $first_image_url := printf "%s/%s" (.RelPermalink | strings.TrimSuffix "/") $first_image }}
         {{ $first_image_data := .Resources.Get $first_image }}
         {{ if $first_image_data }}
-            {{ $file_too_big := partial "func/is-asset-too-big.html" $first_image_data }}
-            {{ if not $file_too_big }}
-                {{ $image_transformed := $first_image_data.Process "resize 250x" }}
-                {{ $first_image_url = $image_transformed.RelPermalink }}
-            {{ end }}
+            {{ $image_transformed := $first_image_data.Process "resize 250x" }}
+            {{ $first_image_url = $image_transformed.RelPermalink }}
         {{ end }}
         {{ $images = $images | append $first_image_url }}
         {{ $headings = $headings | append .Title }}

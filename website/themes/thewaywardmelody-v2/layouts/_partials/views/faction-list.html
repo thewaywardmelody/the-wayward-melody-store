@@ -1,8 +1,4 @@
-{{ $should_shuffle := or .shuffle false }}
 {{ $all_factions := .context.Site.Sections.ByWeight }}
-{{ if $should_shuffle }}
-    {{ $all_factions = shuffle $all_factions }}
-{{ end }}
 {{ $image_size := 128 }}
 <nav aria-label="Factions">
     <ul class="faction-art-list">

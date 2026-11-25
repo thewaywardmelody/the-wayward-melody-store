@@ -1,6 +1,6 @@
 # ADR 0004 — V2 tooling: pinned Pagefind, internal link checker, Lighthouse/axe
 
-- **Status:** Accepted
+- **Status:** Accepted; the "no font subsetting" recommendation is superseded by [ADR 0016](0016-performance-budget-misses.md) (owner approved subsetting, 2026-11-25)
 - **Date:** 2026-11-23
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M01 (Pagefind pin implemented in M07)

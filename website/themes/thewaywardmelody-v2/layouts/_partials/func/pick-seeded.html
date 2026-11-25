@@ -1,0 +1,21 @@
+{{/* M11: deterministic subset, stable across builds.
+
+    Replaces `shuffle` at build time. The same page always gets the same
+    suggestions, so the output is reproducible and cacheable, while different
+    pages still get different ones because the rank is a hash of the seed plus
+    each page's own path. If the owner ever wants true per-visit randomness it
+    belongs client-side after load, not here.
+
+    Params: pages (slice), seed (string), count (int, default 4).
+*/}}
+{{ $pages := .pages }}
+{{ $seed := .seed | default "" }}
+{{ $count := int (.count | default 4) }}
+{{ $ranked := slice }}
+{{ range $pages }}
+    {{ $ranked = $ranked | append (dict "page" . "rank" (hash.FNV32a (printf "%s|%s" $seed .RelPermalink))) }}
+{{ end }}
+{{ $ranked = sort $ranked "rank" }}
+{{ $picked := slice }}
+{{ range first $count $ranked }}{{ $picked = $picked | append .page }}{{ end }}
+{{ return $picked }}

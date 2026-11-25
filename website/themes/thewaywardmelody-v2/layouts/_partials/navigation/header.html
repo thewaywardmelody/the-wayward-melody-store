@@ -75,7 +75,7 @@
         </div>
     </div>
 
-    {{ $curriculum_data := partial "func/get-curriculum-navigation-data.html" . }}
+    {{ $curriculum_data := partialCached "func/get-curriculum-navigation-data.html" . .RelPermalink }}
     {{ if $curriculum_data.current }}
     <nav class="site-spell-nav" aria-label="Previous and next spell">
         {{ $previous_data := index .Site.Data.spells $curriculum_data.previous }}

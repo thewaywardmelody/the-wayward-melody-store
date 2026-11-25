@@ -3,7 +3,7 @@
     Taxonomy and term pages hang off Curriculum rather than showing the
     taxonomy container. The same list feeds the BreadcrumbList schema (M09). */}}
 {{ if not .IsHome }}
-{{ $items := partial "func/get-breadcrumbs.html" . }}
+{{ $items := partialCached "func/get-breadcrumbs.html" . .RelPermalink }}
 <nav class="breadcrumbs" aria-label="Breadcrumb">
     <ol>
         {{ range $items }}

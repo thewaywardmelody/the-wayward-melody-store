@@ -3,15 +3,17 @@
 {{ $is_product := eq .Type "product" }}
 
 {{ if $is_product }}
-{{ $data := partial "func/get-product-data.html" . }}
-{{ $data_curriculum := partial "func/get-curriculum-data.html" . }}
+{{/* M11: each helper is pure for a given page, so it is cached per page and
+     shared with the buy box, schema, metadata and related cards. */}}
+{{ $data := partialCached "func/get-product-data.html" . .RelPermalink }}
+{{ $data_curriculum := partialCached "func/get-curriculum-data.html" . .RelPermalink }}
 {{ $good_type_string := cond $data.physical "Physical" "Digital" }}
 {{ $root_section := .FirstSection }}
 {{ $sub_section := .CurrentSection }}
 {{ $is_sub_section := ne $root_section $sub_section }}
-{{ $level_data := partial "func/get-level.html" $data.level }}
-{{ $subjects := index (partial "func/get-subject.html" .) "all" }}
-{{ $media := partial "func/get-product-media.html" . }}
+{{ $level_data := partialCached "func/get-level.html" $data.level (printf "%v" $data.level) }}
+{{ $subjects := index (partialCached "func/get-subject.html" . .RelPermalink) "all" }}
+{{ $media := partialCached "func/get-product-media.html" . .RelPermalink }}
 {{ $total_media := len $media }}
 {{ $initial := dict "src" $data.image "srcset" "" "alt" .Title "width" 1080 "height" 825 }}
 {{ $placeholder := dict "src" "/css/logos/twwm_favicon_detailed.png" "srcset" "" "alt" "" "width" 512 "height" 512 }}
@@ -215,8 +217,10 @@
 {{ if $is_product }}
     {{ partial "navigation/curriculum-navigation-block.html" . }}
 
-    {{ $related := first 4 (where (where site.RegularPages "Type" "product") "Section" .Section) }}
-    {{ $related = where $related "RelPermalink" "ne" .RelPermalink }}
+    {{/* Only this Faction's products can appear, so the scan stays inside the
+         section instead of walking every page on the site. */}}
+    {{ $faction_products := where .FirstSection.RegularPagesRecursive "Type" "product" }}
+    {{ $related := partial "func/pick-seeded.html" (dict "pages" (where $faction_products "RelPermalink" "ne" .RelPermalink) "seed" (printf "%s|related" .RelPermalink) "count" 4) }}
     {{ if gt (len $related) 0 }}
     <section class="section product-related">
         <h2 class="heading-decorations">More from this Faction</h2>
@@ -230,5 +234,14 @@
 {{ end }}
 
 {{ partial "views/promo-data.html" . }}
+
+{{/* Gallery and variant behaviour is only needed on a product page. */}}
+{{ if $is_product }}
+    {{ with resources.Get "js/product.ts" }}
+        {{ $options := dict "minify" true "targetPath" "js/product.js" "target" "es2019" }}
+        {{ $script := . | js.Build $options | fingerprint }}
+        <script defer src="{{ $script.RelPermalink }}"></script>
+    {{ end }}
+{{ end }}
 
 {{ end }}

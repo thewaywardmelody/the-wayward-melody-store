@@ -11,5 +11,5 @@ SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]
 ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
 cd "$ROOT/website"
 
-hugo --config hugo.toml,hugo.v2.toml --gc --minify "$@"
+hugo --config hugo.toml,hugo.v2.toml --gc --minify --cleanDestinationDir "$@"
 bunx pagefind@1.6.0 --site public

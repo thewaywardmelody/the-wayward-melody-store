@@ -9,7 +9,7 @@
     {{ $pages = first 10 (where .Pages "Type" "product") }}
 {{ else if eq .Kind "term" }}
     {{ if eq .Data.Plural "spell" }}
-        {{ $all_pages := partial "func/get-all-with-spell.html" (dict "context" . "spell" .Data.Term) }}
+        {{ $all_pages := partialCached "func/get-all-with-spell.html" (dict "context" . "spell" .Data.Term) .Data.Term }}
         {{ range site.Data.curriculum.factions }}
             {{ range where $all_pages "Section" . }}
                 {{ $pages = $pages | append . }}

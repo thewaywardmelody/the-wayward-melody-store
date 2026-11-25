@@ -60,22 +60,20 @@
         {{ if eq $type "image" }}
             {{ $width = .Width }}
             {{ $height = .Height }}
-            {{ $too_big := partial "func/is-asset-too-big.html" . }}
-            {{ if not $too_big }}
-                {{ $small := .Process "resize 250x" }}
-                {{ $medium := .Process "resize 500x" }}
-                {{ $large := . }}
-                {{ if gt .Width 1080 }}{{ $large = .Process "resize 1080x" }}{{ end }}
-                {{ $width = $large.Width }}
-                {{ $height = $large.Height }}
-                {{ $thumb = $small.RelPermalink }}
-                {{ $src = $large.RelPermalink }}
-                {{ $srcset = printf "%s %dw" $small.RelPermalink $small.Width }}
-                {{ if ne $medium.Width $small.Width }}{{ $srcset = printf "%s, %s %dw" $srcset $medium.RelPermalink $medium.Width }}{{ end }}
-                {{ if and (ne $large.Width $small.Width) (ne $large.Width $medium.Width) }}{{ $srcset = printf "%s, %s %dw" $srcset $large.RelPermalink $large.Width }}{{ end }}
-            {{ else }}
-                {{ $thumb = .RelPermalink }}
-            {{ end }}
+            {{/* M11: widths match the slots. The thumbnails are 40 px, the stage
+                 tops out near 800 px, so 96/500/960 replace 250/500/1080 and
+                 the 96 px thumb is not offered to the full-width stage. Every
+                 source is resized; the 512 KB escape hatch shipped originals. */}}
+            {{ $small := .Process "resize 96x" }}
+            {{ $medium := .Process "resize 500x" }}
+            {{ $large := . }}
+            {{ if gt .Width 960 }}{{ $large = .Process "resize 960x" }}{{ end }}
+            {{ $width = $large.Width }}
+            {{ $height = $large.Height }}
+            {{ $thumb = $small.RelPermalink }}
+            {{ $src = $large.RelPermalink }}
+            {{ $srcset = printf "%s %dw" $medium.RelPermalink $medium.Width }}
+            {{ if ne $large.Width $medium.Width }}{{ $srcset = printf "%s, %s %dw" $srcset $large.RelPermalink $large.Width }}{{ end }}
         {{ end }}
     {{ end }}
 

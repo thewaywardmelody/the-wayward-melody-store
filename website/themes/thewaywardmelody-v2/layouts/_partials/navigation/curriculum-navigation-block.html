@@ -1,4 +1,4 @@
-{{ $curriculum_data := partial "func/get-curriculum-navigation-data.html" . }}
+{{ $curriculum_data := partialCached "func/get-curriculum-navigation-data.html" . .RelPermalink }}
 {{ $spell_data_current := "" }}
 {{ if $curriculum_data }}
     {{ $spell_data_current = index .Site.Data.spells $curriculum_data.current }}
@@ -41,8 +41,8 @@
         <p>Maybe a (different) game works better? Or a quiz, story, or escape room? Below are some random suggestions.</p>
     </div>
     <nav aria-label="Other products in this spell">
-        {{ $pages := partial "func/get-all-with-spell.html" (dict "context" . "spell" $curriculum_data.current) }}
-        {{ $pages = $pages | shuffle | first 5 }}
+        {{ $pages := partialCached "func/get-all-with-spell.html" (dict "context" . "spell" $curriculum_data.current) $curriculum_data.current }}
+        {{ $pages = partial "func/pick-seeded.html" (dict "pages" $pages "seed" (printf "%s|other" .RelPermalink) "count" 5) }}
         <ul class="curriculum-navigation-links remove-list-styling">
             {{ range $pages }}
                 <li><a href="{{ .RelPermalink }}" class="button button-secondary button-size-m">{{ .Title }}</a></li>

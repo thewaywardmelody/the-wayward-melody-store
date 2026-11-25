@@ -1,4 +1,8 @@
-{{/* Ported verbatim from the V1 theme for M03 parity. Keep the returned dictionary stable. */}}
+{{/* Ported from the V1 theme for M03 parity. Keep the returned dictionary stable.
+
+    M11: same-spell neighbours come from the cached spell lookup, and the three
+    suggestion lists use a deterministic pick instead of `shuffle`, so a rebuild
+    produces the same page (and Hugo's cache still holds). */}}
 {{ $my_spells := or .Params.spell slice }}
 {{ if not (reflect.IsSlice $my_spells) }}{{ $my_spells = slice $my_spells }}{{ end }}
 {{ $has_spells := gt (len $my_spells) 0 }}
@@ -7,21 +11,24 @@
 
 {{ $same_spell_pages := slice }}
 {{ if $first_spell }} 
-    {{ $same_spell_pages = partial "func/get-all-with-spell.html" (dict "context" . "spell" $first_spell) }}
+    {{ $same_spell_pages = partialCached "func/get-all-with-spell.html" (dict "context" . "spell" $first_spell) $first_spell }}
 {{ end }}
 
 {{ $previous_spell_pages := slice }}
 {{ $previous_spell := "" }}
 {{ if $first_spell }}
     {{ $previous_spell = partial "func/get-previous-spell.html" (dict "context" . "spell" $first_spell) }}
-    {{ $previous_spell_pages = partial "func/get-all-with-spell.html" (dict "context" . "spell" $previous_spell) }}
+    {{ $previous_spell_pages = partialCached "func/get-all-with-spell.html" (dict "context" . "spell" $previous_spell) $previous_spell }}
 {{ end }}
 
 {{ $next_spell_pages := slice }}
 {{ $next_spell := "" }}
 {{ if $first_spell }}
     {{ $next_spell = partial "func/get-next-spell.html" (dict "context" . "spell" $first_spell) }}
-    {{ $next_spell_pages = partial "func/get-all-with-spell.html" (dict "context" . "spell" $next_spell) }}
+    {{ $next_spell_pages = partialCached "func/get-all-with-spell.html" (dict "context" . "spell" $next_spell) $next_spell }}
 {{ end }}
 
-{{ return dict "previous_spell" $previous_spell "advances" ($previous_spell_pages | shuffle | first 4) "same_spell" $first_spell "same_spells" $my_spells "shares" ($same_spell_pages | shuffle | first 4) "precedes" ($next_spell_pages | shuffle | first 4) "next_spell" $next_spell }}
+{{ $advances := partial "func/pick-seeded.html" (dict "pages" $previous_spell_pages "seed" (printf "%s|%s|advances" .RelPermalink $first_spell) "count" 4) }}
+{{ $shares := partial "func/pick-seeded.html" (dict "pages" $same_spell_pages "seed" (printf "%s|%s|shares" .RelPermalink $first_spell) "count" 4) }}
+{{ $precedes := partial "func/pick-seeded.html" (dict "pages" $next_spell_pages "seed" (printf "%s|%s|precedes" .RelPermalink $first_spell) "count" 4) }}
+{{ return dict "previous_spell" $previous_spell "advances" $advances "same_spell" $first_spell "same_spells" $my_spells "shares" $shares "precedes" $precedes "next_spell" $next_spell }}

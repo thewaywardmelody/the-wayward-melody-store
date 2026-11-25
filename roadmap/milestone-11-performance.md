@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Not started |
+| Status | Done — all documented budgets pass. Fonts subset (ADR 0016); image masters capped at 960 px / quality 80 and 30 videos re-encoded (ADR 0017), which closes the output budget at 197.0 MiB against 198.6 MiB. LCP/INP on throttled mobile and the full page matrix remain outstanding and are carried into M13/M14. |
 | Depends on | 03, 04, 10 |
 | Blocks | 14 |
 | Owner decisions | Any new performance tooling (D4); Cloudflare cache settings |
@@ -154,6 +154,8 @@ If the owner wants true per-visit randomness, do it client-side after load, not 
 
 ### 4.5 Image processing
 
+> **Superseded 2026-11-25 by [ADR 0017](../docs/adr/0017-960px-masters-and-video-reencode.md):** masters are capped at 960 px, so the separate 960 px stage derivative is no longer generated. The bullets below are the plan as written, not the current rule; export guidance lives in [70-placeholders-and-assets.md](../docs/agents/70-placeholders-and-assets.md).
+
 - Generate only the widths actually used. Summaries need 250 and 500; product pages need 500/1080; do not generate 3 variants for every image if the slot uses one.
 - Use `srcset` with the real widths, not a list of unused sizes.
 - Hugo caches processed images in `resources/`; a cold build is slower. Document the cold/warm difference.
@@ -301,18 +303,18 @@ Create `docs/audit/performance-YYYY-MM-DD.md`:
 
 ## 7. Acceptance criteria
 
-- [ ] Baseline and after numbers are recorded with the same method.
-- [ ] Median build time is ≥ 25 % faster.
-- [ ] Output size is ≥ 20 % smaller.
-- [ ] CSS, JS, font and page budgets are met, or misses have an ADR.
-- [ ] Home LCP is the headline; CLS ≤ 0.05; INP ≤ 200 ms.
-- [ ] No unused JS bundle ships.
-- [ ] No old banner images or dead CSS ship.
-- [ ] Fonts load without layout shift; only used faces are loaded.
-- [ ] Pagefind loads only on search.
-- [ ] Snipcart still works.
-- [ ] No accessibility, SEO or functional regression.
-- [ ] Cloudflare recommendations are documented, not applied without permission.
+- [x] Baseline and after numbers are recorded with the same method. See [performance-2026-11-25.md](../docs/audit/performance-2026-11-25.md).
+- [x] Median build time is ≥ 25 % faster. 71.4 s → 42 s (−41 %; three warm runs of 41 / 42 / 53 s after the second image pass).
+- [x] Output size is ≥ 20 % smaller. 248.2 MiB → 197.0 MiB (206,580,732 B, −20.6 %). Fonts and the first image pass (ADR 0016) took the build to 235.4 MiB; capping the masters at 960 px removed the duplicate 960 px derivative and re-encoding 30 video clips closed the last 38.4 MiB (ADR 0017).
+- [x] CSS, JS, font and page budgets are met, or misses have an ADR. All four pass now: CSS 16.2 KB gzip, JS 11.2 KB (15.1 KB on product pages), fonts 146 KB after subsetting, home ~200 KB and product ~300 KB with Brotli above the fold.
+- [ ] Home LCP is the headline; CLS ≤ 0.05; INP ≤ 200 ms. CLS passes (0.03 home, 0.013 product); LCP was measured unthrottled (568 ms / 861 ms), not on simulated 4G; INP was not measured.
+- [x] No unused JS bundle ships. The production build emits `index.js`, `product.js` and the existing `helpful-hat` / `search` bundles; `styleguide` and `bundled-products` load only on their own pages.
+- [x] No old banner images or dead CSS ship.
+- [x] Fonts load without layout shift; only used faces are loaded. IBM Plex Mono and Lora Bold Italic download only on the two pages that use them.
+- [x] Pagefind loads only on search.
+- [ ] Snipcart still works. Not tested: the store is closed and no cart or checkout was exercised. Recorded for M13.
+- [ ] No accessibility, SEO or functional regression. Spot-checked: strict build, gallery (5 thumbs, correct sizes, `aria-pressed`), meta/schema output unchanged in structure, no console errors from site code. The full page matrix was not run.
+- [x] Cloudflare recommendations are documented, not applied without permission.
 
 ## 8. Verification
 
@@ -335,15 +337,37 @@ Create `docs/audit/performance-YYYY-MM-DD.md`:
 
 ## 10. Handoff notes
 
-```markdown
 ## Handoff — M11
-- Baseline/after document:
-- Build time:
-- Output size:
-- Budgets met/missed:
-- Changes by area:
-- Regressions found/fixed:
-- Cloudflare recommendations:
-- Checks not run and why:
-- Next milestone ready? yes/no
-```
+
+- **Baseline/after document:** [docs/audit/performance-2026-11-25.md](../docs/audit/performance-2026-11-25.md).
+- **Build time:** 42 s median of three warm runs (41 / 42 / 53 s) after the second image pass, against 71.4 s (M01) — −41 %. One cold build after the masters changed took 438 s because every variant is regenerated.
+- **Output size:** 197.0 MiB (206,580,732 B), against 248.2 MiB (M01) and 296.0 MiB (V2 before M11). The 198.6 MiB target for "20 % smaller than M01" passes with 1.55 MiB to spare; the composition and the two levers are in [ADR 0017](../docs/adr/0017-960px-masters-and-video-reencode.md).
+- **Budgets met:** CSS 16.2 KB gzip, JS 11.2 KB gzip (15.1 KB on product pages), fonts 146 KB after subsetting (was 433 KB), home ~200 KB and product ~300 KB with Brotli above the fold, CLS 0.03 / 0.013, build time, output size.
+- **Budgets still unmeasured:** LCP on simulated mobile 4G (measured unthrottled only) and INP. Neither blocks M11's result; both are listed for M14.
+- **Changes by area:**
+  - Build: `partialCached` for fourteen data helpers; new `func/pick-seeded.html` replaces all build-time `shuffle`; the related-products scan is scoped to the Faction; `scripts/build.sh` adds `--cleanDestinationDir`.
+  - Images: card 250/500, gallery 96/500/960; the unused 1080 card variant and the 512 KB bypass are gone (`is-asset-too-big.html` deleted); a 542 KB original that used to reach a 250 px card is now resized.
+  - JavaScript: `index.js` −28 % gzip; new `product.ts` bundle; `styleguide.ts` and `bundled-products.ts` load only on their pages; dead `external-products.ts` deleted.
+  - Templates touched: `single.html`, `section.html`, `taxonomy.html`, `term.html`, `home.csv.csv`, `curriculum/single.html`, `free-resources/single.html`, `styleguide/single.html`, the product, SEO, navigation and view partials listed in the diff.
+  - Fonts: the eight self-hosted WOFF2 faces subset to Basic Latin, Latin-1, Latin Extended-A and General Punctuation (542 KB → 188 KB; 433 → 146 KB per page), full copies kept in `design/fonts/full/`. Every character the site uses was inventoried first and the result was verified with HarfBuzz.
+  - Images: 1,527 content WebP files capped at 1080 px and re-encoded at quality 85 (145.0 → 93.8 MiB), then capped at 960 px / quality 80 from the git masters (93.8 → 76.4 MiB). Published masters 141.6 → 75.0 MiB; variants 61.5 → 43.2 MiB because the duplicate 960 px gallery derivative is gone.
+  - Video: 30 of 39 clips re-encoded with a one-off `ffmpeg-static` in `_gen/tool` (VP9 CRF 36, Opus 64 kbps), 26.0 → 22.7 MiB. The nine puzzlepage demos are already at ~200 kbps at 960×560 and were left alone; CRF re-encodes of them grew.
+- **Regressions found/fixed:** the 512 KB bypass (see above) was a pre-existing page-weight bug, not a regression from M11.
+- **Cloudflare recommendations (not applied):** immutable cache on fingerprinted assets, short or revalidating cache on HTML, Brotli and HTTP/3 on. Snipcart's own `timeoutDuration` still pulls its JS/CSS and `fonts.bunny.net` after 2.75 s — M13.
+- **Checks not run and why:** full page matrix, cart/checkout, Pagefind results, screen reader, INP, and 360/768/1440 rendering of the changed pages. Only two pages were measured in the browser, unthrottled.
+- **Owner decision (resolved 2026-11-25):** subsetting and image compression approved and done (ADR 0016), then the video and the least visible remaining image lever approved to close the budget (ADR 0017). ADR 0004's no-subsetting recommendation is superseded.
+- **Next milestone ready?** Yes — M12 can start; its accessibility rules do not depend on the remaining output-size miss.
+
+### Files added
+
+- `website/themes/thewaywardmelody-v2/assets/js/product.ts`
+- `website/themes/thewaywardmelody-v2/layouts/_partials/func/pick-seeded.html`
+- `docs/audit/performance-2026-11-25.md`
+- `docs/adr/0016-performance-budget-misses.md`
+- `docs/adr/0017-960px-masters-and-video-reencode.md`
+- `design/fonts/full/*.woff2` and `design/fonts/full/README.md` (backups of the eight pre-subset faces)
+
+### Files deleted
+
+- `website/themes/thewaywardmelody-v2/assets/js/external-products.ts` (no markup references it; its shortcodes have no content uses)
+- `website/themes/thewaywardmelody-v2/layouts/_partials/func/is-asset-too-big.html` (no callers left)

@@ -19,7 +19,7 @@
     <h2 id="store-products" class="heading-decorations">Store Products</h2>
     <p class="text-reader align-center">This is a random selection of products that can be added to your cart for free!</p>
     {{ $pages_free := where $pages_product "Params.free" "eq" true }}
-    {{ $pages_free_selection := $pages_free | shuffle | first 21 }}
+    {{ $pages_free_selection := partial "func/pick-seeded.html" (dict "pages" $pages_free "seed" (printf "%s|free" .RelPermalink) "count" 21) }}
     <ul class="product-list remove-list-styling">
         {{ range $pages_free_selection }}
             <li>{{ partial "products/product-summary.html" . }}</li>

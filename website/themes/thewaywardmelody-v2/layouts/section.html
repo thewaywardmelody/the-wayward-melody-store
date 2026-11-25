@@ -50,4 +50,13 @@
 {{ end }}
 
 {{ partial "products/product-list.html" (dict "context" . "paginator" $paginator "add_heading" true "suppress_navigation" $is_bundle) }}
+
+{{/* Only bundle pages render the add/remove bundle buttons. */}}
+{{ if $is_bundle }}
+    {{ with resources.Get "js/bundled-products.ts" }}
+        {{ $options := dict "minify" true "targetPath" "js/bundled-products.js" "target" "es2019" }}
+        {{ $script := . | js.Build $options | fingerprint }}
+        <script defer src="{{ $script.RelPermalink }}"></script>
+    {{ end }}
+{{ end }}
 {{ end }}

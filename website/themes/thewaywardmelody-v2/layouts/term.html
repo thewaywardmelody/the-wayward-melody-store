@@ -52,7 +52,7 @@
 {{ end }}
 
 {{ if $is_spell }}
-{{ $all_pages := partial "func/get-all-with-spell.html" (dict "context" . "spell" $value) }}
+{{ $all_pages := partialCached "func/get-all-with-spell.html" (dict "context" . "spell" $value) $value }}
 {{ $title_product_list := "Teaching Resources" }}
 <section class="section">
     {{ if $spell_data }}
@@ -138,7 +138,7 @@
     {{ end }}
 
     <div class="text-reader section">
-        {{ $data := partial "func/get-taxonomy-data.html" (dict "context" . "key" $key "value" $value) }}
+        {{ $data := partialCached "func/get-taxonomy-data.html" (dict "context" . "key" $key "value" $value) (printf "%s|%s" $key $value) }}
         <p>You searched for all products with property <span class="icon {{ $data.icon }}" aria-hidden="true"></span><b>&ldquo;{{ $data.key_readable }}&rdquo;</b> set to <b>&ldquo;{{ $data.value_readable }}&rdquo;</b>. {{ with $data.desc }}(<em>This property marks {{ partial "func/de-capitalize.html" . }}</em>){{ end }}</p>
 
         {{ if $is_subject }}

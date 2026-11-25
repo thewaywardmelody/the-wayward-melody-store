@@ -1,4 +1,4 @@
-{{ $data_curriculum := partial "func/get-curriculum-data.html" . }}
+{{ $data_curriculum := partialCached "func/get-curriculum-data.html" . .RelPermalink }}
 {{ $params := .Params }}
 {{ $foldable_id := or .Params.id "product" }}
 
@@ -84,7 +84,7 @@
     </div>
     {{ end }}
 
-    {{ $first_subject := index (partial "func/get-subject.html" .) "single" }}
+    {{ $first_subject := index (partialCached "func/get-subject.html" . .RelPermalink) "single" }}
     {{ if $first_subject }}
         {{ $subject_url := printf "/subject/%s/" $first_subject }}
         {{ $subject_page := .Site.GetPage $subject_url }}
@@ -166,14 +166,14 @@
     {{ $prev_spell := $data_curriculum.previous_spell }}
     {{ if $prev_spell }}
         {{ $prev_spell_data := index .Site.Data.spells $prev_spell }}
-        {{ $url := partial "func/get-spell-matching-faction.html" (dict "context" . "spell" $prev_spell) }}
+        {{ $url := partialCached "func/get-spell-matching-faction.html" (dict "context" . "spell" $prev_spell) (printf "%s|%s" .Section $prev_spell) }}
         <a href="{{ $url }}" class="button button-secondary button-size-m">&laquo; {{ $prev_spell_data.label }}</a>
     {{ end }}
 
     {{ $next_spell := $data_curriculum.next_spell }}
     {{ if $next_spell }}
         {{ $next_spell_data := index .Site.Data.spells $next_spell }}
-        {{ $url := partial "func/get-spell-matching-faction.html" (dict "context" . "spell" $next_spell) }}
+        {{ $url := partialCached "func/get-spell-matching-faction.html" (dict "context" . "spell" $next_spell) (printf "%s|%s" .Section $next_spell) }}
         <a href="{{ $url }}" class="button button-secondary button-size-m">{{ $next_spell_data.label }} &raquo;</a>
     {{ end }}
 

@@ -263,7 +263,7 @@ Rules:
 ### 5.7 Assets
 
 - Images: WebP for photos/illustrations, SVG for icons and the staff. No new JPEGs unless the source requires it. Strip metadata. Do not upscale beyond the source.
-- Summary images: 250/500 px variants where Hugo can process them; do not ship a 1080 px image into a 250 px slot.
+- Content images are exported at most 960 px wide (ADR 0017); the gallery stage is about 500 CSS px, so a wider source only makes Hugo add a duplicate 960 px derivative. Summary images: 250/500 px variants where Hugo can process them; do not ship a 1080 px image into a 250 px slot.
 - Characters: transparent WebP, 512 px and 1024 px variants, original outline and palette preserved, no AI-generated replacements.
 - Icons: use the existing sprite sheets and offsets. Add new icons to the sprite only with owner approval; document the offset in STYLES.md.
 - Fonts: self-hosted WOFF2, `font-display: swap`, preload only the heading font actually used above the fold. No Google Fonts or remote font services.

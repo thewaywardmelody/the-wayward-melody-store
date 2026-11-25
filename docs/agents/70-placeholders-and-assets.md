@@ -39,14 +39,16 @@ Do not use AI-generated art, stock photos, emoji or a random icon as a stand-in 
 | OG/social | JPEG or WebP | 1200×630 | Safe margins; no tiny text |
 | Wordmark | SVG + PNG fallback | Vector / 1200px wide | Light and dark variants |
 | Curriculum/philosophy illustration | WebP or PNG | 2000×1200 | No text baked in if HTML text can do it |
-| Helper screenshots | WebP | 1200–1600 wide | Real screenshots/photos, not mockups |
-| Video poster | WebP | 16:9, 1280×720 | Required for video without autoplay |
+| Helper screenshots | WebP | ≤ 960 wide | Real screenshots/photos, not mockups; same derivative rule as content art |
+| Content art (product header, gallery, article images) | WebP | ≤ 960 px wide — 960×733 for the 720×550 header at 1.5× | Export once at 960 px. A wider export makes Hugo generate a second 960 px derivative and costs output bytes (ADR 0017) |
+| Video poster | WebP | 16:9, 960×540 | Required for video without autoplay; same derivative rule as content art |
 | Texture | WebP | ≤ 40 KB, seamless | Tileable, low contrast |
 
 General:
 
 - sRGB, stripped metadata.
 - No upscaling.
+- Content art is exported at most 960 px wide. The gallery stage renders at about 500 CSS px and the lightbox tops out at 960, so anything wider only adds a duplicate 960 px derivative — the exact cost ADR 0017 removed.
 - WebP for photos/illustrations; SVG for icons/diagrams where appropriate.
 - Transparent backgrounds for characters/crests.
 - Descriptive filenames, lowercase kebab-case.
@@ -59,6 +61,7 @@ General:
 - Content images: stay in the page bundle beside `index.md`.
 - Do not move existing content images without updating frontmatter and testing Pagefind/Snipcart/OG.
 - Do not generate exact-size variants by hand if Hugo can process the image; for static theme assets, pre-generate with an approved tool or use the original.
+- Content images are committed once, at most 960 px wide, from the master export. Hugo derives the 250/500 card and gallery variants; do not re-compress an already-processed `.webp` (the loss compounds).
 - Do not commit huge source files; optimize first.
 - Keep a note of how a generated asset was made (script/command) in the handoff.
 

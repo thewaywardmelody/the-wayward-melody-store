@@ -1,6 +1,6 @@
 {{/* M09: library articles only. Real publication/modification dates, the
     visible author and publisher, and the shared plain description. */}}
-{{ $seo := partial "func/get-meta-description.html" . }}
+{{ $seo := partialCached "func/get-meta-description.html" . (printf "%s|%d" .RelPermalink (int (or (.Store.Get "seo_page_number") 1))) }}
 {{ $brand := or site.Params.brandName site.Title }}
 {{ return (dict
     "@context" "https://schema.org"

@@ -2,8 +2,11 @@
     Every indexable page gets a unique title and description; search, 404 and
     development pages are noindex. The social image falls back to the existing
     logo until the owner supplies the 1200x630 brand card (docs/placeholders.md). */}}
-{{ $seo := partial "func/get-meta-description.html" . }}
-{{ $title := partial "func/get-title.html" . }}
+{{/* The key includes the paginator page number: /page/2/ reuses the same page
+     object, and the helpers read the number from the page store. */}}
+{{ $seo_key := printf "%s|%d" .RelPermalink (int (or (.Store.Get "seo_page_number") 1)) }}
+{{ $seo := partialCached "func/get-meta-description.html" . $seo_key }}
+{{ $title := partialCached "func/get-title.html" . $seo_key }}
 {{ $brand := or site.Params.brandName site.Title }}
 {{ $is_product := eq .Type "product" }}
 {{ $is_article := and (not .IsNode) (hasPrefix .RelPermalink "/info/library/") }}

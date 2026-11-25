@@ -3,7 +3,7 @@
 
 {{ $context := . }}
 {{ $key := .Data.Plural }}
-{{ $data := partial "func/get-taxonomy-data.html" (dict "context" $context "key" $key) }}
+{{ $data := partialCached "func/get-taxonomy-data.html" (dict "context" $context "key" $key) (printf "%s|" $key) }}
 
 <div class="text-reader section">
     <p>You searched for all products grouped by property <span class="icon {{ $data.icon }}" aria-hidden="true"></span><b>&ldquo;{{ $data.key_readable }}&rdquo;</b>. {{ with $data.desc }}(<em>This property marks {{ partial "func/de-capitalize.html" . }}</em>){{ end }}</p>
@@ -19,7 +19,7 @@
 {{ end }}
 
 {{ range $k, $v := .Data.Terms }}
-    {{ $data_term := partial "func/get-taxonomy-data.html" (dict "context" $context "key" $key "value" $k) }}
+    {{ $data_term := partialCached "func/get-taxonomy-data.html" (dict "context" $context "key" $key "value" $k) (printf "%s|%s" $key $k) }}
     <section class="section">
         <h2><a class="hover_underline" href="{{ $data_term.url }}">{{ $data_term.value_readable }}</a></h2>
         {{ $pages := sort $v ".Params.level" "asc" }}

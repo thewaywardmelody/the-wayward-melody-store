@@ -1,6 +1,6 @@
-{{ $data := partial "func/get-product-data.html" . }}
-{{ $level_data := partial "func/get-level.html" $data.level }}
-{{ $subject_data := partial "func/get-subject.html" . }}
+{{ $data := partialCached "func/get-product-data.html" . .RelPermalink }}
+{{ $level_data := partialCached "func/get-level.html" $data.level (printf "%v" $data.level) }}
+{{ $subject_data := partialCached "func/get-subject.html" . .RelPermalink }}
 {{ $section := .Section }}
 {{ $rel_image_url := replace $data.image .RelPermalink "" }}
 {{ $img_data := .Resources.Get $rel_image_url }}
@@ -8,14 +8,10 @@
 {{ $img_width := 250 }}
 {{ $img_height := 193 }}
 {{ with $img_data }}
-    {{ if not (partial "func/is-asset-too-big.html" .) }}
-        {{ $small := .Process "resize 250x" }}
-        {{ $img_url = $small.RelPermalink }}
-        {{ $img_width = $small.Width }}
-        {{ $img_height = $small.Height }}
-    {{ else }}
-        {{ $img_url = .RelPermalink }}
-    {{ end }}
+    {{ $small := .Process "resize 250x" }}
+    {{ $img_url = $small.RelPermalink }}
+    {{ $img_width = $small.Width }}
+    {{ $img_height = $small.Height }}
 {{ end }}
 {{ $description := or .Params.summary (.Params.description | markdownify | plainify | truncate 90) }}
 <article class="product-summary-small" data-section="{{ $section }}">

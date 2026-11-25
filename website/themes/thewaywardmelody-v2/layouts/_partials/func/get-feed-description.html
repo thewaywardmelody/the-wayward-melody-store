@@ -3,7 +3,7 @@
     description, the contents list, the product's structured facts and finally
     the delivery terms until the description is long enough to be useful.
     Returns the text; the CSV template escapes it. */}}
-{{ $seo := partial "func/get-meta-description.html" . }}
+{{ $seo := partialCached "func/get-meta-description.html" . (printf "%s|%d" .RelPermalink (int (or (.Store.Get "seo_page_number") 1))) }}
 {{ $body := .Content | plainify | replaceRE "\\s+" " " | strings.TrimSpace }}
 {{ $lead := cond $seo.generated "" $seo.description }}
 {{ $full := printf "%s %s" $lead $body | strings.TrimSpace }}

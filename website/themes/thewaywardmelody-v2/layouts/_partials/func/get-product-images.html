@@ -7,7 +7,7 @@
     local placeholder; `get-product-data` already supplies a local fallback.
 */}}
 {{ $page := . }}
-{{ $data := partial "func/get-product-data.html" . }}
+{{ $data := partialCached "func/get-product-data.html" . .RelPermalink }}
 {{ $list := or .Params.image slice }}
 {{ if not (reflect.IsSlice $list) }}{{ $list = slice $list }}{{ end }}
 {{ $images := slice }}

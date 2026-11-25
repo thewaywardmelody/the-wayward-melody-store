@@ -31,6 +31,8 @@ The process and triggers are in [docs/agents/60-decisions-and-adrs.md](../agents
 | [0013](0013-hard-edged-footer-field.md) | Hard-edged sparkle dither into the footer | Accepted | 2026-11-24 | Owner (M05 shell revision) |
 | [0014](0014-partial-localization.md) | Partial (per-page) Dutch localization | Accepted | 2026-11-24 | M10 |
 | [0015](0015-audience-pages.md) | Audience landing pages for teachers and parents | Accepted | 2026-11-24 | M10 |
+| [0016](0016-performance-budget-misses.md) | Font subsetting and image compression (supersedes ADR 0004's no-subsetting rule) | Accepted; image parameters and output-size exception superseded by 0017 | 2026-11-25 | Owner (M11) |
+| [0017](0017-960px-masters-and-video-reencode.md) | 960 px image masters at quality 80, a video re-encode, and the closed M11 output budget | Accepted | 2026-11-25 | Owner (M11) |
 
 The plan's expected decisions (D1–D5) are listed in the [decision log](../agents/60-decisions-and-adrs.md#6-decision-log). ADR 0002 records the owner's choice of **B — Storybook Parchment**. Do not pre-fill an ADR with a decision the owner has not made; create it as **Proposed** with options and a recommendation.
 

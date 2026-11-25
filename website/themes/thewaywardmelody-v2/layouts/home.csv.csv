@@ -5,7 +5,7 @@
 {{- $brand := or site.Params.brandName site.Title -}}
 id,title,description,link,image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,additional_image_link,availability,price,condition,brand,identifier_exists,google_product_category,product_type
 {{ range where .RegularPagesRecursive "Type" "product" -}}
-{{- $data := partial "func/get-product-data.html" . -}}
+{{- $data := partialCached "func/get-product-data.html" . .RelPermalink -}}
 {{- $images := partial "func/get-product-images.html" . -}}
 {{- $has_image := gt (len $images) 0 -}}
 {{- $is_placeholder := false -}}

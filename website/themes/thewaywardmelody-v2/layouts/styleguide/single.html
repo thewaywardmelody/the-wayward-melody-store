@@ -336,4 +336,11 @@
 
 </article>
 {{ end }}
+
+{{/* The styleguide's label switcher is not needed anywhere else. */}}
+{{ with resources.Get "js/styleguide.ts" }}
+    {{ $options := dict "minify" true "targetPath" "js/styleguide.js" "target" "es2019" }}
+    {{ $script := . | js.Build $options | fingerprint }}
+    <script defer src="{{ $script.RelPermalink }}"></script>
+{{ end }}
 {{ end }}

@@ -1,8 +1,8 @@
 {{/* M09: Product schema from the same data the buy box uses. Multi-variant
     products get an AggregateOffer; the price is the real EUR price; a product
     with no valid purchase option is OutOfStock. No ratings or reviews. */}}
-{{ $data := partial "func/get-product-data.html" . }}
-{{ $seo := partial "func/get-meta-description.html" . }}
+{{ $data := partialCached "func/get-product-data.html" . .RelPermalink }}
+{{ $seo := partialCached "func/get-meta-description.html" . (printf "%s|%d" .RelPermalink (int (or (.Store.Get "seo_page_number") 1))) }}
 {{ $brand := or site.Params.brandName site.Title }}
 {{ with .Params.brand }}
     {{ $brand = . }}

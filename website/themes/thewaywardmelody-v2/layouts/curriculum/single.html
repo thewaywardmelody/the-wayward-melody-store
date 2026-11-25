@@ -76,7 +76,7 @@
           {{ range $topics }}
             {{ $topic := . }}
             {{ $topic_data := index $data.spells $topic }}
-            {{ $pages := partial "func/get-all-with-spell.html" (dict "context" $context "spell" $topic) }}
+            {{ $pages := partialCached "func/get-all-with-spell.html" (dict "context" $context "spell" $topic) $topic }}
             {{ $num_pages := (len $pages) }}
             {{ $something_to_show := and (gt $num_pages 0) $topic_data }}
             {{ if $something_to_show }}
