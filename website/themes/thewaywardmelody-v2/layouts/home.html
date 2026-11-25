@@ -1,14 +1,9 @@
 {{ define "main" }}
 
-{{/* Development-only webhook bundles; never part of a production build. */}}
-{{ if not hugo.IsProduction }}
-    {{ $res := resources.Get "js/webhook/index.ts" }}
-    {{ $js := $res | js.Build (dict "minify" true "targetPath" "js/snipcart-to-merchants-webhook.js") }}
-    {{ $js.Publish }}
-    {{ $res_shipping := resources.Get "js/webhook/shipping/index.ts" }}
-    {{ $js_shipping := $res_shipping | js.Build (dict "minify" true "targetPath" "js/shipping-webhook.js") }}
-    {{ $js_shipping.Publish }}
-{{ end }}
+{{/* The active commerce provider builds its own webhook bundles here, and only
+     in development (M13, ADR 0020). A provider without a webhook renders
+     nothing; production builds publish none. */}}
+{{ partial "commerce/provider.html" (dict "view" "webhooks") }}
 
 {{/* Hero (M06 §3.1). The staff banner carries the page's only h1 and the
      click-to-play notes; the copy under it carries the promise, the two ways

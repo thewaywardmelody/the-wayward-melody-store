@@ -161,7 +161,7 @@ Do not perform a live transaction unless the owner explicitly asks and participa
 ## 11. Webhooks and private systems
 
 - The front-end builds two webhook bundles only in development (`home.html`). Confirmed on 2026-11-25: the production build's `js/` holds only `index`, `product`, `helpfulHat` and `search`.
-- Those two bundles (`assets/js/webhook/`) remain Snipcart-specific by design: they are a dev-only bridge for the print providers and are outside the storefront module (ADR 0020).
+- Those two bundles now live inside the provider (`assets/js/commerce/providers/snipcart/webhook/`) and are built by its `webhooks` view, so only the active provider's webhook is ever built. Verified 2026-11-25: a development build publishes both (5.8 KB and 11.2 KB); a production build publishes neither. Output paths are unchanged, so deployed worker URLs keep working.
 - Do not test or modify the private webhook backend from this repository.
 - If the owner asks for a webhook change, stop: it is outside scope and may expose secrets.
 - Document the boundary in the handoff.
@@ -234,6 +234,9 @@ Snipcart is one provider among possible others. Nothing outside the module names
 | Neutral item description | `layouts/_partials/products/product-button.html` | none |
 | Neutral cart facade | `assets/js/commerce/index.ts` (registry, `addItemsToCart`, `removeItemsFromCart`, `getCartItemIds`) | one import + one entry |
 | Provider adapter | `assets/js/commerce/providers/<name>.ts` (`CommerceAdapter`) | new file |
+| Provider webhook (optional) | `layouts/_partials/commerce/providers/<name>/webhooks.html` + its worker code under `assets/js/commerce/providers/<name>/` | new files; built only for the active provider and only outside production |
 | Neutral DOM contract | `data-commerce-*` on the buy button; `data-commerce-provider` on `<html>` | documented in the provider README |
 
 The header, footer, product page, product cards, variant picker and bundle script contain no provider markup or API calls. Adding a provider is: provider folder + adapter + one registry line + `provider` in the data file. The contract is written down in `layouts/_partials/commerce/providers/README.md`.
+
+Commerce support outside the storefront (physical goods, bundles, offers) is reviewed separately: [Commerce review](../docs/commerce-review.md).

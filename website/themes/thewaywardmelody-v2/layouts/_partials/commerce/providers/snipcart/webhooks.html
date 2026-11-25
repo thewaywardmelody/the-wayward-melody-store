@@ -1,0 +1,28 @@
+{{/* Snipcart's webhook workers (M13, ADR 0020).
+
+    Two Cloudflare Pages functions the owner deploys separately: one forwards
+    completed orders to the print platforms, one answers shipping-rate requests.
+    They are development-only output and must never reach a production build.
+
+    The provider owns the list, so swapping providers swaps (or removes) the
+    webhook with the storefront in one step.
+*/}}
+{{ if not hugo.IsProduction }}
+    {{ $entries := slice
+        (dict
+            "source" "js/commerce/providers/snipcart/webhook/index.ts"
+            "target" "js/snipcart-to-merchants-webhook.js"
+        )
+        (dict
+            "source" "js/commerce/providers/snipcart/webhook/shipping/index.ts"
+            "target" "js/shipping-webhook.js"
+        )
+    }}
+    {{ range $entries }}
+        {{ $target := .target }}
+        {{ with resources.Get .source }}
+            {{ $js := . | js.Build (dict "minify" true "targetPath" $target) }}
+            {{ $js.Publish }}
+        {{ end }}
+    {{ end }}
+{{ end }}

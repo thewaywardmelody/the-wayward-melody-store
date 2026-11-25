@@ -59,5 +59,6 @@ Start with the [shared contract](roadmap/shared-contract.md). Every milestone as
 | [ADR index](docs/adr/README.md) | Architectural Decision Records: when they are required and how to write one. |
 | [ADR template](docs/adr/0000-template.md) | Copy this for every new decision. |
 | [Prose change log](docs/editorial/prose-log.md) | Every sentence an agent adds or changes, for owner review. |
+| [Commerce review](docs/commerce-review.md) | Physical goods, merchandise, bundles and offer support: gaps, priorities and owner decisions (2026-11-25). |
 | [Original V2 notes](todo-v1-to-v2.md) | The raw wishlist; already threaded into the milestones above. |
 | [Repository README](README.md) | What the store is and how the site is structured. |

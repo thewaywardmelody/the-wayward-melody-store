@@ -64,6 +64,7 @@ Set `provider` back to `snipcart` (it is the default when the key is missing) an
 
 - Files: `website/data/commerce.toml`, `layouts/_partials/commerce/**`, `layouts/_partials/products/product-button.html`, `layouts/baseof.html`, `layouts/_partials/head.html`, `layouts/_partials/navigation/{header,footer}.html`, `assets/js/commerce/**`, `assets/js/variant-picker.ts`, `assets/js/bundled-products.ts`.
 - The pagefind facets on the buy button now read `data-commerce-*`; their values are unchanged, so the index output is unchanged.
+- The two development-only webhook workers moved into `assets/js/commerce/providers/snipcart/webhook/` and are built by the provider's `webhooks` view, called once from `home.html`. Only the active provider's webhook is built, and only outside production (verified: a development build publishes both bundles, a production build publishes neither). Output paths are unchanged (`js/snipcart-to-merchants-webhook.js`, `js/shipping-webhook.js`) so the deployed worker URLs keep working.
 - `func/get-product-data.html` now also returns `physical` per product, so only real goods are marked `data-item-shippable` (the page's own Physical/Digital label already used that flag; Snipcart previously always received `false`).
 
 ## Owner approval

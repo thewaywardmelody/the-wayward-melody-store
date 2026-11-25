@@ -14,6 +14,7 @@ Templates, in `layouts/_partials/commerce/providers/<name>/`:
 | `buy-button.html` | once per product/variant, with `.item` | the add-to-cart control. |
 | `cart-button.html` | header and footer, with `.class` and `.show_total` | the cart trigger. |
 | `account-button.html` | footer | the customer account trigger. |
+| `webhooks.html` | once, from `home.html` | the provider's development-only webhook/Worker bundles, or nothing. Never publish in production. Required in every provider folder (the dispatcher errors on a missing view); render nothing when the provider has no webhook. |
 
 Scripts, in `assets/js/commerce/providers/<name>.ts`: a default-exported adapter
 implementing `CommerceAdapter` from `assets/js/commerce/types.ts` — `ready`,
