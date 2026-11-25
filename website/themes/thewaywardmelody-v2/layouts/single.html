@@ -107,6 +107,19 @@
                 {{ end }}
             </p>
 
+            {{/* M15: the page language and the resource language are different
+                 things. A Dutch worksheet sold from an English page says so
+                 plainly instead of pretending the page is Dutch. */}}
+            {{ $resource_languages := or .Params.language "en" }}
+            {{ if not (reflect.IsSlice $resource_languages) }}{{ $resource_languages = slice $resource_languages }}{{ end }}
+            {{ if and (gt (len $resource_languages) 0) (not (in $resource_languages site.Language.Lang)) }}
+            {{ $language_names := dict "en" (i18n "language_name_en") "nl" (i18n "language_name_nl") }}
+            <p class="product-language-note">
+                {{ i18n "product_language_note" }}
+                {{ range $index, $code := $resource_languages }}{{ if $index }}, {{ end }}<a href="{{ partial "func/get-localized-url.html" (dict "context" $ "path" (printf "/language/%s/" $code)) }}">{{ or (index $language_names $code) (index site.Data.languages $code) $code }}</a>{{ end }}.
+            </p>
+            {{ end }}
+
             {{ if .Params.recommended }}
             <p class="product-badge"><span aria-hidden="true">&#9733;</span> Tiamo's Pick</p>
             {{ end }}

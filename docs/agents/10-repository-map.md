@@ -45,6 +45,9 @@ website/
     info/                   # about, philosophy, FAQ, curriculum, library, search,...
     charm/                  # charm taxonomy intro pages
     subject/                # subject taxonomy intro pages
+  i18n/
+    en.toml                 # English shell strings (M15)
+    nl.toml                 # Dutch shell strings (M15; drafts pending owner review)
   data/
     curriculum.json         # curriculum order per level/subject
     spells.json             # topic labels, descriptions, skills
@@ -106,7 +109,10 @@ V2 mirrors the useful parts of this structure. Do not reference V1 files from V2
 | --- | --- |
 | Site config | `website/hugo.toml` |
 | Theme switch | `website/hugo.toml` → `theme` |
-| V2 preview | `website/hugo.v2.toml` |
+| V2 preview and languages | `website/hugo.v2.toml` (M15 puts `[languages]` here until cutover) |
+| Navigation/footer destinations | `website/data/navigation.toml` (M15) |
+| Language-aware shell URLs | `layouts/_partials/func/get-localized-url.html` (M15) |
+| Shell strings | `website/i18n/en.toml`, `website/i18n/nl.toml` (M15) |
 | Product data logic | `layouts/_partials/func/get-product-data.html` |
 | Curriculum navigation | `layouts/_partials/func/get-curriculum-data.html` |
 | Product card | `layouts/_partials/products/product-summary.html` |
@@ -257,6 +263,8 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | I need to… | Look at… |
 | --- | --- |
 | Change the header | `layouts/_partials/navigation/header.html` |
+| Change or add a navigation/footer link | `website/data/navigation.toml` (labels live in `website/i18n/`) |
+| Add a Dutch page | `website/content/**/index.nl.md`, `website/i18n/nl.toml`, `docs/editorial/prose-log.md` (see §10) |
 | Change the footer | `layouts/_partials/navigation/footer.html` |
 | Add a product card variant | `layouts/_partials/products/product-summary.html` |
 | Change the product page | `layouts/single.html` |
@@ -283,7 +291,22 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Check internal links and click depth | `scripts/check-internal-links.ts` (M09) |
 | Add a document | `docs/`, then link it from `AGENTS.md`/`ROADMAP.md` |
 
-## 10. Environment notes
+## 10. Adding a Dutch page
+
+M15 ships a partial Dutch edition. A page is translated only when a Dutch reader needs it; untranslated pages are not mirrored under `/nl/`.
+
+1. Put `index.nl.md` beside the English `index.md` (or `_index.nl.md` for a section). The slug is reused, so the Dutch page lands at `/nl/<same path>/`. Add `translationKey` only when the Dutch slug must differ; otherwise Hugo pairs by filename.
+2. Write the Dutch title, `metaTitle` and `metaDescription`. Never copy the English title or description into the Dutch metadata. Owner prose needs permission for that specific page; an agent draft is marked `pending` in `docs/editorial/prose-log.md`.
+3. Do not translate product verse, the owner's essays, the footer verse or legal pages without owner approval.
+4. If the page earns a navigation or footer link, add it to `website/data/navigation.toml` with an i18n key. Untranslated links fall back to the English URL through `func/get-localized-url.html`; do not hard-code `/nl/` paths.
+5. Add the new Dutch shell words to `website/i18n/nl.toml` (keep `website/i18n/en.toml` complete). Proper names stay untranslated.
+6. Check the page: `lang="nl-NL"`, a self-referencing canonical, a paired `hreflang` only if the English page exists, the `/nl/` sitemap entry, and no link that 404s.
+7. Build with `hugo --config hugo.toml,hugo.v2.toml --gc --minify --printI18nWarnings`, then run `bun scripts/check-internal-links.ts website/public`.
+8. Log every Dutch sentence (or the page's full draft) in `docs/editorial/prose-log.md`. A page stays pending until the owner approves it.
+
+Dutch-only pages are allowed (`index.nl.md` with no English file); they are self-canonical and have no English alternate. The Dutch edition intentionally does not mirror the cart, checkout, search index or taxonomy catalogue until Dutch content exists.
+
+## 11. Environment notes
 
 - Windows + Git Bash. Use POSIX syntax (`mv`, `rm`, `/dev/null`), not `cmd.exe` syntax.
 - Hugo is on PATH; Bun is available; Node is not.

@@ -38,7 +38,7 @@
         {{ block "main" . }}{{ end }}
         {{ partial "views/spark-transition.html" (dict "context" . "variant" "footer") }}
     </main>
-    {{ partialCached "navigation/footer.html" . }}
+    {{ partialCached "navigation/footer.html" . site.Language.Lang }}
     {{ partialCached "foot.html" . }}
 </body>
 </html>

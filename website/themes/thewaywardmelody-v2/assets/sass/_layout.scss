@@ -170,6 +170,7 @@
 
   .theme-toggle-button,
   .footer-theme-toggle,
+  .language-switch,
   .menu-toggle,
   .site-menu-close {
     display: inline-flex;
@@ -191,6 +192,7 @@
 
   .theme-toggle-button:hover,
   .footer-theme-toggle:hover,
+  .language-switch:hover,
   .menu-toggle:hover,
   .site-menu-close:hover {
     color: var(--accent);
@@ -660,6 +662,7 @@
     }
 
     html.js .site-menu .site-actions .site-cart,
+    html.js .site-menu .site-actions .language-switch,
     html.js .site-menu .site-actions .theme-toggle-button {
       justify-content: center;
       background-color: var(--surface-raised);

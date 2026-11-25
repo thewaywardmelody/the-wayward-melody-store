@@ -49,7 +49,7 @@ Start with the [shared contract](roadmap/shared-contract.md). Every milestone as
 
 | # | Milestone | Depends on | Status |
 | --- | --- | --- | --- |
-| 15 | [Localization (English and Dutch)](roadmap/milestone-15-localization.md) | 10, 14 | Planned — ADR 0014 accepted; not started |
+| 15 | [Localization (English and Dutch)](roadmap/milestone-15-localization.md) | 10, 14 | In progress — language system, Dutch shell, Dutch home and search shipped; Dutch copy and the rest of the page list await owner approval (M14 skipped by owner instruction) |
 
 ## Supporting documents
 

@@ -11,6 +11,26 @@ interface PagefindUIOptions {
 
 declare const PagefindUI: new (options: PagefindUIOptions) => void;
 
+// M15: Pagefind's UI is English by default. The Dutch search page must not
+// show an English box, so the visible strings come from the page language.
+const englishTranslations = {
+  placeholder: "Try a topic, subject or product name",
+  zero_results: "Nothing matched that. Try a broader topic, or browse the curriculum below.",
+  search_label: "Search the store",
+  clear_search: "Clear search",
+  load_more: "Load more results",
+};
+
+const dutchTranslations = {
+  placeholder: "Probeer een onderwerp, vak of productnaam",
+  zero_results: "Niets gevonden. Probeer een breder onderwerp of bekijk hieronder het leerplan.",
+  search_label: "Doorzoek de winkel",
+  clear_search: "Zoekopdracht wissen",
+  load_more: "Meer resultaten laden",
+};
+
+const isDutch = (): boolean => document.documentElement.lang.toLowerCase().startsWith("nl");
+
 const readQuery = (): string => {
   const params = new URLSearchParams(window.location.search);
   return params.get("query") ?? params.get("q") ?? "";
@@ -25,17 +45,14 @@ const initialiseSearch = (): void => {
     element: "#search-results-container",
     showSubResults: true,
     showImages: true,
-    translations: {
-      placeholder: "Try a topic, subject or product name",
-      zero_results: "Nothing matched that. Try a broader topic, or browse the curriculum below.",
-    },
+    translations: isDutch() ? dutchTranslations : englishTranslations,
   });
 
   const input = container.querySelector<HTMLInputElement>(".pagefind-ui__search-input");
   if (!input) return;
 
   // Pagefind renders its own input without a visible label; give it a name.
-  input.setAttribute("aria-label", "Search the store");
+  input.setAttribute("aria-label", isDutch() ? "Doorzoek de winkel" : "Search the store");
 
   const query = readQuery();
   if (query) {

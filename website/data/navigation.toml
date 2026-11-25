@@ -1,0 +1,88 @@
+# M15: the V2 header and footer read their destinations here. Labels come from
+# i18n/ (the `key` is the i18n message ID), and every path is resolved through
+# layouts/_partials/func/get-localized-url.html so a Dutch page links to its
+# Dutch translation when one exists and falls back to the English page
+# otherwise. `view` rows render a commerce provider control instead of a link.
+
+[[primary]]
+  key = "nav_curriculum"
+  path = "/info/curriculum/"
+
+# The Factions entry is a disclosure, not a single destination.
+[[primary]]
+  key = "nav_factions"
+  type = "factions"
+
+[[primary]]
+  key = "nav_free_resources"
+  path = "/info/free-resources/"
+
+[[primary]]
+  key = "nav_library"
+  path = "/info/library/"
+
+[[primary]]
+  key = "nav_search"
+  path = "/info/search/"
+
+[[footer.learn]]
+  key = "nav_curriculum"
+  path = "/info/curriculum/"
+
+[[footer.learn]]
+  key = "footer_helpful_hat"
+  path = "/info/the-helpful-hat/"
+
+[[footer.learn]]
+  key = "nav_free_resources"
+  path = "/info/free-resources/"
+
+[[footer.learn]]
+  key = "nav_library"
+  path = "/info/library/"
+
+[[footer.learn]]
+  key = "footer_for_teachers"
+  path = "/info/for-teachers/"
+
+[[footer.learn]]
+  key = "footer_for_parents"
+  path = "/info/for-parents/"
+
+[[footer.store]]
+  key = "nav_search"
+  path = "/info/search/"
+
+[[footer.store]]
+  view = "cart"
+
+[[footer.store]]
+  view = "account"
+
+[[footer.store]]
+  key = "footer_faq"
+  path = "/info/faq/"
+
+[[footer.store]]
+  key = "footer_contact"
+  path = "/info/contact/"
+
+[[footer.about]]
+  key = "footer_info"
+  path = "/info/"
+
+[[footer.about]]
+  key = "footer_about_page"
+  path = "/info/about/"
+
+[[footer.about]]
+  key = "footer_philosophy"
+  path = "/info/philosophy/"
+
+[[footer.about]]
+  key = "footer_privacy"
+  path = "/info/privacy-policy/"
+
+[[footer.about]]
+  key = "footer_terms"
+  path = "/info/terms-and-conditions/"

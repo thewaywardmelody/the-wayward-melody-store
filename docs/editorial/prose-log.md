@@ -260,6 +260,21 @@ The Curriculum is the map. The Helpful Hat builds a small plan for one topic. Th
 | 2026-11-25 | M13 | `website/themes/thewaywardmelody-v2/layouts/section.html` | `Add Bundle to Cart (€45.00)` | `Add Bundle to Cart (from €45.00)` when the bundle's variants differ in price | The bundle is bought as its individual products, so its total is now a real minimum taken from variant prices. | pending |
 | 2026-11-25 | M13 | `website/themes/thewaywardmelody-v2/layouts/_partials/products/product-summary.html` | `(Visit page to pick a variant.)` on a bundle card | `PICK YOUR VARIANT`, the variant names and `Add To Cart (€…)` (existing product-page labels, reused) | Bundle pages can now add variant products; the old note made them look unavailable inside a bundle. | markup-only |
 
+### M15 — Localization (English and Dutch)
+
+Every Dutch sentence below is an agent draft. Nothing here is approved yet. The full strings live in `website/i18n/nl.toml` and the two Dutch content files; the owner can edit them in place and change **Approved by** to `owner`.
+
+| Date | Milestone | File | Before | After | Reason | Approved by |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-25 | M15 | `website/i18n/en.toml` | English strings hard-coded across the V2 shell | the same strings, extracted verbatim into i18n keys (the brand link's aria-label now reads `The Wayward Melody — Home`) | Behaviour-neutral extraction so the shell can speak Dutch. Visible wording unchanged. | markup-only |
+| 2026-11-25 | M15 | `website/i18n/nl.toml` | — | Dutch navigation, footer, store notice, cart/account, theme and language switches, breadcrumbs, pagination, search page, language names and home strings (full draft in the file) | Dutch shell for `/nl/`. Proper names stay untranslated. | pending |
+| 2026-11-25 | M15 | `website/content/_index.nl.md` | — | `Deze Nederlandse editie is bewust klein. ...` (three paragraphs explaining what is translated and what is not) | The Dutch home must be honest about the partial edition. | pending |
+| 2026-11-25 | M15 | `website/themes/thewaywardmelody-v2/layouts/home.nl.html` | — | `Spelend leren, stap voor stap.`<br>`Spellen die lesgeven`<br>`Een leerplan van spellen, verhalen, puzzels en quests`<br>`Leermateriaal voor leerkrachten en thuisonderwijzers, plus spellen en verhalen voor nieuwsgierige kinderen. Kies een onderwerp, volg het pad en leer spelend.`<br>`Vind je eerste les`<br>`Probeer gratis materiaal`<br>`Verder in de winkel`<br>`De rest van de winkel is Engelstalig. Deze pagina's zijn een goed begin:`<br>`Het leerplan` / `Gratis materiaal` / `De bibliotheek` / `Contact` | Dutch hero and onward links, mirroring the approved English home where it applies. | pending |
+| 2026-11-25 | M15 | `website/themes/thewaywardmelody-v2/layouts/_partials/navigation/header.html` | — | language switch: visible `Nederlands` / `English`; accessible names `Switch to Dutch` / `Schakel naar Engels` | The switch must always be reachable; the endonym is the visible label, the accessible name is in the page language. | pending |
+| 2026-11-25 | M15 | `website/themes/thewaywardmelody-v2/layouts/single.html` | — | `This resource is in Dutch.` (and the equivalent on a Dutch page) | A product page language and a resource language are different; Dutch buyers must see what language the material is in. | pending |
+| 2026-11-25 | M15 | `website/themes/thewaywardmelody-v2/layouts/search/single.html` | — | `The catalogue is in English, so the results are in English.` (Dutch search page only) | The Dutch search page must not imply that the catalogue is translated. | pending |
+| 2026-11-25 | M15 | `website/themes/thewaywardmelody-v2/layouts/_partials/navigation/footer.html` | — | — | The owner's footer verse and promise list stay in English on every language, marked `lang="en"`; the surrounding headings are translated. Owner copy is not translated. | markup-only |
+
 ## Review checklist
 
 - [ ] Every visible change has a row, including the M13 zone names and bundle total label.

@@ -3,15 +3,15 @@
     through a chain of next links. */}}
 {{ $paginator := .paginator }}
 {{ if gt $paginator.TotalPages 1 }}
-<nav class="pagination" aria-label="Pagination">
-	<h2 class="heading-decorations">Navigation</h2>
+<nav class="pagination" aria-label="{{ i18n "pagination_aria" }}">
+	<h2 class="heading-decorations">{{ i18n "pagination_heading" }}</h2>
 	<ul class="pagination-list">
 		{{ range $paginator.Pagers }}
 		<li{{ if eq .PageNumber $paginator.PageNumber }} class="pagination-count"{{ end }}>
 			{{ if eq .PageNumber $paginator.PageNumber }}
 				<span aria-current="page">{{ .PageNumber }}</span>
 			{{ else }}
-				<a class="navigation-link" href="{{ .URL }}" aria-label="Go to page {{ .PageNumber }}">{{ .PageNumber }}</a>
+				<a class="navigation-link" href="{{ .URL }}" aria-label="{{ i18n "pagination_go_to" .PageNumber }}">{{ .PageNumber }}</a>
 			{{ end }}
 		</li>
 		{{ end }}

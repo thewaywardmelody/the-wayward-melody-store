@@ -1,10 +1,11 @@
 {{/* Breadcrumbs (M07). One trail on every non-home page, built from the real
     URL hierarchy. The last item is the current page and is not a link.
     Taxonomy and term pages hang off Curriculum rather than showing the
-    taxonomy container. The same list feeds the BreadcrumbList schema (M09). */}}
+    taxonomy container. The same list feeds the BreadcrumbList schema (M09).
+    M15: the /info/ hub is skipped in every language, not only at "/info/". */}}
 {{ if not .IsHome }}
 {{ $items := partialCached "func/get-breadcrumbs.html" . .RelPermalink }}
-<nav class="breadcrumbs" aria-label="Breadcrumb">
+<nav class="breadcrumbs" aria-label="{{ i18n "breadcrumb_aria" }}">
     <ol>
         {{ range $items }}
         <li>

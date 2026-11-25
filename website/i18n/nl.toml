@@ -1,0 +1,259 @@
+# M15: Dutch shell strings. All Dutch wording here is an agent draft, marked
+# pending in docs/editorial/prose-log.md. Grep the log for M15 before editing.
+# Proper names (The Wayward Melody, Factions, Helpful Hat, Snipcart, TES) are
+# not translated.
+
+[skip_to_content]
+other = "Naar de inhoud"
+
+[nav_main]
+other = "Hoofdmenu"
+
+[nav_home]
+other = "Home"
+
+[nav_menu]
+other = "Menu"
+
+[nav_close]
+other = "Sluiten"
+
+[nav_curriculum]
+other = "Leerplan"
+
+[nav_factions]
+other = "Factions"
+
+[nav_free_resources]
+other = "Gratis materiaal"
+
+[nav_library]
+other = "Bibliotheek"
+
+[nav_search]
+other = "Zoeken"
+
+[nav_factions_current]
+other = "Je bent nu in {{ . }}."
+
+[nav_previous_next_spell]
+other = "Vorig en volgend onderwerp"
+
+[nav_faction_link]
+other = "Link naar de {{ . }} faction."
+
+[breadcrumb_aria]
+other = "Kruimelpad"
+
+[notice_closed_title]
+other = "De winkel is op dit moment gesloten!"
+
+[notice_closed_body]
+other = "We werken aan een ambitieuze nieuwe versie. Je kunt rondkijken, maar nog niet kopen :("
+
+[notice_alt_title]
+other = "Maar geen zorgen!"
+
+[notice_alt_body]
+other = "Je kunt ons werk nog steeds kopen via"
+
+[notice_amazon]
+other = "Amazon (boeken)"
+
+[notice_tes]
+other = "TES Resources (voor Engelse leerkrachten)"
+
+[notice_lesmateriaalmarkt]
+other = "Lesmateriaalmarkt (voor Nederlandse leerkrachten)"
+
+[notice_request]
+other = "Of stuur ons gewoon"
+
+[notice_email]
+other = "een e-mail"
+
+[notice_close]
+other = "om een verzoek te doen. Tot snel!"
+
+[theme_switch_to_light]
+other = "Schakel naar lichte modus"
+
+[theme_switch_to_dark]
+other = "Schakel naar donkere modus"
+
+[language_switch_to]
+other = "Schakel naar {{ . }}"
+
+[cart_label]
+other = "Winkelwagen"
+
+[account_label]
+other = "Account"
+
+[add_to_cart]
+other = "In winkelwagen"
+
+[footer_explore]
+other = "Ontdekken"
+
+[footer_learn]
+other = "Leren"
+
+[footer_store]
+other = "Winkel"
+
+[footer_about]
+other = "Over ons"
+
+[footer_helpful_hat]
+other = "Helpful Hat"
+
+[footer_for_teachers]
+other = "Voor leerkrachten"
+
+[footer_for_parents]
+other = "Voor ouders"
+
+[footer_faq]
+other = "FAQ"
+
+[footer_contact]
+other = "Contact"
+
+[footer_info]
+other = "Info"
+
+[footer_about_page]
+other = "Over ons"
+
+[footer_philosophy]
+other = "Filosofie"
+
+[footer_privacy]
+other = "Privacybeleid"
+
+[footer_terms]
+other = "Algemene voorwaarden"
+
+[footer_promise]
+other = "Wat we beloven"
+
+[footer_browse_by]
+other = "Bladeren op"
+
+[footer_topics]
+other = "Onderwerpen"
+
+[footer_product_types]
+other = "Producttypes"
+
+[footer_rights]
+other = "Alle rechten voorbehouden"
+
+[search_label]
+other = "Zoeken"
+
+[search_aria]
+other = "Doorzoek de winkel"
+
+[search_placeholder]
+other = "Probeer van alles: onderwerp, thema, vak, ..."
+
+[search_submit]
+other = "Zoeken"
+
+[search_block_title]
+other = "Zoeken"
+
+[search_block_body]
+other = "Wat wil je vandaag onderwijzen? Wat wil je ontdekken en meemaken? Gebruik het zoekvak hieronder en misschien hebben onze wizards precies wat je zoekt!"
+
+[search_heading]
+other = "Doorzoek de winkel"
+
+[search_intro]
+other = "Typ een onderwerp, een vak of een productnaam in het vak. Begin breed en vernauw als je te veel resultaten krijgt."
+
+[search_noscript_lead]
+other = "Zoeken heeft JavaScript nodig. Je kunt nog steeds"
+
+[search_noscript_curriculum]
+other = "het leerplan bekijken"
+
+[search_noscript_or]
+other = "of"
+
+[search_noscript_library]
+other = "de bibliotheek lezen"
+
+[search_help]
+other = "Weet je niet wat je moet typen?"
+
+[search_help_curriculum]
+other = "Bekijk het leerplan"
+
+[search_help_hat]
+other = "Vraag het de Helpful Hat"
+
+[search_help_free]
+other = "Bekijk het gratis materiaal"
+
+[search_help_library]
+other = "Lees de bibliotheek"
+
+[search_catalogue_note]
+other = "De catalogus is Engelstalig, dus de resultaten zijn in het Engels."
+
+[pagination_aria]
+other = "Paginering"
+
+[pagination_heading]
+other = "Navigatie"
+
+[pagination_go_to]
+other = "Ga naar pagina {{ . }}"
+
+[product_language_note]
+other = "Dit materiaal is in het"
+
+[language_name_en]
+other = "Engels"
+
+[language_name_nl]
+other = "Nederlands"
+
+[home_nl_kicker]
+other = "Spelend leren, stap voor stap."
+
+[home_nl_title]
+other = "Spellen die lesgeven"
+
+[home_nl_subtitle]
+other = "Een leerplan van spellen, verhalen, puzzels en quests"
+
+[home_nl_subhead]
+other = "Leermateriaal voor leerkrachten en thuisonderwijzers, plus spellen en verhalen voor nieuwsgierige kinderen. Kies een onderwerp, volg het pad en leer spelend."
+
+[home_nl_cta_curriculum]
+other = "Vind je eerste les"
+
+[home_nl_cta_free]
+other = "Probeer gratis materiaal"
+
+[home_nl_more_title]
+other = "Verder in de winkel"
+
+[home_nl_more_body]
+other = "De rest van de winkel is Engelstalig. Deze pagina's zijn een goed begin:"
+
+[home_nl_link_curriculum]
+other = "Het leerplan"
+
+[home_nl_link_free]
+other = "Gratis materiaal"
+
+[home_nl_link_library]
+other = "De bibliotheek"
+
+[home_nl_link_contact]
+other = "Contact"

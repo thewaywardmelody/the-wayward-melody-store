@@ -1,5 +1,10 @@
-{{- $all_factions := .context.Site.Sections -}}
 {{- $faction_keys := slice "explorers" "teachers" "quizmasters" "puzzlepages" "runaways" "gamiverses" "sneakpeeks" "magimerchants" -}}
+{{- $all_factions := .context.Site.Sections -}}
+{{/* M15: a language with no translated Faction pages still gets the English
+     list; otherwise the disclosure and the footer Explore group are empty. */}}
+{{- $has_factions := false -}}
+{{- range $all_factions -}}{{- if in $faction_keys .Section -}}{{- $has_factions = true -}}{{- end -}}{{- end -}}
+{{- if not $has_factions -}}{{- $all_factions = .context.Site.Sites.Default.Sections -}}{{- end -}}
 {{- $show_home := or .show_home false -}}
 {{- $show_all := or .show_all false -}}
 {{- $show_special := or .show_special false -}}
@@ -7,13 +12,13 @@
 {{- $show_class := cond $make_responsive "show-m" "" -}}
 {{- $hide_class := cond $make_responsive "hide-m" "" -}}
 {{- $class_extra := or .class "" -}}
-<nav aria-label="Factions">
+<nav aria-label="{{ i18n "nav_factions" }}">
     <ul class="faction-list remove-list-styling {{ $class_extra }}">
         {{ if and $show_home (not .context.IsHome) }}
         <li>
             <a href="/" class="theme-general navigation-link">
                 <span class="icon {{ $show_class }}" aria-hidden="true"></span>
-                <span class="{{ $hide_class }}">Home</span>
+                <span class="{{ $hide_class }}">{{ i18n "nav_home" }}</span>
             </a>
         </li>
         {{ end }}
@@ -23,7 +28,7 @@
             {{- $should_show := and (in $faction_keys $page.Section) (or $show_all $show_special (not $page.Params.special)) -}}
             {{- if $should_show -}}
             <li>
-                <a href="{{ $page.RelPermalink }}" class="theme-{{ $faction_name }} navigation-link" aria-label="Link to {{ $faction_name }} faction." title="Link to {{ $faction_name }} faction.">
+                <a href="{{ $page.RelPermalink }}" class="theme-{{ $faction_name }} navigation-link" aria-label="{{ i18n "nav_faction_link" $faction_name }}" title="{{ i18n "nav_faction_link" $faction_name }}">
                     <span class="icon faction-icon-{{ $faction_name }} {{ $show_class }}" aria-hidden="true"></span>
                     <span class="{{ $hide_class }}">{{ $page.Title }}</span>
                 </a>

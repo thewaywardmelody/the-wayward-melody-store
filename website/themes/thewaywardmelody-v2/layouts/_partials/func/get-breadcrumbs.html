@@ -2,10 +2,13 @@
     BreadcrumbList schema both read this list, so they cannot drift apart.
     The current page is the last item and has an empty URL. */}}
 {{ $items := slice }}
-{{ $items = $items | append (dict "name" "Home" "url" site.Home.RelPermalink) }}
+{{ $items = $items | append (dict "name" (i18n "nav_home") "url" site.Home.RelPermalink) }}
+{{/* The /info/ hub is a container, not a step in the trail; compare its
+     language-aware URL so /nl/info/ is skipped too. */}}
+{{ $info_hub := relLangURL "/info/" }}
 
 {{ if or (eq .Kind "term") (eq .Kind "taxonomy") }}
-    {{ $items = $items | append (dict "name" "Curriculum" "url" "/info/curriculum/") }}
+    {{ $items = $items | append (dict "name" (i18n "nav_curriculum") "url" (partial "func/get-localized-url.html" (dict "context" . "path" "/info/curriculum/"))) }}
     {{ $title := .Title }}
     {{ if eq .Kind "term" }}
         {{ $key := .Data.Plural }}
@@ -21,7 +24,7 @@
     {{ $items = $items | append (dict "name" $title "url" "") }}
 {{ else }}
     {{ range .Ancestors.Reverse }}
-        {{ if and (not .IsHome) (ne .RelPermalink "/info/") }}
+        {{ if and (not .IsHome) (ne .RelPermalink $info_hub) }}
             {{ $items = $items | append (dict "name" .LinkTitle "url" .RelPermalink) }}
         {{ end }}
     {{ end }}

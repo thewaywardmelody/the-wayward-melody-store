@@ -2,6 +2,13 @@
 # The production theme in hugo.toml changes only at the M14 cutover.
 theme = "thewaywardmelody-v2"
 
+# M15: English stays the default at the existing URLs; Dutch lives under /nl/.
+# The languages live in this overlay, not in hugo.toml, until the M14 cutover,
+# so the live V1 build and its URLs are untouched. English keeps languageCode
+# en-us, which is what every existing page already declares.
+defaultContentLanguage = "en"
+defaultContentLanguageInSubdir = false
+
 [params]
   themeVersion = "v2"
 
@@ -9,3 +16,20 @@ theme = "thewaywardmelody-v2"
 # its html+csv outputs until the M14 cutover.
 [outputs]
   home = ["html", "csv"]
+
+[languages]
+
+  [languages.en]
+    languageCode = "en-us"
+    languageName = "English"
+    weight = 1
+
+  [languages.nl]
+    languageCode = "nl-NL"
+    languageName = "Nederlands"
+    weight = 2
+
+    # The Merchant Center feed is English-only (M15 §10). A Dutch home would
+    # otherwise emit an empty /nl/index.csv.
+    [languages.nl.outputs]
+      home = ["html"]

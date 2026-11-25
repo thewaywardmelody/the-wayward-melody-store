@@ -3,23 +3,24 @@
 
 <section class="section search-page">
     <div class="text-reader align-center">
-        <h2 class="heading-decorations" id="search-heading">Search the store</h2>
-        <p>Type a topic, a subject or a product name into the box. Start broad and narrow down if you get too many results.</p>
+        <h2 class="heading-decorations" id="search-heading">{{ i18n "search_heading" }}</h2>
+        <p>{{ i18n "search_intro" }}</p>
+        {{ if ne site.Language.Lang "en" }}<p>{{ i18n "search_catalogue_note" }}</p>{{ end }}
     </div>
 
     <div id="search-results-container" aria-labelledby="search-heading" aria-live="polite"></div>
 
     <noscript>
-        <p class="text-reader align-center">Search needs JavaScript. You can still <a href="/info/curriculum/">browse the curriculum</a> or read the <a href="/info/library/">library</a>.</p>
+        <p class="text-reader align-center">{{ i18n "search_noscript_lead" }} <a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/curriculum/") }}">{{ i18n "search_noscript_curriculum" }}</a> {{ i18n "search_noscript_or" }} <a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/library/") }}">{{ i18n "search_noscript_library" }}</a>.</p>
     </noscript>
 
     <div class="search-page-help">
-        <h2 class="heading-decorations">Not sure what to type?</h2>
+        <h2 class="heading-decorations">{{ i18n "search_help" }}</h2>
         <ul class="link-list">
-            <li><a href="/info/curriculum/">Browse the curriculum</a></li>
-            <li><a href="/info/the-helpful-hat/">Ask the Helpful Hat</a></li>
-            <li><a href="/info/free-resources/">Browse the free resources</a></li>
-            <li><a href="/info/library/">Read the library</a></li>
+            <li><a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/curriculum/") }}">{{ i18n "search_help_curriculum" }}</a></li>
+            <li><a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/the-helpful-hat/") }}">{{ i18n "search_help_hat" }}</a></li>
+            <li><a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/free-resources/") }}">{{ i18n "search_help_free" }}</a></li>
+            <li><a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/library/") }}">{{ i18n "search_help_library" }}</a></li>
         </ul>
     </div>
 </section>

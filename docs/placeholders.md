@@ -87,6 +87,20 @@ The eight existing character WebPs are 512×512, enough for the largest 420px pl
 | `merchant-categories` | Merchant Center | Product feed | The owner's `google_product_category` mapping (Google's taxonomy ID or path) for each product type. The column ships blank until supplied; a blank category is allowed. | Supply | Open |
 | `search-console` | Measurement | Google Search Console | Owner access to verify the property and submit `sitemap.xml`; Bing Webmaster Tools optional. No code change. | Owner action | Open |
 
+## Dutch edition placeholders (M15)
+
+The system is live, but the Dutch edition is deliberately partial. These are the owner decisions and copy that remain. Nothing here is machine-translated on the public site.
+
+| ID | Type | Where | Brief | Owner action | Status |
+| --- | --- | --- | --- | --- | --- |
+| `dutch-shell-review` | Prose | `website/i18n/nl.toml`, `website/content/_index.nl.md`, `website/themes/thewaywardmelody-v2/layouts/home.nl.html`, Dutch search page | Review the Dutch navigation, footer, notice, buttons, search and home copy. Every sentence is an agent draft in the prose log. | Edit or approve | Draft — every row is `pending` in the prose log. |
+| `dutch-audience-pages` | Prose | `/nl/info/for-teachers/`, `/nl/info/for-parents/` | Dutch versions of the two approved audience pages. These are owner copy; an agent will not translate them without permission for these pages. | Write or approve | Open |
+| `dutch-contact-faq` | Prose | `/nl/info/contact/`, the four teaching FAQ answers | Dutch contact copy and the four FAQ answers. Legal review not required. | Write or approve | Open |
+| `dutch-product-pages` | Prose + data | `/nl/<faction>/…` for 5–10 flagship Dutch products | Dutch title, verse description and sales copy. Product verse is owner-only and every `data-item-id` must stay identical to the English page. | Write or approve | Open |
+| `dutch-page-list` | Decision | `roadmap/milestone-15-localization.md` §11 | Freeze which pages get Dutch before the edition grows. The shipped list is `/nl/` and `/nl/info/search/`. | Decide | Open |
+| `dutch-legal-review` | Prose | `/nl/info/privacy-policy/`, `/nl/info/terms-and-conditions/` | Dutch legal text needs the owner and a legal reviewer. Until then the pages stay English and are not linked from `/nl/`. | Decide + legal review | Deferred |
+| `snipcart-checkout-language` | Setting | Snipcart dashboard | Set the checkout language for Dutch customers. This is a dashboard setting, not a repository change. | Set in Snipcart | Open |
+
 ## Internal component placeholders (not owner requests)
 
 These are deliberate shells inside the V2 theme while the owning milestone is unfinished. They are not requests for the owner to create art; the later milestone replaces them.

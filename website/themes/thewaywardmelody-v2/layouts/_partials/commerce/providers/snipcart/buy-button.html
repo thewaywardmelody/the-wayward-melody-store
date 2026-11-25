@@ -72,6 +72,6 @@
         data-item-custom3-value="{{ . }}"
         {{ end }}
         data-item-description="{{ $item.description | markdownify }}">
-        Add To Cart (&euro;{{ $item.price }})
+        {{ i18n "add_to_cart" }} (&euro;{{ $item.price }})
     </button>
 </div>

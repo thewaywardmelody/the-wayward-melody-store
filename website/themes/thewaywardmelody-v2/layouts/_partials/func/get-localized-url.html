@@ -1,0 +1,41 @@
+{{/* M15: resolve a shell destination for the current language.
+
+    Params:
+      context  the current page
+      path     the English/default-language path, e.g. "/info/curriculum/"
+      minPages optional; taxonomy hubs only use their translation when it has
+               at least this many pages. Without it, a translated page wins
+               even when empty.
+
+    Returns the current-language page when it exists, otherwise the default
+    language page, otherwise the input path. The last case keeps the build from
+    emitting an empty href; it is a bug in the data row, not a normal state.
+*/}}
+{{ $context := .context }}
+{{ $path := .path }}
+{{ $min_pages := int (or .minPages 0) }}
+{{ $sites := site.Sites }}
+{{ $default := $sites.Default }}
+{{ $target := false }}
+
+{{ with site.GetPage $path }}{{ $target = . }}{{ end }}
+{{ if not $target }}{{ with $default.GetPage $path }}{{ $target = . }}{{ end }}{{ end }}
+
+{{/* A translated page with nothing in it is not a useful destination: keep
+     readers on the English page until the Dutch page has real content. This
+     catches both a taxonomy hub below minPages and a section that Hugo created
+     only because one translated page lives under it (e.g. /nl/info/). */}}
+{{ if and $target (ne $target.Language.Lang $default.Language.Lang) }}
+    {{ $fallback := false }}
+    {{ if and (gt $min_pages 0) (lt (len $target.Pages) $min_pages) }}{{ $fallback = true }}{{ end }}
+    {{ if eq $target.Kind "section" }}
+        {{ $has_content := gt (len (strings.TrimSpace ($target.Content | plainify))) 0 }}
+        {{ $products := where $target.RegularPagesRecursive "Type" "product" }}
+        {{ if and (not $has_content) (eq (len $products) 0) }}{{ $fallback = true }}{{ end }}
+    {{ end }}
+    {{ if $fallback }}{{ with $default.GetPage $path }}{{ $target = . }}{{ end }}{{ end }}
+{{ end }}
+
+{{ $url := $path }}
+{{ with $target }}{{ $url = .RelPermalink }}{{ end }}
+{{ return $url }}

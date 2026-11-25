@@ -1,71 +1,100 @@
-{{/* Primary navigation (M07).
+{{/* Primary navigation (M07, localized in M15).
 
     One nav list serves desktop and the mobile panel; navigation.ts turns it into
     a focus-trapped panel at the $viewport-l breakpoint when JavaScript is
     available. Without JavaScript the same links wrap in the header. The
     Factions entry is a native <details> disclosure, so it works without JS too.
+
+    Destinations come from data/navigation.toml and labels from i18n/. Each path
+    is resolved for the current language, so an untranslated page falls back to
+    its English URL instead of a /nl/ 404.
 */}}
 {{ $path := .RelPermalink }}
-{{ $faction_keys := slice "explorers" "teachers" "quizmasters" "puzzlepages" "runaways" "gamiverses" "sneakpeeks" "magimerchants" }}
 {{ $is_taxonomy := or (eq .Kind "taxonomy") (eq .Kind "term") }}
-{{ $is_curriculum := or (hasPrefix $path "/info/curriculum") $is_taxonomy }}
-{{ $is_free := hasPrefix $path "/info/free-resources" }}
-{{ $is_library := hasPrefix $path "/info/library" }}
-{{ $is_search := hasPrefix $path "/info/search" }}
+{{ $faction_keys := slice "explorers" "teachers" "quizmasters" "puzzlepages" "runaways" "gamiverses" "sneakpeeks" "magimerchants" }}
 {{ $is_faction := and (not $is_taxonomy) (in $faction_keys .Section) }}
 {{ $faction_title := "" }}
 {{ if $is_faction }}{{ with .FirstSection }}{{ $faction_title = .Title }}{{ end }}{{ end }}
 
+{{/* The switch points at this page's translation when there is one, otherwise
+     at the other language's home. It never hides: the Dutch edition is partial
+     and a reader must always be able to get back. */}}
+{{ $other_site := false }}
+{{ range site.Sites }}{{ if ne .Language.Lang site.Language.Lang }}{{ $other_site = . }}{{ end }}{{ end }}
+{{ $switch_url := "" }}
+{{ $switch_name := "" }}
+{{ $switch_label_name := "" }}
+{{ $switch_page := false }}
+{{ range .AllTranslations }}{{ if ne .Language.Lang site.Language.Lang }}{{ $switch_page = . }}{{ end }}{{ end }}
+{{ with $switch_page }}{{ $switch_url = .RelPermalink }}{{ else }}{{ with $other_site }}{{ $switch_url = .Home.RelPermalink }}{{ end }}{{ end }}
+{{ with $other_site }}
+    {{ $switch_name = .Language.LanguageName }}
+    {{ $switch_label_name = $switch_name }}
+    {{ if eq .Language.Lang "en" }}{{ $switch_label_name = i18n "language_name_en" }}{{ end }}
+    {{ if eq .Language.Lang "nl" }}{{ $switch_label_name = i18n "language_name_nl" }}{{ end }}
+{{ end }}
+
 <header class="site-header" data-site-header>
     <div class="site-notice">
         <div class="text-reader">
-            <p><strong>The store is currently closed!</strong> We're migrating to an ambitious new version. You can browse but not buy :(</p>
-            <p><strong>But don't fret!</strong> You can still buy our work on <a href="https://www.amazon.com/stores/Tiamo-Pastoor/author/B0CRRY6PFX">Amazon (books)</a>, <a href="https://www.tes.com/teaching-resources/shop/thewaywardmelody">TES Resources (English teachers)</a>, <a href="https://lesmateriaalmarkt.nl/winkel/the-wayward-melody-b72ce9">Lesmateriaalmarkt (Dutch teachers)</a>. Or simply <a href="/info/contact/">send us an email</a> to put in a request. See you soon!</p>
+            <p><strong>{{ i18n "notice_closed_title" }}</strong> {{ i18n "notice_closed_body" }}</p>
+            <p><strong>{{ i18n "notice_alt_title" }}</strong> {{ i18n "notice_alt_body" }} <a href="https://www.amazon.com/stores/Tiamo-Pastoor/author/B0CRRY6PFX">{{ i18n "notice_amazon" }}</a>, <a href="https://www.tes.com/teaching-resources/shop/thewaywardmelody">{{ i18n "notice_tes" }}</a>, <a href="https://lesmateriaalmarkt.nl/winkel/the-wayward-melody-b72ce9">{{ i18n "notice_lesmateriaalmarkt" }}</a>. {{ i18n "notice_request" }} <a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/contact/") }}">{{ i18n "notice_email" }}</a> {{ i18n "notice_close" }}</p>
         </div>
     </div>
 
     <div class="site-header-inner">
-        <a class="site-brand" href="{{ site.Home.RelPermalink }}" aria-label="The Wayward Melody — home">
+        <a class="site-brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ printf "%s — %s" (or site.Params.brandName site.Title) (i18n "nav_home") }}">
             <img src="/css/logos/twwm_favicon_minimal.png" width="40" height="40" alt="">
             <span class="site-brand-name">The Wayward Melody</span>
         </a>
 
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
             <span class="menu-toggle-icon" aria-hidden="true"></span>
-            <span>Menu</span>
+            <span>{{ i18n "nav_menu" }}</span>
         </button>
 
         <div class="site-menu" id="site-menu" data-menu>
             <div class="site-menu-head">
-                <span class="site-menu-title">Menu</span>
-                <button class="site-menu-close" type="button" data-menu-close>Close</button>
+                <span class="site-menu-title">{{ i18n "nav_menu" }}</span>
+                <button class="site-menu-close" type="button" data-menu-close>{{ i18n "nav_close" }}</button>
             </div>
 
-            <nav class="site-nav" aria-label="Main">
+            <nav class="site-nav" aria-label="{{ i18n "nav_main" }}">
                 <ul>
-                    <li><a href="/info/curriculum/"{{ if $is_curriculum }} aria-current="page"{{ end }}>Curriculum</a></li>
+                    {{ range site.Data.navigation.primary }}
+                    {{ if eq .type "factions" }}
                     <li class="site-nav-factions">
                         <details class="nav-factions{{ if $is_faction }} is-active{{ end }}">
-                            <summary class="nav-factions-summary"{{ if $is_faction }} aria-current="true"{{ end }}>Factions</summary>
+                            <summary class="nav-factions-summary"{{ if $is_faction }} aria-current="true"{{ end }}>{{ i18n .key }}</summary>
                             <div class="nav-factions-panel">
-                                {{ partial "navigation/faction-list.html" (dict "context" . "show_all" false "show_special" true "responsive" false "show_home" false "class" "faction-list-vertical") }}
+                                {{ partial "navigation/faction-list.html" (dict "context" $ "show_all" false "show_special" true "responsive" false "show_home" false "class" "faction-list-vertical") }}
                                 {{ with $faction_title }}
-                                <p class="nav-factions-current">You are in {{ . }}.</p>
+                                <p class="nav-factions-current">{{ i18n "nav_factions_current" . }}</p>
                                 {{ end }}
                             </div>
                         </details>
                     </li>
-                    <li><a href="/info/free-resources/"{{ if $is_free }} aria-current="page"{{ end }}>Free Resources</a></li>
-                    <li><a href="/info/library/"{{ if $is_library }} aria-current="page"{{ end }}>Library</a></li>
-                    <li><a href="/info/search/"{{ if $is_search }} aria-current="page"{{ end }}>Search</a></li>
+                    {{ else }}
+                    {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" .path) }}
+                    {{ $is_current := or (eq $url $path) (hasPrefix $path $url) }}
+                    {{ if and (eq .key "nav_curriculum") $is_taxonomy }}{{ $is_current = true }}{{ end }}
+                    <li><a href="{{ $url }}"{{ if $is_current }} aria-current="page"{{ end }}>{{ i18n .key }}</a></li>
+                    {{ end }}
+                    {{ end }}
                 </ul>
             </nav>
 
             <div class="site-actions">
+                {{ with $other_site }}
+                <a class="language-switch" href="{{ $switch_url }}" hreflang="{{ .Language.LanguageCode }}" lang="{{ .Language.LanguageCode }}" aria-label="{{ i18n "language_switch_to" $switch_label_name }}">{{ $switch_name }}</a>
+                {{ end }}
                 {{ partial "commerce/provider.html" (dict "view" "cart-button" "class" "site-cart" "show_total" true) }}
-                <button class="theme-toggle-button" type="button" data-theme-toggle aria-pressed="false">
+                <button class="theme-toggle-button" type="button" data-theme-toggle
+                    data-label-light="{{ i18n "theme_switch_to_light" }}"
+                    data-label-dark="{{ i18n "theme_switch_to_dark" }}"
+                    aria-pressed="false">
                     <span class="icon metadata-icon-dark-light-mode" aria-hidden="true"></span>
-                    <span class="visually-hidden" data-theme-toggle-label>Switch to light mode</span>
+                    <span class="visually-hidden" data-theme-toggle-label>{{ i18n "theme_switch_to_light" }}</span>
                 </button>
             </div>
         </div>
@@ -73,7 +102,7 @@
 
     {{ $curriculum_data := partialCached "func/get-curriculum-navigation-data.html" . .RelPermalink }}
     {{ if $curriculum_data.current }}
-    <nav class="site-spell-nav" aria-label="Previous and next spell">
+    <nav class="site-spell-nav" aria-label="{{ i18n "nav_previous_next_spell" }}">
         {{ $previous_data := index .Site.Data.spells $curriculum_data.previous }}
         {{ if $previous_data }}
             {{ $previous_label := or $previous_data.label (humanize $curriculum_data.previous) }}

@@ -1,15 +1,19 @@
-{{/* Footer (M07).
+{{/* Footer (M07, localized in M15).
 
-    Four groups: Explore, Learn, Store, About. The Faction list appears here
-    once and in the header dropdown, not three times as in V1. The owner's
-    "We're magic!" promises are kept verbatim in a collapsed block so the full
-    list no longer repeats at full size on every page.
+    Four groups: Explore, Learn, Store, About. Destinations come from
+    data/navigation.toml, labels from i18n/; the Faction list appears here once
+    and in the header dropdown. The owner's "We're magic!" promises are kept
+    verbatim in a collapsed block so the full list no longer repeats at full
+    size on every page. The brand verse and the promise list are owner copy and
+    stay in English on every language; they are marked lang="en" so a Dutch
+    page does not claim they are Dutch.
 */}}
+{{ $labels := dict "spell" (i18n "footer_topics") "charm" (i18n "footer_product_types") }}
 <footer class="site-footer">
     <div class="site-footer-inner">
         {{ partial "navigation/search-block.html" . }}
 
-        <div class="footer-intro">
+        <div class="footer-intro" lang="en">
             <h2 class="heading-decorations">The Wayward Melody</h2>
             <p class="text-style-italic text-color-accent">Once upon a time, a boy made many works of art. Activities that bring you joy, activities that make you smart. He opened a store to sell them all. When asked to play, will you answer the call?</p>
             <p>What started as the dream of one person has grown into this massive online store innovating education. Join us on this adventure!</p>
@@ -17,45 +21,50 @@
 
         <div class="footer-grid">
             <div class="footer-group">
-                <h2 class="footer-heading" id="footer-explore">Explore</h2>
+                <h2 class="footer-heading" id="footer-explore">{{ i18n "footer_explore" }}</h2>
                 {{ partial "navigation/faction-list.html" (dict "context" . "show_all" false "show_special" true "responsive" false "show_home" false "class" "faction-list-vertical") }}
             </div>
 
             <nav aria-labelledby="footer-learn">
-                <h2 class="footer-heading" id="footer-learn">Learn</h2>
+                <h2 class="footer-heading" id="footer-learn">{{ i18n "footer_learn" }}</h2>
                 <ul class="footer-list">
-                    <li><a href="/info/curriculum/">Curriculum</a></li>
-                    <li><a href="/info/the-helpful-hat/">Helpful Hat</a></li>
-                    <li><a href="/info/free-resources/">Free Resources</a></li>
-                    <li><a href="/info/library/">Library</a></li>
-                    <li><a href="/info/for-teachers/">For Teachers</a></li>
-                    <li><a href="/info/for-parents/">For Parents</a></li>
+                    {{ range site.Data.navigation.footer.learn }}
+                    {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" .path) }}
+                    <li><a href="{{ $url }}">{{ i18n .key }}</a></li>
+                    {{ end }}
                 </ul>
             </nav>
 
             <nav aria-labelledby="footer-store">
-                <h2 class="footer-heading" id="footer-store">Store</h2>
+                <h2 class="footer-heading" id="footer-store">{{ i18n "footer_store" }}</h2>
                 <ul class="footer-list">
-                    <li><a href="/info/search/">Search</a></li>
+                    {{ range site.Data.navigation.footer.store }}
+                    {{ if eq .view "cart" }}
                     <li>{{ partial "commerce/provider.html" (dict "view" "cart-button" "show_total" false) }}</li>
+                    {{ else if eq .view "account" }}
                     <li>{{ partial "commerce/provider.html" (dict "view" "account-button") }}</li>
-                    <li><a href="/info/faq/">FAQ</a></li>
-                    <li><a href="/info/contact/">Contact</a></li>
+                    {{ else }}
+                    {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" .path) }}
+                    <li><a href="{{ $url }}">{{ i18n .key }}</a></li>
+                    {{ end }}
+                    {{ end }}
                 </ul>
             </nav>
 
             <nav aria-labelledby="footer-about">
-                <h2 class="footer-heading" id="footer-about">About</h2>
+                <h2 class="footer-heading" id="footer-about">{{ i18n "footer_about" }}</h2>
                 <ul class="footer-list">
-                    <li><a href="/info/">Info</a></li>
-                    <li><a href="/info/about/">About</a></li>
-                    <li><a href="/info/philosophy/">Philosophy</a></li>
-                    <li><a href="/info/privacy-policy/">Privacy Policy</a></li>
-                    <li><a href="/info/terms-and-conditions/">Terms &amp; Conditions</a></li>
+                    {{ range site.Data.navigation.footer.about }}
+                    {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" .path) }}
+                    <li><a href="{{ $url }}">{{ i18n .key }}</a></li>
+                    {{ end }}
                     <li>
-                        <button class="footer-theme-toggle" type="button" data-theme-toggle aria-pressed="false">
+                        <button class="footer-theme-toggle" type="button" data-theme-toggle
+                            data-label-light="{{ i18n "theme_switch_to_light" }}"
+                            data-label-dark="{{ i18n "theme_switch_to_dark" }}"
+                            aria-pressed="false">
                             <span class="icon metadata-icon-dark-light-mode" aria-hidden="true"></span>
-                            <span data-theme-toggle-label>Switch to light mode</span>
+                            <span data-theme-toggle-label>{{ i18n "theme_switch_to_light" }}</span>
                         </button>
                     </li>
                 </ul>
@@ -63,22 +72,26 @@
         </div>
 
         <nav class="footer-browse" aria-labelledby="footer-browse">
-            <h2 class="footer-heading" id="footer-browse">Browse by</h2>
+            <h2 class="footer-heading" id="footer-browse">{{ i18n "footer_browse_by" }}</h2>
             <ul class="footer-taxonomy-list">
-                {{ $labels := dict "spell" "Topics" "charm" "Product Types" }}
-                {{ range $plural, $terms := site.Taxonomies }}
+                {{ $taxonomies := site.Taxonomies }}
+                {{ if not $taxonomies }}{{ $taxonomies = site.Sites.Default.Taxonomies }}{{ end }}
+                {{ range $plural, $terms := $taxonomies }}
                     {{ $data := index site.Data.metadata $plural }}
                     {{ $name := "" }}
                     {{ with $data }}{{ $name = index . "name" }}{{ end }}
                     {{ $label := or (index $labels $plural) $name ($plural | humanize) }}
-                    <li><a href="/{{ $plural }}/">{{ $label }}</a></li>
+                    {{/* A Dutch taxonomy hub is only a real destination once it
+                         has Dutch pages; until then the English hub is used. */}}
+                    {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" (printf "/%s/" $plural) "minPages" 1) }}
+                    <li><a href="{{ $url }}">{{ $label }}</a></li>
                 {{ end }}
             </ul>
         </nav>
 
         <details class="footer-promise">
-            <summary class="footer-promise-summary">What we promise</summary>
-            <div class="footer-promise-body">
+            <summary class="footer-promise-summary">{{ i18n "footer_promise" }}</summary>
+            <div class="footer-promise-body" lang="en">
                 <h2 class="heading-decorations">We're magic!</h2>
                 <p class="align-center text-style-italic">Ever dreamed of education that's done entirely through play? Dreamed of education that doesn't tear kids down but actually builds them up? A curriculum away from screens or textbooks, and with a higher focus on practical and social skills? Then we share the same dream!</p>
                 <ul class="remove-list-styling text-weight-bold list-items-spaced">
@@ -93,9 +106,9 @@
         </details>
 
         <div class="footer-meta">
-            <p><b>Rode Panda</b> 2025&mdash;{{ now.Year }} &middot; All rights reserved&copy;</p>
+            <p><b>Rode Panda</b> 2025&mdash;{{ now.Year }} &middot; {{ i18n "footer_rights" }}&copy;</p>
             <p>
-                <a class="underline hover_brighten" href="/info/about">About</a> &middot;
+                <a class="underline hover_brighten" href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/about/") }}">{{ i18n "footer_about_page" }}</a> &middot;
                 <a class="underline hover_brighten" href="https://pandaqi.com">The Wayward Game Studio</a> &middot;
                 <a class="underline hover_brighten" href="https://tiamopastoor.com">The Wayward Storyteller</a> &middot;
                 <a class="underline hover_brighten" href="https://eltroubadour.com">Actual Wayward Melodies</a>

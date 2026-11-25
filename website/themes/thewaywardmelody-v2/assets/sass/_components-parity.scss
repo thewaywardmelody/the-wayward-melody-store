@@ -620,6 +620,18 @@
     color: var(--text-muted);
   }
 
+  .product-language-note {
+    margin: var(--space-xs) 0 0;
+    font-size: var(--text-s);
+    color: var(--text-muted);
+  }
+
+  .product-language-note a {
+    color: var(--accent-contrast);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
   .product-curriculum {
     margin-top: var(--space-m);
     font-family: var(--font-accent);

@@ -26,7 +26,11 @@ const applyMode = (lightMode: boolean): void => {
     button.setAttribute("aria-pressed", String(lightMode));
     const label = button.querySelector<HTMLElement>("[data-theme-toggle-label]");
     if (label) {
-      label.textContent = lightMode ? "Switch to dark mode" : "Switch to light mode";
+      // The labels come from i18n through data attributes; the English strings
+      // are only the fallback for a template that forgot them.
+      const toLight = button.dataset.labelLight ?? "Switch to light mode";
+      const toDark = button.dataset.labelDark ?? "Switch to dark mode";
+      label.textContent = lightMode ? toDark : toLight;
     }
   }
 };

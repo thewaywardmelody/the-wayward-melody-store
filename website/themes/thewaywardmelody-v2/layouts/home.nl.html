@@ -1,0 +1,43 @@
+{{ define "main" }}
+
+{{/* M15: the Dutch home is deliberately smaller than the English one. It
+     introduces the Dutch edition, points at the English catalogue and keeps
+     the shell Dutch. The explanation lives in content/_index.nl.md so the
+     owner can edit or replace it without touching a template. */}}
+{{ partial "views/staff-banner.html" (dict
+    "context" .
+    "kicker" (i18n "home_nl_kicker")
+    "title" (i18n "home_nl_title")
+    "subtitle" (i18n "home_nl_subtitle")
+    "size" "hero"
+    "density" 1.15
+    "class" "home-hero"
+    "seed" (printf "%s#hero" .RelPermalink)
+) }}
+
+<div class="home-hero-intro">
+    <div class="home-hero-copy">
+        <p class="home-hero-subhead">{{ i18n "home_nl_subhead" }}</p>
+        <div class="home-actions">
+            <a class="button button-size-l" href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/curriculum/") }}">{{ i18n "home_nl_cta_curriculum" }}</a>
+            <a class="button button-secondary button-size-l" href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/free-resources/") }}">{{ i18n "home_nl_cta_free" }}</a>
+        </div>
+    </div>
+</div>
+
+{{ with .Content }}
+<div class="home-welcome">{{ . }}</div>
+{{ end }}
+
+<section class="section home-topics">
+    <h2 class="heading-decorations">{{ i18n "home_nl_more_title" }}</h2>
+    <p class="home-lede">{{ i18n "home_nl_more_body" }}</p>
+    <ul class="home-topic-list remove-list-styling">
+        <li><a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/curriculum/") }}">{{ i18n "home_nl_link_curriculum" }}</a></li>
+        <li><a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/free-resources/") }}">{{ i18n "home_nl_link_free" }}</a></li>
+        <li><a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/library/") }}">{{ i18n "home_nl_link_library" }}</a></li>
+        <li><a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/contact/") }}">{{ i18n "home_nl_link_contact" }}</a></li>
+    </ul>
+</section>
+
+{{ end }}

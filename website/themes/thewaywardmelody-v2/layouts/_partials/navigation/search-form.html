@@ -1,9 +1,10 @@
-{{/* Shared search form (M07). The suffix parameter keeps ids unique when a
-    page renders its own form as well as the footer copy. */}}
+{{/* Shared search form (M07, localized in M15). The suffix parameter keeps ids
+    unique when a page renders its own form as well as the footer copy. The
+    action is the current language's search page; /nl/info/search/ exists. */}}
 {{ $suffix := or .suffix "" }}
-<form id="search{{ $suffix }}" action="/info/search/" method="get" class="search-form">
-    <label class="visually-hidden" for="search-input{{ $suffix }}">Search</label>
+<form id="search{{ $suffix }}" action="{{ "/info/search/" | relLangURL }}" method="get" class="search-form">
+    <label class="visually-hidden" for="search-input{{ $suffix }}">{{ i18n "search_label" }}</label>
     <input class="input" type="text" id="search-input{{ $suffix }}" name="query"
-    placeholder="Try anything: topic, theme, subject, ...">
-    <input class="button button-size-m" type="submit" value="Search">
+    placeholder="{{ i18n "search_placeholder" }}">
+    <input class="button button-size-m" type="submit" value="{{ i18n "search_submit" }}">
 </form>
