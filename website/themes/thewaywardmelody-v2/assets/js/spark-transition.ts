@@ -239,10 +239,14 @@ function drawTop(width: number, height: number, rng: Rng): Buckets {
   // A phone is narrow, but the fallout still has to read as a field rather than
   // three stray dots, so the density floor sits well above the footer's.
   const density = Math.max(0.9, Math.min(1.9, width / 820));
+  const pitch = height / (rows + 1);
 
   for (let row = 0; row < rows; row += 1) {
     const t = row / (rows - 1);
-    const y = lerp(-height * 0.04, height * 0.94, Math.pow(t, 0.9));
+    // The first row starts above the band, so the page top cuts through it and
+    // the fallout reads as continuing off-screen. Each spark is then jittered
+    // off its row line: an even start would draw a ruled edge at the top.
+    const y = lerp(-height * 0.12, height * 0.94, Math.pow(t, 0.9));
     const count = Math.max(2, Math.round(lerp(14, 3, t) * density));
 
     for (let index = 0; index < count; index += 1) {
@@ -250,7 +254,7 @@ function drawTop(width: number, height: number, rng: Rng): Buckets {
       const radius =
         lerp(6, 2.1, Math.pow(t, 0.8)) * (0.75 + rng() * 0.6);
       buckets[VARIED[Math.floor(rng() * VARIED.length)] ?? "star"].push(
-        sparklePath({ x, y, radius })
+        sparklePath({ x, y: y + (rng() - 0.5) * pitch * 1.4, radius })
       );
     }
   }

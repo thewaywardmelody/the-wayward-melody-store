@@ -6,8 +6,13 @@
     // is styled, so the mobile menu never flashes as an open panel.
     document.documentElement.classList.add("js");
     try {
+        var storedMode = localStorage.getItem("theme-mode");
+        if (storedMode !== "light" && storedMode !== "dark" && storedMode !== "contrast") {
+            // Visitors from the two-mode header stored a boolean.
+            storedMode = localStorage.getItem("light-mode") === "true" ? "light" : "dark";
+        }
         document.documentElement.classList.add(
-            localStorage.getItem("light-mode") === "true" ? "light-mode" : "dark-mode"
+            storedMode === "light" ? "light-mode" : storedMode === "contrast" ? "high-contrast" : "dark-mode"
         );
     } catch (error) {
         document.documentElement.classList.add("dark-mode");

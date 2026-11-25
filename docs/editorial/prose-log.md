@@ -31,6 +31,9 @@ Every visible sentence an agent adds, changes, moves or removes goes here. The o
 
 | Date | Milestone | File | Before | After | Reason | Approved by |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-25 | M07 | `website/i18n/en.toml`, `website/i18n/nl.toml` | — | `Full`, `Levels`, `Subjects`, `Articles`, `Information`, `Devlogs`, `Updates`, `Wisdom` / `Volledig`, `Niveaus`, `Vakken`, `Artikelen`, `Informatie`, `Devlogs`, `Updates`, `Wijsheid` | Group labels and rows for the header's new Curriculum and Library fold-outs; the informational rows reuse the existing footer keys. | pending |
+| 2026-11-25 | M07 | `website/i18n/en.toml`, `website/i18n/nl.toml` | `Switch to light mode` / `Switch to dark mode` (header) | `Theme`, `Light`, `Dark`, `High contrast` / `Thema`, `Licht`, `Donker`, `Hoog contrast` | The header's lone icon becomes a named mode picker with three modes; the footer button keeps its two existing labels. | pending |
+| 2026-11-25 | M07 | `website/i18n/en.toml`, `website/i18n/nl.toml` | — | `Language` / `Taal` | Accessible name for the header's new language picker; the language names themselves come from `hugo.toml`. | pending |
 | 2026-11-25 | M14 | 19 content files | links to missing or draft pages | the same wording, with the dead link removed or the URL corrected to the existing page | internal link audit: 0 broken links | markup only |
 | 2026-11-23 | M02 | `website/themes/thewaywardmelody-v2/layouts/_partials/skip-link.html` | — | `Skip to content` | Accessibility skip link for the V2 shell. | pending |
 | 2026-11-23 | M02 | `website/themes/thewaywardmelody-v2/layouts/_partials/navigation/footer.html` | — | `Shop`, `Learn`, `Reading mode` | Footer shell headings; all link labels are reused from V1. | pending |

@@ -25,7 +25,12 @@
     {{ $initial = $placeholder }}
 {{ end }}
 
-<header class="product-header" data-pagefind-body>
+{{/* A product opens with the same staff banner as every other page, carrying
+     the product name. The old h1 in the intro is gone so the title is not
+     repeated; the banner keeps the Pagefind title metadata. */}}
+<div class="product-header" data-pagefind-body>
+    {{ partial "views/staff-banner.html" (dict "context" . "size" "m" "pagefind_meta" "title") }}
+
     <div class="product-level-band {{ $level_data.class }}">
         <span>{{ i18n "product_level" $level_data.string }} | {{ delimit $subjects " | " }} | {{ .Section }} | {{ $data_curriculum.same_spell }}</span>
     </div>
@@ -134,8 +139,6 @@
             <p class="product-badge"><span aria-hidden="true">&#9733;</span> {{ i18n "product_pick" }}</p>
             {{ end }}
 
-            <h1 class="product-title" data-pagefind-meta="title">{{ .Title }}</h1>
-
             <p class="product-price"><span data-product-price data-tax-suffix="{{ $data.tax_suffix }}">{{ $data.price }}</span></p>
             {{ if and $data.physical (gt (len $data.zones) 0) }}
             <p class="product-shipping">{{ i18n "product_ships_to" }} {{ delimit $data.zone_names ", " }}</p>
@@ -198,7 +201,7 @@
             {{ partial "views/metadata-navigation-single.html" . }}
         </div>
     </div>
-</header>
+</div>
 {{ else }}
 {{ partial "views/staff-banner.html" (dict "context" . "size" "m") }}
 {{ end }}

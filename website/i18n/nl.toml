@@ -24,6 +24,9 @@ other = "Leerplan"
 [nav_factions]
 other = "Factions"
 
+[nav_language]
+other = "Taal"
+
 [nav_free_resources]
 other = "Gratis materiaal"
 
@@ -32,6 +35,30 @@ other = "Bibliotheek"
 
 [nav_search]
 other = "Zoeken"
+
+[nav_curriculum_full]
+other = "Volledig"
+
+[nav_levels]
+other = "Niveaus"
+
+[nav_subjects]
+other = "Vakken"
+
+[nav_articles]
+other = "Artikelen"
+
+[nav_information]
+other = "Informatie"
+
+[nav_devlogs]
+other = "Devlogs"
+
+[nav_updates]
+other = "Updates"
+
+[nav_wisdom]
+other = "Wijsheid"
 
 [nav_factions_current]
 other = "Je bent nu in {{ . }}."
@@ -74,6 +101,18 @@ other = "een e-mail"
 
 [notice_close]
 other = "om een verzoek te doen. Tot snel!"
+
+[theme_mode]
+other = "Thema"
+
+[theme_light]
+other = "Licht"
+
+[theme_dark]
+other = "Donker"
+
+[theme_high_contrast]
+other = "Hoog contrast"
 
 [theme_switch_to_light]
 other = "Schakel naar lichte modus"

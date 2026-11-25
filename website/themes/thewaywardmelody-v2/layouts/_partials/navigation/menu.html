@@ -1,0 +1,88 @@
+{{/* A header destination that opens a grouped list instead of leaving at once.
+
+    Params:
+      context  the current page
+      key      i18n key of the summary label
+      path     the entry's own destination (the first row of the panel)
+      current  whether the summary reads as the current section
+      menu     "curriculum" or "library"
+
+    Both menus are native <details> disclosures, so they work without
+    JavaScript, and every row goes through get-localized-url.html so a Dutch
+    reader stays in the Dutch tree wherever a translation exists. Groups are
+    built here rather than in navigation.toml because levels and subjects come
+    from data/taxonomies and must grow with them.
+*/}}
+{{ $context := .context }}
+{{ $here := $context.RelPermalink }}
+{{ $groups := slice }}
+
+{{ if eq .menu "curriculum" }}
+    {{ $main := slice }}
+    {{ $full := partial "func/get-localized-url.html" (dict "context" $context "path" .path) }}
+    {{ $main = $main | append (dict "label" (i18n "nav_curriculum_full") "url" $full "here" (eq $full $here)) }}
+    {{ $hat := partial "func/get-localized-url.html" (dict "context" $context "path" "/info/the-helpful-hat/") }}
+    {{ $main = $main | append (dict "label" (i18n "footer_helpful_hat") "url" $hat "here" (eq $hat $here)) }}
+    {{ $groups = $groups | append (dict "label" "" "items" $main) }}
+
+    {{/* Levels 1-6: the term page when it exists, the curriculum anchor when
+         the level has no page of its own yet. */}}
+    {{ $levels := slice }}
+    {{ range $index, $level := site.Data.levels.levels }}
+        {{ if $index }}
+            {{ $url := printf "/info/curriculum/#level-%d-overview" $index }}
+            {{ $page := site.GetPage (printf "/level/%d/" $index) }}
+            {{ if not $page }}{{ $page = site.Sites.Default.GetPage (printf "/level/%d/" $index) }}{{ end }}
+            {{ with $page }}{{ $url = .RelPermalink }}{{ end }}
+            {{ $levels = $levels | append (dict "label" (printf "%d. %s" $index $level.label) "url" $url "here" (eq $url $here)) }}
+        {{ end }}
+    {{ end }}
+    {{ $groups = $groups | append (dict "label" (i18n "nav_levels") "items" $levels) }}
+
+    {{ $subjects := site.Taxonomies.subject }}
+    {{ if not $subjects }}{{ $subjects = site.Sites.Default.Taxonomies.subject }}{{ end }}
+    {{ $subject_items := slice }}
+    {{ range $term, $_ := $subjects }}
+        {{ $page := site.GetPage (printf "/subject/%s/" $term) }}
+        {{ if not $page }}{{ $page = site.Sites.Default.GetPage (printf "/subject/%s/" $term) }}{{ end }}
+        {{ with $page }}
+            {{ $subject_items = $subject_items | append (dict "label" .Title "url" .RelPermalink "here" (eq .RelPermalink $here)) }}
+        {{ end }}
+    {{ end }}
+    {{ $groups = $groups | append (dict "label" (i18n "nav_subjects") "items" (sort $subject_items "label")) }}
+{{ else if eq .menu "library" }}
+    {{ $main := slice }}
+    {{ $index := partial "func/get-localized-url.html" (dict "context" $context "path" .path) }}
+    {{ $main = $main | append (dict "label" (i18n "nav_library") "url" $index "here" (eq $index $here)) }}
+    {{ $groups = $groups | append (dict "label" "" "items" $main) }}
+
+    {{ $articles := slice }}
+    {{ range $slug := slice "devlogs" "updates" "wisdom" }}
+        {{ $url := partial "func/get-localized-url.html" (dict "context" $context "path" (printf "/info/library/%s/" $slug)) }}
+        {{ $articles = $articles | append (dict "label" (i18n (printf "nav_%s" $slug)) "url" $url "here" (eq $url $here)) }}
+    {{ end }}
+    {{ $groups = $groups | append (dict "label" (i18n "nav_articles") "items" $articles) }}
+
+    {{ $information := slice }}
+    {{ range $row := slice (dict "key" "footer_about_page" "path" "/info/about/") (dict "key" "footer_faq" "path" "/info/faq/") (dict "key" "footer_philosophy" "path" "/info/philosophy/") (dict "key" "footer_contact" "path" "/info/contact/") }}
+        {{ $url := partial "func/get-localized-url.html" (dict "context" $context "path" $row.path) }}
+        {{ $information = $information | append (dict "label" (i18n $row.key) "url" $url "here" (eq $url $here)) }}
+    {{ end }}
+    {{ $groups = $groups | append (dict "label" (i18n "nav_information") "items" $information) }}
+{{ end }}
+
+<details class="nav-menu nav-menu-{{ .menu }}" data-disclosure>
+    <summary class="nav-menu-summary"{{ if .current }} aria-current="true"{{ end }}>{{ i18n .key }}</summary>
+    <div class="nav-menu-panel">
+        {{ range $groups }}
+        <div class="nav-menu-group">
+            {{ with .label }}<p class="nav-menu-group-label">{{ . }}</p>{{ end }}
+            <ul class="nav-menu-list">
+                {{ range .items }}
+                <li><a href="{{ .url }}"{{ if .here }} aria-current="page"{{ end }}>{{ .label }}</a></li>
+                {{ end }}
+            </ul>
+        </div>
+        {{ end }}
+    </div>
+</details>

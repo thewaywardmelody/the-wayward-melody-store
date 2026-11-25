@@ -7,6 +7,8 @@
 [[primary]]
   key = "nav_curriculum"
   path = "/info/curriculum/"
+  # `menu` turns the entry into a disclosure built by navigation/menu.html.
+  menu = "curriculum"
 
 # The Factions entry is a disclosure, not a single destination.
 [[primary]]
@@ -20,6 +22,7 @@
 [[primary]]
   key = "nav_library"
   path = "/info/library/"
+  menu = "library"
 
 [[primary]]
   key = "nav_search"

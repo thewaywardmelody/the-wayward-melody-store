@@ -80,10 +80,50 @@
   --color-accent-contrast: var(--accent-contrast);
 }
 
+// The third palette is dark by construction, pushed to the ends of the scale:
+// near-black paper, near-white ink, borders bright enough to read as edges and
+// accents that keep their faction hue but gain lightness. It is opt-in, so it
+// only has to be legible, not handsome.
+@mixin high-contrast-tokens {
+  --surface: oklch(7% 0 0);
+  --surface-raised: oklch(14% 0 0);
+  --surface-sunken: oklch(3% 0 0);
+  --text: oklch(99% 0 0);
+  --text-heading: oklch(100% 0 0);
+  --text-muted: oklch(88% 0.02 var(--surface-hue));
+  --text-on-accent: oklch(8% 0 0);
+  --border: oklch(62% 0.06 var(--surface-hue));
+  --border-strong: oklch(82% 0.07 var(--surface-hue));
+  --accent: oklch(88% 0.16 var(--hue));
+  --accent-contrast: oklch(88% 0.16 var(--hue-contrast));
+  --action: oklch(92% 0.16 68);
+  --action-hover: oklch(84% 0.17 38);
+  --action-text: oklch(10% 0 0);
+  --action-hover-text: oklch(10% 0 0);
+  --action-border: oklch(72% 0.14 48);
+  --focus: oklch(96% 0.2 100);
+  --star: oklch(96% 0.13 95);
+  --staff-line: oklch(38% 0.05 var(--surface-hue));
+  --staff-note: oklch(52% 0.06 var(--surface-hue));
+  --staff-glow: oklch(64% 0.06 var(--surface-hue) / 0.6);
+  --staff-stroke: calc(var(--border-width) * 1.5);
+  --shadow: 0 1px 2px oklch(0% 0 0 / 0.9), 0 16px 40px oklch(0% 0 0 / 0.75);
+  --overlay: oklch(0% 0 0 / 0.92);
+  --character-shadow: oklch(0% 0 0 / 0.75);
+
+  --color-light-xx: var(--text);
+  --color-light-x: var(--text-muted);
+  --color-mid: var(--border-strong);
+  --color-dark-x: var(--surface-raised);
+  --color-dark-xx: var(--surface);
+  --color-accent: var(--accent);
+  --color-accent-contrast: var(--accent-contrast);
+}
+
 @layer tokens {
   // Dark is the default even when the boot script cannot run: without a mode
   // class the page still has every semantic token. The pre-paint script only
-  // adds .light-mode when the visitor chose it.
+  // adds .light-mode or .high-contrast when the visitor chose one.
   html {
     color-scheme: dark;
     @include dark-tokens;
@@ -92,6 +132,11 @@
   html.light-mode {
     color-scheme: light;
     @include light-tokens;
+  }
+
+  html.high-contrast {
+    color-scheme: dark;
+    @include high-contrast-tokens;
   }
 
   // The body carries the faction class, so it re-derives the accents from its
@@ -104,6 +149,12 @@
   html.light-mode body,
   .mode-light {
     @include light-tokens;
+  }
+
+  // The body re-derives the palette from its faction hue, so the contrast
+  // palette has to be re-declared at the same weight.
+  html.high-contrast body {
+    @include high-contrast-tokens;
   }
 
   .theme-general,

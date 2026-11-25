@@ -11,6 +11,10 @@ $viewport-s: 380px;
 $viewport-m: 640px;
 $viewport-l: 960px;
 $viewport-xl: 1280px;
+// The first width where the header can hold Factions and the utilities either
+// side of the centred mark in the longest language (a Dutch cart label alone
+// is ~220px), so it is also where the written-out header returns to one row.
+$viewport-2xl: 1600px;
 
 // Level identity hues, drawn from the Faction palette so the badges feel like
 // part of the same family: Teachers 80 → Quizmasters 40 → Runaways 0 →

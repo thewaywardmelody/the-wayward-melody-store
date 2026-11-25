@@ -4,6 +4,8 @@
 // Escape handling and scroll lock, plus Escape and outside-click for the
 // Factions disclosure. The links themselves work without this module.
 
+// Matches the compact header in _layout.scss ($viewport-l): above it the links
+// stay written out (on two lines between $viewport-l and $viewport-xl).
 const MOBILE_QUERY = "(max-width: 960px)";
 
 const focusableSelector =
@@ -91,19 +93,36 @@ const activateNavigation = (): void => {
     mobile.addListener(onBreakpointChange);
   }
 
-  const factions = header.querySelector<HTMLDetailsElement>(".nav-factions");
-  if (!factions) return;
+  // Factions and the language picker share one disclosure behaviour: one open
+  // at a time, closed by an outside click or Escape.
+  const disclosures = Array.from(
+    header.querySelectorAll<HTMLDetailsElement>("[data-disclosure]"),
+  );
+  if (!disclosures.length) return;
+
+  disclosures.forEach((disclosure) => {
+    disclosure.addEventListener("toggle", () => {
+      if (!disclosure.open) return;
+      disclosures.forEach((other) => {
+        if (other !== disclosure) other.open = false;
+      });
+    });
+  });
 
   document.addEventListener("click", (event) => {
-    if (!factions.open) return;
-    if (event.target instanceof Node && factions.contains(event.target)) return;
-    factions.open = false;
+    disclosures.forEach((disclosure) => {
+      if (!disclosure.open) return;
+      if (event.target instanceof Node && disclosure.contains(event.target)) return;
+      disclosure.open = false;
+    });
   });
 
   document.addEventListener("keydown", (event) => {
-    if (event.key !== "Escape" || !factions.open || isOpen()) return;
-    factions.open = false;
-    factions.querySelector<HTMLElement>("summary")?.focus();
+    if (event.key !== "Escape" || isOpen()) return;
+    const open = disclosures.find((disclosure) => disclosure.open);
+    if (!open) return;
+    open.open = false;
+    open.querySelector<HTMLElement>("summary")?.focus();
   });
 };
 

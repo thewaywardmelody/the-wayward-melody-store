@@ -23,6 +23,9 @@ other = "Curriculum"
 [nav_factions]
 other = "Factions"
 
+[nav_language]
+other = "Language"
+
 [nav_free_resources]
 other = "Free Resources"
 
@@ -31,6 +34,30 @@ other = "Library"
 
 [nav_search]
 other = "Search"
+
+[nav_curriculum_full]
+other = "Full"
+
+[nav_levels]
+other = "Levels"
+
+[nav_subjects]
+other = "Subjects"
+
+[nav_articles]
+other = "Articles"
+
+[nav_information]
+other = "Information"
+
+[nav_devlogs]
+other = "Devlogs"
+
+[nav_updates]
+other = "Updates"
+
+[nav_wisdom]
+other = "Wisdom"
 
 [nav_factions_current]
 other = "You are in {{ . }}."
@@ -73,6 +100,18 @@ other = "send us an email"
 
 [notice_close]
 other = "to put in a request. See you soon!"
+
+[theme_mode]
+other = "Theme"
+
+[theme_light]
+other = "Light"
+
+[theme_dark]
+other = "Dark"
+
+[theme_high_contrast]
+other = "High contrast"
 
 [theme_switch_to_light]
 other = "Switch to light mode"
