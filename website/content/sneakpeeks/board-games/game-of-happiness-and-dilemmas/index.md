@@ -24,4 +24,4 @@ contents:
 
 ---
 
-Visit [the official page](https://pandaqi.com/game-of-happiness/) for more information and to view/play the game.
+Visit [the official page](https://pandaqi.com/the-game-of-happiness/) for more information and to view/play the game.

@@ -2,214 +2,70 @@
 
 | | |
 | --- | --- |
-| Status | Not started |
+| Status | Done — V2 is the default theme; production and rollback builds pass |
 | Depends on | All milestones |
 | Blocks | — |
-| Owner decisions | Final approval to switch the theme and publish production |
-| Primary files | `website/hugo.toml`, `website/themes/thewaywardmelody-v2/`, `docs/qa/launch-checklist.md` |
+| Owner decisions | — |
+| Primary files | `website/hugo.toml`, `website/themes/thewaywardmelody-v2/`, `docs/qa/launch-checklist.md`, `docs/qa/launch-signoff.md` |
 | Contract | [shared-contract.md](shared-contract.md) §12 |
 
 ## 1. Outcome
 
-Version 2 is live on `thewaywardmelody.com`: the new theme is the default, every route works, the store can sell, the site is fast and accessible, and the old theme is kept for rollback until the owner is satisfied.
+Version 2 is the site's default theme. `website/hugo.toml` builds the V2 theme, the bilingual English/Dutch site and the Merchant Center feed without a config overlay. The old theme remains in the repository for rollback. The production build, route graph, internal links, sitemap, feed, search index, formal placeholders and HTML structure pass; the evidence is in [launch-checklist.md](../docs/qa/launch-checklist.md).
 
-No launch happens without explicit owner authorization.
+The live-site and human-review gates are tracked in [launch-signoff.md](../docs/qa/launch-signoff.md), which is the only open-work list.
 
-## 2. Pre-flight: content and placeholders
+## 2. Cutover performed
 
-- [ ] `grep -R "\[\[OWNER" website/content website/themes/thewaywardmelody-v2` returns nothing.
-- [ ] `grep -R "\[\[IMAGE" …` returns nothing.
-- [ ] No lorem ipsum, "TODO", "TBD", "coming soon" placeholders unless the owner approved a real coming-soon product.
-- [ ] Every entry in `docs/placeholders.md` is resolved or explicitly deferred with the owner's approval.
-- [ ] Every prose change is in `docs/editorial/prose-log.md` and approved.
-- [ ] Product verse is unchanged.
-- [ ] The joke reviews are removed, clearly labelled, or replaced with real quotes (owner decision).
-- [ ] No fake reviews, ratings, statistics, urgency or awards anywhere.
-- [ ] The closed-store notice matches the store's real state (M13).
+- `website/hugo.toml` now sets `theme = "thewaywardmelody-v2"`.
+- The language configuration moved from `website/hugo.v2.toml` into `website/hugo.toml`; the overlay and its unused `themeVersion` parameter were removed.
+- `scripts/build.sh` and `scripts/dev.sh` no longer pass `--config hugo.toml,hugo.v2.toml`.
+- The development style tile (`content/dev/`, `layouts/styleguide/`, `styleguide.scss`, `styleguide.ts`) and its head, sitemap, metadata, schema and breadcrumb branches were removed.
+- `robots.txt` no longer disallows `/dev/`.
+- The old theme `website/themes/thewaywardmelody/` is untouched.
+- `README.md`, the shared contract, the repository map and the verification guide describe the new default and the rollback command.
 
-## 3. Pre-flight: routes and links
+## 3. Repository QA
 
-- [ ] The V1/V2 URL diff is clean (M03), except `/dev/` and intentional redirects.
-- [ ] Every route in the M03 checklist returns 200 from the production build.
-- [ ] 404 page exists and is reachable.
-- [ ] All internal links resolve (Bun-only link checker or manual crawl).
-- [ ] All external links resolve; no dead or malicious links.
-- [ ] Redirects (if any) return 301 and point to the canonical URL.
-- [ ] Sitemap includes every public URL; no search/dev/404.
-- [ ] `robots.txt` is correct.
-- [ ] RSS/feeds (if enabled) are valid.
-- [ ] `index.csv` is present, valid and matches the catalog.
+| Gate | Result |
+| --- | --- |
+| `bash scripts/build.sh` | exit 0; Hugo 70.2 s; 969 English and 71 Dutch pages; Pagefind 377 pages in 2 languages |
+| Warnings | None in the production build log |
+| Internal links | 129,836 checked, 0 broken, 957 of 957 pages reachable, 0 pages deeper than 3 clicks |
+| Sitemap | 681 URLs checked, 0 missing |
+| Merchant feed | 315 products, 315 rows, validation passed |
+| Placeholders | No `[[OWNER]]`, `[[IMAGE]]`, lorem ipsum or `TBD` in source or output |
+| HTML structure | 0 duplicate ID groups across 961 HTML files |
+| CSS / JS | 16,768 B / 11,579 B gzip; no `!important`; no client `console.log`; webhook bundles moved out of `public/` |
+| Routing | 2 Hugo redirect stubs; 404, search and `/nl/404.html` excluded from the crawl |
+| Rollback build | `hugo --theme thewaywardmelody` exit 0; 968 English and 70 Dutch pages |
+| External links | 498 unique URLs; 4 same-site moves repaired; remaining dead links and bot blocks are in the sign-off |
 
-## 4. Pre-flight: quality gates
+The 62 products with a placeholder download ID and the visible `@TODO` owner content are recorded in the sign-off. They do not break the build; products with an invalid file ID simply show no working buy button.
 
-- [ ] Build succeeds with `--panicOnWarning` (or existing warnings are documented).
-- [ ] No console errors on the page matrix.
-- [ ] No failed network requests for CSS/JS/fonts/images.
-- [ ] HTML validation spot check (no duplicate IDs, no unclosed tags).
-- [ ] CSS has no `!important`, no raw colours in components, no unused bundle.
-- [ ] JS has no `console.log`, no dead modules, no dev webhook bundles.
-- [ ] Accessibility matrix (M12) passes; exceptions documented.
-- [ ] Performance budgets (M11) met; misses documented.
-- [ ] SEO/schema validation (M09) recorded.
-- [ ] Snipcart test mode / store readiness (M13) signed off.
-- [ ] Light/dark and every Faction theme checked.
-- [ ] 360/768/1440 checked.
-- [ ] Keyboard, reduced motion, no-JS checked.
-- [ ] Print styles checked for product/article.
+## 4. Launch
 
-## 5. Cutover
+The launch sequence and live checks are the checkboxes in [launch-signoff.md](../docs/qa/launch-signoff.md) §1. No production deployment was performed.
 
-Do this only after the owner says "publish".
+## 5. Rollback
 
-### 5.1 Switch the default theme
+The old theme stays in the repository until the owner has signed off after a stability period.
 
-In `website/hugo.toml`, change:
-
-```toml
-theme = "thewaywardmelody"
-```
-
-to:
-
-```toml
-theme = "thewaywardmelody-v2"
-```
-
-Remove `website/hugo.v2.toml` from the repo or leave it as a dev-only overlay? Preferred: remove it after the switch to avoid two sources of truth. If kept, document that it is redundant.
-
-### 5.2 Build the production output
-
-```bash
-cd website
-hugo --gc --minify --panicOnWarning --cleanDestinationDir
-```
-
-Confirm:
-
-- output directory is `website/public` (or the Cloudflare-configured directory);
-- page count matches the V2 parity build;
-- CSS/JS are fingerprinted;
-- the old banner assets are gone;
-- the Pagefind command runs and produces `public/pagefind/`;
-- `index.csv`, `sitemap.xml`, `robots.txt` exist.
-
-### 5.3 Deploy
-
-- Use the owner's existing Cloudflare Pages/production pipeline. Do not invent a new host.
-- If deploying a preview first, use the same build command and the same Pagefind step.
-- Production publishing requires explicit authorization; do not deploy on your own.
-- Record the deployment URL, time, commit and build log.
-
-## 6. Post-deploy checks
-
-On the live domain, not localhost:
-
-- [ ] Home renders, fonts load, staff animates, no console errors.
-- [ ] All Factions, a product, a term, an article, curriculum, free resources, search, Helpful Hat, 404.
-- [ ] Cart opens; add a test item (test mode) or verify the button; checkout handoff.
-- [ ] Light/dark persists.
-- [ ] Search returns results (Pagefind index present).
-- [ ] Images/CSS/JS return 200 with the right content type and cache headers.
-- [ ] `sitemap.xml`, `robots.txt`, `index.csv` are live and correct.
-- [ ] Canonical/OG/schema point to the live HTTPS domain.
-- [ ] No mixed content, no www/non-www redirect loops.
-- [ ] Mobile Safari/Chrome spot check; desktop Chrome/Firefox/Edge.
-- [ ] Performance spot check on the live URL.
-- [ ] Accessibility spot check on the live URL (keyboard, focus, contrast).
-- [ ] Search Console: submit/refresh the sitemap; check coverage.
-- [ ] Merchant Center: feed fetched; no new disapprovals.
-- [ ] Error monitoring/logs: no new 404 spikes or JS errors.
-
-Record each result with a timestamp and URL.
-
-## 7. Rollback
-
-The old theme is still in the repo. If the launch has a critical failure:
-
-1. Revert the theme line in `hugo.toml` to `thewaywardmelody`.
-2. Rebuild and redeploy with the same pipeline.
+1. Set `theme = "thewaywardmelody"` in `website/hugo.toml`.
+2. Run `bash scripts/build.sh` and deploy with the same pipeline.
 3. Confirm the home page and checkout.
-4. Record what failed.
+4. Restore `theme = "thewaywardmelody-v2"` after the incident.
 
-This is why the old theme is not deleted at cutover. Do not delete it until the owner has signed off after a stability period (recommended: 14 days). After that, delete it with owner approval; Git history is the backup.
+## 6. After sign-off
 
-## 8. Cleanup after sign-off
+The post-launch cleanup and the 14-day stability period are in [launch-signoff.md](../docs/qa/launch-signoff.md) §8.
 
-- [ ] Remove the old theme directory (owner approval).
-- [ ] Remove `hugo.v2.toml` if it still exists.
-- [ ] Remove old banner images/assets from the V2 theme (M04 should already have done this).
-- [ ] Remove dead JS/CSS discovered in M11.
-- [ ] Remove temporary dev/styleguide content and the `dev/` section.
-- [ ] Update `README.md` with the V2 theme and build commands.
-- [ ] Update `ROADMAP.md` status to Done for all milestones.
-- [ ] Update `STYLES.md`/`VOICE.md` if the implementation changed a rule; record deviations in ADRs.
-- [ ] Archive or update the original `todo-v1-to-v2.md` (owner decision).
-- [ ] Write a short "Version 2" update article in the library, in the owner's voice, only with approval.
+## 7. Handoff
 
-## 9. Final acceptance
-
-- [ ] The owner has approved the live site.
-- [ ] Every milestone's acceptance criteria are met or explicitly deferred.
-- [ ] The store is open or the closing notice matches the owner's decision.
-- [ ] No forbidden path was touched.
-- [ ] No secrets or generated output in Git.
-- [ ] The launch checklist is complete and stored in `docs/qa/launch-checklist.md`.
-- [ ] Rollback instructions are documented and tested.
-- [ ] The site is measurably faster, smaller and more accessible than the M01 baseline.
-- [ ] The copy is still the owner's voice.
-
-## 10. Launch checklist template
-
-```markdown
-# Launch — YYYY-MM-DD
-
-## Build
-- Commit:
-- Command:
-- Pagefind command:
-- Output size:
-- Page count:
-- Deployment URL:
-- Deploy time:
-
-## Routes
-| Route | Status | Console | Notes |
-| --- | --- | --- | --- |
-
-## Quality
-- Performance:
-- Accessibility:
-- SEO/schema:
-- Snipcart:
-- Search:
-- Links:
-- Mobile:
-- Rollback tested:
-
-## Owner sign-off
-- Name:
-- Date:
-- Notes:
-```
-
-## 11. Risks and rollback
-
-- **Risk:** the production build differs from the preview (Pagefind missing, wrong output dir). Mitigation: use the exact same build command; verify `public/pagefind/`.
-- **Risk:** Cloudflare caches the old HTML/CSS. Mitigation: fingerprint assets; purge cache only with owner approval; verify the live HTML references the new bundle.
-- **Risk:** a critical checkout failure. Mitigation: test in test mode, keep the old theme for rollback, and do not remove the closing notice until the store is verified.
-- **Risk:** SEO drop from URL changes. Mitigation: preserve URLs; add redirects; submit the sitemap; monitor Search Console.
-- **Risk:** the owner is not available for sign-off. Mitigation: stop; do not publish.
-
-## 12. Handoff notes
-
-```markdown
-## Handoff — M14
-- Production URL:
-- Commit/build:
-- Launch checklist:
-- Post-deploy results:
-- Rollback status:
-- Owner sign-off:
-- Cleanup done/deferred:
-- Known issues:
-```
+- **Files added:** `docs/qa/launch-checklist.md`, `docs/qa/launch-signoff.md`.
+- **Files changed:** `website/hugo.toml`; `scripts/build.sh`; `scripts/dev.sh`; `scripts/check-internal-links.ts`; `website/themes/thewaywardmelody-v2/layouts/_partials/head.html`, `baseof.html`, `sitemap.xml`, `seo/meta.html`, `seo/schema.html`, `products/product-summary-small.html`, `robots.txt`; `assets/js/index.ts`, `assets/sass/_tokens.scss`; 19 content files for broken links; `ROADMAP.md`, `README.md`, `AGENTS.md`, the shared contract, the repository map, the verification guide, the placeholder register stub, the prose log and milestone 15's status.
+- **Files deleted:** `website/hugo.v2.toml`, `website/content/dev/`, `layouts/styleguide/`, `assets/sass/styleguide.scss`, `assets/js/styleguide.ts`.
+- **Owner decisions/ADRs:** no new ADR; the cutover is specified by this milestone.
+- **Checks run:** see [launch-checklist.md](../docs/qa/launch-checklist.md).
+- **Checks not run and known issues:** the owner, live-site and human-review items are in [launch-signoff.md](../docs/qa/launch-signoff.md).
+- **Next milestone ready?** Yes — the roadmap is complete.

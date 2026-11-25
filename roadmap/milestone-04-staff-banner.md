@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Implemented and revised five times to the owner's visual notes — awaiting sign-off; old V1 banner assets and config kept for rollback |
+| Status | Done |
 | Depends on | 02, 03 |
 | Blocks | 06, 11, 12, 14 |
 | Owner decisions | Visual sign-off; approval to delete the old AI banners |

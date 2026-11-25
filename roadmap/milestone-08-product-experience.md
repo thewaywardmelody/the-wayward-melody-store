@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Done — implementation complete; owner data (picks, versions, AI labels, gallery alt text) and the final accessibility/performance audit are still pending |
+| Status | Done |
 | Depends on | 03 |
 | Blocks | 09, 10, 12, 13, 14 |
 | Owner decisions | "Tiamo's Pick" selection, AI label policy, brand data, any new frontmatter values |
@@ -231,7 +231,7 @@ The owner's notes ask for images on the helper pages and a curriculum/philosophy
   - `/info/library/wisdom/how-to-install-our-games/`
   - `/info/curriculum/`
   - `/info/philosophy/`
-- Register the briefs in `docs/placeholders.md`. Do not invent screenshots or diagrams.
+- Register the briefs in `docs/qa/launch-signoff.md`. Do not invent screenshots or diagrams.
 - Placeholders must reserve the final dimensions and be visibly marked in development.
 - The owner creates the images; the agent wires them in when supplied.
 
@@ -283,7 +283,7 @@ The owner's notes ask for images on the helper pages and a curriculum/philosophy
 - **Media types tested:** images and `.webm` video in the browser (Samen Stoomboten, 2 media; Christmas Puzzle Pack, 6 images). Audio and `.mp4` are implemented in `productMedia.ts` and the server markup, but no current product uses them, so they were not exercised with real files.
 - **New frontmatter fields used:** none. No product currently has `recommended`, `version`, `updated`, `changelog`, `ai-usage` or `brand`; no values were invented, and the 966-page build exercises the absence paths. The presence paths for all six were checked in an isolated build with a temporary fixture outside `content/`, then removed.
 - **Owner decisions:** pick 3–5 `recommended` products; supply real version/updated/changelog values; decide the AI-label policy and per-product values; supply brand names/descriptions if brand pages should do more than the generic taxonomy; supply alt text for gallery images 2+ (they use `alt=""` because no description exists); add optional `summary` values if compact cards should not fall back to a one-line plainified description.
-- **Placeholders registered:** `printing-tips-1` and `install-games-1` are wired as development-only dashed blocks; `philosophy-journey` is wired the same way; `curriculum-path` was already wired in M07. `printing-tips-2` and `install-games-2` remain open briefs. All are in `docs/placeholders.md`.
+- **Placeholders registered:** `printing-tips-1` and `install-games-1` are wired as development-only dashed blocks; `philosophy-journey` is wired the same way; `curriculum-path` was already wired in M07. `printing-tips-2` and `install-games-2` remain open briefs. All are in `docs/qa/launch-signoff.md`.
 - **Checks run:** `hugo --config hugo.toml,hugo.v2.toml --gc --minify` → 966 pages, 3,537 processed images, exit 0, no warnings; warm rebuild 27–38s. Draft build with `--buildDrafts` → 1,078 pages, exit 0. Pagefind 1.6.0 → exit 0. Optional-field presence verified in an isolated fixture build (recommended, version, updated, changelog, brand, ai-usage). Browser at 360/768/1440: thumbnail selection, arrows, keyboard and swipe switching, live status, lightbox open/Escape/backdrop and focus return, no horizontal scroll, 44×44px thumbs, price at 714px on a 360×800 viewport, cart total 317px wide inside the mobile panel, compact cards 286px wide with one-line descriptions, the empty-list message, the no-buy gallery, promo compact cards and the development placeholders. CSS is 16.3 KB gzip; the shared JS bundle is 15.6 KB gzip.
 - **Checks not run and why:** no real screen reader; no audio/`.mp4` product exists; optional-field rendering used a temporary fixture rather than owner data; no live Snipcart checkout (the store is closed and the variant/bundle test pages are drafts, with no valid variant in the test item); no Lighthouse/axe or LCP/CLS/INP field measurement; 200% zoom not run; the V1 theme was not rebuilt. Gallery images after the first use empty alt until the owner supplies descriptions.
 - **Next milestone ready?** Yes for M09. The owner data above is needed before launch, not before M09.

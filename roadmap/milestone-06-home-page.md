@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Implemented — awaiting owner review of the copy and the page as a whole |
+| Status | Done |
 | Depends on | 03, 04, 05 |
 | Blocks | 10, 11, 12, 14 |
 | Owner decisions | Hero copy, value proposition, fate of the joke reviews, final section order — build defaults shipped, all marked for review |
@@ -173,7 +173,7 @@ Do not write final prose in this milestone unless the owner approves it. Build w
 | FAQ heading | "Questions" | Existing |
 | Final CTA | One line | `[[OWNER: final CTA]]` |
 
-Every line is logged in `docs/editorial/prose-log.md`. Placeholders are registered in `docs/placeholders.md`.
+Every line is logged in `docs/editorial/prose-log.md`. Placeholders are registered in `docs/qa/launch-signoff.md`.
 
 ## 5. Interaction specification
 
@@ -300,7 +300,7 @@ Manual checklist:
 - Files changed: layouts/home.html (rebuilt), assets/sass/main.scss (import),
   assets/sass/_base.scss (root overflow clip), assets/sass/_components.scss
   (heading ornaments below 640px), ROADMAP.md, this file,
-  docs/editorial/prose-log.md, docs/placeholders.md, STYLES.md
+  docs/editorial/prose-log.md, docs/qa/launch-signoff.md, STYLES.md
 - Files deleted: none. The M03 home template is in git history; switching back
   is one revert.
 - Sections built: hero (staff + h1 + kicker + subhead + 2 CTAs + promise strip
@@ -317,7 +317,7 @@ Manual checklist:
 - New copy/placeholders: the h1 and kicker, the subhead, CTA labels, section
   ledes, eight Faction one-liners, four promise cards, six FAQ labels and the
   closing line. All in the prose log with `pending`; three owner-review rows
-  in docs/placeholders.md.
+  in docs/qa/launch-signoff.md.
 - Joke reviews decision: removed from the home template. The promise block is
   the default replacement; no real quotes exist to use.
 - Interaction checks: staff hero draws once, click-to-play unchanged (M04);
@@ -344,7 +344,7 @@ Manual checklist:
   product grid squeezes the horizontal card at three columns (M08); the store
   notice, missing product header images and the Snipcart `en-us` locale 404 are
   M03/M04-era issues.
-- Placeholders added: home copy approvals (docs/placeholders.md).
+- Placeholders added: home copy approvals (docs/qa/launch-signoff.md).
 - Prose changes: this milestone's rows in docs/editorial/prose-log.md.
 - Follow-ups (not done here): M07 navigation/search, M08 product card and
   catalog page, M09 home metadata/OG, M10 landing copy, M11 LCP/CLS and font

@@ -244,7 +244,7 @@ For new pages, log the full draft and the approval. For deletions, record what w
 - [x] Every copy change is logged and owner-approved. (All M10 rows are owner-approved or markup-only; the eight M06 home rows and the footer labels are owner-approved.)
 - [x] Titles/meta descriptions (M09) are consistent with the page copy. (Drafts; the visible h1 is still the page name.)
 - [x] Internal links connect the marketing pages to the catalog and library. (Home → curriculum, library, free resources; curriculum → Hat; Faction roots → Charms and products.)
-- [x] No new prose ships as a placeholder. (The metadata is real draft copy, not a `[[OWNER]]` token; the remaining approvals are registered in `docs/placeholders.md`.)
+- [x] No new prose ships as a placeholder. (The metadata is real draft copy, not a `[[OWNER]]` token; the remaining approvals are registered in `docs/qa/launch-signoff.md`.)
 - [x] Owner has read the changed pages end to end. (Owner reviewed the two audience pages and the eight home-page rows and approved them on 2026-11-24.)
 
 ## 12. Verification
@@ -281,7 +281,7 @@ grep -RniE "unlock|elevate|empower|revolution|game.chang|cutting.edge|seamless|s
 - **Prose log entries:** twenty-three rows under “M10 — Marketing, copy and landing pages” (twelve metadata, two pages, four FAQ answers, one footer change, one home tagline, two markup-only Q&A conversions and one markup-only kicker slot), plus the full text of both new pages. Every M10 row is `owner` or `markup-only`; the eight M06 home rows are `owner`.
 - **Owner approvals:** all M10 copy was approved on 2026-11-24: the twelve metadata drafts, the four FAQ answers, the two audience pages, the eight home-page rows and the footer labels. The Helpful Hat description is the owner's existing copy and was left unchanged.
 - **Fake reviews decision:** the parody reviews were removed in M06 and replaced by the promise block, which the owner approved with the home copy on 2026-11-24; removal confirmed. V2 has no review schema.
-- **Placeholders remaining:** the About/Philosophy summaries, the Faction intros, the OG card and both wordmarks. The M06 home copy, audience-page copy and reviews decision are resolved. See `docs/placeholders.md`.
+- **Placeholders remaining:** the About/Philosophy summaries, the Faction intros, the OG card and both wordmarks. The M06 home copy, audience-page copy and reviews decision are resolved. See `docs/qa/launch-signoff.md`.
 - **Not changed (owner copy):** no existing owner sentence was edited. The Faction intros, curriculum, existing FAQ prose, Helpful Hat description, product verse and library articles are untouched. The About/Philosophy top summaries and a uniform Philosophy/Curriculum link on every Faction root still need owner-written words and are registered rather than invented.
 - **ADRs:** [0014](../docs/adr/0014-partial-localization.md) (Accepted 2026-11-24, nav plan corrected) records the semi-localization architecture; [0015](../docs/adr/0015-audience-pages.md) (Accepted) records the two audience pages.
 - **Localization plan:** [M15](milestone-15-localization.md) is written and planned after M14; ADR 0014 is accepted, so it can start after the M10 copy gate and the M14 launch baseline.

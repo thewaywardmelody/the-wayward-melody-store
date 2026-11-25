@@ -32,7 +32,7 @@
     {{ partial "skip-link.html" . }}
     {{ partial "navigation/header.html" . }}
     <main id="main" class="page" tabindex="-1">
-        {{ if and (not .IsHome) (ne .Kind "404") (ne .Type "styleguide") }}
+        {{ if and (not .IsHome) (ne .Kind "404") }}
             {{ partial "navigation/breadcrumbs.html" . }}
         {{ end }}
         {{ block "main" . }}{{ end }}

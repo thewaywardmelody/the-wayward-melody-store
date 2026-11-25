@@ -67,7 +67,7 @@ Visible public prose — product descriptions, poems, FAQ answers, philosophy, a
 
 Structural edits (fixing a broken link, correcting a heading level, wrapping text in a component) are allowed when the meaning and wording do not change. Log them in [docs/editorial/prose-log.md](../docs/editorial/prose-log.md).
 
-New prose is allowed only when a milestone explicitly requires it. Use [VOICE.md](../VOICE.md), mark it for review, log every sentence, and keep a placeholder list in [docs/placeholders.md](../docs/placeholders.md).
+New prose is allowed only when a milestone explicitly requires it. Use [VOICE.md](../VOICE.md), mark it for review, log every sentence, and keep the placeholder list in [docs/qa/launch-signoff.md](../docs/qa/launch-signoff.md).
 
 ### 2.5 No secrets, tracking or third parties
 
@@ -107,8 +107,8 @@ Browser
 
 Keep it static and boring. The changes are in presentation, structure, SEO and performance — not in runtime architecture.
 
-- A **new theme** lives beside the old one at `website/themes/thewaywardmelody-v2/`. The old theme remains the default until the launch milestone.
-- V2 uses a config overlay `website/hugo.v2.toml` that sets `theme = "thewaywardmelody-v2"`. Preview with `--config hugo.toml,hugo.v2.toml`. The production config only changes at cutover.
+- The **V2 theme** is the default at `website/themes/thewaywardmelody-v2/`. The old theme stays in the repository for rollback until the owner signs off, but is not built.
+- `website/hugo.toml` is the single config: theme, languages, taxonomies, outputs and params. There is no preview overlay.
 - V2 uses the same content, data, taxonomies and URL structure. No bulk content migration, no new content model, no new backend.
 - Progressive enhancement: every page must render its content and navigation without JavaScript. JavaScript adds filtering, search, carousels, banners and sound; it is not required for reading or buying.
 - Shared behavior lives in small TypeScript modules loaded from one entry point, or page-specific entries where the weight is justified. No SPA, no client-side routing, no hydration framework.
@@ -122,7 +122,7 @@ Keep it static and boring. The changes are in presentation, structure, SEO and p
 | --- | --- | --- | --- |
 | M01–M13 | `thewaywardmelody` | `thewaywardmelody-v2` via config overlay | untouched |
 | M14 cutover | `thewaywardmelody-v2` | production build | kept for rollback |
-| After sign-off | `thewaywardmelody-v2` | — | delete only with owner approval |
+| Current | `thewaywardmelody-v2` | `bash scripts/dev.sh` | kept until owner sign-off |
 
 Do not copy the old theme wholesale and then mutate it in place. Create the V2 theme, port only what is needed, and leave the old theme valid at all times. During the transition, a bug fix that affects both themes must be made in both or explicitly scoped to V2.
 
@@ -135,12 +135,13 @@ Do not copy the old theme wholesale and then mutate it in place. Create the V2 t
 | `docs/agents/` | Agent operating docs | Yes, if the contract changes; keep them consistent. |
 | `docs/adr/` | Decision records | Add new ADRs; never rewrite accepted decisions. |
 | `docs/editorial/` | Prose log | Yes, append every change. |
-| `docs/placeholders.md` | Asset/prose register | Yes, keep current. |
-| `website/hugo.toml` | Site config | Only when a milestone requires it; production theme switch only in M14. |
+| `docs/qa/launch-signoff.md` | The single owner launch/review checklist | Yes, keep current. |
+| `docs/qa/launch-checklist.md` | Build and QA record | Yes, keep current. |
+| `website/hugo.toml` | Site config | Only when a milestone requires it. |
 | `website/content/` | Public pages and product frontmatter | Only structural/metadata changes allowed; prose needs permission. |
 | `website/data/` | Shared site data | Yes, add optional fields backward-compatibly. |
-| `website/themes/thewaywardmelody/` | Current live theme | Read-only during V2 except critical bug fixes. |
-| `website/themes/thewaywardmelody-v2/` | New theme | Yes, the main workspace for M02–M13. |
+| `website/themes/thewaywardmelody/` | Rollback theme | Read-only; delete only with owner approval. |
+| `website/themes/thewaywardmelody-v2/` | Current theme | Yes. |
 | `website/assets/` | Site-level assets/config | Rarely; document why. |
 | `website/public/`, `website/resources/` | Generated Hugo output/cache | Never edit, never commit. |
 | `_gen/` | Any benchmark or temporary build output | Never commit. |
@@ -413,7 +414,7 @@ Use [docs/adr/0000-template.md](../docs/adr/0000-template.md). Number sequential
 - Work in dependency order from `ROADMAP.md`. Do not start a milestone whose dependencies are incomplete.
 - Read the milestone file end to end before editing. Read its linked references.
 - Do not combine milestones, and do not silently expand scope. If a milestone is wrong or incomplete, write a short proposal/ADR and ask.
-- Keep the old theme working. V2 is a parallel theme until M14.
+- Keep the old theme working for rollback. V2 is the default theme until the owner signs off.
 - Update the milestone checkboxes as you go, not at the end.
 - Update the ROADMAP status column (`Not started` → `In progress` → `Done`).
 - Hand off with the template in [docs/agents/20-milestone-workflow.md](../docs/agents/20-milestone-workflow.md): what changed, what was checked, what was not, what the owner must decide.
@@ -430,7 +431,7 @@ These are the owner's calls. Do not guess.
 | D2 | Final V2 visual direction and style tile | **Decided:** B — Storybook Parchment (signed off in M02) | ADR 0002 (Accepted) |
 | D3 | Character names, roles and canon | Accepted — proposed cast approved (M01) | ADR 0003 |
 | D4 | Any new tooling: Pagefind pin, image optimizer, font subsetting, link checker, Lighthouse | Accepted — Pagefind 1.6.0 pin, Bun link checker, Lighthouse/axe; no fonts/analytics (M01) | ADR 0004 |
-| D5 | Store reopening date, Snipcart test mode and production cutover | Test mode confirmed (M13, ADR 0020); reopening date still open | ADR 0005, ADR 0020 |
+| D5 | Store reopening date, Snipcart test mode and production cutover | Test mode confirmed (M13, ADR 0020); reopening date is an owner item in the launch sign-off | ADR 0005, ADR 0020 |
 
 If an answer is not recorded, the default is **no**: no new dependency, no new prose beyond the milestone, no production change.
 

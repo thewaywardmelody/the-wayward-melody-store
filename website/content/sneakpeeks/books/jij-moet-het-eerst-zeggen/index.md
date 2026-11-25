@@ -19,4 +19,4 @@ level: 4
 
 ---
 
-Voor meer informatie over het originele boek (en verkooplinks voor fysieke exemplaren), bezoek [de officiële pagina](https://tiamopastoor.com/books/ij-moet-het-eerst-zeggen/).
+Voor meer informatie over het originele boek (en verkooplinks voor fysieke exemplaren), bezoek [de officiële pagina](https://tiamopastoor.com/books/jij-moet-het-eerst-zeggen/).

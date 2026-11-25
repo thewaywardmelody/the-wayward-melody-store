@@ -261,7 +261,7 @@ Render a neutral placeholder block in development — never an AI-generated illu
 
 ### Rules
 
-- Every placeholder is listed in [docs/placeholders.md](docs/placeholders.md) with an ID, location, brief, size and status.
+- Every placeholder is listed in [docs/qa/launch-signoff.md](docs/qa/launch-signoff.md) with an ID, location, brief, size and status.
 - Every added or changed sentence is logged in [docs/editorial/prose-log.md](docs/editorial/prose-log.md) with file, before, after and reason.
 - `[[OWNER` and `[[IMAGE` must not appear in a production build. Add a build-time check or a manual grep before launch (Milestone 14).
 - Product verse, character names/lore, real testimonials and legal/policy changes are always owner decisions.

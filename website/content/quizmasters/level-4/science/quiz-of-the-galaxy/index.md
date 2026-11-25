@@ -56,6 +56,6 @@ Whenever possible, we use images, video, or other interactive elements to make i
 
 It also makes it easy to skip rounds (or questions) if the full activity is too long. For those who can't get enough, we even added a separate file with **bonus questions (2 more rounds)**!
 
-If you're looking for a much simpler quiz, to introduce young kids to space, consider the [Quiz of (Outer) Space](/quizmasters/level-2/science/quiz-of-outer-space/) or [Astronaut Aptitude Test](/quizmasters/level-3/skills/astronaut-aptitude-test/) instead.
+If you're looking for a much simpler quiz, to introduce young kids to space, consider the [Quiz of (Outer) Space](/quizmasters/level-2/science/quiz-of-outer-space/) or [Astronaut Aptitude Test](/quizmasters/level-3/skills/the-astronaut-aptitude-test/) instead.
 
 Have fun!

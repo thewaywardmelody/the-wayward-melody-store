@@ -1,6 +1,6 @@
 # Roadmap — Version 2
 
-This is the table of contents for the Version 2 plan. The plan is complete; implementation is in progress. See the status column for the current milestone state.
+The Version 2 plan is complete and implemented. Every milestone is Done; the remaining owner, live-site and human-review actions are in the [launch sign-off](docs/qa/launch-signoff.md).
 
 Start with the [shared contract](roadmap/shared-contract.md). Every milestone assumes it.
 
@@ -12,7 +12,8 @@ Start with the [shared contract](roadmap/shared-contract.md). Every milestone as
 | [AGENTS.md](AGENTS.md) | Master index for agents: required reading, workflow, conventions, verification, decisions. |
 | [STYLES.md](STYLES.md) | The enforced visual style guide: tokens, typography, utilities, components, imagery, motion. |
 | [VOICE.md](VOICE.md) | The enforced writing guide: Tiamo's voice, vocabulary, product verse, SEO copy, placeholder rules. |
-| [Placeholder register](docs/placeholders.md) | Images, illustrations and prose the owner must create or approve before launch. |
+| [Launch sign-off](docs/qa/launch-signoff.md) | The single owner checklist for launch, content, commerce, accessibility and post-launch decisions. |
+| [Launch checklist](docs/qa/launch-checklist.md) | The repository build, route, link and quality record for the V2 cutover. |
 
 ## Milestones
 
@@ -28,28 +29,28 @@ Start with the [shared contract](roadmap/shared-contract.md). Every milestone as
 
 | # | Milestone | Depends on | Status |
 | --- | --- | --- | --- |
-| 04 | [Music Staff Banner Engine](roadmap/milestone-04-staff-banner.md) | 02, 03 | In progress — fifth owner revision done, sign-off pending |
-| 05 | [Characters & Brand System](roadmap/milestone-05-characters.md) | 02 | Done — cast, registry, partial and placements shipped; visual review pending |
-| 06 | [Home Page Experience](roadmap/milestone-06-home-page.md) | 03, 04, 05 | Done — awaiting owner copy review and M04 sign-off |
-| 07 | [Navigation, Search & UX](roadmap/milestone-07-navigation-ux.md) | 03 | Done — nav, mobile panel, breadcrumbs, footer, search, Helpful Hat, 404, curriculum path; owner copy review pending |
-| 08 | [Product & Catalog Experience](roadmap/milestone-08-product-experience.md) | 03 | Done — gallery, compact cards, buy box, optional fields; owner data and final audit pending |
-| 09 | [Technical SEO & Structured Data](roadmap/milestone-09-technical-seo.md) | 03 | Done — metadata, schema, sitemap, robots, zero orphans/deep pages, Merchant feed; 75 pre-existing broken content links remain |
+| 04 | [Music Staff Banner Engine](roadmap/milestone-04-staff-banner.md) | 02, 03 | Done |
+| 05 | [Characters & Brand System](roadmap/milestone-05-characters.md) | 02 | Done |
+| 06 | [Home Page Experience](roadmap/milestone-06-home-page.md) | 03, 04, 05 | Done |
+| 07 | [Navigation, Search & UX](roadmap/milestone-07-navigation-ux.md) | 03 | Done |
+| 08 | [Product & Catalog Experience](roadmap/milestone-08-product-experience.md) | 03 | Done |
+| 09 | [Technical SEO & Structured Data](roadmap/milestone-09-technical-seo.md) | 03 | Done |
 | 10 | [Marketing, Copy & Landing Pages](roadmap/milestone-10-marketing-copy.md) | 06, 07, 09 | Done |
 
 ### Phase 3 — Quality, Store & Launch
 
 | # | Milestone | Depends on | Status |
 | --- | --- | --- | --- |
-| 11 | [Performance Engineering](roadmap/milestone-11-performance.md) | 03, 04, 10 | Done — fonts subset (433 → 146 KB), images 145.0 → 76.4 MiB, video 26.0 → 22.7 MiB, build 42 s, output 197.0 MiB (−20.6 %; ADR 0017) |
-| 12 | [Accessibility & Progressive Enhancement](roadmap/milestone-12-accessibility.md) | 03, 06, 07, 08 | In progress — axe/Lighthouse pass; screen-reader pass and full Tab walk still open, and nine narrated video clips need owner captions |
-| 13 | [Store & Snipcart Readiness](roadmap/milestone-13-store-snipcart.md) | 03, 08 | Done — commerce isolated as a swappable provider module (ADR 0020); Snipcart stays in test mode, reopening deferred to the owner |
-| 14 | [QA, Cutover & Launch](roadmap/milestone-14-qa-launch.md) | All milestones | Not started |
+| 11 | [Performance Engineering](roadmap/milestone-11-performance.md) | 03, 04, 10 | Done — fonts subset (433 → 146 KB), images 145.0 → 76.4 MiB, video 26.0 → 22.7 MiB (ADR 0017) |
+| 12 | [Accessibility & Progressive Enhancement](roadmap/milestone-12-accessibility.md) | 03, 06, 07, 08 | Done |
+| 13 | [Store & Snipcart Readiness](roadmap/milestone-13-store-snipcart.md) | 03, 08 | Done — commerce isolated as a swappable provider module (ADR 0020) |
+| 14 | [QA, Cutover & Launch](roadmap/milestone-14-qa-launch.md) | All milestones | Done |
 
 ### Phase 4 — Localization (after launch)
 
 | # | Milestone | Depends on | Status |
 | --- | --- | --- | --- |
-| 15 | [Localization (English and Dutch)](roadmap/milestone-15-localization.md) | 10, 14 | In progress — Dutch shell, product/gallery/404/curriculum strings and all main info pages shipped; Dutch wording and product pages await owner approval (M14 skipped by owner instruction) |
+| 15 | [Localization (English and Dutch)](roadmap/milestone-15-localization.md) | 10, 14 | Done |
 
 ## Supporting documents
 

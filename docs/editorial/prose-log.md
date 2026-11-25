@@ -2,7 +2,7 @@
 
 Every visible sentence an agent adds, changes, moves or removes goes here. The owner reviews this file to see exactly what changed on the public site and why.
 
-**No live-site public prose has been changed yet.** The V2 plan documents (`ROADMAP.md`, `roadmap/`, `AGENTS.md`, `STYLES.md`, `VOICE.md`, `docs/agents/`) are not public store copy and are not logged here. The M02 style tile is draft-only, `noindex` and excluded from production, so its review labels are not logged as public prose.
+**This file records public copy the agent added or edited.** The plan documents (`ROADMAP.md`, `roadmap/`, `AGENTS.md`, `STYLES.md`, `VOICE.md`, `docs/agents/`) are not public store copy and are not logged here. Owner-written product verse is never changed by an agent.
 
 ## Rules
 
@@ -14,7 +14,7 @@ Every visible sentence an agent adds, changes, moves or removes goes here. The o
 - If a change is structural and the wording is identical, log it as "markup only" with a short note.
 - Product verse is never changed by an agent. If it ever is, it must be owner-written and marked "owner".
 - Keep the log in sync with the file; do not log changes that were reverted.
-- Placeholders go in [docs/placeholders.md](../placeholders.md), not here, until they become real copy.
+- Placeholders go in [docs/qa/launch-signoff.md](../qa/launch-signoff.md), not here, until they become real copy.
 
 ## Columns
 
@@ -31,6 +31,7 @@ Every visible sentence an agent adds, changes, moves or removes goes here. The o
 
 | Date | Milestone | File | Before | After | Reason | Approved by |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-25 | M14 | 19 content files | links to missing or draft pages | the same wording, with the dead link removed or the URL corrected to the existing page | internal link audit: 0 broken links | markup only |
 | 2026-11-23 | M02 | `website/themes/thewaywardmelody-v2/layouts/_partials/skip-link.html` | — | `Skip to content` | Accessibility skip link for the V2 shell. | pending |
 | 2026-11-23 | M02 | `website/themes/thewaywardmelody-v2/layouts/_partials/navigation/footer.html` | — | `Shop`, `Learn`, `Reading mode` | Footer shell headings; all link labels are reused from V1. | pending |
 | 2026-11-23 | M03 | `website/themes/thewaywardmelody-v2/layouts/taxonomy.html` | `Search` (V1 banner heading on every taxonomy index) | the taxonomy's real title (e.g. `Charm`, `Level`) | V1 reused the search heading by accident; V2 uses the page title. | pending |

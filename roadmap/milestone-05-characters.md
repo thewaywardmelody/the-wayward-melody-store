@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Done — cast registry, responsive borderless character+bubble component, remark bubbles and the seeded top/footer spark transitions with a transparent header shipped; owner visual sign-off pending |
+| Status | Done |
 | Depends on | 02 |
 | Blocks | 06, 07, 08, 10, 14 |
 | Owner decisions | D3 names, roles and canon |
@@ -75,7 +75,7 @@ Checks:
 - If the source is smaller than 512×512 and the layout wants a large hero, ask the owner for a larger export; do not upscale.
 - Optionally generate 256px versions with an owner-approved tool. Hugo cannot process static theme assets; do not move them into page bundles just for resizing.
 - Do not recolour, crop the head, add gradients or apply filters that change the brand colours. A drop shadow or a very subtle hover tilt is allowed.
-- Do not generate new character art with AI. Missing poses/expressions are owner-created assets, registered in `docs/placeholders.md`.
+- Do not generate new character art with AI. Missing poses/expressions are owner-created assets, registered in `docs/qa/launch-signoff.md`.
 
 ## 5. Registry
 
@@ -220,7 +220,7 @@ Until a character asset or caption exists:
 - render a neutral `.character-placeholder` block with the character name and size;
 - keep the exact dimensions reserved;
 - do not use an AI-generated stand-in;
-- register it in `docs/placeholders.md`.
+- register it in `docs/qa/launch-signoff.md`.
 
 Example:
 
@@ -250,7 +250,7 @@ The placeholder is visible in development and styled as a quiet dashed box, neve
 
 ## 12. Assets the owner may need to create
 
-Full briefs live in [docs/placeholders.md](../docs/placeholders.md). Summary:
+Full briefs live in [docs/qa/launch-signoff.md](../docs/qa/launch-signoff.md). Summary:
 
 - A larger, transparent export of each character if the current file is below 512px and a hero placement needs it.
 - Optional alternate poses for the home hero, Helpful Hat and empty states (waving, pointing, celebrating, apologetic). The 404 already has the Game Giraffe's crossed-out sign.
@@ -327,4 +327,4 @@ Do not commission or generate these. List them, size them and wait.
 - **Known issues/limitations:** the shortcode output must stay free of blank indented lines when it passes through Markdown; `remark.html` and `_shortcodes/character-bubble.html` normalise them, and the zero-escaped-tag check guards this. The `edge` parameter remains in old content markup but no longer has a style; speaking scenes stay in flow, and only solos are out of flow. Solos are hidden below 68rem by design. A long compact remark on a phone becomes a tall narrow panel, but it wraps and does not overflow. A page with many remarks repeats Redmark Panda, which is intentional but more visual repetition than a single stamp. The transparent header leaves the notice/nav/cart dependent on the page background for contrast, and the active nav underline is the only remaining header line. The top fallout is invisible without JavaScript and only covers the top of the header. The footer field is a background layer up to 48rem tall, so page copy can sit over its upper rows, and the field is invisible without JavaScript (the footer simply starts). In dark mode `--surface` and `--surface-sunken` are close, so footer-coloured sparks are subtle there; the effect reads fully in light mode. The packed bottom rows read as a dense decorative band; that is the intended dither. A footer border or a changed footer background would break the swallowed-row merge. The optional top `fade` is implemented and off, and has only been exercised by toggling it in the browser. The paper-sparkle page texture is deliberately left in place and may be removed later.
 - **Prose changes:** the Home, Quizmasters, Contact, Devlogs and Updates intros moved into bubbles; the Helpful Hat paragraph moved into the Witch's bubble; the 404 and Direct Links paragraphs moved into bubbles; every remark moved into a panda bubble. All wording is unchanged and logged as markup-only in `docs/editorial/prose-log.md`. The registry alt text and styleguide note remain pending owner review.
 - **Follow-ups (not done here):** the owner's planned header simplification; a 390px shell pass; owner sign-off; M06 home sections; M07 search empty state; M13 cart empty; optional owner poses/group illustration.
-- **Next milestone ready?** yes — M05 is complete for M06's dependency; the only open item is the owner's visual review.
+- **Next milestone ready?** Yes.

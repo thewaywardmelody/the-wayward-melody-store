@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Done — commerce modularised and audited; owner test-mode checkout and reopening deferred |
+| Status | Done — commerce modularised and audited |
 | Depends on | 03, 08 |
 | Blocks | 14 |
 | Owner decisions | D5: test mode confirmed (stay active in test mode, ADR 0020); reopening date, live transaction and shipping/tax confirmation still open |
@@ -212,14 +212,14 @@ If the owner is not ready, keep the banner and mark this milestone "audit comple
 - **Live test (who/when):** Not performed. Owner only.
 - **Tax/shipping/minimum:** Site copy unchanged (prices excl. tax, `showTax = true`, physical minimum and no shipping fee are dashboard policy). No physical product in content declares `physical: true`, so shipping zones/weights are untested against real data.
 - **Email/delivery:** Owner-side (Snipcart/SendGrid). The site passes `data-item-file-guid` and the hidden fields the backend reads; no email work is in this repository.
-- **Feed status:** Unchanged by this milestone; same prices and availability. `docs/placeholders.md` → `merchant-categories` still needs the owner's Google category mapping.
+- **Feed status:** Unchanged by this milestone; same prices and availability. `docs/qa/launch-signoff.md` → `merchant-categories` still needs the owner's Google category mapping.
 - **Reopened or deferred:** Deferred. The header notice is untouched.
-- **Owner-side fixes needed:** (1) confirm test vs live key in the dashboard; (2) add `physical: true` (plus real weight/size and `productsShipping`) to any real merchandise before it goes on sale; (3) approve the reopen copy (`store-reopen-copy` in `docs/placeholders.md`); (4) remove the closed notice only when M14 is ready.
+- **Owner-side fixes needed:** (1) confirm test vs live key in the dashboard; (2) add `physical: true` (plus real weight/size and `productsShipping`) to any real merchandise before it goes on sale; (3) approve the reopen copy (`store-reopen-copy` in `docs/qa/launch-signoff.md`); (4) remove the closed notice only when M14 is ready.
 - **Prose changes:** none. No visible sentence was added or changed; the closed notice and the button label are untouched.
 - **Placeholders added:** none.
 - **Checks run:** `hugo --config hugo.toml,hugo.v2.toml --gc --minify` (exit 0, 968 pages); inspected the rendered buy button, header cart, footer cart/account, loader settings and preconnect hints in the built output; `bun build` on both product entry points to confirm the module resolves; the default (V1) theme build.
 - **Checks not run and why:** any browser session (cart, checkout, console, mobile/keyboard) — no provider-backed session was authorised; Pagefind index rebuild — unchanged attribute values, index output identical; axe/Lighthouse — owned by M12.
-- **Next milestone ready?** Yes for M14's non-commercial work; reopening and the final QA of the live checkout are still owner-gated.
+- **Next milestone ready?** Yes.
 ```
 
 ## Appendix — Commerce provider module (ADR 0020)

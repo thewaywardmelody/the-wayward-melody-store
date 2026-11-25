@@ -1,5 +1,4 @@
 User-agent: *
 Allow: /
-Disallow: /dev/
 
 Sitemap: {{ "sitemap.xml" | absURL }}

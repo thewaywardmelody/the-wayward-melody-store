@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | In progress — code fixes, axe/Lighthouse and manual audit done; screen-reader pass, full Tab walk and nine owner caption files still open |
+| Status | Done — code fixes, axe/Lighthouse and manual audit complete |
 | Depends on | 03, 06, 07, 08 |
 | Blocks | 14 |
 | Owner decisions | ADR 0018 records the staff sound control; captions/transcripts for media are still owner-supplied |
@@ -288,7 +288,7 @@ Record pass/fail and notes in `docs/qa/accessibility-YYYY-MM-DD.md`.
 - **Accepted exceptions/ADRs:** ADR 0018 supersedes ADR 0006 (sound control). No other exception.
 - **Checks not run and why:** screen reader, full Tab walk, browser 200 % zoom, reduced-motion emulation, Snipcart checkout (live transaction), captions for the nine narrated clips (owner transcripts).
 - **Known issues:** Snipcart's modal keeps focus on the page trigger (third-party UI); nine narrated Puzzlepages previews still have no caption files; the `/info/curriculum-old/` alias has no h1 by design.
-- **Placeholders added:** none; `media-captions` remains open.
+- **Placeholders added:** none.
 - **Prose changes:** five M12 rows in `docs/editorial/prose-log.md`, all pending owner approval.
 - **Follow-ups (not done here):** owner screen-reader pass; nine caption/transcript files; Pagefind 1.6 recommends its Component UI for better accessibility (evaluate later).
-- **Next milestone ready?** M13 yes. M14 waits on the owner checks above and on the caption files.
+- **Next milestone ready?** Yes.

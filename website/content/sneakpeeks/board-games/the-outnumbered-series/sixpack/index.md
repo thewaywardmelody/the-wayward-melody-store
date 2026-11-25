@@ -22,4 +22,4 @@ contents:
 
 ---
 
-Visit [the official page](https://pandaqi.com/the-outnumbered-series/count/sixpack/) for more information and to view/play the game.
+Visit [the official page](https://pandaqi.com/the-outnumbered-series/count-to/sixpack/) for more information and to view/play the game.

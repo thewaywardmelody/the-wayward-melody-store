@@ -11,7 +11,7 @@ SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]
 ROOT="$(cd "$(dirname "$SELF")/.." && pwd)"
 cd "$ROOT/website"
 
-hugo --config hugo.toml,hugo.v2.toml --gc --minify --cleanDestinationDir "$@"
+hugo --gc --minify --cleanDestinationDir "$@"
 
 # The webhook workers are Cloudflare Pages Functions, not site assets.
 # The Pages project is rooted at website/, so Cloudflare compiles website/functions/

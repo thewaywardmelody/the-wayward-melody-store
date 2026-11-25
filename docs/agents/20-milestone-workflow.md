@@ -61,7 +61,7 @@ Run the check that covers the change, not every check in the repository. If a re
 ## 6. Record the work
 
 - **Prose:** every visible sentence added/changed goes in [docs/editorial/prose-log.md](../editorial/prose-log.md).
-- **Placeholders:** every `[[OWNER: …]]`/`[[IMAGE: …]]` goes in [docs/placeholders.md](../placeholders.md).
+- **Placeholders:** every `[[OWNER: …]]`/`[[IMAGE: …]]` goes in [docs/qa/launch-signoff.md](../qa/launch-signoff.md).
 - **Decisions:** any lasting deviation/dependency/URL change goes in an ADR ([docs/adr/](../adr/README.md)).
 - **Status:** update the milestone's checkboxes and `ROADMAP.md` (`Not started` → `In progress` → `Done`).
 - **Docs:** if you changed a convention, update the relevant agent doc, STYLES or VOICE. Do not leave the docs lying.

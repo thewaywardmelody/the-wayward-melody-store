@@ -66,4 +66,4 @@ Can you unmask the killers and bring justice to the victims of the past?
 
 **Want to try a free demo first?** Visit [Chronoclue (Volume 0)](/puzzlepages/themed/cozy-crime/chronoclue/chronoclue-volume-0/). We designed that set of puzzles specifically to show people the general idea.
 
-**Want a physical copy?** It is likely available in your favorite bookstore. We'll link to the paperback version on Amazon here: [Chronoclue (Volume 1)](@TODO)
+**Want a physical copy?** It is likely available in your favorite bookstore. We'll link to the paperback version on Amazon here: Chronoclue (Volume 1)

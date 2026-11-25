@@ -48,7 +48,7 @@ Each step should name a file or a command. A competent developer should be able 
 
 ## 7. Content / copy
 
-List every visible sentence the milestone adds or changes. Mark placeholders `[[OWNER: …]]` and images `[[IMAGE: … | brief | size]]`. Add them to `docs/placeholders.md` and `docs/editorial/prose-log.md`.
+List every visible sentence the milestone adds or changes. Mark placeholders `[[OWNER: …]]` and images `[[IMAGE: … | brief | size]]`. Add them to `docs/qa/launch-signoff.md` and `docs/editorial/prose-log.md`.
 
 ## 8. Accessibility
 

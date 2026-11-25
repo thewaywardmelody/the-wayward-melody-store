@@ -33,7 +33,7 @@
     ) }}
 {{ end }}
 
-{{ if not (or .IsHome (eq .Kind "404") (eq .Type "styleguide")) }}
+{{ if not (or .IsHome (eq .Kind "404")) }}
     {{ $crumbs := partialCached "func/get-breadcrumbs.html" . .RelPermalink }}
     {{ if gt (len $crumbs) 1 }}
         {{ $items := slice }}

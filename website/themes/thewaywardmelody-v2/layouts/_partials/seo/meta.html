@@ -1,7 +1,7 @@
 {{/* M09: title, description, canonical, robots, Open Graph and Twitter.
     Every indexable page gets a unique title and description; search, 404 and
     development pages are noindex. The social image falls back to the existing
-    logo until the owner supplies the 1200x630 brand card (docs/placeholders.md). */}}
+    logo until the owner supplies the 1200x630 brand card (docs/qa/launch-signoff.md). */}}
 {{/* The key includes the paginator page number: /page/2/ reuses the same page
      object, and the helpers read the number from the page store. */}}
 {{ $seo_key := printf "%s|%d" .RelPermalink (int (or (.Store.Get "seo_page_number") 1)) }}
@@ -17,8 +17,6 @@
 
 {{ $robots := "index,follow,max-image-preview:large" }}
 {{ if .Draft }}
-    {{ $robots = "noindex,nofollow" }}
-{{ else if or (eq .Type "styleguide") (hasPrefix .RelPermalink "/dev/") }}
     {{ $robots = "noindex,nofollow" }}
 {{ else if or (eq .Kind "404") (eq .Type "search") }}
     {{ $robots = "noindex,follow" }}

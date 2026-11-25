@@ -46,6 +46,6 @@ These stories are a mixture between fun magic and action, as explained, but also
 Fun Facts: 
 
 * [The Piqarine Painter](/runaways/level-1/maths/the-piqarine-paintings/), from the escape room with the same name, appears here!
-* The [Colorcountries](/puzzlepages/level-1/maths/colorcountries/) puzzle contains drawings of all the different (made-up) countries mentioned in this bundle!
+* The Colorcountries puzzle contains drawings of all the different (made-up) countries mentioned in this bundle!
 * The initial title for this bundle was **_All The Beauty We Cannot See_**. Although we love this phrase and it fits, we felt it would probably radiate the wrong idea. (That these were serious stories for grown-ups, instead of fairy tales about all colors of the rainbow.) It does indicate that these stories became **more serious and more refined** than we initially planned, and we think this is some of the best storytelling work we ever did.
 

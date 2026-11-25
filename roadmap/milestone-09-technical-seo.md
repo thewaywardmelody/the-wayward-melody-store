@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Done — metadata, schema, sitemap, robots and feed shipped; content-data exceptions are listed in §14 |
+| Status | Done |
 | Depends on | 03 |
 | Blocks | 10, 14 |
 | Owner decisions | Meta description wording, Merchant Center categories, Search Console access |
@@ -89,7 +89,7 @@ Rules:
 
 ### 3.4 Social image
 
-- Default: a new 1200×630 brand image (register in `docs/placeholders.md`).
+- Default: a new 1200×630 brand image (register in `docs/qa/launch-signoff.md`).
 - Product: first product image, cropped/processed to 1200×630 if possible; otherwise the original with `og:image:width/height`.
 - Article: first image or the default.
 - Every image has `og:image:alt`.
@@ -384,13 +384,13 @@ Rules:
 - V1 build: `hugo --minify --destination ../_gen/v1` → exit 0 after the rename.
 - Feed validator: 315 rows, 315 published products, 0 failures; description lengths 504–3,000.
 - Local metadata audit: 915 public pages, **915 unique titles and 915 unique descriptions**; 2,695 JSON-LD blocks, 0 invalid; 0 pages with review/rating schema; 1 FAQPage with 29 matching questions; 1 WebSite; 315 Product; 48 BlogPosting; 500 ItemList; 915 BreadcrumbList.
-- Link crawler: 915 HTML pages (404 and the alias excluded), 120,071 internal links, **915 reachable from home, 0 unreachable, 0 pages deeper than three clicks**; 75 broken targets remain (pre-existing content/data defects).
+- Link crawler: 915 HTML pages (404 and the alias excluded), 120,071 internal links, **915 reachable from home, 0 unreachable, 0 pages deeper than three clicks**; 75 broken targets were found in this pass, and M14 repaired them (current audit: 0 broken).
 - `robots.txt` and `sitemap.xml` inspected in the built output; search/404 carry `noindex,follow`; sitemap has 667 URLs and none of `/404`, `/info/search/`, `/dev/` or `/info/curriculum-old/`.
 - Redirect alias `/info/curriculum-old/` inspected: refresh to `/info/curriculum/` plus the canonical `/info/curriculum/`.
 
 ### Known issues and exceptions
 
-- **Broken targets (75), all pre-existing content/data defects:** missing product media (21 files across `the-whimsylympics`, `letters-against-loneliness`, `druids-in-the-dark`, `the-tumbletail-games`, `froggy-feast-video.webm`, `pre-reader-prompt-cards-header.webp` and two puzzle-pack headers); links to pages that do not exist (`/explorers/level-1/maths/colorcountries/`, `/gamiverses/…/dig-safari/`, `/teachers/…/animal-shape-cards`, `/explorers/arthurian-legends/…` missing the `themed` segment); a plural `/charm/one-button-games/`; and curriculum links to spell topics with no published resources (`my-amazing-memory`, `alphabet-order`, `effort-and-actions`). These need the owner's content/data pass; M09 must not invent pages or edit links inside owner prose.
+- **Broken targets (75 at the time):** these were pre-existing content/data defects. M14 repaired the internal links and the missing-image fallback; the current audit is 0 broken links in [launch-checklist.md](../docs/qa/launch-checklist.md). The missing media and curriculum data remain owner content items in the [launch sign-off](../docs/qa/launch-signoff.md).
 - **Variant Product schema is untested in a real build:** the only multi-variant product (`magimerchants/test-item`) is a draft, so it is not published. Single-offer products, free products and out-of-stock products are exercised by the live feed.
 - **Building both themes with `--gc` clears the V2 image cache:** the next V2 build reprocesses 3,537 images and took 7 minutes on the owner's machine. Run one final `--gc` build per theme, not back-to-back.
 - **`404` is intentionally outside the reachability audit:** it is not linked, not in the sitemap and `noindex,follow`. The checker skips it (and Hugo alias redirect stubs) as non-pages so the counts describe content pages only.
@@ -405,7 +405,7 @@ Rules:
 ### Prose and placeholders
 
 - New generated strings (titles, the site fallback, the product frame, `Page n of m.`, the Helpful Hat description) are logged in `docs/editorial/prose-log.md` for owner review.
-- `docs/placeholders.md` records the neutral OG fallback, the generated meta-description review, the Merchant Center category mapping and Search Console access.
+- [Launch sign-off](../docs/qa/launch-signoff.md) records the neutral OG fallback, the generated meta-description review, the Merchant Center category mapping and Search Console access.
 
 ### Owner decisions still open
 

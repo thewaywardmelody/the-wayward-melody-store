@@ -16,7 +16,7 @@ Image:
 [[IMAGE: id | short brief | dimensions, format, transparency]]
 ```
 
-Both are registered in [docs/placeholders.md](../placeholders.md). Both must be gone from the production build.
+Both are registered in [docs/qa/launch-signoff.md](../qa/launch-signoff.md). Both must be gone from the production build.
 
 ## 2. What to render in development
 
@@ -83,7 +83,7 @@ AI may be used for internal scaffolding (a neutral placeholder block, a diagram 
 
 ## 7. Adding an asset
 
-1. Confirm the brief and dimensions in `docs/placeholders.md`.
+1. Confirm the brief and dimensions in `docs/qa/launch-signoff.md`.
 2. Copy the file into the correct theme/content location.
 3. Optimize (WebP, size).
 4. Add `width`/`height`, `alt`, `loading`, `decoding`.
@@ -102,7 +102,7 @@ grep -R "\[\[OWNER\|\[\[IMAGE" website/content website/themes/thewaywardmelody-v
 grep -R "data-placeholder" website/themes/thewaywardmelody-v2 || true
 ```
 
-Expected: no matches in production content/templates. Dev-only styleguide placeholders must be excluded from the production build.
+Expected: no matches in production content/templates.
 
 Also check the generated output:
 

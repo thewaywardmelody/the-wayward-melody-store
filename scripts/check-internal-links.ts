@@ -27,7 +27,7 @@ const redirects: string[] = [];
 for (const page of [...pages]) {
   const html = await Bun.file(path.join(root, page)).text();
   const isRedirect = /<meta[^>]+http-equiv=["']?refresh/i.test(html);
-  if (isRedirect || page === "404.html") {
+  if (isRedirect || page === "404.html" || page.endsWith("/404.html")) {
     if (isRedirect) redirects.push(page);
     pages.splice(pages.indexOf(page), 1);
   }

@@ -54,4 +54,4 @@ This is a **pocket escape room** with a **Christmas theme**. It's only two pages
 
 It has 10 puzzles that should be played in order. Each puzzle leads to a number, which tells you which puzzle to unlock next. Yes, this means the puzzles are a bit "mathy": you don't need to read anything, but you need to know your numbers and simple addition/multiplication.
 
-The advantage of a pocket escape room is the simplicity, shorter duration, lower price and less setup/printing costs. The disadvantage, of course, is that the puzzles are rather simple and you can't solve multiple puzzles or clues in parallel. If you want a bigger and more strongly themed escape room, try something like our [Christmas of Chaos](/runaways/themed/christmas/christmas-of-chaos/) for families instead!
+The advantage of a pocket escape room is the simplicity, shorter duration, lower price and less setup/printing costs. The disadvantage, of course, is that the puzzles are rather simple and you can't solve multiple puzzles or clues in parallel. If you want a bigger and more strongly themed escape room, try something like our Christmas of Chaos for families instead!

@@ -37,7 +37,7 @@ If the conflict is not obvious, stop and ask. Do not resolve it by choosing the 
 - [ ] Check `git status`; do not mix unrelated changes.
 - [ ] Confirm the toolchain: `hugo version`, `bun --version`.
 - [ ] Confirm the forbidden paths: `/private/` (never access), `/products/` (read-only).
-- [ ] Confirm the theme state: `thewaywardmelody` is live; `thewaywardmelody-v2` is the work in progress.
+- [ ] Confirm the theme state: `thewaywardmelody-v2` is the default in `website/hugo.toml`; `thewaywardmelody` is the rollback theme.
 - [ ] Confirm the owner decisions for your milestone are recorded. If not, stop.
 - [ ] Read the files you will change before editing.
 - [ ] Run the current build once to establish a green baseline.
@@ -48,7 +48,7 @@ If the conflict is not obvious, stop and ask. Do not resolve it by choosing the 
 - **Preserve the owner's voice and design.** Match before improving.
 - **One concern per commit.** Do not mix a refactor with a feature.
 - **Verify with a real build.** A template that looks right is not a template that builds.
-- **Leave the old site working.** V2 is a parallel theme until M14.
+- **Keep the rollback path working.** V2 is the default theme; the old theme stays in the repository for rollback until sign-off.
 - **No new dependencies.** If it needs one, stop and ask.
 - **No invented prose, reviews, numbers or claims.** Use placeholders and the prose log.
 - **No forbidden paths.** `/private/` is unreadable; `/products/` is read-only.

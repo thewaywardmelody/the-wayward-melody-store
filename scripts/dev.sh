@@ -50,7 +50,7 @@ trap cleanup EXIT INT TERM
 if [ "$MODE" = "all" ]; then
   echo "V2 dev server: full site (fast render on; only changed pages rebuild)."
   echo "http://127.0.0.1:${PORT}/"
-  hugo server --config hugo.toml,hugo.v2.toml \
+  hugo server \
     --renderToMemory --navigateToChanged --buildDrafts \
     --bind 127.0.0.1 --port "$PORT"
   exit 0
@@ -92,6 +92,6 @@ fi
 echo "http://127.0.0.1:${PORT}/"
 echo "Other pages 404 until named: bash scripts/dev.sh /path/to/page/"
 echo "Whole site: bash scripts/dev.sh --all"
-hugo server --config "hugo.toml,hugo.v2.toml,$CONFIG_FILE" \
+hugo server --config "hugo.toml,$CONFIG_FILE" \
   --renderSegments dev --renderToMemory --navigateToChanged --buildDrafts \
   --bind 127.0.0.1 --port "$PORT"

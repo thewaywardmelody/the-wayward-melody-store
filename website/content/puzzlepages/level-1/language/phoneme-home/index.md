@@ -71,7 +71,7 @@ You can **customize the experience** through the numerous settings.
 * You can turn off several animations / visual elements if they're too distracting.
 * And more!
 
-We've made many [teaching resources](/teachers/level-1/language/phantasy-phonics/) and [quizzes](/quizmasters/level-1/language/quiz-of-phonemes/) for pre-readers before. We still desperately wanted to make **puzzles and games** too, as they are even more effective teaching tools. Especially when it comes to language and using _sound_. It's hard to make such a puzzle, though, when the player can't read or count yet. After lots of brainstorming, and trial and error, we landed upon this unique idea. And now we're proud to present what we believe is the only true phoneme puzzle game made so far!
+We've made many [teaching resources](/teachers/level-1/language/phoneme-awareness/) and [quizzes](/quizmasters/level-1/language/quiz-of-phonemes/) for pre-readers before. We still desperately wanted to make **puzzles and games** too, as they are even more effective teaching tools. Especially when it comes to language and using _sound_. It's hard to make such a puzzle, though, when the player can't read or count yet. After lots of brainstorming, and trial and error, we landed upon this unique idea. And now we're proud to present what we believe is the only true phoneme puzzle game made so far!
 
 Of course, there are many different regional accents that pronounce English words in different ways. In this game we stuck to the standard, formal pronounciation. Whenever in doubt, we favor the British voicing; the narrator (upon completing a puzzle correctly) has a British accent too.
 

@@ -340,7 +340,7 @@ Shape rules:
 
 **Article / library:** staff header; breadcrumbs; table of contents; prose measure; related articles.
 
-**Curriculum / philosophy:** staff header; a visual path through the Factions and levels; jump links; level cards; plain-language explanations. Illustrations are registered in `docs/placeholders.md`.
+**Curriculum / philosophy:** staff header; a visual path through the Factions and levels; jump links; level cards; plain-language explanations. Illustrations are registered in `docs/qa/launch-signoff.md`.
 
 **Header:** the site header is transparent and has no structural border: the notice, brand, primary nav, Factions and spell nav sit directly on the page texture. The notice uses body text and accent links; the cart is a borderless control with a hover surface. The active nav underline is the one remaining state underline, not a band. A short spark fallout (the top variant of the seeded transition, 5–8rem tall) sits behind the top of the header; pass `fade` to let it end in three footer-coloured rows over a short solid dark line (off by default). The staff banner below remains the first full-bleed band. Further header simplification is planned.
 
@@ -512,7 +512,7 @@ Rules:
 - Captions are owner copy. The partial can render one, but it stays empty until the owner writes it. A visible character name is not required; do not invent a line to fill space.
 - One character per section; at most two per viewport. Never behind body text, on a product hero, on a product card, or in the site footer (the library article footer is the article's own footer, not the site footer). A product page may show Redmark Panda only where an existing remark appears in the product copy. Several remarks on one page are one speaker with several asides and are allowed. A solo character is decoration: it must not occupy flow or push content.
 - Preserve the transparent background, thick black outline and flat fills. Do not recolour, crop the head or prop, stretch, add gradients, or generate an AI lookalike. The resting tilt is ±1.6°; the hover wobble peaks below 3° and returns to rest.
-- Missing art renders the dashed `.character-placeholder` in development and nothing in production. Register the missing pose in `docs/placeholders.md`; never use a broken image or AI stand-in.
+- Missing art renders the dashed `.character-placeholder` in development and nothing in production. Register the missing pose in `docs/qa/launch-signoff.md`; never use a broken image or AI stand-in.
 
 ### 8.7 Badges
 
@@ -649,7 +649,7 @@ Usage rules:
 - One character per section, maximum two per viewport, never behind text, never on a product page or product card, never in the site footer (the library article signature is the article's own footer).
 - A meaningful placement uses the registry alt; a visible caption is optional and remains owner copy. Do not invent a caption or dialogue.
 - Decorative placement uses `alt=""` and `aria-hidden="true"`; if the character is the only content of a link, give the link an accessible name.
-- New poses or expressions are owner-created assets; register them in `docs/placeholders.md`.
+- New poses or expressions are owner-created assets; register them in `docs/qa/launch-signoff.md`.
 
 Current placements: home intro (Panda feature bubble), Quizmasters intro (Testceratops feature bubble), Helpful Hat (Witch feature bubble), Free Resources Direct Links (Activipaca feature bubble), 404 (Giraffe feature bubble), Contact (Parrot feature bubble), Devlogs/Updates intros (Redmark feature bubble), About (Panda solo decoration in the gutter), Language/Science/Mathematics terms (Parrot/Penguin solo decoration at the header edge), library article footer (Redmark solo decoration in the article gutter), and every `remark` in articles and product descriptions (small compact Redmark bubble). Search empty, cart empty and the M06 home sections remain deferred.
 

@@ -129,7 +129,7 @@ A full Tab walk of every page is still **not** scripted; the component paths abo
 - A video can now be the first gallery item. Search, Snipcart, Open Graph and card posters still use the first actual image, never a `.webm`.
 - Captions are discovered from a page resource beside the video (`clip.en.vtt`, `clip.vtt`) or from a front-matter `captions` map, and rendered as a default `<track kind="captions">` in both the stage and the lightbox. Missing files never produce a 404 track.
 - The track path was verified with a temporary VTT: the stage exposed `kind=captions`, `srclang=en`, `label=English`, `default=true`, and the video-first item showed the header image as its poster.
-- **No caption files are committed.** Thirty clips have no audio and need none. Nine Puzzlepages previews contain narration; automated Whisper drafts were not accurate enough to publish (Phoneme Home produced loops). Their transcripts remain owner-supplied work in [the placeholder register](../placeholders.md). Do not claim those nine are captioned.
+- **No caption files are committed.** Thirty clips have no audio and need none. Nine Puzzlepages previews contain narration; automated Whisper drafts were not accurate enough to publish (Phoneme Home produced loops). Their transcripts remain owner-supplied work in [the launch sign-off](launch-signoff.md). Do not claim those nine are captioned.
 - Product cards with a video start a muted, looping preview on mouse hover, pause and rewind on leave, never autoplay on touch, and are disabled by `prefers-reduced-motion`. The preview is decorative (`aria-hidden`, no controls) and has no sound.
 
 ## Snipcart

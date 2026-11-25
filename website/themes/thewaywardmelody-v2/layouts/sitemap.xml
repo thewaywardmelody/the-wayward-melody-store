@@ -4,8 +4,6 @@
         {{ if not (or
             (eq .Kind "404")
             (eq .Type "search")
-            (eq .Type "styleguide")
-            (hasPrefix .RelPermalink "/dev/")
         ) }}
         {{/* M15: Hugo creates an empty taxonomy container for every taxonomy in
              every language, and an empty section can exist just because one

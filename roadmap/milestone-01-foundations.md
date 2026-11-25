@@ -6,7 +6,7 @@
 | Depends on | — |
 | Blocks | 02, 03, 04, 05, 06, 07, 08, 09, 10, 11, 12, 13, 14 |
 | Owner decisions | D1 frontend stack, D2 design brief, D3 character canon, D4 tooling, D5 store timing |
-| Primary files | `docs/audit/`, `docs/adr/`, `docs/placeholders.md`, `docs/editorial/prose-log.md` |
+| Primary files | `docs/audit/`, `docs/adr/`, `docs/qa/launch-signoff.md`, `docs/editorial/prose-log.md` |
 | Contract | [shared-contract.md](shared-contract.md) |
 
 ## 1. Outcome
@@ -266,7 +266,7 @@ Create these if they do not exist (they are part of this plan):
 - `docs/audit/baseline-YYYY-MM-DD.md` — use the template in §6.
 - `docs/adr/` — index and template are already in the plan; record decisions as they are made.
 - `docs/editorial/prose-log.md` — empty table, ready for use.
-- `docs/placeholders.md` — the anticipated asset/prose register from the plan.
+- `docs/qa/launch-signoff.md` — the anticipated asset/prose register from the plan.
 
 ### 5.10 Write the handoff
 
@@ -347,7 +347,7 @@ At the end, update this milestone's checkboxes and the ROADMAP status. Hand off 
 - [x] The 20-page quality matrix is complete (33 pages in `docs/audit/baseline-2026-11-23.md`; physical, variant and bundle pages do not exist in the current content).
 - [x] D1–D5 are answered, deferred or explicitly blocked (D1/D3/D4/D5 accepted; D2 brief approved, ADR 0002 in M02).
 - [x] ADRs exist for every answered architectural decision (0001, 0003, 0004, 0005).
-- [x] `docs/placeholders.md`, `docs/editorial/prose-log.md` and `docs/audit/` exist.
+- [x] `docs/qa/launch-signoff.md`, `docs/editorial/prose-log.md` and `docs/audit/` exist.
 - [x] No forbidden path was read or modified (`private/` never accessed; `products/` untouched).
 - [x] The owner answered every decision gate on 2026-11-23. The baseline document is ready for review; its numbers are reproducible with the documented command.
 

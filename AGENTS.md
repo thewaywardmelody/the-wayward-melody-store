@@ -23,10 +23,11 @@ Master index for agents working in this repository. Read the [shared contract](r
 | [Roadmap TOC](ROADMAP.md) | All V2 milestones in order. |
 | [Style guide](STYLES.md) | Enforced visual system. |
 | [Voice guide](VOICE.md) | Enforced writing system. |
-| [Placeholder register](docs/placeholders.md) | Everything the owner must create or approve. |
+| [Launch sign-off](docs/qa/launch-signoff.md) | The single owner checklist for launch, content, commerce, accessibility and post-launch decisions. |
+| [Launch checklist](docs/qa/launch-checklist.md) | The repository build, route, link and quality record for the V2 cutover. |
 | [ADR index](docs/adr/README.md) | Recorded decisions and the ADR template. |
 | [Prose change log](docs/editorial/prose-log.md) | Log of every agent-written or agent-edited sentence. |
 
 ## The one-paragraph version
 
-Work on one milestone at a time, in dependency order. Never touch `/private/`; never modify `/products/`; never add a dependency or rewrite the owner's prose without explicit permission. Build the new theme beside the old one and keep the old site working until the launch milestone. Verify with a real Hugo build, update the milestone checkboxes and the prose/placeholder logs, and hand off with an honest list of what was and was not checked.
+Never touch `/private/`; never modify `/products/`; never add a dependency or rewrite the owner's prose without explicit permission. The V2 theme is the site default; keep the old theme for rollback until the owner signs off. Verify with a real Hugo build, update the launch sign-off and the prose log, and hand off with an honest list of what was and was not checked.

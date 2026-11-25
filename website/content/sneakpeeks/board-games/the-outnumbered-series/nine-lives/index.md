@@ -21,6 +21,6 @@ contents:
 
 ---
 
-Visit [the official page](https://pandaqi.com/the-outnumbered-series/count/nine-lives/) for more information and to view/play the game.
+Visit [the official page](https://pandaqi.com/the-outnumbered-series/count-to/nine-lives/) for more information and to view/play the game.
 
 This contains **all three games** in this series: _Nine Lives, Math Meows, and Tricksy Kittens_!

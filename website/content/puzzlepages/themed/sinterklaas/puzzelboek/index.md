@@ -94,5 +94,5 @@ Onder "puzzel" verstaan wij iets dat je kan oplossen met patronen herkennen, log
 Kortom, een leuk boek waarmee kinderen van verschillende leeftijden zich lang kunnen vermaken tijdens Sinterklaastijd!
 
 {{% remark %}}
-Als je puzzels wilt doen met de allerjongste kinderen, verwijs ik je graag naar onze fysieke Sinterklaaspuzzels, zoals bijvoorbeeld [Prachtige Pakjespuzzel](/puzzlepages/themed/sinterklaas/prachtige-pakjespuzzel). Nadat je deze hebt uitgelegd komen er geen tekst/getallen meer aan te pas, en oplossen doe je door fysiek dingen te verplaatsen, wat veel beter werkt bij jonge (snel afgeleide) kinderen ;)
+Als je puzzels wilt doen met de allerjongste kinderen, verwijs ik je graag naar onze fysieke Sinterklaaspuzzels, zoals bijvoorbeeld Prachtige Pakjespuzzel. Nadat je deze hebt uitgelegd komen er geen tekst/getallen meer aan te pas, en oplossen doe je door fysiek dingen te verplaatsen, wat veel beter werkt bij jonge (snel afgeleide) kinderen ;)
 {{% /remark %}}

@@ -72,4 +72,4 @@ The story angle, with a clear goal, makes it easier to understand for kids and m
 
 **Standalone**: All Murderooms volumes are standalone. You do not need to own any other Murderooms book, or do them in order, to enjoy this one. Furthermore, all puzzles are completely handcrafted. Computers wish they were able to generate these kinds of puzzles, but they can't! Ha!
 
-**Want a physical copy?** It is likely available in your favorite bookstore. We'll link to the paperback version on Amazon here: [Junior Detective: An educational Murderooms puzzle](@TODO)
+**Want a physical copy?** It is likely available in your favorite bookstore. We'll link to the paperback version on Amazon here: Junior Detective: An educational Murderooms puzzle

@@ -26,14 +26,14 @@ rebuild. Use the full build below for final gates and measurements only.
 Run from `website/`:
 
 ```bash
-# Live V1 theme
+# Default site (V2 theme)
 hugo --gc --minify
-
-# V2 during the rebuild
-hugo --config hugo.toml,hugo.v2.toml --gc --minify
 
 # Strict (templates)
 hugo --gc --minify --panicOnWarning
+
+# Rollback theme, only to test the fallback
+hugo --theme thewaywardmelody --gc --minify --destination ../_gen/v1
 ```
 
 Rules:
@@ -45,7 +45,7 @@ Rules:
 
 ### Pagefind
 
-The search page needs `/pagefind/pagefind-ui.js`. The repo does not currently declare the command that builds it. Use the documented pipeline from M01; if it is unavailable, record search as "not verified" and do not fake it.
+The search page needs `/pagefind/pagefind-ui.js`. Run `bash scripts/build.sh` from the repository root; it builds Hugo and then Pagefind 1.6.0 against `website/public`. If the index cannot be built, record search as "not verified" and do not fake it.
 
 ## 2. The page matrix
 

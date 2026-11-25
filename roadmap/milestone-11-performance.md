@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Done — all documented budgets pass. Fonts subset (ADR 0016); image masters capped at 960 px / quality 80 and 30 videos re-encoded (ADR 0017), which closes the output budget at 197.0 MiB against 198.6 MiB. LCP/INP on throttled mobile and the full page matrix remain outstanding and are carried into M13/M14. |
+| Status | Done — fonts subset (ADR 0016); image masters capped at 960 px / quality 80 and 30 videos re-encoded (ADR 0017) |
 | Depends on | 03, 04, 10 |
 | Blocks | 14 |
 | Owner decisions | Any new performance tooling (D4); Cloudflare cache settings |

@@ -14,7 +14,7 @@ Where everything lives, what you may touch, and how to run the site.
 | `docs/agents/` | These operating docs | Edit if the contract changes |
 | `docs/adr/` | Architectural Decision Records | Add; never rewrite accepted ADRs |
 | `docs/editorial/` | Prose change log | Append every change |
-| `docs/placeholders.md` | Asset/prose register | Keep current |
+| `docs/qa/launch-signoff.md` | The single owner launch/review checklist | Keep current |
 | `docs/qa/` | Parity/accessibility/launch checklists | Create during the relevant milestone |
 | `docs/audit/` | Baseline/performance reports | Create during M01/M11 |
 | `website/` | The Hugo site | The main workspace |
@@ -29,8 +29,7 @@ Where everything lives, what you may touch, and how to run the site.
 
 ```
 website/
-  hugo.toml                 # base URL, theme, taxonomies, outputs, params
-  hugo.v2.toml              # V2 overlay (created in M02; removed at cutover)
+  hugo.toml                 # base URL, theme, languages, taxonomies, outputs, params
   archetypes/
   content/
     _index.md               # home page content
@@ -47,7 +46,7 @@ website/
     subject/                # subject taxonomy intro pages
   i18n/
     en.toml                 # English shell strings (M15)
-    nl.toml                 # Dutch shell strings (M15; drafts pending owner review)
+    nl.toml                 # Dutch shell strings (M15)
   data/
     curriculum.json         # curriculum order per level/subject
     spells.json             # topic labels, descriptions, skills
@@ -58,8 +57,8 @@ website/
   assets/
     jsconfig.json
   themes/
-    thewaywardmelody/       # V1 live theme (read-only during V2)
-    thewaywardmelody-v2/    # V2 theme (created in M02)
+    thewaywardmelody/       # Rollback theme; do not edit
+    thewaywardmelody-v2/    # Current theme
   public/                   # generated; never edit/commit
   resources/                # Hugo cache; never edit/commit
   static/                   # site-level static files (currently empty)
@@ -109,7 +108,8 @@ V2 mirrors the useful parts of this structure. Do not reference V1 files from V2
 | --- | --- |
 | Site config | `website/hugo.toml` |
 | Theme switch | `website/hugo.toml` → `theme` |
-| V2 preview and languages | `website/hugo.v2.toml` (M15 puts `[languages]` here until cutover) |
+| Theme and languages | `website/hugo.toml` → `theme`, `defaultContentLanguage`, `[languages]` |
+| Rollback theme | `website/hugo.toml` → set `theme = "thewaywardmelody"` |
 | Navigation/footer destinations | `website/data/navigation.toml` (M15) |
 | Language-aware shell URLs | `layouts/_partials/func/get-localized-url.html` (M15) |
 | Shell strings | `website/i18n/en.toml`, `website/i18n/nl.toml` (M15) |
@@ -131,7 +131,7 @@ V2 mirrors the useful parts of this structure. Do not reference V1 files from V2
 
 Toolchain: Hugo **0.153.4 extended** (or newer extended), Bun **1.4.4**, Git Bash on Windows. There is no Node installation.
 
-### V1 (live theme)
+### Default site (V2 theme)
 
 ```bash
 cd website
@@ -148,7 +148,7 @@ cd website
 hugo --gc --minify
 ```
 
-### V2 (during the rebuild)
+### Filtered development
 
 Use the filtered dev server while editing. It renders only the page(s) you name,
 but Hugo still loads the full page graph, so menus and taxonomies resolve:
@@ -170,14 +170,14 @@ Full, unfiltered server if you really need every route:
 
 ```bash
 cd website
-hugo server --config hugo.toml,hugo.v2.toml --buildDrafts
+hugo server --buildDrafts
 ```
 
-Production-like V2 build:
+Production-like build:
 
 ```bash
 cd website
-hugo --config hugo.toml,hugo.v2.toml --gc --minify --destination ../_gen/v2
+hugo --gc --minify --destination ../_gen/v2
 ```
 
 ### Strict build
@@ -301,7 +301,7 @@ M15 ships a partial Dutch edition. A page is translated only when a Dutch reader
 4. If the page earns a navigation or footer link, add it to `website/data/navigation.toml` with an i18n key. Untranslated links fall back to the English URL through `func/get-localized-url.html`; do not hard-code `/nl/` paths.
 5. Add the new Dutch shell words to `website/i18n/nl.toml` (keep `website/i18n/en.toml` complete). Proper names stay untranslated.
 6. Check the page: `lang="nl-NL"`, a self-referencing canonical, a paired `hreflang` only if the English page exists, the `/nl/` sitemap entry, and no link that 404s.
-7. Build with `hugo --config hugo.toml,hugo.v2.toml --gc --minify --printI18nWarnings`, then run `bun scripts/check-internal-links.ts website/public`.
+7. Build with `hugo --gc --minify --printI18nWarnings`, then run `bun scripts/check-internal-links.ts website/public`.
 8. Log every Dutch sentence (or the page's full draft) in `docs/editorial/prose-log.md`. A page stays pending until the owner approves it.
 
 Dutch-only pages are allowed (`index.nl.md` with no English file); they are self-canonical and have no English alternate. The Dutch edition intentionally does not mirror the cart, checkout, search index or taxonomy catalogue until Dutch content exists.

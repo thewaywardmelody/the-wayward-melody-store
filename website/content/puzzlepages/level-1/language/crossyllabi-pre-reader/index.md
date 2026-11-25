@@ -64,4 +64,4 @@ How does it work?
 
 The first puzzles are really small, with short words and only one "crossover". They are, as usual, just to _explain_ how it works. Later puzzles become larger and more challenging. If you can solve the final puzzles (which can also be done with a pen), you can be certain you're a master of syllables!
 
-Once a child knows the letters of the alphabet, they can continue to the advanced version: [Crossyllabi Reader](/puzzlepages/level-2/crossyllabi-reader/). It's about writing/placing the actual syllable letters in all the empty squares.
+Once a child knows the letters of the alphabet, they can continue to the advanced version: Crossyllabi Reader. It's about writing/placing the actual syllable letters in all the empty squares.

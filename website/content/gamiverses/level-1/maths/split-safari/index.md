@@ -72,5 +72,5 @@ Once you've played it a few times, you can add expansions, such as new terrain t
 Give it a try! 
 
 {{% remark %}}
-If you liked it, also give its companion [Dig Safari](/gamiverses/level-1/maths/dig-safari/) a try! It's basically the reverse game. Instead of picking your path through the map, that path is decided for you at the start of the game. So ... you have to dig and terraform to _change the map_ such that your path makes sense!
+If you liked it, also give its companion Dig Safari a try! It's basically the reverse game. Instead of picking your path through the map, that path is decided for you at the start of the game. So ... you have to dig and terraform to _change the map_ such that your path makes sense!
 {{% /remark %}}

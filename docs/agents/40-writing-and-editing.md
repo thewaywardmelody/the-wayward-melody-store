@@ -65,7 +65,7 @@ Rules:
 - Never ship a placeholder to production.
 - Render a neutral placeholder in development: a dashed box with the label, reserved dimensions, `alt=""` until the real asset exists.
 - Never use AI-generated art or stock photos as a final character/crest/brand asset.
-- Register every placeholder in [docs/placeholders.md](../placeholders.md): ID, location, brief, size, status.
+- Register every placeholder in [docs/qa/launch-signoff.md](../qa/launch-signoff.md): ID, location, brief, size, status.
 - Add a build-time grep/check before launch (`[[OWNER` / `[[IMAGE` must not appear in `public/`).
 
 ## 5. Prose change log

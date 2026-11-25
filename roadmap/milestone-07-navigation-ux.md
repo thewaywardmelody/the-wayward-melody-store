@@ -2,7 +2,7 @@
 
 | | |
 | --- | --- |
-| Status | Done — header, mobile panel, breadcrumbs, footer, search, Helpful Hat, 404 and curriculum rebuilt; owner copy review pending |
+| Status | Done |
 | Depends on | 03 |
 | Blocks | 10, 12, 14 |
 | Owner decisions | Primary navigation labels; whether to keep the promise block in the footer |

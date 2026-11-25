@@ -121,7 +121,7 @@ Default build (live theme) must remain unchanged:
 hugo --gc --minify
 ```
 
-Do not modify the `theme` line in `hugo.toml` until M14.
+The `theme` line was changed at the M14 cutover.
 
 ## 5. Fonts
 
@@ -386,7 +386,7 @@ Check:
 ## 15. Handoff — M02
 
 - **Files added:** `website/hugo.v2.toml`; the complete `website/themes/thewaywardmelody-v2/` theme (`theme.toml`; `assets/sass/` with `_layers`, `_tokens`, `_themes`, `_reset`, `_base`, `_layout`, `_components`, `_utilities`, `_motion`, `_print`, `main`, `styleguide`; `assets/js/index.ts`, `lightDarkMode.ts`, `styleguide.ts`; base and shell layouts; `_shortcodes/` for the nine shortcodes used by content; `_partials/views/staff-*`, `metadata-*`, `double-view`; copied fonts, icon sprites, textures and logos); `website/content/dev/styleguide/index.md`; `docs/adr/0002-design-direction.md`.
-- **Files changed:** `ROADMAP.md`, `roadmap/shared-contract.md` (D2 status), `docs/adr/README.md`, `docs/agents/30-code-conventions.md` (layer file), `docs/agents/60-decisions-and-adrs.md` (D2 status), `STYLES.md` (colour, type, spacing and component rules), `docs/editorial/prose-log.md` (two shell-label rows), `docs/placeholders.md` (two internal shells).
+- **Files changed:** `ROADMAP.md`, `roadmap/shared-contract.md` (D2 status), `docs/adr/README.md`, `docs/agents/30-code-conventions.md` (layer file), `docs/agents/60-decisions-and-adrs.md` (D2 status), `STYLES.md` (colour, type, spacing and component rules), `docs/editorial/prose-log.md` (two shell-label rows), `docs/qa/launch-signoff.md` (two internal shells).
 - **Files deleted:** none.
 - **Owner decisions/ADRs:** D2 is decided: **B — Storybook Parchment**, recorded as **Accepted** in ADR 0002 on 2026-11-23. B is the theme default; A/C remain query-param comparisons on the tile.
 - **Owner review changes:** B committed as default; warm neutral surfaces with Faction-tinted raised/sunken surfaces; accent chroma restored to `0.175`; gold actions that turn red velvet on hover; level badges rebuilt from six existing Faction hues with a sheen and glow; heading curls cropped to the visible band and centred; heading rhythm opened up.

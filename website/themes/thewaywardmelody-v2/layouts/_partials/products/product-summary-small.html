@@ -7,6 +7,11 @@
 {{ $img_url := $data.image }}
 {{ $img_width := 250 }}
 {{ $img_height := 193 }}
+{{ if and (not $img_data) (hasPrefix $data.image .RelPermalink) }}
+    {{ $img_url = "/css/logos/twwm_favicon_detailed.png" }}
+    {{ $img_width = 512 }}
+    {{ $img_height = 512 }}
+{{ end }}
 {{ with $img_data }}
     {{ $small := .Process "resize 250x" }}
     {{ $img_url = $small.RelPermalink }}
