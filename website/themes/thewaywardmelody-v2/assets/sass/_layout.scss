@@ -261,8 +261,8 @@
     background-color: var(--surface-raised);
   }
 
-  // Snipcart writes both values into these elements; the totals are tabular so
-  // the header does not jitter as quantities change.
+  // The commerce provider writes both values into these elements; the totals
+  // are tabular so the header does not jitter as quantities change.
   .site-cart-total {
     font-variant-numeric: tabular-nums;
     color: var(--text-muted);

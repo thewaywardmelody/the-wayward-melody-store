@@ -37,8 +37,8 @@
                 <h2 class="footer-heading" id="footer-store">Store</h2>
                 <ul class="footer-list">
                     <li><a href="/info/search/">Search</a></li>
-                    <li><button type="button" class="snipcart-checkout"><span class="icon metadata-icon-cart" aria-hidden="true"></span>Cart (<span class="snipcart-items-count">0</span>)</button></li>
-                    <li><button type="button" class="snipcart-customer-signin"><span class="icon metadata-icon-account" aria-hidden="true"></span>Account</button></li>
+                    <li>{{ partial "commerce/provider.html" (dict "view" "cart-button" "show_total" false) }}</li>
+                    <li>{{ partial "commerce/provider.html" (dict "view" "account-button") }}</li>
                     <li><a href="/info/faq/">FAQ</a></li>
                     <li><a href="/info/contact/">Contact</a></li>
                 </ul>

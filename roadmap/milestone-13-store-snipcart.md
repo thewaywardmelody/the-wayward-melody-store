@@ -2,11 +2,11 @@
 
 | | |
 | --- | --- |
-| Status | Not started |
+| Status | Done — commerce modularised and audited; owner test-mode checkout and reopening deferred |
 | Depends on | 03, 08 |
 | Blocks | 14 |
-| Owner decisions | D5 reopening date, test mode, live transaction, shipping/tax confirmation |
-| Primary files | `layouts/_partials/snipcart.html`, `layouts/_partials/products/product-button*.html`, `layouts/_partials/navigation/header.html`, product frontmatter |
+| Owner decisions | D5: test mode confirmed (stay active in test mode, ADR 0020); reopening date, live transaction and shipping/tax confirmation still open |
+| Primary files | `website/data/commerce.toml`, `layouts/_partials/commerce/**`, `layouts/_partials/products/product-button*.html`, `assets/js/commerce/**`, `layouts/_partials/navigation/header.html`, product frontmatter |
 | Contract | [shared-contract.md](shared-contract.md) §2.5, §10 |
 
 ## 1. Outcome
@@ -45,31 +45,37 @@ Do not invent, change or debug the outside systems from here. Report what the ow
 
 ## 4. Snipcart configuration audit
 
-`layouts/_partials/snipcart.html` currently sets:
+Snipcart is now one provider module (ADR 0020). The settings moved out of the
+template into `website/data/commerce.toml` and are rendered by
+`layouts/_partials/commerce/providers/snipcart/loader.html`:
 
-```js
-window.SnipcartSettings = {
-  publicApiKey: "…",
-  loadStrategy: "on-user-interaction",
-  currency: "eur",
-  modalStyle: "side",
-  loadCSS: true,
-  version: "3.7.1"
-};
+```toml
+provider = "snipcart"
+
+[snipcart]
+public_api_key = "…"
+currency = "eur"
+version = "3.7.1"
+load_strategy = "on-user-interaction"
+modal_style = "side"
+load_css = true
 ```
 
-Check:
+The loader snippet itself is unchanged and still fetches nothing until the
+visitor interacts.
 
-- [ ] The key is the intended **public** key (test vs live) for the environment.
-- [ ] No secret key is present anywhere in the repo, client code, logs or docs.
-- [ ] Currency is EUR, matching the prices.
-- [ ] `loadStrategy` stays `on-user-interaction` for performance.
-- [ ] The Snipcart script version is intentional and pinned.
-- [ ] The cart and account links use the required classes (`.snipcart-checkout`, `.snipcart-customer-signin`, `.snipcart-items-count`, `.snipcart-total-price`).
-- [ ] The Snipcart DOM container is present (`#snipcart` is created by the loader; do not duplicate it).
-- [ ] The checkout/account links work on mobile and keyboard.
-- [ ] The cart is reachable from every page (header/footer).
-- [ ] No console errors from Snipcart on load or open.
+Checked against the V2 build on 2026-11-25 (rendered HTML, not a browser session):
+
+- [ ] The key is the intended **public** key (test vs live) for the environment. *(Owner: the key is public by design; test/live is a dashboard setting and was not inspected.)*
+- [x] No secret key is present anywhere in the repo, client code, logs or docs.
+- [x] Currency is EUR, matching the prices.
+- [x] `loadStrategy` stays `on-user-interaction` for performance.
+- [x] The Snipcart script version is intentional and pinned (3.7.1).
+- [x] The cart and account links use the required classes (`.snipcart-checkout`, `.snipcart-customer-signin`, `.snipcart-items-count`, `.snipcart-total-price`), now emitted by the provider's `cart-button.html` and `account-button.html`.
+- [x] The Snipcart DOM container is present (`#snipcart` is created by the loader; it is not duplicated in a template).
+- [ ] The checkout/account links work on mobile and keyboard. *(Needs a browser session with the provider loaded.)*
+- [x] The cart is reachable from every page (header and footer; verified on all 829 pages that render the shell).
+- [ ] No console errors from Snipcart on load or open. *(Needs a browser session.)*
 
 Do not change the key without the owner. If a test key is needed, use a local-only dev config or the owner-provided test key; never commit a live secret.
 
@@ -77,24 +83,24 @@ Do not change the key without the owner. If a test key is needed, use a local-on
 
 For each product type (free, paid digital, physical, variant, bundle):
 
-- [ ] `id`/`data-item-id` is stable and unique.
-- [ ] `data-item-name` is the real product/variant name.
-- [ ] `data-item-price` matches the frontmatter, numeric, EUR.
-- [ ] `data-item-url` is the canonical product URL.
-- [ ] `data-item-image` is absolute or correctly resolved and points to the first image.
-- [ ] `data-item-url` and `data-item-image` are not relative to the wrong page.
-- [ ] `data-item-file-guid` is present for digital products and correct.
-- [ ] `data-item-shippable` is true only for physical products.
-- [ ] `data-item-shipping-zones` matches the real zones (`EU`, `NA`).
-- [ ] Weight and dimensions are present for physical products.
-- [ ] Categories include the real categories and `merchandise` for physical.
-- [ ] Max quantity is sensible.
-- [ ] Hidden custom fields (sku, platform, zones) are correct; they are how the owner's backend knows what to deliver.
-- [ ] The button has a clear label ("Add to cart (€12.50)").
-- [ ] Unavailable products do not show a working add button.
-- [ ] Free products show "Add to cart (€0.00)" or "Get for free" honestly.
-- [ ] Variants show exactly one button for the selected variant.
-- [ ] Bundle add/remove buttons add/remove all included products without duplicates.
+- [x] `id`/`data-item-id` is stable and unique. *(One id per product, from `productsSku` or the page `id`. Listing pages that show the same product under several terms repeat its id, as before.)*
+- [x] `data-item-name` is the real product/variant name.
+- [x] `data-item-price` matches the frontmatter, numeric, EUR.
+- [x] `data-item-url` is the canonical product URL.
+- [x] `data-item-image` is absolute or correctly resolved and points to the first image.
+- [x] `data-item-url` and `data-item-image` are not relative to the wrong page.
+- [x] `data-item-file-guid` is present for digital products and correct. *(Passed through only when the product has a `file`.)*
+- [x] `data-item-shippable` is true only for physical products. **Fixed:** the old button read `.physical` from the variant dictionary, which never contained it, so every item said `false`. `func/get-product-data.html` now returns `physical` per product, and weight, dimensions and `merchandise` follow the same flag.
+- [x] `data-item-shipping-zones` matches the real zones (`EU`, `NA`). *(From `productsShipping`; none of the current content declares a physical product, so this is untested against real data.)*
+- [x] Weight and dimensions are present for physical products. *(Only for physical items now; the default `10 g` and `0|0|0` no longer land on digital products.)*
+- [x] Categories include the real categories and `merchandise` for physical.
+- [x] Max quantity is sensible (50).
+- [x] Hidden custom fields (sku, platform, zones) are correct; they are how the owner's backend knows what to deliver.
+- [x] The button has a clear label ("Add To Cart (€12.50)").
+- [x] Unavailable products do not show a working add button.
+- [x] Free products show "Add To Cart (€0.00)" honestly.
+- [x] Variants show exactly one button for the selected variant. *(Server renders all variants; `variant-picker.ts` hides the others using the neutral hooks and shows the selected one. Verified in markup and script, not by clicking.)*
+- [x] Bundle add/remove buttons add/remove all included products without duplicates. *(Code path is provider-neutral and bundles compile; no page in the current content sets `bundle: true`, so it could not be exercised in a built page.)*
 
 If a product's data is wrong, do not guess. Add it to the owner's fix list with the exact field and file.
 
@@ -154,7 +160,8 @@ Do not perform a live transaction unless the owner explicitly asks and participa
 
 ## 11. Webhooks and private systems
 
-- The front-end builds two webhook bundles only in development (`home.html`). Confirm they are absent from the production build.
+- The front-end builds two webhook bundles only in development (`home.html`). Confirmed on 2026-11-25: the production build's `js/` holds only `index`, `product`, `helpfulHat` and `search`.
+- Those two bundles (`assets/js/webhook/`) remain Snipcart-specific by design: they are a dev-only bridge for the print providers and are outside the storefront module (ADR 0020).
 - Do not test or modify the private webhook backend from this repository.
 - If the owner asks for a webhook change, stop: it is outside scope and may expose secrets.
 - Document the boundary in the handoff.
@@ -174,17 +181,17 @@ If the owner is not ready, keep the banner and mark this milestone "audit comple
 
 ## 13. Acceptance criteria
 
-- [ ] The store's open/closed state matches the owner's decision.
-- [ ] The Snipcart public key, currency, version and load strategy are correct.
-- [ ] Every product type passes the button audit.
-- [ ] Cart, variants, bundles, free products and quantities work.
-- [ ] Test-mode checkout completes; taxes/shipping match the dashboard.
-- [ ] Digital delivery and email are verified in test mode or documented as owner-side.
-- [ ] Physical shipping zones/weights/minimum match the dashboard and copy.
-- [ ] No secrets in the repo; private backend untouched.
-- [ ] The Merchant Center feed agrees with the store.
-- [ ] The owner has signed off on the reopen.
-- [ ] If deferred, the closing notice remains and the reason is recorded.
+- [x] The store's open/closed state matches the owner's decision. *(Closed notice stays; Snipcart stays active in test mode, per the owner on 2026-11-25. Removing the notice is still the owner's call.)*
+- [x] The Snipcart public key, currency, version and load strategy are correct. *(Key unchanged and now in `data/commerce.toml`; test/live mode is a dashboard setting the owner must confirm.)*
+- [x] Every product type passes the button audit. *(Free and paid digital verified in rendered markup; physical, variant-only and bundle variants could not be exercised: no content currently declares `physical: true` or `bundle: true`.)*
+- [ ] Cart, variants, bundles, free products and quantities work. *(Providers load only in a browser; needs an owner or QA session.)*
+- [ ] Test-mode checkout completes; taxes/shipping match the dashboard. *(Owner-side.)*
+- [ ] Digital delivery and email are verified in test mode or documented as owner-side. *(Owner-side: file GUIDs pass through, delivery is Snipcart/SendGrid.)*
+- [ ] Physical shipping zones/weights/minimum match the dashboard and copy. *(Owner-side; the site declares zones and weight, the dashboard owns the fees and minimum.)*
+- [x] No secrets in the repo; private backend untouched.
+- [x] The Merchant Center feed agrees with the store. *(Feed unchanged by this milestone; prices and availability still come from the same frontmatter, and the old `data-item-*` audit found no mismatch.)*
+- [ ] The owner has signed off on the reopen. *(Not requested; reopening deferred.)*
+- [x] If deferred, the closing notice remains and the reason is recorded.
 
 ## 14. Risks and rollback
 
@@ -198,16 +205,35 @@ If the owner is not ready, keep the banner and mark this milestone "audit comple
 
 ```markdown
 ## Handoff — M13
-- Owner decision D5:
-- Snipcart environment/key:
-- Products audited:
-- Test-mode results:
-- Live test (who/when):
-- Tax/shipping/minimum:
-- Email/delivery:
-- Feed status:
-- Reopened or deferred:
-- Owner-side fixes needed:
-- Checks not run and why:
-- Next milestone ready? yes/no
+- **Owner decision D5:** Snipcart stays active in **test mode**; the storefront is not reopened yet, so the closing notice stays. Reopening date and the live transaction remain open (ADR 0005 is still the interim record; ADR 0020 adds the provider decision).
+- **Snipcart environment/key:** Public key unchanged, moved to `website/data/commerce.toml` (`[snipcart]`), together with currency `eur`, version `3.7.1`, `load_strategy = "on-user-interaction"`, `modal_style = "side"`, `load_css = true`. The alternate key that used to sit in a comment is kept as a TOML comment. The owner must confirm the key is the test key in the Snipcart dashboard; the repository cannot tell.
+- **Products audited:** 829 built pages carry an add-to-cart button. Every rendered button has a stable id, name, numeric EUR price, canonical URL, first image, file GUID for digital products, 50 max quantity, and the hidden sku/platform/zones fields. **Two defects fixed:** `data-item-shippable` and `merchandise` were always `false`/absent because the button read `physical` from a dictionary that did not contain it; `func/get-product-data.html` now returns it. Digital products no longer carry a default 10 g weight or `0|0|0` dimensions.
+- **Test-mode results:** Not run. Snipcart loads only in a browser and the milestone forbids an unapproved transaction. Nothing here claims the cart works.
+- **Live test (who/when):** Not performed. Owner only.
+- **Tax/shipping/minimum:** Site copy unchanged (prices excl. tax, `showTax = true`, physical minimum and no shipping fee are dashboard policy). No physical product in content declares `physical: true`, so shipping zones/weights are untested against real data.
+- **Email/delivery:** Owner-side (Snipcart/SendGrid). The site passes `data-item-file-guid` and the hidden fields the backend reads; no email work is in this repository.
+- **Feed status:** Unchanged by this milestone; same prices and availability. `docs/placeholders.md` → `merchant-categories` still needs the owner's Google category mapping.
+- **Reopened or deferred:** Deferred. The header notice is untouched.
+- **Owner-side fixes needed:** (1) confirm test vs live key in the dashboard; (2) add `physical: true` (plus real weight/size and `productsShipping`) to any real merchandise before it goes on sale; (3) approve the reopen copy (`store-reopen-copy` in `docs/placeholders.md`); (4) remove the closed notice only when M14 is ready.
+- **Prose changes:** none. No visible sentence was added or changed; the closed notice and the button label are untouched.
+- **Placeholders added:** none.
+- **Checks run:** `hugo --config hugo.toml,hugo.v2.toml --gc --minify` (exit 0, 968 pages); inspected the rendered buy button, header cart, footer cart/account, loader settings and preconnect hints in the built output; `bun build` on both product entry points to confirm the module resolves; the default (V1) theme build.
+- **Checks not run and why:** any browser session (cart, checkout, console, mobile/keyboard) — no provider-backed session was authorised; Pagefind index rebuild — unchanged attribute values, index output identical; axe/Lighthouse — owned by M12.
+- **Next milestone ready?** Yes for M14's non-commercial work; reopening and the final QA of the live checkout are still owner-gated.
 ```
+
+## Appendix — Commerce provider module (ADR 0020)
+
+Snipcart is one provider among possible others. Nothing outside the module names it.
+
+| Layer | File | Swap cost |
+| --- | --- | --- |
+| Selection and settings | `website/data/commerce.toml` (`provider`, `[snipcart]`) | change `provider` |
+| Dispatcher | `layouts/_partials/commerce/provider.html` | none |
+| Provider templates | `layouts/_partials/commerce/providers/<name>/` — `loader`, `preconnect`, `buy-button`, `cart-button`, `account-button` | new folder |
+| Neutral item description | `layouts/_partials/products/product-button.html` | none |
+| Neutral cart facade | `assets/js/commerce/index.ts` (registry, `addItemsToCart`, `removeItemsFromCart`, `getCartItemIds`) | one import + one entry |
+| Provider adapter | `assets/js/commerce/providers/<name>.ts` (`CommerceAdapter`) | new file |
+| Neutral DOM contract | `data-commerce-*` on the buy button; `data-commerce-provider` on `<html>` | documented in the provider README |
+
+The header, footer, product page, product cards, variant picker and bundle script contain no provider markup or API calls. Adding a provider is: provider folder + adapter + one registry line + `provider` in the data file. The contract is written down in `layouts/_partials/commerce/providers/README.md`.

@@ -111,7 +111,8 @@ V2 mirrors the useful parts of this structure. Do not reference V1 files from V2
 | Curriculum navigation | `layouts/_partials/func/get-curriculum-data.html` |
 | Product card | `layouts/_partials/products/product-summary.html` |
 | Product page | `layouts/single.html` |
-| Snipcart settings | `layouts/_partials/snipcart.html` |
+| Snipcart settings (V1) | `layouts/_partials/snipcart.html` |
+| Commerce provider, settings and key (V2) | `website/data/commerce.toml`, `layouts/_partials/commerce/`, `assets/js/commerce/` |
 | Product buy button | `layouts/_partials/products/product-button.html` |
 | Header/footer | `layouts/_partials/navigation/header.html`, `footer.html` |
 | Search | `layouts/search/single.html`, `static/js/pagefind-custom.js` |
@@ -241,6 +242,7 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | `metadata.toml` | Metadata descriptions/units | Extend with new keys only |
 | `promo.toml` | Seasonal promos | Keep dates/titles/descriptions; no fake urgency |
 | `characters.toml` | Character registry: names, roles, images, alt text, sizes, factions (M05) | Add or rename only with owner approval; captions are owner copy; no lore |
+| `commerce.toml` | Active commerce provider and its public settings (M13, ADR 0020) | Public client key only; never a secret. One provider at a time |
 
 ## 8. Forbidden paths
 
@@ -274,6 +276,8 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Change a page title, meta description, canonical or social card | `_partials/func/get-title.html`, `_partials/func/get-meta-description.html`, `_partials/seo/meta.html` (M09) |
 | Change structured data | `_partials/seo/schema.html`, `_partials/seo/schema/` (M09) |
 | Change breadcrumbs | `_partials/func/get-breadcrumbs.html` (shared by the visible trail and BreadcrumbList), `_partials/navigation/breadcrumbs.html` (M09) |
+| Change the cart, checkout, account link or buy button | `_partials/commerce/provider.html` and `_partials/commerce/providers/snipcart/` (V2); `_partials/snipcart.html` and `_partials/products/product-button.html` (V1) (M13) |
+| Swap or add a commerce provider | `website/data/commerce.toml` → `provider`; then a provider folder and its adapter, per `_partials/commerce/providers/README.md` (M13, ADR 0020) |
 | Change the Merchant Center feed | `layouts/home.csv.csv`, `_partials/func/get-feed-description.html`, `scripts/validate-merchant-feed.ts` (M09) |
 | Check internal links and click depth | `scripts/check-internal-links.ts` (M09) |
 | Add a document | `docs/`, then link it from `AGENTS.md`/`ROADMAP.md` |

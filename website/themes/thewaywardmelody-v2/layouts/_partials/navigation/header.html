@@ -62,11 +62,7 @@
             </nav>
 
             <div class="site-actions">
-                <button type="button" class="snipcart-checkout site-cart">
-                    <span class="icon metadata-icon-cart" aria-hidden="true"></span>
-                    <span class="site-cart-count">Cart (<span class="snipcart-items-count">0</span>)</span>
-                    <span class="site-cart-total snipcart-total-price">&euro;0.00</span>
-                </button>
+                {{ partial "commerce/provider.html" (dict "view" "cart-button" "class" "site-cart" "show_total" true) }}
                 <button class="theme-toggle-button" type="button" data-theme-toggle aria-pressed="false">
                     <span class="icon metadata-icon-dark-light-mode" aria-hidden="true"></span>
                     <span class="visually-hidden" data-theme-toggle-label>Switch to light mode</span>

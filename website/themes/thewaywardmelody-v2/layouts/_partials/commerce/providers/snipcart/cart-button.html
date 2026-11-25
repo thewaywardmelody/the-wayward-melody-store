@@ -1,0 +1,11 @@
+{{/* Snipcart cart trigger (M13). Snipcart fills .snipcart-items-count and
+    .snipcart-total-price itself; the classes are part of Snipcart's contract. */}}
+<button type="button" class="{{ with .class }}{{ . }} {{ end }}snipcart-checkout">
+    <span class="icon metadata-icon-cart" aria-hidden="true"></span>
+    {{ if .show_total }}
+    <span class="site-cart-count">Cart (<span class="snipcart-items-count">0</span>)</span>
+    <span class="site-cart-total snipcart-total-price">&euro;0.00</span>
+    {{ else }}
+    Cart (<span class="snipcart-items-count">0</span>)
+    {{ end }}
+</button>

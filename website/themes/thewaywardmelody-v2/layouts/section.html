@@ -41,8 +41,8 @@
     {{ if eq (len $bundle_data.products) 0 }}{{ $all_available = false }}{{ end }}
 {{ end }}
 <div class="bundle-actions">
-    <button class="product-bundle-add button button-size-m"{{ if not $all_available }} disabled{{ end }}>Add Bundle to Cart (&euro;{{ lang.FormatNumberCustom 2 $total_price }})</button>
-    <button class="product-bundle-remove button button-secondary button-size-m">Remove Bundle from Cart</button>
+    <button class="product-bundle-add button button-size-m" type="button" data-commerce-bundle-add{{ if not $all_available }} disabled{{ end }}>Add Bundle to Cart (&euro;{{ lang.FormatNumberCustom 2 $total_price }})</button>
+    <button class="product-bundle-remove button button-secondary button-size-m" type="button" data-commerce-bundle-remove>Remove Bundle from Cart</button>
 </div>
 {{ if not $all_available }}
 <p class="bundle-note">Some resources in this bundle are currently unavailable.</p>

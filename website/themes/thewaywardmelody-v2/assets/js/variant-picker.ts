@@ -1,6 +1,8 @@
 import { setGalleryMedia } from "./product-media";
 import { convertTimezoneToShippingZone } from "./shipping-zones";
 
+// Variant switching reads the neutral data-commerce-* hooks that every
+// provider's buy-button partial writes, so this file never names a provider.
 const appendDynamicText = (container: HTMLElement, texts: string[]): void => {
   const line = document.createElement("div");
   line.className = "product-variant-facts";
@@ -13,20 +15,20 @@ const updateVariant = (dropdown: HTMLSelectElement, scope: HTMLElement, isInitia
   if (!buttonContainer) return;
 
   const buttons = Array.from(
-    buttonContainer.querySelectorAll<HTMLButtonElement>(".snipcart-add-item"),
+    buttonContainer.querySelectorAll<HTMLButtonElement>("[data-commerce-buy]"),
   );
-  const selectedButton = buttons.find((button) => button.dataset.itemId === dropdown.value);
+  const selectedButton = buttons.find((button) => button.dataset.commerceId === dropdown.value);
   if (!selectedButton) return;
 
   for (const button of buttons) button.hidden = button !== selectedButton;
 
   const priceNode = scope.querySelector<HTMLElement>("[data-product-price]");
-  if (priceNode && selectedButton.dataset.itemPrice) {
+  if (priceNode && selectedButton.dataset.commercePrice) {
     const suffix = priceNode.dataset.taxSuffix ?? "";
-    priceNode.textContent = `€${selectedButton.dataset.itemPrice}${suffix}`;
+    priceNode.textContent = `€${selectedButton.dataset.commercePrice}${suffix}`;
   }
 
-  const images = (selectedButton.dataset.itemImages ?? "").split("|").filter(Boolean);
+  const images = (selectedButton.dataset.commerceImages ?? "").split("|").filter(Boolean);
   const gallery = scope.querySelector<HTMLElement>("[data-product-gallery]");
   // Keep the server's resized gallery on first paint; only rebuild it when the
   // visitor actually picks a variant with a different image set (or when the
@@ -41,7 +43,7 @@ const updateVariant = (dropdown: HTMLSelectElement, scope: HTMLElement, isInitia
   textContainer.replaceChildren();
 
   const timezone = Intl.DateTimeFormat().resolvedOptions().timeZone;
-  const shippingZonesRaw = selectedButton.dataset.itemShippingZones ?? "";
+  const shippingZonesRaw = selectedButton.dataset.commerceShippingZones ?? "";
   const facts: string[] = [];
 
   if (shippingZonesRaw.length > 0) {
@@ -60,21 +62,20 @@ const updateVariant = (dropdown: HTMLSelectElement, scope: HTMLElement, isInitia
     shipping.append(reminder);
     textContainer.append(shipping);
 
-    if (selectedButton.dataset.itemWeight) {
-      facts.push(`Weight (g): ${selectedButton.dataset.itemWeight}`);
+    if (selectedButton.dataset.commerceWeight) {
+      facts.push(`Weight (g): ${selectedButton.dataset.commerceWeight}`);
     }
-    if (selectedButton.dataset.itemWidth) {
-      facts.push(
-        `Size (cm): ${selectedButton.dataset.itemWidth} x ${selectedButton.dataset.itemHeight} x ${selectedButton.dataset.itemLength} (WxHxL)`,
-      );
+    const size = (selectedButton.dataset.commerceSize ?? "").split("|");
+    if (size.length === 3) {
+      facts.push(`Size (cm): ${size[0]} x ${size[1]} x ${size[2]} (WxHxL)`);
     }
-    if (selectedButton.dataset.itemPlatform) {
-      facts.push(`Platform: ${selectedButton.dataset.itemPlatform}`);
+    if (selectedButton.dataset.commercePlatform) {
+      facts.push(`Platform: ${selectedButton.dataset.commercePlatform}`);
     }
   }
 
-  if (selectedButton.dataset.itemSku) {
-    facts.push(`SKU: ${selectedButton.dataset.itemSku}`);
+  if (selectedButton.dataset.commerceSku) {
+    facts.push(`SKU: ${selectedButton.dataset.commerceSku}`);
   }
   if (facts.length > 0) appendDynamicText(textContainer, facts);
 };

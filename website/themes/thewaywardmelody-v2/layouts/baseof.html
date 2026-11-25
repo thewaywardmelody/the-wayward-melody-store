@@ -1,5 +1,6 @@
 <!DOCTYPE html>
-<html lang="{{ site.Language.LanguageCode | default "en" }}">
+{{ $commerce_provider := partial "func/get-commerce-provider.html" . }}
+<html lang="{{ site.Language.LanguageCode | default "en" }}" data-commerce-provider="{{ $commerce_provider }}">
 {{/* M09: initialise the paginator before <head> so the metadata can use the
      pager's own page number and a self-referencing canonical. The collections
      match the layouts exactly; those layouts then read .Paginator instead of
@@ -26,7 +27,7 @@
 {{ $is_taxonomy := or (eq .Kind "taxonomy") (eq .Kind "term") }}
 {{ if $is_taxonomy }}{{ $section = "general" }}{{ end }}
 <body class="theme-{{ $section }} background-texture">
-    {{ partial "snipcart.html" . }}
+    {{ partial "commerce/provider.html" (dict "view" "loader") }}
     {{ partial "views/spark-transition.html" (dict "context" . "variant" "top") }}
     {{ partial "skip-link.html" . }}
     {{ partial "navigation/header.html" . }}

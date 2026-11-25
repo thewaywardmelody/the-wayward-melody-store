@@ -77,7 +77,7 @@ These are the decisions the plan expects. An unanswered decision stays **Open**;
 | D2 | V2 visual direction and style tile | **Decided:** B — Storybook Parchment | M02 | ADR 0002 (Accepted) |
 | D3 | Character names, roles and canon | Accepted — eight proposed names/roles | M05 | [ADR 0003](../adr/0003-character-cast.md) |
 | D4 | New tooling (Pagefind pin, image optimizer, font subsetting, link checker, Lighthouse) | Accepted — Pagefind pin, link checker, Lighthouse/axe | M01 | [ADR 0004](../adr/0004-tooling.md) |
-| D5 | Store reopening, Snipcart test mode and cutover | Accepted interim — closed, no date | M13/M14 | [ADR 0005](../adr/0005-store-timing.md) |
+| D5 | Store reopening, Snipcart test mode and cutover | Test mode confirmed (M13); reopening date still open | M13/M14 | [ADR 0005](../adr/0005-store-timing.md), [ADR 0020](../adr/0020-commerce-provider-module.md) |
 
 If a decision is not recorded, the default is **no**: no new dependency, no new prose beyond the milestone, no production change.
 

@@ -1,0 +1,26 @@
+# Commerce provider (M13, ADR 0020).
+#
+# The site talks to exactly one provider. Every page asks the provider module
+# for a view (buy button, cart, account, loader) instead of naming a provider,
+# so switching is a change here plus a provider folder, never a page edit.
+#
+# To swap providers:
+#   1. Add layouts/_partials/commerce/providers/<name>/ with loader, preconnect,
+#      buy-button, cart-button and account-button (see the README next to them).
+#   2. Add assets/js/commerce/providers/<name>.ts implementing the adapter.
+#   3. Register that adapter in assets/js/commerce/index.ts (one line).
+#   4. Set provider below to <name> and add a [<name>] settings table.
+provider = "snipcart"
+
+[snipcart]
+# Intentionally public client key; it is shipped in the HTML by design and is
+# never a secret. Snipcart decides test vs live mode from the key itself, so
+# confirm the mode in the Snipcart dashboard before taking real orders.
+public_api_key = "MDdmNDg0YmEtODRjZi00MGEzLTkzZmMtNGNlODViZGMwY2JiNjM4NzExOTU4MTEzMDcwMTY1"
+# Alternate key kept from the old template comment, in case the owner switches
+# between test and live: MTNhNGEyZWQtYTU4MS00MWIzLWJhYTQtYjU0MjFkNGI1Y2U0NjM4NzExOTU4MTEzMDcwMTY1
+currency = "eur"
+version = "3.7.1"
+load_strategy = "on-user-interaction"
+modal_style = "side"
+load_css = true

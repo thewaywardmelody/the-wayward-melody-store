@@ -114,7 +114,7 @@ Keep it static and boring. The changes are in presentation, structure, SEO and p
 - Shared behavior lives in small TypeScript modules loaded from one entry point, or page-specific entries where the weight is justified. No SPA, no client-side routing, no hydration framework.
 - The staff banner engine is generated SVG plus a small TypeScript module. It is not an image carousel and must not block the first paint.
 - Characters are static WebP assets from `design/webshop-characters/`, copied into the theme, with a data registry and a reusable partial.
-- Search stays Pagefind. Commerce stays Snipcart. Hosting stays Cloudflare.
+- Search stays Pagefind. Commerce stays Snipcart, but only through the **provider module**: `layouts/_partials/commerce/` and `assets/js/commerce/` expose a neutral buy/cart interface (`data-commerce-*` hooks, one adapter per provider), and `website/data/commerce.toml` selects the provider. Swapping providers means adding a provider folder and one registry line, never editing a page or product template ([ADR 0020](../docs/adr/0020-commerce-provider-module.md)). Hosting stays Cloudflare.
 
 ### 3.3 Theme strategy
 
@@ -430,7 +430,7 @@ These are the owner's calls. Do not guess.
 | D2 | Final V2 visual direction and style tile | **Decided:** B — Storybook Parchment (signed off in M02) | ADR 0002 (Accepted) |
 | D3 | Character names, roles and canon | Accepted — proposed cast approved (M01) | ADR 0003 |
 | D4 | Any new tooling: Pagefind pin, image optimizer, font subsetting, link checker, Lighthouse | Accepted — Pagefind 1.6.0 pin, Bun link checker, Lighthouse/axe; no fonts/analytics (M01) | ADR 0004 |
-| D5 | Store reopening date, Snipcart test mode and production cutover | Interim: closed, no date; final decision M13/M14 | ADR 0005 |
+| D5 | Store reopening date, Snipcart test mode and production cutover | Test mode confirmed (M13, ADR 0020); reopening date still open | ADR 0005, ADR 0020 |
 
 If an answer is not recorded, the default is **no**: no new dependency, no new prose beyond the milestone, no production change.
 

@@ -27,7 +27,7 @@ Everything the owner must create, supply or approve before V2 can ship without a
 | `printing-tips-2` | Photo | Same | A printed sheet with cut lines and a child/teacher using it. Real product, real hands, natural light. | 960 wide, WebP | Open |
 | `install-games-1` | Screenshot | `/info/library/wisdom/how-to-install-our-games/` | Downloaded zip and the extracted folder, with the game executable visible. Real files; redact personal paths. | 960 wide, WebP | Open — neutral dashed development placeholder wired in `/info/library/wisdom/how-to-install-our-games/` (M08), 16:9 frame; production builds render nothing. |
 | `install-games-2` | Screenshot | Same | The OS security prompt (Windows/macOS) a user may see, with the safe "open anyway" step explained. Redact names. | 960 wide, WebP | Open |
-| `store-reopen-copy` | Prose | Header notice | The final "store is open" message (or the decision to keep it closed). Do not write it for the owner. | 1–2 sentences | Open |
+| `store-reopen-copy` | Prose | Header notice | The final "store is open" message (or the decision to keep it closed). Do not write it for the owner. | 1–2 sentences | Open — M13 kept the closed notice (Snipcart stays active in test mode); the notice comes down only when the owner approves the reopen.
 
 ## Priority 2 — strongly recommended
 

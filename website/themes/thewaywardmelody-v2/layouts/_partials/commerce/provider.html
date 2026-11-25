@@ -1,0 +1,15 @@
+{{/* Commerce provider dispatcher (M13, ADR 0020).
+
+    Every page asks for a view, never a provider. The active provider's own
+    partial renders it:
+        loader       the client script and its settings (once per page)
+        preconnect   the origin hints for <head>
+        buy-button   the add-to-cart control for one neutral item (dict .item)
+        cart-button  the cart trigger (dict .class, .show_total)
+        account-button  the customer account trigger
+
+    A new provider only has to implement these five views.
+*/}}
+{{ $provider := partial "func/get-commerce-provider.html" . }}
+{{ $view := .view }}
+{{ partial (printf "commerce/providers/%s/%s.html" $provider $view) . }}
