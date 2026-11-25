@@ -1,8 +1,9 @@
 {{ define "main" }}
 
-{{/* The active commerce provider builds its own webhook bundles here, and only
-     in development (M13, ADR 0020). A provider without a webhook renders
-     nothing; production builds publish none. */}}
+{{/* The active commerce provider builds its own webhook bundles here (M13,
+     ADR 0020). scripts/build.sh moves them from js/ into functions/ for
+     Cloudflare Pages; they are build output and never committed. A provider
+     without a webhook renders nothing. */}}
 {{ partial "commerce/provider.html" (dict "view" "webhooks") }}
 
 {{/* Hero (M06 §3.1). The staff banner carries the page's only h1 and the

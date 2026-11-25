@@ -1,0 +1,12 @@
+# Readable names for the shipping zones in product frontmatter
+# (`productsShipping`) and the Snipcart webhook.
+#
+# The codes must stay in sync with assets/js/shipping-zones.ts (timezones and
+# countries) and the webhook's own zone table. Templates and scripts show these
+# names, never the bare codes.
+
+[EU]
+name = "Europe"
+
+[NA]
+name = "North America"

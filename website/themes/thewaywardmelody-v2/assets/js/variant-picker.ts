@@ -1,5 +1,11 @@
 import { setGalleryMedia } from "./product-media";
-import { convertTimezoneToShippingZone } from "./shipping-zones";
+import { SHIPPING_ZONES, convertTimezoneToShippingZone } from "./shipping-zones";
+
+// Visitors never see the raw zone codes from the frontmatter.
+const zoneName = (code: string): string => {
+  const zone = (SHIPPING_ZONES as Record<string, { name?: string }>)[code];
+  return zone?.name ?? code;
+};
 
 // Variant switching reads the neutral data-commerce-* hooks that every
 // provider's buy-button partial writes, so this file never names a provider.
@@ -49,9 +55,10 @@ const updateVariant = (dropdown: HTMLSelectElement, scope: HTMLElement, isInitia
   if (shippingZonesRaw.length > 0) {
     const shippingZones = shippingZonesRaw.split("|");
     const canShip = shippingZones.includes(convertTimezoneToShippingZone(timezone));
+    const zoneNames = shippingZones.map(zoneName).join(", ");
     const response = canShip
       ? "That means this product/variant ships to you!"
-      : `Unfortunately, this specific product/variant only ships to ${shippingZones.join(", ")}.`;
+      : `Unfortunately, this specific product/variant only ships to ${zoneNames}.`;
 
     const shipping = document.createElement("p");
     shipping.className = "product-shipping-note";
@@ -84,7 +91,12 @@ export default (): void => {
   for (const dropdown of Array.from(
     document.querySelectorAll<HTMLSelectElement>(".product-variant-dropdown"),
   )) {
-    const scope = dropdown.closest<HTMLElement>(".product-hero") ?? document.body;
+    // Product pages scope to the hero; bundle cards scope to their own card, so
+    // one dropdown never controls a neighbouring product's buttons.
+    const scope =
+      dropdown.closest<HTMLElement>(".product-hero") ??
+      dropdown.closest<HTMLElement>(".product-summary") ??
+      document.body;
     updateVariant(dropdown, scope, true);
     dropdown.addEventListener("change", () => updateVariant(dropdown, scope));
   }

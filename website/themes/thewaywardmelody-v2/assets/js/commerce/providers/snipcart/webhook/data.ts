@@ -1,5 +1,12 @@
+import * as params from "@params";
+
 const USE_SECURE_VALIDATION = false;
 const AUTO_CONFIRM = false;
+
+// Set in data/commerce.toml and injected at build time, so the worker and the
+// site cannot disagree about the minimum order. 35 stays as the fallback when
+// the bundle is built without params.
+const MINIMUM_COST_ORDER = params.minimumOrderCost ?? 35;
 
 type JSONObject = Record<string,any>;
 
@@ -113,6 +120,7 @@ export
 {
     USE_SECURE_VALIDATION,
     AUTO_CONFIRM,
+    MINIMUM_COST_ORDER,
     SHIPPING_ZONES,
     ShippingRate,
     ShippingZone,

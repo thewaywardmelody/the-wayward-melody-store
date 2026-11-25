@@ -70,8 +70,10 @@
 {{ $file_default := or .Params.file "" }}
 {{ $shipping_default := or .Params.productsShipping slice }}
 {{ if not (reflect.IsSlice $shipping_default) }}{{ $shipping_default = slice $shipping_default }}{{ end }}
-{{ $weight_default := or .Params.productsWeight 10 }}
-{{ $size_default := or .Params.productsSize "0|0|0" }}
+{{/* No invented weight or size: a physical product without real numbers is a
+     content bug, warned about at the bottom of this helper. */}}
+{{ $weight_default := or .Params.productsWeight "" }}
+{{ $size_default := or .Params.productsSize "" }}
 {{ $free_default := or .Params.free false }}
 {{ $level := or .Params.level 5 }}
 
@@ -105,7 +107,33 @@
     {{ $is_valid := partial "func/is-product-valid" $new_product }}
     {{ if not $is_valid }}{{ continue }}{{ end }}
     {{ $products_full = $products_full | append $new_product }}
-    {{ $zones = $zones | append (index $new_product "shipping") }}
+    {{ range (index $new_product "shipping") }}{{ $zones = $zones | append . }}{{ end }}
 {{ end }}
 {{ $zones = $zones | uniq }}
-{{ return dict "level" $level "price" $price "tax_suffix" $str_tax "platform" $platform "image" $image_default "products" $products_full "zones" $zones "physical" $is_physical "single_button" $single_button }}
+
+{{/* Zone names for display. Codes stay the machine value (frontmatter, cart,
+     webhook); the site never prints "EU" or "NA" to a visitor. */}}
+{{ $zone_data := or (index site.Data "shipping-zones") dict }}
+{{ $zone_names := slice }}
+{{ range $zones }}
+    {{ $zone_code := . }}
+    {{ $zone_name := $zone_code }}
+    {{ with index $zone_data $zone_code }}{{ $zone_name = or .name $zone_code }}{{ end }}
+    {{ $zone_names = $zone_names | append $zone_name }}
+{{ end }}
+
+{{/* Merchandise needs real shipping data: a physical item without zones, weight
+     or dimensions cannot be quoted or shipped correctly. Warn loudly instead of
+     falling back to invented values. */}}
+{{ if $is_physical }}
+    {{ $missing := slice }}
+    {{ if eq (len $zones) 0 }}{{ $missing = $missing | append "productsShipping" }}{{ end }}
+    {{ if not .Params.productsWeight }}{{ $missing = $missing | append "productsWeight" }}{{ end }}
+    {{ $size_param := or .Params.productsSize "" }}
+    {{ if or (eq $size_param "") (eq $size_param "0|0|0") }}{{ $missing = $missing | append "productsSize" }}{{ end }}
+    {{ if gt (len $missing) 0 }}
+        {{ warnf "Physical product %q is missing %s; merchandise needs real weight and dimensions before it can be sold." .RelPermalink (delimit $missing ", ") }}
+    {{ end }}
+{{ end }}
+
+{{ return dict "level" $level "price" $price "tax_suffix" $str_tax "platform" $platform "image" $image_default "products" $products_full "zones" $zones "zone_names" $zone_names "physical" $is_physical "single_button" $single_button }}

@@ -278,7 +278,7 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Change breadcrumbs | `_partials/func/get-breadcrumbs.html` (shared by the visible trail and BreadcrumbList), `_partials/navigation/breadcrumbs.html` (M09) |
 | Change the cart, checkout, account link or buy button | `_partials/commerce/provider.html` and `_partials/commerce/providers/snipcart/` (V2); `_partials/snipcart.html` and `_partials/products/product-button.html` (V1) (M13) |
 | Swap or add a commerce provider | `website/data/commerce.toml` → `provider`; then a provider folder and its adapter, per `_partials/commerce/providers/README.md` (M13, ADR 0020) |
-| Change or add the print-provider webhook | `_partials/commerce/providers/snipcart/webhooks.html` + `assets/js/commerce/providers/snipcart/webhook/`; dev-only, built for the active provider only (M13) |
+| Change or add the print-provider webhook | `_partials/commerce/providers/snipcart/webhooks.html` + `assets/js/commerce/providers/snipcart/webhook/`; built for the active provider, then copied by `scripts/build.sh` to `website/functions/js/<name>/index.js` and `<name>.js/index.js` for Cloudflare Pages (routes `/js/<name>` and `/js/<name>.js`) (build output, gitignored, no secrets inline) (M13) |
 | Change the Merchant Center feed | `layouts/home.csv.csv`, `_partials/func/get-feed-description.html`, `scripts/validate-merchant-feed.ts` (M09) |
 | Check internal links and click depth | `scripts/check-internal-links.ts` (M09) |
 | Add a document | `docs/`, then link it from `AGENTS.md`/`ROADMAP.md` |

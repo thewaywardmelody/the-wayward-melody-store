@@ -49,7 +49,7 @@
     }}
 {{ end }}
 
-{{ return (dict
+{{ $product := dict
     "@context" "https://schema.org"
     "@type" "Product"
     "name" .Title
@@ -59,4 +59,17 @@
     "url" .Permalink
     "brand" (dict "@type" "Brand" "name" $brand)
     "offers" $offers
-) }}
+}}
+
+{{/* Real shipping weight only, in grams (schema.org unitCode GRM). Shipping
+     cost stays out of the offer: it depends on the cart total (minimum order),
+     which a per-product offer cannot state truthfully. */}}
+{{ if and $data.physical .Params.productsWeight }}
+    {{ $product = merge $product (dict "weight" (dict
+        "@type" "QuantitativeValue"
+        "value" (float .Params.productsWeight)
+        "unitCode" "GRM"
+    )) }}
+{{ end }}
+
+{{ return $product }}

@@ -33,15 +33,38 @@
 {{ end }}
 
 {{ if $is_bundle }}
-{{ $total_price := 0 }}
+{{/* The bundle is bought as its individual products (Snipcart has no native
+     bundle), so the displayed total must come from the same variant data the
+     buy buttons use, not from a page-level price that variant-only products do
+     not have. "from" marks a set whose variants differ in price. */}}
+{{ $total_price := 0.0 }}
 {{ $all_available := true }}
+{{ $price_varies := false }}
 {{ range $pages }}
-    {{ $total_price = add $total_price .Params.price }}
     {{ $bundle_data := partial "func/get-product-data.html" . }}
-    {{ if eq (len $bundle_data.products) 0 }}{{ $all_available = false }}{{ end }}
+    {{ $page_lowest := 0.0 }}
+    {{ $page_highest := 0.0 }}
+    {{ $product_count := len $bundle_data.products }}
+    {{ if gt $product_count 0 }}
+        {{ range $index, $product := $bundle_data.products }}
+            {{ $product_price := float $product.price }}
+            {{ if eq $index 0 }}
+                {{ $page_lowest = $product_price }}
+                {{ $page_highest = $product_price }}
+            {{ else }}
+                {{ if lt $product_price $page_lowest }}{{ $page_lowest = $product_price }}{{ end }}
+                {{ if gt $product_price $page_highest }}{{ $page_highest = $product_price }}{{ end }}
+            {{ end }}
+        {{ end }}
+        {{ if ne $page_lowest $page_highest }}{{ $price_varies = true }}{{ end }}
+    {{ else }}
+        {{ $all_available = false }}
+        {{ with .Params.price }}{{ $page_lowest = float . }}{{ end }}
+    {{ end }}
+    {{ $total_price = add $total_price $page_lowest }}
 {{ end }}
 <div class="bundle-actions">
-    <button class="product-bundle-add button button-size-m" type="button" data-commerce-bundle-add{{ if not $all_available }} disabled{{ end }}>Add Bundle to Cart (&euro;{{ lang.FormatNumberCustom 2 $total_price }})</button>
+    <button class="product-bundle-add button button-size-m" type="button" data-commerce-bundle-add{{ if not $all_available }} disabled{{ end }}>Add Bundle to Cart ({{ if $price_varies }}from {{ end }}&euro;{{ lang.FormatNumberCustom 2 $total_price }})</button>
     <button class="product-bundle-remove button button-secondary button-size-m" type="button" data-commerce-bundle-remove>Remove Bundle from Cart</button>
 </div>
 {{ if not $all_available }}

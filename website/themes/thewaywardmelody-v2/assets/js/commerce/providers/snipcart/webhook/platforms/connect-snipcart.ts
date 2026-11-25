@@ -1,10 +1,11 @@
-import { ItemData, JSONObject, OrderUpdate, SHIPPING_ZONES } from "../data";
+import { ItemData, JSONObject, MINIMUM_COST_ORDER, OrderUpdate, SHIPPING_ZONES } from "../data";
 import InterfaceAPI from "../interface-api";
 
 class InterfaceSnipcart extends InterfaceAPI
 {
+    // Read from eventContext.env at runtime, never baked into the bundle: the
+    // built worker is publicly fetchable from the site.
     PRIVATE_TOKEN = "@TODO: Insert from Github Secrets instead";
-    MINIMUM_COST_ORDER = 35;
 
     merchandisePlatforms:Record<string,InterfaceAPI> = {};
     defaultMerchandisePlatform = "";
@@ -102,10 +103,10 @@ const onSnipcartShippingFetch = async function(json:JSONObject)
 {
     const items = json.content.items;
     const hasMerchandise = Object.keys(this.filterMerchandiseInOrder(items)).length > 0;
-    const orderCost = (json.content ?? {}).finalGrandTotal ?? this.MINIMUM_COST_ORDER;
-    const diff = Math.max(this.MINIMUM_COST_ORDER - orderCost, 0);
+    const orderCost = (json.content ?? {}).finalGrandTotal ?? MINIMUM_COST_ORDER;
+    const diff = Math.max(MINIMUM_COST_ORDER - orderCost, 0);
     let shippingFee = diff;
-    let shippingDesc = `Enforcing minimum order cost of ${this.MINIMUM_COST_ORDER}.`;
+    let shippingDesc = `Enforcing minimum order cost of ${MINIMUM_COST_ORDER}.`;
 
     if(!hasMerchandise)
     {

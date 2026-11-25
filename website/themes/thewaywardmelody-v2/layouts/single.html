@@ -115,7 +115,7 @@
 
             <p class="product-price"><span data-product-price data-tax-suffix="{{ $data.tax_suffix }}">{{ $data.price }}</span></p>
             {{ if and $data.physical (gt (len $data.zones) 0) }}
-            <p class="product-shipping">Ships to: {{ delimit $data.zones ", " }}</p>
+            <p class="product-shipping">Ships to: {{ delimit $data.zone_names ", " }}</p>
             {{ end }}
 
             {{ partial "products/product-tagline.html" . }}

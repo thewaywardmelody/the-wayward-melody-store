@@ -8,6 +8,27 @@
 
 Digital sales are properly supported. Physical goods are *wired* (zones, weight, dimensions, print platform, shippable flag, shipping-rate and order-forwarding webhooks) but only half-covered on the public side: no shipping details in structured data or the feed, zone codes instead of names, a weight default that can hide missing data, and two helpers that disagree about what "physical" means. Bundles exist as a curated page that adds its parts to the cart; there is no bundle price, no bundle SKU, no discount, variant products are silently skipped, and the total ignores variant prices. Marketing offers (sales, limited editions, gift guides) do not exist yet; only date-ranged seasonal banners do.
 
+## Implementation status (2026-11-25)
+
+The physical-goods notes below were implemented on 2026-11-25. Verified in a build with temporary physical and bundle test content (since removed):
+
+| Note | Status |
+| --- | --- |
+| One definition of "physical" (§1.2) | Done — `get-product-data.html` decides; `is-product-valid.html` only checks that the type has zones or a file. A print platform is fulfilment detail, not a sellability requirement. |
+| Readable zone names (§1.3) | Done — `website/data/shipping-zones.toml`, used by the product page and the variant note. `Ships to: Europe, North America`. |
+| Required weight/size (§1.4) | Done — no invented 10 g / `0|0|0` defaults; a `warnf` names the missing frontmatter field for physical products. |
+| Shipping weight in schema (§1.1, partial) | Done — `Product.weight` (GRM) when the product is physical and has a weight. Shipping *cost* details stay out: the rate depends on the minimum-order rule, which a per-product offer cannot state truthfully. Feed columns unchanged. |
+| Minimum order in one place (§1.7) | Done — `minimum_order_cost` in `data/commerce.toml`, injected into the webhook bundle at build time (`@params`); the worker no longer has its own 35. |
+| Bundle total uses real variant prices (§2.2) | Done — the total is the sum of each product's lowest buyable variant price; the label says "from" when variants differ. |
+| Bundle variant products skipped (§2.3) | Done — a bundle card renders that product's variant dropdown and buy buttons; "Add Bundle" and "Remove Bundle" resolve one selected variant per card instead of adding every variant. |
+| Stock / limited editions (§1.5) | **Open** — needs the owner's decision (print-on-demand vs real counts). |
+| Shipping cost or delivery line on the page (§1.6) | **Open** — needs owner-approved copy and the shipping policy in data. |
+| Free physical goods (§1.10) | **Open** — owner rule needed; `free: true` on a physical item is still accepted. |
+| Print-provider coverage (§1.9) | **Open** — the forwarding code supports Printful and Printify, but no real merch order has exercised it. |
+| Webhook token (§1.8) | **Open, owner-side** — the three `PRIVATE_TOKEN` placeholders must become `eventContext.env` reads before the deployed worker can authenticate. The bundle is now produced by the host build, so a secret must never be inlined. |
+
+Bundle model confirmed by the owner on 2026-11-25: bundles stay "individual products + discounts" because Snipcart has no native bundle; the future commerce system will support real bundles, and the page will switch to that then.
+
 ## 1. Physical goods and merchandise
 
 ### What works
@@ -25,13 +46,13 @@ The magimerchants faction, its icon, theme colour, nav entry and owner copy alre
 
 ### Gaps
 
-1. **No shipping in structured data or the feed.** `seo/schema/product.html` emits an `Offer` with price and availability only; there is no `shippingDetails`, `weight` or `hasMerchantReturnPolicy`, and `index.csv` has no shipping column. Google asks for offer-level shipping for physical goods; without it the account-level setting has to carry everything. *Recommended:* derive `OfferShippingDetails` (zone names, flat/free rule, minimum order) from the same data the webhook uses.
-2. **"Physical" has two definitions.** `func/get-product-data.html` treats a page as physical when `physical: true` **or** a print platform is set; `func/is-product-valid.html` treats an item as valid only when it has shipping zones **and** a platform. A page with `physical: true` and no `productsShipping` is labelled Physical on the page while its buy button is dropped as invalid; a platform-only product is the reverse. *Recommended:* one helper decides, the other reads it.
-3. **Zones are printed as codes.** The product page says `Ships to: EU, NA`. The readable names ("Europe", "North America") already exist in `shipping-zones.ts` but only in the browser. *Recommended:* a data map used by both the template and the script.
-4. **Weight defaults to 10 g.** `get-product-data.html` uses `or .Params.productsWeight 10`, so a physical product that forgot `productsWeight` silently ships as 10 grams. *Recommended:* no default for physical items and a development `warnf`/`errorf` when weight or size is missing.
+1. **No shipping in structured data or the feed.** `seo/schema/product.html` emits an `Offer` with price and availability only; there is no `shippingDetails`, `weight` or `hasMerchantReturnPolicy`, and `index.csv` has no shipping column. Google asks for offer-level shipping for physical goods; without it the account-level setting has to carry everything. *Recommended:* derive `OfferShippingDetails` (zone names, flat/free rule, minimum order) from the same data the webhook uses. **Partly fixed 2026-11-25:** `Product.weight` (GRM) now ships in the schema; the rate itself still needs the owner's shipping policy.
+2. **"Physical" has two definitions.** `func/get-product-data.html` treats a page as physical when `physical: true` **or** a print platform is set; `func/is-product-valid.html` treats an item as valid only when it has shipping zones **and** a platform. A page with `physical: true` and no `productsShipping` is labelled Physical on the page while its buy button is dropped as invalid; a platform-only product is the reverse. *Recommended:* one helper decides, the other reads it. **Fixed 2026-11-25.**
+3. **Zones are printed as codes.** The product page says `Ships to: EU, NA`. The readable names ("Europe", "North America") already exist in `shipping-zones.ts` but only in the browser. *Recommended:* a data map used by both the template and the script. **Fixed 2026-11-25** (`website/data/shipping-zones.toml`).
+4. **Weight defaults to 10 g.** `get-product-data.html` uses `or .Params.productsWeight 10`, so a physical product that forgot `productsWeight` silently ships as 10 grams. *Recommended:* no default for physical items and a development `warnf`/`errorf` when weight or size is missing. **Fixed 2026-11-25** (`warnf` naming the missing field).
 5. **No stock or per-item quantity limit.** Availability means "the variant list is not empty", and max quantity is hardcoded to 50 in `product-button.html`. Print-on-demand does not need stock, but limited editions, pre-orders and "sold out" cannot be expressed. *Recommended:* optional per-variant `maxQuantity`/`soldOut`, shown honestly (no fake urgency).
 6. **No shipping cost or delivery signal on the page.** Shipping is decided at checkout by the webhook (minimum order, free shipping without merchandise). The page cannot say "free shipping over €35" or give a delivery estimate; the copy lives only in FAQ/Terms. *Recommended:* one short line fed from data (owner-approved wording).
-7. **The minimum order is duplicated.** `MINIMUM_COST_ORDER = 35` lives in the webhook, while the policy is also visible in site copy. *Recommended:* put it in `data/commerce.toml` and inject it into the webhook bundle at build time, so it cannot drift.
+7. **The minimum order is duplicated.** `MINIMUM_COST_ORDER = 35` lives in the webhook, while the policy is also visible in site copy. *Recommended:* put it in `data/commerce.toml` and inject it into the webhook bundle at build time, so it cannot drift. **Fixed 2026-11-25** (`minimum_order_cost`, injected via `@params`).
 8. **The webhook still has a placeholder secret** (`PRIVATE_TOKEN = "@TODO: Insert from Github Secrets instead"`). The bundle builds, but the deployed worker cannot authenticate until the owner supplies the token as a secret — out of this repository.
 9. **Print-provider coverage is one platform deep.** The forwarding code supports Printful and Printify through the same interface, but nothing in the theme records which provider fulfils which variant beyond `platform`; a mixed-platform bundle is untested.
 10. **Physical + free is allowed.** `is-product-valid.html` accepts `free: true` for a physical item, which would ship a free good under the minimum-order rule. Probably not intended; needs an owner rule.
@@ -45,8 +66,8 @@ The magimerchants faction, its icon, theme colour, nav entry and owner copy alre
 ### Gaps
 
 1. **There is no bundle product.** No bundle price, no bundle SKU, no discount: a bundle is a page that adds several cart lines. Any "buy the set for less" offer is impossible today.
-2. **The total ignores variant prices.** `layouts/section.html` sums `.Params.price` from each page. Products whose price only exists on variants have no page price, so the total is wrong (or fails on `add nil`).
-3. **Variant products are silently skipped.** Cards render a buy button only when `single_button` is true; on a bundle page a multi-variant product shows "(Visit page to pick a variant.)" and the bundle's "Add" therefore never adds it.
+2. **The total ignores variant prices.** `layouts/section.html` sums `.Params.price` from each page. Products whose price only exists on variants have no page price, so the total is wrong (or fails on `add nil`). **Fixed 2026-11-25:** the total now sums the lowest buyable variant price per product and labels itself "from" when variants differ.
+3. **Variant products are silently skipped.** Cards render a buy button only when `single_button` is true; on a bundle page a multi-variant product shows "(Visit page to pick a variant.)" and the bundle's "Add" therefore never adds it. **Fixed 2026-11-25:** bundle cards render the product's own variant picker, and the bundle script resolves one selected buy button per card. Exercising it exposed two bugs, both fixed: the entry only exported a function that nothing called (so the bundle buttons did nothing at all), and the card pickers were never initialised because the variant script only ran on product pages. Verified in a real preview against Snipcart test mode: picking "456" and pressing Add Bundle sent only `456test` (€39.95), and the cart held `456test` plus the second product.
 4. **Remove is indiscriminate.** "Remove Bundle" removes every product on the page, including a copy the visitor added separately from a product page.
 5. **Unavailable parts still count in the total.** The button is disabled, but the displayed price includes items that cannot be bought.
 6. **No bundle structured data.** Bundle pages are sections; there is no `Product`/`Offer` describing the set as one purchase.

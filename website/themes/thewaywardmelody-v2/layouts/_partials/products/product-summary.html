@@ -1,11 +1,21 @@
 {{/* M11: these helpers run for every card on every listing, so each one is
-     cached against the page that defines its output. */}}
-{{ $data := partialCached "func/get-product-data.html" . .RelPermalink }}
+     cached against the page that defines its output.
+
+     Callers pass the page directly, except bundle listings, which pass
+     (dict "page" . "bundle" true) so a variant product can offer its picker in
+     the card instead of the "visit page" note. */}}
+{{ $page := . }}
+{{ $bundle := false }}
+{{ if reflect.IsMap . }}
+    {{ $page = .page }}
+    {{ $bundle = or .bundle false }}
+{{ end }}
+{{ $data := partialCached "func/get-product-data.html" $page $page.RelPermalink }}
 {{ $level_data := partialCached "func/get-level.html" $data.level (printf "%v" $data.level) }}
-{{ $subject_data := partialCached "func/get-subject.html" . .RelPermalink }}
-{{ $section := .Section }}
-{{ $tagline := partialCached "func/get-tagline.html" . .RelPermalink }}
-{{ $preview := partialCached "func/get-product-preview.html" . .RelPermalink }}
+{{ $subject_data := partialCached "func/get-subject.html" $page $page.RelPermalink }}
+{{ $section := $page.Section }}
+{{ $tagline := partialCached "func/get-tagline.html" $page $page.RelPermalink }}
+{{ $preview := partialCached "func/get-product-preview.html" $page $page.RelPermalink }}
 <article class="product-summary" data-section="{{ $section }}"{{ with $preview }} data-preview-src="{{ . }}"{{ end }}>
     <div class="product-summary-band {{ $level_data.class }}">
         <a href="{{ $subject_data.url }}" class="hover_underline">
@@ -22,19 +32,19 @@
         </a>
     </div>
 
-    {{ $rel_image_url := replace $data.image .RelPermalink "" }}
-    {{ $img_data := .Resources.Get $rel_image_url }}
+    {{ $rel_image_url := replace $data.image $page.RelPermalink "" }}
+    {{ $img_data := $page.Resources.Get $rel_image_url }}
     {{ $img_processed := false }}
     {{ $img_url := $data.image }}
     {{ $is_placeholder := false }}
-    {{ if and (not $img_data) (hasPrefix $data.image .RelPermalink) }}
+    {{ if and (not $img_data) (hasPrefix $data.image $page.RelPermalink) }}
         {{ $img_url = "/css/logos/twwm_favicon_detailed.png" }}
         {{ $is_placeholder = true }}
     {{ else if eq $img_url "/css/logos/twwm_favicon_detailed.png" }}
         {{ $is_placeholder = true }}
     {{ end }}
     <div class="product-summary-media">
-        <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
+        <a href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true">
         {{ if $img_data }}
             {{/* The card slot is 250 px wide, so 500 px covers a 2x screen. A
                  1080 px variant here was never selected and only cost build
@@ -50,14 +60,14 @@
                 sizes="(max-width: 640px) 90vw, 250px"
                 loading="lazy" decoding="async"
                 src="{{ $img_data_small.RelPermalink }}"
-                alt="Product Image for {{ .Params.title }}"
+                alt="Product Image for {{ $page.Params.title }}"
                 width="{{ $img_data_small.Width }}" height="{{ $img_data_small.Height }}">
         {{ end }}
         {{ if not $img_processed }}
             <img class="product-summary-image"
                     loading="lazy" decoding="async"
                     src="{{ $img_url }}"
-                    alt="{{ cond $is_placeholder "" (printf "Product Image for %s" .Params.title) }}"
+                    alt="{{ cond $is_placeholder "" (printf "Product Image for %s" $page.Params.title) }}"
                     width="{{ cond $is_placeholder 512 1080 }}" height="{{ cond $is_placeholder 512 825 }}">
         {{ end }}
         </a>
@@ -70,25 +80,30 @@
     </div>
 
     <div class="product-summary-body">
-        {{ if .Params.recommended }}
+        {{ if $page.Params.recommended }}
         <p class="product-badge"><span aria-hidden="true">&#9733;</span> Tiamo's Pick</p>
         {{ end }}
-        <h3 class="product-summary-title"><a href="{{ .RelPermalink }}">{{ .Params.title }}</a></h3>
+        <h3 class="product-summary-title"><a href="{{ $page.RelPermalink }}">{{ $page.Params.title }}</a></h3>
         {{ if $tagline }}
             <p class="product-summary-tagline">{{ $tagline | safeHTML }}</p>
         {{ else }}
             <p class="product-summary-tagline">
-                {{ partial "views/faction-icon.html" (dict "context" . "invert" true) }}
-                <a href="{{ .CurrentSection.RelPermalink }}" class="hover_underline">{{ $section | upper }}</a>
+                {{ partial "views/faction-icon.html" (dict "context" $page "invert" true) }}
+                <a href="{{ $page.CurrentSection.RelPermalink }}" class="hover_underline">{{ $section | upper }}</a>
             </p>
         {{ end }}
-        <p class="product-summary-description">{{ .Params.description | markdownify }}</p>
+        <p class="product-summary-description">{{ $page.Params.description | markdownify }}</p>
 
         <div class="product-summary-actions">
-            <a href="{{ .Permalink }}" class="button button-size-m">Explore "{{ .Title }}"</a>
+            <a href="{{ $page.Permalink }}" class="button button-size-m">Explore "{{ $page.Title }}"</a>
             {{ if gt (len $data.products) 0 }}
                 {{ if $data.single_button }}
                     {{ partial "products/product-button.html" (index $data.products 0) }}
+                {{ else if $bundle }}
+                    {{/* A bundle is bought product by product, so each card needs
+                         its own variant choice; otherwise the bundle silently
+                         skips every variant-only product. */}}
+                    {{ partial "products/product-button-list.html" $page }}
                 {{ else }}
                     <span class="product-summary-note">(Visit page to pick a variant.)</span>
                 {{ end }}
@@ -97,7 +112,7 @@
             {{ end }}
         </div>
 
-        {{ $languages := or .Params.language "en" }}
+        {{ $languages := or $page.Params.language "en" }}
         {{ if not (reflect.IsSlice $languages) }}{{ $languages = slice $languages }}{{ end }}
         {{ if gt (len $languages) 1 }}
             <p class="product-summary-languages">Languages: {{ delimit $languages " | " }}</p>

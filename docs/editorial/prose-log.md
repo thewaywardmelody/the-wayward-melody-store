@@ -251,9 +251,18 @@ Use the level as a starting point, not a rule. The Curriculum page maps levels t
 The Curriculum is the map. The Helpful Hat builds a small plan for one topic. The Library has articles about learning, printing and how the resources are made. If you teach a class as well, the For Teachers page covers the classroom side.
 ```
 
+### M13 — Store, physical goods and bundles
+
+| Date | Milestone | File | Before | After | Reason | Approved by |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-25 | M13 | `website/themes/thewaywardmelody-v2/layouts/single.html` | `Ships to: EU, NA` | `Ships to: Europe, North America` | Shipping zones read as names, not frontmatter codes. `commerce-review.md` §1.3. | pending |
+| 2026-11-25 | M13 | `website/themes/thewaywardmelody-v2/assets/js/variant-picker.ts` | `only ships to EU, NA.` | `only ships to Europe, North America.` | Same readable zone names in the variant shipping note. | pending |
+| 2026-11-25 | M13 | `website/themes/thewaywardmelody-v2/layouts/section.html` | `Add Bundle to Cart (€45.00)` | `Add Bundle to Cart (from €45.00)` when the bundle's variants differ in price | The bundle is bought as its individual products, so its total is now a real minimum taken from variant prices. | pending |
+| 2026-11-25 | M13 | `website/themes/thewaywardmelody-v2/layouts/_partials/products/product-summary.html` | `(Visit page to pick a variant.)` on a bundle card | `PICK YOUR VARIANT`, the variant names and `Add To Cart (€…)` (existing product-page labels, reused) | Bundle pages can now add variant products; the old note made them look unavailable inside a bundle. | markup-only |
+
 ## Review checklist
 
-- [ ] Every visible change has a row.
+- [ ] Every visible change has a row, including the M13 zone names and bundle total label.
 - [ ] M06 home copy (eight rows above) is reviewed or replaced before launch.
 - [x] M10 key-page titles and descriptions are approved (owner, 2026-11-24).
 - [ ] M10 audience-page copy and footer labels are approved or replaced before launch.

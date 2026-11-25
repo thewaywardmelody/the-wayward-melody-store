@@ -160,10 +160,10 @@ Do not perform a live transaction unless the owner explicitly asks and participa
 
 ## 11. Webhooks and private systems
 
-- The front-end builds two webhook bundles only in development (`home.html`). Confirmed on 2026-11-25: the production build's `js/` holds only `index`, `product`, `helpfulHat` and `search`.
-- Those two bundles now live inside the provider (`assets/js/commerce/providers/snipcart/webhook/`) and are built by its `webhooks` view, so only the active provider's webhook is ever built. Verified 2026-11-25: a development build publishes both (5.8 KB and 11.2 KB); a production build publishes neither. Output paths are unchanged, so deployed worker URLs keep working.
-- Do not test or modify the private webhook backend from this repository.
-- If the owner asks for a webhook change, stop: it is outside scope and may expose secrets.
+- The two webhook bundles live inside the provider (`assets/js/commerce/providers/snipcart/webhook/`) and are built by its `webhooks` view, so only the active provider's webhook is ever built. Output paths are unchanged (`js/snipcart-to-merchants-webhook.js`, `js/shipping-webhook.js`), so deployed worker URLs keep working.
+- **Owner direction 2026-11-25 (overrides the earlier "development-only" rule):** the host build produces these files, so they are built in every environment. They do not need to be public: Cloudflare Pages compiles Functions from the project's `functions/` directory and never serves that directory as static files, so `scripts/build.sh` copies both bundles from `public/js/` to two Functions directories each after Hugo: `website/functions/js/<name>/index.js` and `website/functions/js/<name>.js/index.js`. The published site therefore contains no downloadable worker code, while the Cloudflare build still produces it. The owner confirmed on 2026-11-25 that the Pages project is rooted at `website/`, so that is where Cloudflare reads Functions. A directory index becomes the route, so both `/js/<name>` and `/js/<name>.js` answer: the exact shape configured in Snipcart and the print providers is not recorded here, so neither guess is required. The bundles are built with `format=esm` because a Pages Function needs an exported `onRequest`; the default IIFE output hid it. Verified 2026-11-25: after `scripts/build.sh`, `public/js/` holds only page scripts, all four function files exist, and each is an ES module exporting `onRequest`. `public/`, `_gen/` and `website/functions/` are gitignored and no build output is tracked.
+- **Security:** the worker source is public in this repository, but the built bundle is no longer served. Never inline a secret anyway: tokens must be read from `eventContext.env` at runtime; the three `PRIVATE_TOKEN` placeholders are still `@TODO` and must be replaced before the worker can authenticate.
+- Do not test or modify the private webhook backend from this repository beyond its build wiring.
 - Document the boundary in the handoff.
 
 ## 12. Reopening
@@ -234,7 +234,7 @@ Snipcart is one provider among possible others. Nothing outside the module names
 | Neutral item description | `layouts/_partials/products/product-button.html` | none |
 | Neutral cart facade | `assets/js/commerce/index.ts` (registry, `addItemsToCart`, `removeItemsFromCart`, `getCartItemIds`) | one import + one entry |
 | Provider adapter | `assets/js/commerce/providers/<name>.ts` (`CommerceAdapter`) | new file |
-| Provider webhook (optional) | `layouts/_partials/commerce/providers/<name>/webhooks.html` + its worker code under `assets/js/commerce/providers/<name>/` | new files; built only for the active provider and only outside production |
+| Provider webhook (optional) | `layouts/_partials/commerce/providers/<name>/webhooks.html` + its worker code under `assets/js/commerce/providers/<name>/` | new files; built only for the active provider, output never committed |
 | Neutral DOM contract | `data-commerce-*` on the buy button; `data-commerce-provider` on `<html>` | documented in the provider README |
 
 The header, footer, product page, product cards, variant picker and bundle script contain no provider markup or API calls. Adding a provider is: provider folder + adapter + one registry line + `provider` in the data file. The contract is written down in `layouts/_partials/commerce/providers/README.md`.

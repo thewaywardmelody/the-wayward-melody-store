@@ -1,9 +1,16 @@
-{{/* Ported verbatim from the V1 theme for M03 parity. Keep the returned dictionary stable. */}}
+{{/* Sellability of one variant (M13 review).
+
+    The item type is decided once, in func/get-product-data.html: `physical` is
+    true for page `physical: true` or a print platform. This helper no longer
+    invents a second definition; it only asks whether that type has what it
+    needs: a real file for digital goods, real shipping zones for physical ones.
+    A print platform is fulfilment detail, not a requirement to sell.
+*/}}
 {{ $file := .file }}
 {{ $shipping := .shipping }}
-{{ $platform := .platform }}
+{{ $physical := or .physical false }}
 <!--- This is highly specific to my system of working. File needs to have some value, but it can't have `@` (as I often write @TODO for placeholder), and it needs to have `-` as Snipcart uses that in all file GUIDS --->
 {{ $is_digital := and (and (gt (len $file) 0) (not (strings.Contains $file "@"))) (strings.Contains $file "-") }}
-{{ $is_physical := and (gt (len $shipping) 0) (ne $platform "Unknown") }}
+{{ $is_physical := and $physical (gt (len $shipping) 0) }}
 {{ $valid_price := or (gt .price 0) (eq .free true) }}
 {{ return and (or $is_digital $is_physical) $valid_price }}

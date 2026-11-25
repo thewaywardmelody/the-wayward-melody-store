@@ -64,7 +64,7 @@ The script renders only the pages you name while keeping Hugo's fast incremental
 bash scripts/build.sh
 ```
 
-This builds the V2 site with Hugo and then indexes `website/public` with Pagefind 1.6.0, so `/info/search/` works. The generated `pagefind/` directory is build output and is not committed.
+This builds the V2 site with Hugo and then indexes `website/public` with Pagefind 1.6.0, so `/info/search/` works. The generated `pagefind/` directory is build output and is not committed. The Snipcart webhook workers are moved out of `website/public/js/` into `website/functions/js/<name>/index.js` and `website/functions/js/<name>.js/index.js`, so Cloudflare Pages compiles them as Functions at both `/js/<name>` and `/js/<name>.js` instead of serving them; `website/functions/` is build output too.
 
 ## Why Open Source This?
 

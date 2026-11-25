@@ -19,6 +19,9 @@ provider = "snipcart"
 public_api_key = "MDdmNDg0YmEtODRjZi00MGEzLTkzZmMtNGNlODViZGMwY2JiNjM4NzExOTU4MTEzMDcwMTY1"
 # Alternate key kept from the old template comment, in case the owner switches
 # between test and live: MTNhNGEyZWQtYTU4MS00MWIzLWJhYTQtYjU0MjFkNGI1Y2U0NjM4NzExOTU4MTEzMDcwMTY1
+# Site and webhook share this one number. The shipping-rate worker enforces the
+# same minimum at checkout; the site copy (FAQ/Terms) must match it.
+minimum_order_cost = 35
 currency = "eur"
 version = "3.7.1"
 load_strategy = "on-user-interaction"
