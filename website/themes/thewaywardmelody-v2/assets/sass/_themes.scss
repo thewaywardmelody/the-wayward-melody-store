@@ -81,7 +81,10 @@
 }
 
 @layer tokens {
-  html.dark-mode {
+  // Dark is the default even when the boot script cannot run: without a mode
+  // class the page still has every semantic token. The pre-paint script only
+  // adds .light-mode when the visitor chose it.
+  html {
     color-scheme: dark;
     @include dark-tokens;
   }
@@ -93,7 +96,7 @@
 
   // The body carries the faction class, so it re-derives the accents from its
   // own hue. .mode-* exists for the style tile's side-by-side samples.
-  html.dark-mode body,
+  body,
   .mode-dark {
     @include dark-tokens;
   }

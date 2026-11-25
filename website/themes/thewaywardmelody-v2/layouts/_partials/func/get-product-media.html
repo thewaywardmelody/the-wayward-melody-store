@@ -30,6 +30,19 @@
     {{ end }}
 {{ end }}
 
+{{/* Captions come from either a page resource named after the video
+     (`clip.en.vtt`, `clip.vtt`) or an explicit `captions` map in front matter:
+
+         captions:
+           clip.webm: clip-captions.en.vtt
+
+     A missing file simply means no track; never point at a 404. */}}
+{{ $captions_param := .Params.captions }}
+{{ $caption_map := dict }}
+{{ if reflect.IsMap $captions_param }}{{ $caption_map = $captions_param }}{{ end }}
+{{ $captions_lang := or .Params.captionsLang "en" }}
+{{ $captions_label := or .Params.captionsLabel "English" }}
+
 {{ $items := slice }}
 {{ $kept := 0 }}
 {{ range $filename := $raw }}
@@ -80,12 +93,29 @@
     {{ $kept = add $kept 1 }}
     {{ if and (eq $type "image") (eq $kept 1) }}{{ $alt = $page.Title }}{{ end }}
     {{ $poster := cond (eq $type "video") $first_image_src "" }}
+    {{ $captions := "" }}
+    {{ if eq $type "video" }}
+        {{ $caption_file := "" }}
+        {{ with index $caption_map $name }}{{ $caption_file = string . }}{{ end }}
+        {{ if $caption_file }}
+            {{ if or (hasPrefix $caption_file "/") (hasPrefix $caption_file "http") }}
+                {{ $captions = $caption_file }}
+            {{ else }}
+                {{ with $page.Resources.Get $caption_file }}{{ $captions = .RelPermalink }}{{ end }}
+            {{ end }}
+        {{ else }}
+            {{ $base := strings.TrimSuffix $ext $name }}
+            {{ range slice (printf "%s.en.vtt" $base) (printf "%s.vtt" $base) (printf "%s.vtt" $name) }}
+                {{ if not $captions }}{{ with $page.Resources.Get . }}{{ $captions = .RelPermalink }}{{ end }}{{ end }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
     {{ $label := "" }}
     {{ if eq $type "image" }}{{ $label = printf "Show image %d of %d" $kept $valid_total }}{{ end }}
     {{ if eq $type "video" }}{{ $label = printf "Play video %d of %d" $kept $valid_total }}{{ end }}
     {{ if eq $type "audio" }}{{ $label = printf "Play audio %d of %d" $kept $valid_total }}{{ end }}
 
-    {{ $items = $items | append (dict "type" $type "src" $src "srcset" $srcset "thumb" $thumb "width" $width "height" $height "alt" $alt "poster" $poster "label" $label) }}
+    {{ $items = $items | append (dict "type" $type "src" $src "srcset" $srcset "thumb" $thumb "width" $width "height" $height "alt" $alt "poster" $poster "label" $label "captions" $captions "captionsLang" $captions_lang "captionsLabel" $captions_label) }}
 {{ end }}
 
 {{ return $items }}

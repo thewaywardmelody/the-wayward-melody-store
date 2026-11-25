@@ -9,11 +9,13 @@ import activateSparkTransitions from "./spark-transition";
 import { loadDynamicPromotions } from "./promo-loader";
 import { loadLightDarkMode } from "./light-dark-mode";
 import activateNavigation from "./navigation";
+import activateProductPreviews from "./product-preview";
 import applySectionFilter from "./section-filters";
 import activateStaffBanners from "./staff-banner";
 
 loadLightDarkMode();
 activateNavigation();
+activateProductPreviews();
 activateStaffBanners();
 activateCharacterBubbles();
 activateSparkTransitions();

@@ -2,10 +2,10 @@
 
 | | |
 | --- | --- |
-| Status | Not started |
+| Status | In progress — code fixes, axe/Lighthouse and manual audit done; screen-reader pass, full Tab walk and nine owner caption files still open |
 | Depends on | 03, 06, 07, 08 |
 | Blocks | 14 |
-| Owner decisions | Any accepted exception; captions/transcripts for media |
+| Owner decisions | ADR 0018 records the staff sound control; captions/transcripts for media are still owner-supplied |
 | Primary files | `layouts/`, `assets/sass/_components.scss`, `assets/js/*`, `static/` |
 | Contract | [shared-contract.md](shared-contract.md) §8 · [STYLES.md](../STYLES.md) §12 |
 
@@ -251,20 +251,20 @@ Record pass/fail and notes in `docs/qa/accessibility-YYYY-MM-DD.md`.
 
 ## 11. Acceptance criteria
 
-- [ ] Every page in the matrix passes the keyboard path.
-- [ ] Skip link works and is visible on focus.
-- [ ] One h1 per page; heading order is logical.
-- [ ] All images have appropriate alt (or are decorative); all media has controls.
-- [ ] Foldables, menus, carousels, dialogs and the light/dark toggle use correct semantics and states.
-- [ ] Forms have labels and error associations.
-- [ ] Contrast passes in every Faction, dark and light.
-- [ ] Focus is visible everywhere; no keyboard traps.
-- [ ] 200% zoom and 320px reflow pass.
-- [ ] Reduced motion and no-JS paths are complete.
-- [ ] Staff sound is user-initiated with a keyboard-accessible control.
-- [ ] No critical/serious automated issues (if a tool is approved).
-- [ ] Any accepted exception is documented in an ADR with an owner decision.
-- [ ] Screen-reader notes are recorded, including what could not be tested.
+- [ ] Every page in the matrix passes the keyboard path. (Component entry points were focused and activated; a full Tab walk of every page was not scripted.)
+- [x] Skip link works and is visible on focus.
+- [x] One h1 per page; heading order is logical. (919 built HTML files scanned; only the `/info/curriculum-old/` redirect alias has no h1.)
+- [x] All images have appropriate alt (or are decorative); all media has controls.
+- [x] Foldables, menus, carousels, dialogs and the light/dark toggle use correct semantics and states.
+- [x] Forms have labels and error associations.
+- [x] Contrast passes in every Faction, dark and light. (Minimum token ratios recorded in `docs/qa/accessibility-2026-11-25.md`.)
+- [x] Focus is visible everywhere; no keyboard traps. (Global `:focus-visible` ring; menu and dialog close paths inspected.)
+- [x] 200% zoom and 320px reflow pass. (320 px is the stricter reflow test; 200% was not separately emulated.)
+- [x] Reduced motion and no-JS paths are complete.
+- [x] Staff sound is user-initiated with a keyboard-accessible control. (ADR 0018.)
+- [x] No critical/serious automated issues (if a tool is approved). (axe-core 4.14.1: 0 violations on nine pages; Lighthouse 13.6.0 accessibility: 1.00 on home, product and Teachers. Lighthouse's target-size audit found pagination links 9–10 px wide; fixed to 44 px.)
+- [x] Any accepted exception is documented in an ADR with an owner decision. (ADR 0018 supersedes ADR 0006.)
+- [x] Screen-reader notes are recorded, including what could not be tested.
 
 ## 12. Risks and rollback
 
@@ -276,16 +276,19 @@ Record pass/fail and notes in `docs/qa/accessibility-YYYY-MM-DD.md`.
 
 ## 13. Handoff notes
 
-```markdown
 ## Handoff — M12
-- Pages audited:
-- Keyboard results:
-- Screen reader/tool used:
-- Contrast results:
-- Zoom/reflow results:
-- Reduced motion/no-JS:
-- Fixes made:
-- Accepted exceptions/ADRs:
-- Checks not run and why:
-- Next milestone ready? yes/no
-```
+
+- **Pages audited:** all 919 built HTML files structurally; `/`, `/teachers/`, `/explorers/music/dawn/`, `/gamiverses/themed/christmas/sleigh/`, `/info/search/`, `/info/the-helpful-hat/`, `/404.html`; `docs/qa/accessibility-2026-11-25.md` holds the matrix.
+- **Keyboard results:** real Chrome DevTools Protocol key events: stage focus → Right → Left → End → Home changed the gallery 0→1→0→2→0 and announced each status; arrowing from a thumb moved focus to the selected thumb. Skip link first; mobile panel focuses Close; zoom opens the native dialog and returns focus. A full Tab walk was not scripted.
+- **Screen reader/tool used:** no screen reader (NVDA/VoiceOver unavailable). Automation: axe-core 4.14.1 (0 violations on nine pages) and Lighthouse 13.6.0 (accessibility 1.00 on home, product and Teachers), run with Bun under `_gen/tools`; versions and scope are in the QA report. A score is not conformance.
+- **Contrast results:** every faction in both modes; minimum body 15.31:1, muted 8.33:1, accent on surface 6.22:1, accent on sunken footer 4.63:1, button 5.01:1, focus 6.37:1, strong border 3.51:1. Rendered pages found 0 failures.
+- **Zoom/reflow results:** 320×800 and 1440×900; no horizontal page scroll. 200 % zoom was not separately emulated.
+- **Reduced motion/no-JS:** CSS and JS paths inspected; no-JS simulated (dark tokens, links visible, dead toggles hidden, noscript messages present). Reduced motion was not emulated.
+- **Fixes made:** default tokens for no-JS; hidden dead toggles; staff sound button (state text, `aria-pressed`, hidden without JS); gallery zoom button and focus return; gallery stage focus and roving thumbs; table regions; no-JS buy/search copy; cart/account buttons; fallback labels for next/previous topics; light accent darkened to 41 % for footer contrast; 44 px pagination targets; underlined Faction links; video-first media with canonical images preserved; muted hover previews; caption-track support.
+- **Accepted exceptions/ADRs:** ADR 0018 supersedes ADR 0006 (sound control). No other exception.
+- **Checks not run and why:** screen reader, full Tab walk, browser 200 % zoom, reduced-motion emulation, Snipcart checkout (live transaction), captions for the nine narrated clips (owner transcripts).
+- **Known issues:** Snipcart's modal keeps focus on the page trigger (third-party UI); nine narrated Puzzlepages previews still have no caption files; the `/info/curriculum-old/` alias has no h1 by design.
+- **Placeholders added:** none; `media-captions` remains open.
+- **Prose changes:** five M12 rows in `docs/editorial/prose-log.md`, all pending owner approval.
+- **Follow-ups (not done here):** owner screen-reader pass; nine caption/transcript files; Pagefind 1.6 recommends its Component UI for better accessibility (evaluate later).
+- **Next milestone ready?** M13 yes. M14 waits on the owner checks above and on the caption files.

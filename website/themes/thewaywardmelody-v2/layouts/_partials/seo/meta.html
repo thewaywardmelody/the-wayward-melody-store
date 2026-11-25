@@ -32,12 +32,22 @@
     {{ $images := partial "func/get-product-images.html" . }}
     {{ with index $images 0 }}{{ $image = . }}{{ end }}
     {{ $image_alt = .Title }}
-    {{ with .Params.image }}
-        {{ $first := cond (reflect.IsSlice .) (index . 0) . }}
-        {{ with $.Resources.GetMatch (string $first) }}
-            {{ $image_width = .Width }}
-            {{ $image_height = .Height }}
+    {{/* The first media entry can be a video, so dimensions come from the
+         first entry that is actually an image. */}}
+    {{ $image_exts := slice ".webp" ".png" ".jpg" ".jpeg" ".gif" ".avif" ".jxl" }}
+    {{ $image_list := or .Params.image slice }}
+    {{ if not (reflect.IsSlice $image_list) }}{{ $image_list = slice $image_list }}{{ end }}
+    {{ $image_resource := false }}
+    {{ range $image_list }}
+        {{ $name := string . }}
+        {{ $ext := lower (path.Ext $name) }}
+        {{ if and (not $image_resource) (in $image_exts $ext) }}
+            {{ with $.Resources.Get $name }}{{ $image_resource = . }}{{ end }}
         {{ end }}
+    {{ end }}
+    {{ with $image_resource }}
+        {{ $image_width = .Width }}
+        {{ $image_height = .Height }}
     {{ end }}
 {{ end }}
 {{ if not $image }}

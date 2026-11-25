@@ -4,7 +4,7 @@
 {{ $select_id := printf "product-variant-%s" (or .Params.id "product") }}
 <div class="product-purchase">
     <div class="product-variants">
-        <noscript><em>Oh no! Your browser has JavaScript disabled. This webshop needs it to function properly!</em></noscript>
+        <noscript><p class="product-noscript"><em>Oh no! Your browser has JavaScript disabled. This webshop needs it to function properly!</em> You can still <a href="/info/contact/">send us an email to order</a>.</p></noscript>
         {{ if $available_for_purchase }}
         <label for="{{ $select_id }}" class="product-variant-label {{ $dropdown_class }}">PICK YOUR VARIANT</label>
         <select class="product-variant-dropdown input {{ $dropdown_class }}" id="{{ $select_id }}">

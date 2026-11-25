@@ -1,0 +1,24 @@
+{{/* First video in a product's media list, for the hover preview on cards.
+
+    Kept separate from get-product-media so a listing does not process every
+    gallery image just to find one video. Returns an empty string when the
+    product has no video. */}}
+{{ $page := . }}
+{{ $list := or .Params.image slice }}
+{{ if not (reflect.IsSlice $list) }}{{ $list = slice $list }}{{ end }}
+{{ $video_exts := slice ".mp4" ".webm" ".ogv" }}
+{{ $video := "" }}
+
+{{ range $list }}
+    {{ $value := string . }}
+    {{ $ext := lower (path.Ext (urls.Parse $value).Path) }}
+    {{ if and (in $video_exts $ext) (not $video) }}
+        {{ $src := $value }}
+        {{ if and (not (hasPrefix $value "/")) (not (hasPrefix $value "http")) }}
+            {{ with $page.Resources.Get $value }}{{ $src = .RelPermalink }}{{ else }}{{ $src = "" }}{{ end }}
+        {{ end }}
+        {{ if $src }}{{ $video = $src }}{{ end }}
+    {{ end }}
+{{ end }}
+
+{{ return $video }}

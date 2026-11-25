@@ -1,6 +1,6 @@
 # ADR 0006 — Staff-banner audio is click-only with no visible mute control
 
-- **Status:** Accepted
+- **Status:** Superseded by [ADR 0018](0018-staff-banner-sound-control.md) (M12, 2026-11-25)
 - **Date:** 2026-11-24
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M04

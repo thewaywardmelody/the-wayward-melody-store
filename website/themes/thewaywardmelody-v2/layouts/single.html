@@ -53,8 +53,10 @@
             </button>
 
             {{ if gt $total_media 1 }}
-            <p class="product-gallery-hint">Click arrows/swipe to scroll through all images. Click an image to enlarge it.</p>
+            <p class="product-gallery-hint" id="product-gallery-hint" data-gallery-hint>Use the arrows, the arrow keys or a swipe to browse all media. Open an image to enlarge it.</p>
             {{ end }}
+
+            <button class="product-gallery-zoom" type="button" data-gallery-zoom hidden>Enlarge image</button>
 
             <ul class="product-gallery-thumbs remove-list-styling" data-gallery-thumbs>
                 {{ range $index, $item := $media }}
@@ -64,8 +66,12 @@
                         data-alt="{{ $item.alt }}" data-srcset="{{ $item.srcset }}"
                         data-width="{{ $item.width }}" data-height="{{ $item.height }}"
                         data-poster="{{ $item.poster }}"
+                        data-captions="{{ $item.captions }}"
+                        data-captions-lang="{{ $item.captionsLang }}"
+                        data-captions-label="{{ $item.captionsLabel }}"
                         aria-label="{{ $item.label }}"
-                        aria-pressed="{{ eq $index 0 }}">
+                        aria-pressed="{{ eq $index 0 }}"
+                        tabindex="{{ cond (eq $index 0) 0 -1 }}">
                         {{ if eq $item.type "image" }}
                         <img src="{{ or $item.thumb $item.src }}" alt="" width="40" height="40" loading="lazy" decoding="async">
                         {{ else }}
@@ -83,7 +89,7 @@
             {{ if gt $total_media 0 }}
             <noscript>
                 <ul class="product-media-noscript font-size-s">
-                    {{ range $media }}<li><a href="{{ .src }}">{{ .label }}</a></li>{{ end }}
+                    {{ range $media }}{{ $item := . }}<li><a href="{{ $item.src }}">{{ $item.label }}</a>{{ with $item.captions }} &middot; <a href="{{ . }}">Captions ({{ $item.captionsLabel }})</a>{{ end }}</li>{{ end }}
                 </ul>
             </noscript>
             {{ end }}

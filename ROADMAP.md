@@ -41,7 +41,7 @@ Start with the [shared contract](roadmap/shared-contract.md). Every milestone as
 | # | Milestone | Depends on | Status |
 | --- | --- | --- | --- |
 | 11 | [Performance Engineering](roadmap/milestone-11-performance.md) | 03, 04, 10 | Done — fonts subset (433 → 146 KB), images 145.0 → 76.4 MiB, video 26.0 → 22.7 MiB, build 42 s, output 197.0 MiB (−20.6 %; ADR 0017) |
-| 12 | [Accessibility & Progressive Enhancement](roadmap/milestone-12-accessibility.md) | 03, 06, 07, 08 | Not started |
+| 12 | [Accessibility & Progressive Enhancement](roadmap/milestone-12-accessibility.md) | 03, 06, 07, 08 | In progress — axe/Lighthouse pass; screen-reader pass and full Tab walk still open, and nine narrated video clips need owner captions |
 | 13 | [Store & Snipcart Readiness](roadmap/milestone-13-store-snipcart.md) | 03, 08 | Not started |
 | 14 | [QA, Cutover & Launch](roadmap/milestone-14-qa-launch.md) | All milestones | Not started |
 

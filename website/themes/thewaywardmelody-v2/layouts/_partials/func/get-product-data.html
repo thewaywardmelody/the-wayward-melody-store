@@ -49,8 +49,16 @@
     {{ $img_url := cond $is_absolute_url $v (printf "%s/%s" ($url | strings.TrimSuffix "/") $v) }}
     {{ $images_default = $images_default | append $img_url }}
 {{ end }}
-{{ $image_default := $images_default }}
-{{ if reflect.IsSlice $image_default }}{{ $image_default = index $images_default 0 }}{{ end }}
+{{/* A product's media list may start with a video. Canonical images (search,
+     Snipcart, Open Graph, cards) must still be an actual image, so choose the
+     first image entry and fall back to the placeholder when there is none. */}}
+{{ $image_exts := slice ".webp" ".png" ".jpg" ".jpeg" ".gif" ".avif" ".jxl" }}
+{{ $image_default := "" }}
+{{ range $images_default }}
+    {{ $ext := lower (path.Ext (urls.Parse (string .)).Path) }}
+    {{ if and (in $image_exts $ext) (not $image_default) }}{{ $image_default = . }}{{ end }}
+{{ end }}
+{{ if not $image_default }}{{ $image_default = "/css/logos/twwm_favicon_detailed.png" }}{{ end }}
 
 <!--- Gather defaults for all values --->
 <!--- (Basically, I want to allow setting things directly in Params for when a product has just 1 variant, or a value is the same for all variants, which is MOST CASES) --->
@@ -78,7 +86,17 @@
 {{ $zones := slice }}
 {{ range $products }}
     {{ $main_image := or .image $image_default }}
-    {{ if reflect.IsSlice $main_image }}{{ $main_image = index $main_image 0 }}{{ end }}
+    {{ if reflect.IsSlice $main_image }}
+        {{ $chosen := "" }}
+        {{ range $main_image }}
+            {{ $ext := lower (path.Ext (urls.Parse (string .)).Path) }}
+            {{ if and (in $image_exts $ext) (not $chosen) }}{{ $chosen = . }}{{ end }}
+        {{ end }}
+        {{ $main_image = or $chosen $image_default }}
+    {{ else }}
+        {{ $ext := lower (path.Ext (urls.Parse (string $main_image)).Path) }}
+        {{ if not (in $image_exts $ext) }}{{ $main_image = $image_default }}{{ end }}
+    {{ end }}
     {{ $all_images := or .image $images_default }}
     {{ if not (reflect.IsSlice $all_images) }}{{ $all_images = slice $all_images }}{{ end }}
     {{ $new_product := dict "sku" (or .sku $sku_default) "name" (or .name $name_default) "price" (or .price $price_lowest) "platform" (or .platform $platform) "image" $main_image "images" $all_images "categories" (or .categories $categories_default) "url" (or .url $url_default) "description" (or .desc $description_default) "shipping" (or .shipping $shipping_default) "file" (or .file $file_default) "weight" (or .weight $weight_default) "size" (or .size $size_default) "free" (or .free $free_default) }}

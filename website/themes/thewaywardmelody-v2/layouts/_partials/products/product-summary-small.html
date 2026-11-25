@@ -14,13 +14,22 @@
     {{ $img_height = $small.Height }}
 {{ end }}
 {{ $description := or .Params.summary (.Params.description | markdownify | plainify | truncate 90) }}
-<article class="product-summary-small" data-section="{{ $section }}">
-    <a href="{{ .RelPermalink }}" class="product-summary-small-media" tabindex="-1" aria-hidden="true">
-        <img src="{{ $img_url }}"
-            width="{{ $img_width }}" height="{{ $img_height }}"
-            loading="lazy" decoding="async"
-            alt="">
-    </a>
+{{ $preview := partialCached "func/get-product-preview.html" . .RelPermalink }}
+<article class="product-summary-small" data-section="{{ $section }}"{{ with $preview }} data-preview-src="{{ . }}"{{ end }}>
+    <div class="product-summary-small-media">
+        <a href="{{ .RelPermalink }}" class="product-summary-small-media-link" tabindex="-1" aria-hidden="true">
+            <img src="{{ $img_url }}"
+                width="{{ $img_width }}" height="{{ $img_height }}"
+                loading="lazy" decoding="async"
+                alt="">
+        </a>
+        {{ with $preview }}
+        <video class="product-summary-preview" data-preview-video muted loop playsinline preload="none"
+            poster="{{ $img_url }}" aria-hidden="true" tabindex="-1" hidden>
+            <source src="{{ . }}">
+        </video>
+        {{ end }}
+    </div>
     <div class="product-summary-small-body">
         <p class="product-summary-small-meta">
             <span class="icon subject-icon-{{ $subject_data.single }}" aria-hidden="true"></span>

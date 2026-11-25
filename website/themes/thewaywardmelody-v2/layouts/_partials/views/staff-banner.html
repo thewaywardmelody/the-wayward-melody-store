@@ -72,5 +72,8 @@
         <h{{ $level }} class="staff-banner-title">{{ $title }}</h{{ $level }}>
         {{ with $subtitle }}<p class="staff-banner-subtitle">{{ . }}</p>{{ end }}
     </div>
+    {{ if $interactive }}
+    <button class="staff-banner-sound" type="button" data-staff-sound aria-pressed="true"><span data-staff-sound-label>Sound on</span></button>
+    {{ end }}
     {{ end }}
 {{ if $decorative }}</div>{{ else }}</header>{{ end }}

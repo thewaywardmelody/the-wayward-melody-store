@@ -202,6 +202,12 @@
     display: none;
   }
 
+  // Without JavaScript the mode toggle cannot act. The default dark palette is
+  // complete on its own, so hiding the dead control loses nothing.
+  html:not(.js) [data-theme-toggle] {
+    display: none;
+  }
+
   .menu-toggle-icon {
     position: relative;
     display: block;
@@ -239,13 +245,15 @@
     gap: var(--space-xxs);
     min-height: 2.75rem;
     padding: var(--space-s) var(--space-m);
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--text);
     font-family: var(--font-accent);
     font-size: var(--text-s);
     font-weight: 700;
-    color: var(--text);
-    border: 0;
-    border-radius: var(--radius-pill);
     white-space: nowrap;
+    cursor: pointer;
   }
 
   .site-cart:hover {
@@ -442,15 +450,22 @@
     padding: 0;
   }
 
-  .footer-list a {
+  .footer-list a,
+  .footer-list button {
     display: inline-flex;
     align-items: center;
     gap: var(--space-xs);
     min-height: 2.75rem;
     color: var(--text);
+    text-align: left;
   }
 
-  .footer-list a:hover {
+  .footer-list button {
+    cursor: pointer;
+  }
+
+  .footer-list a:hover,
+  .footer-list button:hover {
     color: var(--accent);
     text-decoration: underline;
     text-underline-offset: 0.2em;

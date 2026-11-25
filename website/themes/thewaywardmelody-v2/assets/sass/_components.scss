@@ -753,6 +753,40 @@
     padding-inline: var(--space-m);
   }
 
+  // The only keyboard path to the optional hero audio. Notes stay decorative;
+  // this control is a real button with a visible action label.
+  .staff-banner-sound {
+    position: absolute;
+    right: var(--space-s);
+    bottom: var(--space-s);
+    z-index: 2;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 2.75rem;
+    min-height: 2.75rem;
+    padding: var(--space-xs) var(--space-s);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-raised);
+    color: var(--text);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .staff-banner-sound:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  // Without JavaScript the notes cannot play, so the toggle would be a dead
+  // control. Hide it rather than leaving a button that does nothing.
+  html:not(.js) .staff-banner-sound {
+    display: none;
+  }
+
   // A tight ring of surface-coloured shadows gives the title a drawn outline
   // where a staff line or note passes behind a letter, without fading the
   // artwork or putting a panel on the page. This is deliberately a thick

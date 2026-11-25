@@ -5,7 +5,8 @@
 {{ $subject_data := partialCached "func/get-subject.html" . .RelPermalink }}
 {{ $section := .Section }}
 {{ $tagline := partialCached "func/get-tagline.html" . .RelPermalink }}
-<article class="product-summary" data-section="{{ $section }}">
+{{ $preview := partialCached "func/get-product-preview.html" . .RelPermalink }}
+<article class="product-summary" data-section="{{ $section }}"{{ with $preview }} data-preview-src="{{ . }}"{{ end }}>
     <div class="product-summary-band {{ $level_data.class }}">
         <a href="{{ $subject_data.url }}" class="hover_underline">
             <span class="icon subject-icon-{{ $subject_data.single }}" aria-hidden="true"></span>
@@ -60,6 +61,12 @@
                     width="{{ cond $is_placeholder 512 1080 }}" height="{{ cond $is_placeholder 512 825 }}">
         {{ end }}
         </a>
+        {{ with $preview }}
+        <video class="product-summary-preview" data-preview-video muted loop playsinline preload="none"
+            poster="{{ $img_url }}" aria-hidden="true" tabindex="-1" hidden>
+            <source src="{{ . }}">
+        </video>
+        {{ end }}
     </div>
 
     <div class="product-summary-body">

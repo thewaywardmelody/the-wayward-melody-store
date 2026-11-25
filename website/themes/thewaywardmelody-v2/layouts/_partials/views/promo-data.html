@@ -17,12 +17,15 @@
         {{ $urls = $urls | append .RelPermalink }}
         {{ $page_data := partialCached "func/get-product-data.html" . .RelPermalink }}
         {{ $prices = $prices | append $page_data.price }}
-        {{ $first_image := cond (reflect.IsSlice .Params.image) (index .Params.image 0) .Params.image }}
-        {{ $first_image_url := printf "%s/%s" (.RelPermalink | strings.TrimSuffix "/") $first_image }}
-        {{ $first_image_data := .Resources.Get $first_image }}
-        {{ if $first_image_data }}
-            {{ $image_transformed := $first_image_data.Process "resize 250x" }}
-            {{ $first_image_url = $image_transformed.RelPermalink }}
+        {{/* get-product-data already picks the first actual image when the
+             media list starts with a video. */}}
+        {{ $first_image_url := $page_data.image }}
+        {{ $first_image_name := replace $first_image_url .RelPermalink "" }}
+        {{ with .Resources.Get $first_image_name }}
+            {{ if eq .MediaType.MainType "image" }}
+                {{ $image_transformed := .Process "resize 250x" }}
+                {{ $first_image_url = $image_transformed.RelPermalink }}
+            {{ end }}
         {{ end }}
         {{ $images = $images | append $first_image_url }}
         {{ $headings = $headings | append .Title }}

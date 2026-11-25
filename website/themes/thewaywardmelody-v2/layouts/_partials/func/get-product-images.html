@@ -19,6 +19,14 @@
         {{ with $page.Resources.Get $value }}{{ $images = $images | append .RelPermalink }}{{ end }}
     {{ end }}
 {{ end }}
+{{/* Video and audio entries are media, not images. Open Graph, JSON-LD and
+     the Merchant feed only accept images, so drop non-images first. */}}
+{{ $image_exts := slice ".webp" ".png" ".jpg" ".jpeg" ".gif" ".avif" ".jxl" }}
+{{ $only_images := slice }}
+{{ range $images }}
+    {{ if in $image_exts (lower (path.Ext (urls.Parse .).Path)) }}{{ $only_images = $only_images | append . }}{{ end }}
+{{ end }}
+{{ $images = $only_images }}
 {{ if eq (len $images) 0 }}
     {{ $fallback := $data.image }}
     {{ $rel := replace $fallback $page.RelPermalink "" }}

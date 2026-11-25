@@ -130,7 +130,9 @@ $level-hue: (
     --muted-hue: 82;
     --accent-chroma: 0.16;
     --accent-l-dark: 87%;
-    --accent-l-light: 44%;
+    // 41% keeps accent prose at 4.5:1 on every light surface, including the
+    // sunken footer. At 44% the footer verse reached only 4.08:1.
+    --accent-l-light: 41%;
     --texture-opacity: 0.48;
     --display-tracking: 0.005em;
     --section-space: calc(var(--space-xxxl) * 1.15);

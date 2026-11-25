@@ -51,7 +51,13 @@
     text-transform: uppercase;
   }
 
+  .product-summary-media {
+    position: relative;
+  }
+
   .product-summary-media a {
+    position: relative;
+    z-index: 0;
     display: block;
   }
 
@@ -60,6 +66,24 @@
     height: auto;
     border-radius: var(--radius-s);
     object-fit: contain;
+  }
+
+  // The hidden hover preview sits over the poster image. It never takes a
+  // pointer event, so the image link remains the click target.
+  .product-summary-preview {
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+    border-radius: var(--radius-s);
+    background-color: var(--surface-raised);
+    object-fit: contain;
+    pointer-events: none;
+  }
+
+  html:not(.js) .product-summary-preview {
+    display: none;
   }
 
   .product-summary-body {
@@ -410,6 +434,15 @@
     background-color: var(--surface-raised);
   }
 
+  .product-summary-small-media {
+    position: relative;
+    align-self: start;
+  }
+
+  .product-summary-small-media-link {
+    display: block;
+  }
+
   .product-summary-small-media img {
     display: block;
     width: 100%;
@@ -418,6 +451,10 @@
     object-fit: contain;
     border-radius: var(--radius-xs);
     background-color: var(--surface);
+  }
+
+  .product-summary-small-media .product-summary-preview {
+    border-radius: var(--radius-xs);
   }
 
   .product-summary-small-body {
@@ -526,6 +563,8 @@
 
   .product-facts a {
     color: var(--accent-contrast);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
   }
 
   .product-body {
@@ -697,6 +736,7 @@
     grid-template-areas:
       "prev stage next"
       "hint hint hint"
+      "zoom zoom zoom"
       "thumbs thumbs thumbs";
     gap: var(--space-s);
     align-items: center;
@@ -768,6 +808,28 @@
     text-align: center;
   }
 
+  // A real button so the enlarged view is reachable without a pointer. The
+  // module unhides it only when the current item is an image.
+  .product-gallery-zoom {
+    grid-area: zoom;
+    justify-self: center;
+    min-height: 2.75rem;
+    padding: var(--space-xs) var(--space-m);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-raised);
+    color: var(--text);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .product-gallery-zoom:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
   .product-gallery-thumbs {
     grid-area: thumbs;
     display: flex;
@@ -821,7 +883,8 @@
   html:not(.js) .product-gallery-prev,
   html:not(.js) .product-gallery-next,
   html:not(.js) .product-gallery-thumbs,
-  html:not(.js) .product-gallery-hint {
+  html:not(.js) .product-gallery-hint,
+  html:not(.js) .product-gallery-zoom {
     display: none;
   }
 
@@ -922,6 +985,13 @@
     display: inline-flex;
     align-items: center;
     min-height: 2.75rem;
+  }
+
+  // A page number is often one character wide. WCAG 2.2 target size needs at
+  // least 24x24 CSS px; 44px matches the rest of the site's touch targets.
+  .pagination-list a {
+    justify-content: center;
+    min-width: 2.75rem;
   }
 
   .pagination-status {

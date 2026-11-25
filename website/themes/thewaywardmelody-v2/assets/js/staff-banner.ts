@@ -886,7 +886,26 @@ function buildBanner(banner: HTMLElement): void {
   };
 
   if (interactive) {
+    // Sound starts on, so a note click keeps the M04 flourish. The visible
+    // button is the mute and the keyboard path; a muted staff stays silent.
+    let soundOn = true;
+    const soundButton = banner.querySelector<HTMLButtonElement>("[data-staff-sound]");
+
+    // `aria-pressed` describes the state of a control with a stable name
+    // ("Sound"): true means sound is on. The visible text spells the state out
+    // instead of turning the button into an action with an inverted state.
+    const setSound = (on: boolean): void => {
+      soundOn = on;
+      if (!soundButton) return;
+      soundButton.setAttribute("aria-pressed", String(on));
+      const label = soundButton.querySelector<HTMLElement>("[data-staff-sound-label]");
+      if (label) label.textContent = on ? "Sound on" : "Sound off";
+    };
+
+    soundButton?.addEventListener("click", () => setSound(!soundOn));
+
     svg.addEventListener("click", (event) => {
+      if (!soundOn) return;
       if (!(event.target instanceof Element)) return;
       const note = event.target.closest<SVGGElement>(".staff-banner-note");
       if (!note) return;

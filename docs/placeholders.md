@@ -38,7 +38,7 @@ Everything the owner must create, supply or approve before V2 can ship without a
 | `faction-crest-*` | Image | Faction roots/cards | Higher-resolution crest for each of the 8 Factions, same icon language as the existing 128px art. Consistent set. | 512×512, transparent | Open |
 | `subject-art-*` | Image | Subject pages/cards | Higher-resolution illustration for each of the 6 subjects. Same style as the faction art. | 512×512, transparent | Open |
 | `product-video-poster-*` | Image | Product pages with video | A real poster frame for each video, 16:9, legible at small sizes. Required if video is added; no autoplay. | 960×540, WebP | Open |
-| `media-captions` | Text | Product audio/video | Captions/transcripts for any media that contains speech or essential instructions. | WebVTT / plain text | Open |
+| `media-captions` | Text | Nine narrated Puzzlepages previews: Colorcross, Critter Chess, Direction Digger, Dwarfs and Giants, Phoneme Home, Pinstrike, Potion Puzzle, Rainbow Express, Rainbow Market | WebVTT transcripts for the spoken previews. The 30 other product videos are silent and need none. The gallery already discovers `clip.en.vtt` beside each video (or a `captions` map in front matter); no fake tracks are shipped. | WebVTT | Open |
 
 The eight existing character WebPs are 512×512, enough for the largest 420px placement at standard density. M05 does not need a larger export; a future hero larger than 420px would need one.
 

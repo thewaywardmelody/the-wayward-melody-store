@@ -21,7 +21,7 @@ The process and triggers are in [docs/agents/60-decisions-and-adrs.md](../agents
 | [0003](0003-character-cast.md) | Approved character cast and roles | Accepted | 2026-11-23 | D3 (M01) |
 | [0004](0004-tooling.md) | Pinned Pagefind, link checker, Lighthouse/axe | Accepted | 2026-11-23 | D4 (M01) |
 | [0005](0005-store-timing.md) | Store stays closed during the build (interim) | Accepted | 2026-11-23 | D5 (M01) |
-| [0006](0006-staff-banner-click-only-audio.md) | Staff-banner audio is click-only with no visible mute control | Accepted | 2026-11-24 | Owner (M04) |
+| [0006](0006-staff-banner-click-only-audio.md) | Staff-banner audio is click-only with no visible mute control | Superseded by 0018 | 2026-11-24 | Owner (M04) |
 | [0007](0007-deeper-surface-and-anchored-cast.md) | Deeper dark surface, display scale and anchored cast | Accepted; character placement superseded by 0008 | 2026-11-24 | Owner (M05 revision) |
 | [0008](0008-character-speech-bubbles.md) | Character speech bubbles and optional edge lean | Superseded by 0009 | 2026-11-24 | Owner (M05 revision) |
 | [0009](0009-responsive-borderless-character-bubbles.md) | Responsive, borderless character bubbles | Accepted | 2026-11-24 | Owner (M05 revision) |
@@ -33,6 +33,8 @@ The process and triggers are in [docs/agents/60-decisions-and-adrs.md](../agents
 | [0015](0015-audience-pages.md) | Audience landing pages for teachers and parents | Accepted | 2026-11-24 | M10 |
 | [0016](0016-performance-budget-misses.md) | Font subsetting and image compression (supersedes ADR 0004's no-subsetting rule) | Accepted; image parameters and output-size exception superseded by 0017 | 2026-11-25 | Owner (M11) |
 | [0017](0017-960px-masters-and-video-reencode.md) | 960 px image masters at quality 80, a video re-encode, and the closed M11 output budget | Accepted | 2026-11-25 | Owner (M11) |
+| [0018](0018-staff-banner-sound-control.md) | Staff-banner sound gets a visible mute control | Accepted | 2026-11-25 | Owner (M12) |
+| [0019](0019-video-first-media-and-hover-previews.md) | Video-first product media, card hover previews and captions | Accepted | 2026-11-25 | Owner (M12 follow-up) |
 
 The plan's expected decisions (D1–D5) are listed in the [decision log](../agents/60-decisions-and-adrs.md#6-decision-log). ADR 0002 records the owner's choice of **B — Storybook Parchment**. Do not pre-fill an ADR with a decision the owner has not made; create it as **Proposed** with options and a recommendation.
 

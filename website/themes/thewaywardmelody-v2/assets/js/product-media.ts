@@ -8,6 +8,9 @@ interface GalleryItem {
   width: number;
   height: number;
   poster: string;
+  captions: string;
+  captionsLang: string;
+  captionsLabel: string;
 }
 
 const imageExtensions = ["webp", "png", "jpg", "jpeg", "gif", "avif", "jxl"];
@@ -44,6 +47,9 @@ const readItems = (gallery: HTMLElement): GalleryItem[] =>
         width: Number.parseInt(button.dataset.width ?? "0", 10) || 0,
         height: Number.parseInt(button.dataset.height ?? "0", 10) || 0,
         poster: button.dataset.poster ?? "",
+        captions: button.dataset.captions ?? "",
+        captionsLang: button.dataset.captionsLang ?? "en",
+        captionsLabel: button.dataset.captionsLabel ?? "English",
       };
     })
     .filter((item) => item.src.length > 0);
@@ -58,6 +64,17 @@ const getStatusLabel = (type: MediaType): string => {
   if (type === "video") return "Video";
   if (type === "audio") return "Audio";
   return "Image";
+};
+
+const addCaptions = (video: HTMLVideoElement, item: GalleryItem): void => {
+  if (!item.captions) return;
+  const track = document.createElement("track");
+  track.kind = "captions";
+  track.src = item.captions;
+  track.srclang = item.captionsLang || "en";
+  track.label = item.captionsLabel || "English";
+  track.default = true;
+  video.append(track);
 };
 
 const getCurrentItem = (gallery: HTMLElement): GalleryItem | null => {
@@ -99,15 +116,18 @@ const showItem = (gallery: HTMLElement, index: number): void => {
     nodes.image.hidden = false;
   } else if (item.type === "video" && nodes.video) {
     nodes.video.replaceChildren();
+    nodes.video.setAttribute("aria-label", `${gallery.dataset.galleryAlt ?? "Product"} video`);
     const source = document.createElement("source");
     source.src = item.src;
     source.type = `video/${getExtension(item.src) || "mp4"}`;
     nodes.video.append(source);
+    addCaptions(nodes.video, item);
     if (item.poster) nodes.video.poster = item.poster;
     nodes.video.hidden = false;
     nodes.video.load();
   } else if (item.type === "audio" && nodes.audio) {
     nodes.audio.replaceChildren();
+    nodes.audio.setAttribute("aria-label", `${gallery.dataset.galleryAlt ?? "Product"} audio`);
     const source = document.createElement("source");
     source.src = item.src;
     source.type = `audio/${getExtension(item.src) || "mpeg"}`;
@@ -119,12 +139,16 @@ const showItem = (gallery: HTMLElement, index: number): void => {
   const thumbs = Array.from(gallery.querySelectorAll<HTMLButtonElement>("[data-gallery-thumb]"));
   thumbs.forEach((thumb, thumbIndex) => {
     thumb.setAttribute("aria-pressed", String(thumbIndex === nextIndex));
+    thumb.tabIndex = thumbIndex === nextIndex ? 0 : -1;
   });
 
   const status = gallery.querySelector<HTMLElement>("[data-gallery-status]");
   if (status) {
     status.textContent = `${getStatusLabel(item.type)} ${nextIndex + 1} of ${items.length}`;
   }
+
+  const zoom = gallery.querySelector<HTMLButtonElement>("[data-gallery-zoom]");
+  if (zoom) zoom.hidden = item.type !== "image";
 };
 
 export const setGalleryMedia = (gallery: HTMLElement, images: string[]): void => {
@@ -145,6 +169,9 @@ export const setGalleryMedia = (gallery: HTMLElement, images: string[]): void =>
     width: 0,
     height: 0,
     poster: types[index] === "video" ? firstImage : "",
+    captions: "",
+    captionsLang: "en",
+    captionsLabel: "English",
   }));
 
   list.replaceChildren();
@@ -158,8 +185,12 @@ export const setGalleryMedia = (gallery: HTMLElement, images: string[]): void =>
     button.dataset.type = item.type;
     button.dataset.alt = item.alt;
     button.dataset.poster = item.poster;
+    button.dataset.captions = item.captions;
+    button.dataset.captionsLang = item.captionsLang;
+    button.dataset.captionsLabel = item.captionsLabel;
     button.setAttribute("aria-label", `${getStatusLabel(item.type)} ${index + 1} of ${items.length}`);
     button.setAttribute("aria-pressed", String(index === 0));
+    button.tabIndex = index === 0 ? 0 : -1;
 
     const image = document.createElement("img");
     image.src = item.type === "image" ? item.src : `/css/thumbnail-${item.type}.webp`;
@@ -183,6 +214,10 @@ export const setGalleryMedia = (gallery: HTMLElement, images: string[]): void =>
   showItem(gallery, 0);
 };
 
+// The native dialog restores focus in most browsers, but an explicit record
+// keeps the keyboard path correct even when the opener was a pointer click.
+let lightboxReturnFocus: HTMLElement | null = null;
+
 const createLightbox = (): HTMLDialogElement => {
   const dialog = document.createElement("dialog");
   dialog.className = "lightbox";
@@ -202,7 +237,11 @@ const createLightbox = (): HTMLDialogElement => {
   dialog.addEventListener("click", (event) => {
     if (event.target === dialog) dialog.close();
   });
-  dialog.addEventListener("close", () => content.replaceChildren());
+  dialog.addEventListener("close", () => {
+    content.replaceChildren();
+    lightboxReturnFocus?.focus();
+    lightboxReturnFocus = null;
+  });
   document.body.append(dialog);
   return dialog;
 };
@@ -227,6 +266,7 @@ const openLightbox = (dialog: HTMLDialogElement, item: GalleryItem): void => {
     source.src = item.src;
     source.type = `video/${getExtension(item.src) || "mp4"}`;
     video.append(source);
+    addCaptions(video, item);
     content.append(video);
   } else {
     const audio = document.createElement("audio");
@@ -239,10 +279,25 @@ const openLightbox = (dialog: HTMLDialogElement, item: GalleryItem): void => {
     content.append(audio);
   }
 
+  lightboxReturnFocus =
+    document.activeElement instanceof HTMLElement ? document.activeElement : null;
   if (!dialog.open) dialog.showModal();
 };
 
 const activateGallery = (gallery: HTMLElement, dialog: HTMLDialogElement): void => {
+  // The stage only becomes a tab stop once the arrow keys actually work. In
+  // the no-JS page it stays an ordinary image wrapper.
+  const stage = gallery.querySelector<HTMLElement>("[data-gallery-stage]");
+  if (stage) {
+    stage.tabIndex = 0;
+    stage.setAttribute(
+      "aria-label",
+      "Product media. Use the left and right arrow keys to browse.",
+    );
+    const hint = gallery.querySelector<HTMLElement>("[data-gallery-hint]");
+    if (hint && hint.id) stage.setAttribute("aria-describedby", hint.id);
+  }
+
   const step = (direction: number): void => {
     const current = Number.parseInt(gallery.dataset.galleryIndex ?? "0", 10) || 0;
     showItem(gallery, current + direction);
@@ -261,20 +316,32 @@ const activateGallery = (gallery: HTMLElement, dialog: HTMLDialogElement): void 
     if (index >= 0) showItem(gallery, index);
   });
 
+  const focusSelectedThumb = (): void => {
+    gallery
+      .querySelector<HTMLButtonElement>('[data-gallery-thumb][aria-pressed="true"]')
+      ?.focus();
+  };
+
   gallery.addEventListener("keydown", (event: KeyboardEvent) => {
     if (event.target instanceof HTMLMediaElement) return;
+    const fromThumb =
+      event.target instanceof Element && event.target.closest("[data-gallery-thumb]") != null;
     if (event.key === "ArrowLeft") {
       event.preventDefault();
       step(-1);
+      if (fromThumb) focusSelectedThumb();
     } else if (event.key === "ArrowRight") {
       event.preventDefault();
       step(1);
+      if (fromThumb) focusSelectedThumb();
     } else if (event.key === "Home") {
       event.preventDefault();
       showItem(gallery, 0);
+      if (fromThumb) focusSelectedThumb();
     } else if (event.key === "End") {
       event.preventDefault();
       showItem(gallery, readItems(gallery).length - 1);
+      if (fromThumb) focusSelectedThumb();
     }
   });
 
@@ -284,7 +351,11 @@ const activateGallery = (gallery: HTMLElement, dialog: HTMLDialogElement): void 
     if (item?.type === "image") openLightbox(dialog, item);
   });
 
-  const stage = gallery.querySelector<HTMLElement>("[data-gallery-stage]");
+  gallery.querySelector<HTMLButtonElement>("[data-gallery-zoom]")?.addEventListener("click", () => {
+    const item = getCurrentItem(gallery);
+    if (item?.type === "image") openLightbox(dialog, item);
+  });
+
   if (!stage) return;
 
   let startX = 0;

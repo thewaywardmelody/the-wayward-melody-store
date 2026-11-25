@@ -63,7 +63,7 @@
     <div class="section-foldable" data-foldable data-folded="true">
         <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="details-{{ $foldable_id }}">Fine Details</button>
         <div class="section-foldable-content" id="details-{{ $foldable_id }}" data-foldable-content>
-            <div class="table-scroll">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="Fine details table">
             <table>
                 <thead><tr><th scope="col">Detail</th><th scope="col">Value</th></tr></thead>
                 <tbody>
@@ -166,15 +166,17 @@
     {{ $prev_spell := $data_curriculum.previous_spell }}
     {{ if $prev_spell }}
         {{ $prev_spell_data := index .Site.Data.spells $prev_spell }}
+        {{ $prev_label := or $prev_spell_data.label (humanize $prev_spell) }}
         {{ $url := partialCached "func/get-spell-matching-faction.html" (dict "context" . "spell" $prev_spell) (printf "%s|%s" .Section $prev_spell) }}
-        <a href="{{ $url }}" class="button button-secondary button-size-m">&laquo; {{ $prev_spell_data.label }}</a>
+        <a href="{{ $url }}" class="button button-secondary button-size-m">&laquo; {{ $prev_label }}</a>
     {{ end }}
 
     {{ $next_spell := $data_curriculum.next_spell }}
     {{ if $next_spell }}
         {{ $next_spell_data := index .Site.Data.spells $next_spell }}
+        {{ $next_label := or $next_spell_data.label (humanize $next_spell) }}
         {{ $url := partialCached "func/get-spell-matching-faction.html" (dict "context" . "spell" $next_spell) (printf "%s|%s" .Section $next_spell) }}
-        <a href="{{ $url }}" class="button button-secondary button-size-m">{{ $next_spell_data.label }} &raquo;</a>
+        <a href="{{ $url }}" class="button button-secondary button-size-m">{{ $next_label }} &raquo;</a>
     {{ end }}
 
     {{ $external := or .Params.external slice }}
@@ -186,7 +188,7 @@
         <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="external-{{ $foldable_id }}">External Enchantments</button>
         <div class="section-foldable-content" id="external-{{ $foldable_id }}" data-foldable-content>
             <p class="font-size-s">We try to share the love and improve education, not be greedy goblins. That's why we <b>share source files</b> and <b>link related work of others</b> when possible. Check out the list below of what went into this project or what inspired it. If possible, support those people too!</p>
-            <div class="table-scroll">
+            <div class="table-scroll" tabindex="0" role="region" aria-label="External links table">
             <table>
                 <thead><tr><th scope="col">Link</th><th scope="col">Explanation</th></tr></thead>
                 <tbody>
