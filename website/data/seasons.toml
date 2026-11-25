@@ -1,0 +1,130 @@
+# Seasonal themes (ADR 0021). Windows are inclusive month-day ranges and recur
+# every year. The list is checked in order, so a narrower or wrapping window
+# sits above the season it overlaps.
+#
+# `effect` picks the ambient particles: snow, petals, hearts, leaves, sparks or
+# motes. `message` names a string in website/i18n/; the greeting text is not
+# repeated here. `spell` is the taxonomy tag the greeting links to — the same
+# tag promos use to pick products — so the chip leads to the matching
+# resources. A season without a matching term (back to school has none) is
+# rendered as plain text.
+
+[[themes]]
+id = "new-year"
+start = "12-26"
+end = "01-01"
+effect = "sparks"
+emoji = "🎉"
+message = "seasonal_new_year"
+spell = "new-years-eve"
+
+# Winter and spring have no tag of their own; the seasons topic is the closest
+# shelf with real resources on it.
+[[themes]]
+id = "winter"
+start = "01-02"
+end = "02-03"
+effect = "snow"
+emoji = "❄️"
+message = "seasonal_winter"
+spell = "seasons"
+
+[[themes]]
+id = "valentine"
+start = "02-04"
+end = "02-18"
+effect = "hearts"
+emoji = "💘"
+message = "seasonal_valentine"
+spell = "valentine"
+
+# Easter Sunday moves between 22 March and 25 April; the window covers the run.
+[[themes]]
+id = "easter"
+start = "03-22"
+end = "04-25"
+effect = "petals"
+emoji = "🐣"
+message = "seasonal_easter"
+spell = "easter"
+
+[[themes]]
+id = "mothers-day"
+start = "04-26"
+end = "05-14"
+effect = "petals"
+emoji = "💐"
+message = "seasonal_mothers_day"
+spell = "mothers-day"
+
+# Spring sits under the two narrower windows above it.
+[[themes]]
+id = "spring"
+start = "02-19"
+end = "05-31"
+effect = "petals"
+emoji = "🌸"
+message = "seasonal_spring"
+spell = "seasons"
+
+[[themes]]
+id = "fathers-day"
+start = "06-08"
+end = "06-21"
+effect = "motes"
+emoji = "👔"
+message = "seasonal_fathers_day"
+spell = "fathers-day"
+
+[[themes]]
+id = "summer"
+start = "06-01"
+end = "08-31"
+effect = "motes"
+emoji = "☀️"
+message = "seasonal_summer"
+spell = "summer-holiday"
+
+[[themes]]
+id = "back-to-school"
+start = "09-01"
+end = "09-19"
+effect = "leaves"
+emoji = "🎒"
+message = "seasonal_back_to_school"
+
+[[themes]]
+id = "animal-day"
+start = "09-20"
+end = "10-09"
+effect = "leaves"
+emoji = "🐾"
+message = "seasonal_animal_day"
+spell = "animals"
+
+[[themes]]
+id = "halloween"
+start = "10-10"
+end = "11-10"
+effect = "leaves"
+emoji = "🎃"
+message = "seasonal_halloween"
+spell = "halloween"
+
+[[themes]]
+id = "sinterklaas"
+start = "11-11"
+end = "12-05"
+effect = "sparks"
+emoji = "🍬"
+message = "seasonal_sinterklaas"
+spell = "sinterklaas"
+
+[[themes]]
+id = "christmas"
+start = "12-06"
+end = "12-25"
+effect = "snow"
+emoji = "🎄"
+message = "seasonal_christmas"
+spell = "christmas"

@@ -43,6 +43,8 @@
         {{ partial "views/spark-transition.html" (dict "context" . "variant" "footer") }}
     </main>
     {{ partialCached "navigation/footer.html" . site.Language.Lang }}
+    {{/* The calendar is the same for every page in a language, so build it once. */}}
+    {{ partialCached "views/seasonal-theme.html" . site.Language.Lang }}
     {{ partialCached "foot.html" . }}
 </body>
 </html>

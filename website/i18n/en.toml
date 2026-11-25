@@ -854,3 +854,48 @@ other = "Level"
 
 [product_meta_categories]
 other = "Categories"
+
+# Seasonal themes (ADR 0021). One short greeting per window in
+# website/data/seasons.toml; the emoji lives in that data file.
+
+[seasonal_new_year]
+other = "Happy New Year!"
+
+[seasonal_winter]
+other = "Happy winter!"
+
+[seasonal_valentine]
+other = "Happy Valentine's Day!"
+
+[seasonal_easter]
+other = "Happy Easter!"
+
+[seasonal_mothers_day]
+other = "Happy Mother's Day!"
+
+[seasonal_spring]
+other = "Hello, spring!"
+
+[seasonal_fathers_day]
+other = "Happy Father's Day!"
+
+[seasonal_summer]
+other = "Hello, summer!"
+
+[seasonal_back_to_school]
+other = "Back to school!"
+
+[seasonal_animal_day]
+other = "Happy World Animal Day!"
+
+[seasonal_halloween]
+other = "Happy Halloween!"
+
+[seasonal_sinterklaas]
+other = "Happy Sinterklaas!"
+
+[seasonal_christmas]
+other = "Merry Christmas!"
+
+[seasonal_dismiss]
+other = "Dismiss the seasonal greeting"

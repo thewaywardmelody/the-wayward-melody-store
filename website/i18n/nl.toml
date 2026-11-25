@@ -855,3 +855,48 @@ other = "Niveau"
 
 [product_meta_categories]
 other = "Categorieën"
+
+# Seasonal themes (ADR 0021). One short greeting per window in
+# website/data/seasons.toml; the emoji lives in that data file.
+
+[seasonal_new_year]
+other = "Gelukkig nieuwjaar!"
+
+[seasonal_winter]
+other = "Fijne winter!"
+
+[seasonal_valentine]
+other = "Fijne Valentijnsdag!"
+
+[seasonal_easter]
+other = "Vrolijk Pasen!"
+
+[seasonal_mothers_day]
+other = "Fijne Moederdag!"
+
+[seasonal_spring]
+other = "Hallo, lente!"
+
+[seasonal_fathers_day]
+other = "Fijne Vaderdag!"
+
+[seasonal_summer]
+other = "Hallo, zomer!"
+
+[seasonal_back_to_school]
+other = "Terug naar school!"
+
+[seasonal_animal_day]
+other = "Fijne Werelddierendag!"
+
+[seasonal_halloween]
+other = "Fijne Halloween!"
+
+[seasonal_sinterklaas]
+other = "Vrolijk Sinterklaas!"
+
+[seasonal_christmas]
+other = "Vrolijk kerstfeest!"
+
+[seasonal_dismiss]
+other = "Sluit de seizoensgroet"

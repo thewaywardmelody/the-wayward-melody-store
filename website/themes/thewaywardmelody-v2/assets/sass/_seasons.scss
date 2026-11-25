@@ -1,0 +1,325 @@
+@use "tokens" as *;
+
+// Seasonal palettes and ambience (ADR 0021). A season rotates the surface hue
+// only: --hue stays the Faction's, so a Teachers page in October is still
+// yellow, on warmer paper. This is the third file, after _tokens.scss and
+// _themes.scss, allowed to hold raw colours: it declares palettes, not
+// components. Every value keeps the measured lightness/chroma recipe in
+// _themes.scss, so the documented contrast bands still hold.
+
+@layer tokens {
+  html[data-season="new-year"],
+  html[data-season="new-year"] body {
+    --surface-hue: 275;
+    --season-accent: oklch(82% 0.13 85);
+  }
+
+  html[data-season="winter"],
+  html[data-season="winter"] body {
+    --surface-hue: 235;
+    --season-accent: oklch(72% 0.06 235);
+  }
+
+  html[data-season="valentine"],
+  html[data-season="valentine"] body {
+    --surface-hue: 350;
+    --season-accent: oklch(74% 0.15 10);
+  }
+
+  html[data-season="easter"],
+  html[data-season="easter"] body {
+    --surface-hue: 95;
+    --season-accent: oklch(78% 0.13 95);
+  }
+
+  html[data-season="mothers-day"],
+  html[data-season="mothers-day"] body {
+    --surface-hue: 330;
+    --season-accent: oklch(78% 0.11 340);
+  }
+
+  html[data-season="spring"],
+  html[data-season="spring"] body {
+    --surface-hue: 140;
+    --season-accent: oklch(80% 0.12 340);
+  }
+
+  html[data-season="fathers-day"],
+  html[data-season="fathers-day"] body {
+    --surface-hue: 220;
+    --season-accent: oklch(76% 0.08 220);
+  }
+
+  html[data-season="summer"],
+  html[data-season="summer"] body {
+    --surface-hue: 75;
+    --season-accent: oklch(82% 0.13 80);
+  }
+
+  html[data-season="back-to-school"],
+  html[data-season="back-to-school"] body {
+    --surface-hue: 45;
+    --season-accent: oklch(76% 0.12 55);
+  }
+
+  html[data-season="animal-day"],
+  html[data-season="animal-day"] body {
+    --surface-hue: 115;
+    --season-accent: oklch(74% 0.11 115);
+  }
+
+  html[data-season="halloween"],
+  html[data-season="halloween"] body {
+    --surface-hue: 35;
+    --season-accent: oklch(74% 0.15 45);
+  }
+
+  html[data-season="sinterklaas"],
+  html[data-season="sinterklaas"] body {
+    --surface-hue: 25;
+    --season-accent: oklch(74% 0.13 25);
+  }
+
+  html[data-season="christmas"],
+  html[data-season="christmas"] body {
+    --surface-hue: 150;
+    --season-accent: oklch(78% 0.10 150);
+  }
+
+  // Parchment is 94.5% L, so a 72–82% accent nearly disappears on it. The
+  // light-mode values drop into the 45–56% band: the particles and the chip
+  // edge stay clearly visible without becoming heavy marks on the paper.
+  html.light-mode[data-season="new-year"],
+  html.light-mode[data-season="new-year"] body {
+    --season-accent: oklch(52% 0.14 85);
+  }
+
+  html.light-mode[data-season="winter"],
+  html.light-mode[data-season="winter"] body {
+    --season-accent: oklch(48% 0.10 235);
+  }
+
+  html.light-mode[data-season="valentine"],
+  html.light-mode[data-season="valentine"] body {
+    --season-accent: oklch(52% 0.18 10);
+  }
+
+  html.light-mode[data-season="easter"],
+  html.light-mode[data-season="easter"] body {
+    --season-accent: oklch(52% 0.12 95);
+  }
+
+  html.light-mode[data-season="mothers-day"],
+  html.light-mode[data-season="mothers-day"] body {
+    --season-accent: oklch(52% 0.15 340);
+  }
+
+  html.light-mode[data-season="spring"],
+  html.light-mode[data-season="spring"] body {
+    --season-accent: oklch(52% 0.16 340);
+  }
+
+  html.light-mode[data-season="fathers-day"],
+  html.light-mode[data-season="fathers-day"] body {
+    --season-accent: oklch(46% 0.09 220);
+  }
+
+  html.light-mode[data-season="summer"],
+  html.light-mode[data-season="summer"] body {
+    --season-accent: oklch(52% 0.13 80);
+  }
+
+  html.light-mode[data-season="back-to-school"],
+  html.light-mode[data-season="back-to-school"] body {
+    --season-accent: oklch(50% 0.14 55);
+  }
+
+  html.light-mode[data-season="animal-day"],
+  html.light-mode[data-season="animal-day"] body {
+    --season-accent: oklch(46% 0.11 115);
+  }
+
+  html.light-mode[data-season="halloween"],
+  html.light-mode[data-season="halloween"] body {
+    --season-accent: oklch(52% 0.16 45);
+  }
+
+  html.light-mode[data-season="sinterklaas"],
+  html.light-mode[data-season="sinterklaas"] body {
+    --season-accent: oklch(50% 0.16 25);
+  }
+
+  html.light-mode[data-season="christmas"],
+  html.light-mode[data-season="christmas"] body {
+    --season-accent: oklch(45% 0.10 150);
+  }
+}
+
+@layer components {
+  // One quiet line in the page corner. It sits below the header sheets and the
+  // mobile menu, and its close button gives back the corner it covers.
+  .seasonal-badge {
+    position: fixed;
+    left: var(--space-m);
+    bottom: var(--space-m);
+    z-index: 35;
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    max-width: min(24rem, calc(100vw - var(--space-l)));
+    padding: var(--space-xxs) var(--space-xxs) var(--space-xxs) var(--space-m);
+    border: var(--border-width) solid var(--season-accent, var(--border));
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-raised);
+    box-shadow: var(--shadow);
+    color: var(--text);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    line-height: 1.35;
+    animation: fade-in var(--duration-l) var(--ease-out) both;
+  }
+
+  .seasonal-badge-emoji {
+    flex: none;
+    font-size: 1.15em;
+    line-height: 1;
+  }
+
+  // Emoji and message share one target; the close button stays outside it.
+  .seasonal-badge-greeting {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 2.75rem;
+    min-width: 0;
+    color: inherit;
+  }
+
+  a.seasonal-badge-greeting:hover {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .seasonal-badge-close {
+    flex: none;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    width: 2.75rem;
+    height: 2.75rem;
+    border-radius: var(--radius-pill);
+    color: var(--text-muted);
+    font-size: 1.25rem;
+    line-height: 1;
+    cursor: pointer;
+  }
+
+  .seasonal-badge-close:hover {
+    color: var(--text);
+    background-color: var(--surface-sunken);
+  }
+
+  // Behind main (which owns z-index 1), so the weather never crosses a line of
+  // text. Its own z-index has to beat the `body > *` rule in _base.scss.
+  .seasonal-effects {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    overflow: hidden;
+    pointer-events: none;
+    --season-opacity: 0.68;
+  }
+
+  .seasonal-particle {
+    position: absolute;
+    top: -8vh;
+    left: var(--x, 50%);
+    width: var(--size, 6px);
+    height: var(--size, 6px);
+    opacity: 0;
+    animation: seasonal-fall var(--duration, 14s) linear var(--delay, 0s) infinite;
+  }
+
+  .seasonal-effects--snow .seasonal-particle {
+    border-radius: 50%;
+    background-color: var(--season-accent, var(--parchment-100));
+  }
+
+  .seasonal-effects--petals .seasonal-particle {
+    border-radius: 50% 0 50% 0;
+    background-color: var(--season-accent, var(--border));
+  }
+
+  .seasonal-effects--hearts .seasonal-particle {
+    background-color: var(--season-accent, var(--border));
+    clip-path: polygon(50% 100%, 4% 46%, 4% 20%, 28% 2%, 50% 20%, 72% 2%, 96% 20%, 96% 46%);
+  }
+
+  .seasonal-effects--leaves .seasonal-particle {
+    border-radius: 0 70% 0 70%;
+    background-color: var(--season-accent, var(--border));
+  }
+
+  .seasonal-effects--sparks .seasonal-particle {
+    border-radius: 50%;
+    background-color: var(--season-accent, var(--gold-400));
+    box-shadow: 0 0 0.4rem var(--season-accent, var(--gold-400));
+    --season-opacity: 0.6;
+  }
+
+  .seasonal-effects--motes .seasonal-particle {
+    border-radius: 50%;
+    background-color: var(--season-accent, var(--gold-400));
+    filter: blur(0.8px);
+  }
+
+  // On parchment the same accent at 0.68 reads as dust rather than weather;
+  // dark paper needs no help.
+  html.light-mode .seasonal-effects .seasonal-particle {
+    --season-opacity: 0.82;
+  }
+
+  @media all and (max-width: $viewport-m) {
+    .seasonal-badge {
+      left: var(--space-s);
+      bottom: var(--space-s);
+    }
+  }
+}
+
+@layer motion {
+  // One fall for every effect: the shape and colour change, the weather does
+  // not. Each particle drifts and spins by its own seeded values.
+  @keyframes seasonal-fall {
+    0% {
+      opacity: 0;
+      transform: translate3d(0, 0, 0) rotate(0deg);
+    }
+
+    10% {
+      opacity: var(--season-opacity);
+    }
+
+    90% {
+      opacity: var(--season-opacity);
+    }
+
+    100% {
+      opacity: 0;
+      transform: translate3d(var(--drift, 1rem), 120vh, 0) rotate(var(--spin, 240deg));
+    }
+  }
+}
+
+@layer overrides {
+  @media (prefers-reduced-motion: reduce) {
+    .seasonal-effects {
+      display: none;
+    }
+
+    .seasonal-badge {
+      animation: none;
+    }
+  }
+}

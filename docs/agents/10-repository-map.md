@@ -247,6 +247,7 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | `languages.json` | Language names | Safe to extend with real languages |
 | `metadata.toml` | Metadata descriptions/units | Extend with new keys only |
 | `promo.toml` | Seasonal promos | Keep dates/titles/descriptions; no fake urgency |
+| `seasons.toml` | Seasonal theme calendar: window, effect, emoji, i18n key and linked `spell` per occasion (ADR 0021) | Keep windows non-overlapping; narrow windows above the season they overlap; `spell` must exist in the taxonomy or the greeting stays plain text |
 | `characters.toml` | Character registry: names, roles, images, alt text, sizes, factions (M05) | Add or rename only with owner approval; captions are owner copy; no lore |
 | `commerce.toml` | Active commerce provider and its public settings (M13, ADR 0020) | Public client key only; never a secret. One provider at a time |
 
@@ -277,6 +278,7 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Change the CSV feed | `layouts/home.csv.csv` |
 | Change a colour/token | `assets/sass/index.scss` (V1) / `_tokens.scss`, `_themes.scss` (V2) |
 | Change the light/dark mode | `assets/js/light-dark-mode.ts`, `head.html`, base template |
+| Change a seasonal theme, greeting or date | `website/data/seasons.toml`, `assets/js/seasonal-theme.ts`, `assets/sass/_seasons.scss`, `website/i18n/*.toml` (ADR 0021) |
 | Change product data logic | `layouts/_partials/func/get-product-data.html` |
 | Change curriculum navigation | `layouts/_partials/func/get-curriculum-data.html` |
 | Add a character or speech bubble | `website/data/characters.toml`, `views/character.html`, `views/character-bubble.html`, `_shortcodes/character-bubble.html`, `assets/js/character-bubble.ts`, `assets/js/seeded.ts` (M05) |

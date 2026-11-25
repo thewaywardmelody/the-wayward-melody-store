@@ -1,0 +1,31 @@
+{{- /* Seasonal themes (ADR 0021). The calendar travels with the page as inert
+       <template> data; assets/js/seasonal-theme.ts decides which window is open
+       today, then builds the greeting chip and the particles. Without
+       JavaScript nothing here renders, and the page is unchanged.
+
+       The greeting links to the season's spell term, the tag promos also use.
+       The term is looked up in the current language first and in the default
+       site otherwise: the Dutch edition has no catalogue terms of its own, so
+       a Dutch page links to the English shelf instead of nowhere. */ -}}
+{{- $default := site.Sites.Default -}}
+{{- with site.Data.seasons.themes -}}
+<div data-seasonal-theme hidden>
+    {{- range . -}}
+    {{- $url := "" -}}
+    {{- with .spell -}}
+        {{- $term := site.GetPage (printf "/spell/%s" .) -}}
+        {{- if not $term }}{{ $term = $default.GetPage (printf "/spell/%s" .) }}{{ end -}}
+        {{- with $term }}{{ $url = .RelPermalink }}{{ end -}}
+    {{- end -}}
+    <template
+        data-seasonal-id="{{ .id }}"
+        data-seasonal-start="{{ .start }}"
+        data-seasonal-end="{{ .end }}"
+        data-seasonal-effect="{{ .effect }}"
+        data-seasonal-emoji="{{ .emoji }}"
+        data-seasonal-message="{{ i18n .message }}"
+        data-seasonal-url="{{ $url }}"
+        data-seasonal-dismiss="{{ i18n "seasonal_dismiss" }}"></template>
+    {{- end -}}
+</div>
+{{- end -}}

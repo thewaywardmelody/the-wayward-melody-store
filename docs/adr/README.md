@@ -36,6 +36,7 @@ The process and triggers are in [docs/agents/60-decisions-and-adrs.md](../agents
 | [0018](0018-staff-banner-sound-control.md) | Staff-banner sound gets a visible mute control | Accepted | 2026-11-25 | Owner (M12) |
 | [0019](0019-video-first-media-and-hover-previews.md) | Video-first product media, card hover previews and captions | Accepted | 2026-11-25 | Owner (M12 follow-up) |
 | [0020](0020-commerce-provider-module.md) | Commerce is a swappable provider module | Accepted | 2026-11-25 | Owner (M13) |
+| [0021](0021-seasonal-themes.md) | Seasonal themes as a client-side calendar | Accepted | 2026-11-25 | Owner (direct request) |
 
 The plan's expected decisions (D1–D5) are listed in the [decision log](../agents/60-decisions-and-adrs.md#6-decision-log). ADR 0002 records the owner's choice of **B — Storybook Parchment**. Do not pre-fill an ADR with a decision the owner has not made; create it as **Proposed** with options and a recommendation.
 
