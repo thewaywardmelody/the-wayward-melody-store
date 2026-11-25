@@ -5,31 +5,63 @@
   // texture show through it; the staff banner below is the only band.
   .site-header {
     position: relative;
-    z-index: 1;
+    // Above main: `body > *` gives every top-level block z-index 1 and main
+    // comes later in the document, so the header's panels were being painted
+    // underneath the page. The panel itself cannot escape this context.
+    z-index: 40;
     background: none;
     border: 0;
   }
 
+  // Factions and the utilities on the left, the menu on the right, the
+  // dreamcatcher pinned to the page centre. The mark is positioned rather than
+  // given a middle grid column: the menu's labels are far wider than the
+  // Factions label, so equal columns would push the mark off centre in every
+  // language. The utilities sit on the left because the written-out menu plus
+  // the cart, language switch and mode toggle together are wider than half the
+  // header; on the right they would run straight through the mark.
   .site-header-inner {
+    position: relative;
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: var(--space-m) var(--space-l);
+    justify-content: flex-start;
+    gap: var(--space-s) var(--space-l);
     max-width: 1280px;
     margin-inline: auto;
     padding: var(--space-m) var(--space-l);
   }
 
-  .site-brand {
-    display: inline-flex;
+  .site-header-start {
+    display: flex;
     align-items: center;
-    gap: var(--space-m);
+    order: 1;
+    min-width: 0;
+  }
+
+  // The wrappers dissolve on wide screens: the nav and the actions become
+  // items of the header row, so they can sit on opposite sides of the mark.
+  .site-header-end,
+  .site-menu {
+    display: contents;
+  }
+
+  .site-brand {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    display: inline-flex;
+    flex-direction: column;
+    align-items: center;
+    gap: var(--space-xxs);
     min-height: 3rem;
+    text-align: center;
+    transform: translate(-50%, -50%);
   }
 
   .site-brand img {
-    width: 2.5rem;
-    height: 2.5rem;
+    width: clamp(2.75rem, 2.1rem + 1.5vw, 3.5rem);
+    height: auto;
     filter: invert(1);
   }
 
@@ -37,21 +69,16 @@
     filter: none;
   }
 
+  // Small letters under the mark, not a title. The link carries the full name
+  // for assistive technology, so the caption can stay quiet.
   .site-brand-name {
-    font-family: var(--font-heading);
-    font-size: clamp(1.25rem, 1rem + 1vw, 1.9rem);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 400;
     line-height: 1;
-    color: var(--text);
-  }
-
-  // The menu holds the nav and the actions; navigation.ts turns it into a
-  // fixed panel below $viewport-l. Without JS the same list simply wraps.
-  .site-menu {
-    display: flex;
-    flex: 1;
-    min-width: 0;
-    align-items: center;
-    gap: var(--space-m) var(--space-l);
+    letter-spacing: 0.12em;
+    text-transform: lowercase;
+    color: var(--text-muted);
   }
 
   .site-menu-head {
@@ -59,6 +86,7 @@
   }
 
   .site-nav {
+    order: 3;
     margin-left: auto;
     min-width: 0;
   }
@@ -73,38 +101,42 @@
     padding: 0;
   }
 
+  // No rules, bands or boxes in the header: it sits on the paper above the
+  // staff banner, and a hairline here would cut across the texture. State is
+  // carried by colour and a typographic underline only.
   .site-nav a,
   .nav-factions-summary {
     display: inline-flex;
     align-items: center;
+    gap: var(--space-xs);
     min-height: 2.75rem;
     padding-block: 0.25rem;
     font-family: var(--font-accent);
     font-size: var(--text-s);
     font-weight: 700;
     color: var(--text-muted);
-    border-bottom: 2px solid transparent;
     cursor: pointer;
-    transition: color var(--duration-s) var(--ease-out), border-color var(--duration-s) var(--ease-out);
+    transition: color var(--duration-s) var(--ease-out);
   }
 
   .site-nav a:hover,
-  .nav-factions-summary:hover,
-  .site-nav a[aria-current="page"],
-  .nav-factions-summary[aria-current="true"] {
+  .nav-factions-summary:hover {
     color: var(--text);
-    border-bottom-color: var(--accent);
-  }
-
-  // The underline is a shape, so the current page is not marked by colour alone.
-  .site-nav a[aria-current="page"],
-  .nav-factions-summary[aria-current="true"] {
     text-decoration: underline;
     text-decoration-thickness: 2px;
     text-underline-offset: 0.35em;
   }
 
-  .site-nav-factions {
+  // The underline is a shape, so the current page is not marked by colour alone.
+  .site-nav a[aria-current="page"],
+  .nav-factions-summary[aria-current="true"] {
+    color: var(--text);
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.35em;
+  }
+
+  .nav-factions {
     position: relative;
   }
 
@@ -130,16 +162,23 @@
     transform: rotate(-135deg) translateY(-0.15rem);
   }
 
+  // A floating sheet, not a bordered box: the soft radius and the page shadow
+  // do the separating, so the header gains no straight edge.
   .nav-factions-panel {
     position: absolute;
     top: calc(100% + var(--space-xs));
     left: 0;
     z-index: 30;
     min-width: 15rem;
+    max-width: calc(100vw - var(--space-l) * 2);
+    max-height: min(70vh, 32rem);
+    overflow-y: auto;
+    overscroll-behavior: contain;
     padding: var(--space-s);
-    border: var(--border-width) solid var(--border-strong);
-    border-radius: var(--radius-s);
+    border: 0;
+    border-radius: var(--radius-m);
     background-color: var(--surface-raised);
+    box-shadow: var(--shadow);
   }
 
   .nav-factions-panel .faction-list {
@@ -155,8 +194,7 @@
 
   .nav-factions-current {
     margin: var(--space-s) 0 0;
-    padding-top: var(--space-s);
-    border-top: 1px solid var(--border);
+    padding: 0 var(--space-xs);
     font-family: var(--font-accent);
     font-size: var(--text-s);
     color: var(--text-muted);
@@ -165,6 +203,7 @@
   .site-actions {
     display: flex;
     align-items: center;
+    order: 2;
     gap: var(--space-m);
   }
 
@@ -349,8 +388,8 @@
     left: 0;
     z-index: 0;
     width: 100%;
-    height: clamp(5rem, 11vh, 8rem);
-    opacity: 0.62;
+    height: clamp(6rem, 13vh, 9rem);
+    opacity: 0.72;
   }
 
   // The optional dark line has to carry the footer colour at full strength, so
@@ -573,19 +612,70 @@
       gap: var(--space-s) var(--space-m);
     }
 
+    // The menu button and the Factions disclosure flank the centred mark, so
+    // the wrapper comes back and is pushed to the right edge.
+    html.js .site-header-end {
+      display: flex;
+      align-items: center;
+      order: 4;
+      gap: var(--space-m);
+      margin-left: auto;
+    }
+
+    // Without JS the menu cannot be a panel, so the mark goes back into the
+    // flow and the list wraps below it; the wrapper dissolves so the list can
+    // take the whole row.
+    html:not(.js) .site-header-end {
+      display: contents;
+    }
+
+    html:not(.js) .site-brand {
+      position: static;
+      flex-basis: 100%;
+      order: 2;
+      transform: none;
+    }
+
     html:not(.js) .site-menu {
+      display: flex;
+      order: 3;
       flex-basis: 100%;
       flex-wrap: wrap;
     }
 
+    // The Factions disclosure wears the menu button's control here, so the two
+    // ends of the header read as a pair around the centred mark.
+    .nav-factions-summary {
+      justify-content: center;
+      padding: var(--space-xs) var(--space-s);
+      border: var(--border-width) solid transparent;
+      border-radius: var(--radius-pill);
+      color: var(--text);
+    }
+
+    .nav-factions-summary:hover {
+      color: var(--accent);
+      background-color: var(--surface-raised);
+      text-decoration: none;
+    }
+
+    .nav-factions-panel {
+      min-width: min(15rem, calc(100vw - var(--space-m) * 2));
+      max-width: calc(100vw - var(--space-m) * 2);
+    }
+
     html:not(.js) .site-nav {
+      order: 0;
       width: 100%;
       margin-left: 0;
     }
 
+    html:not(.js) .site-actions {
+      order: 0;
+    }
+
     html.js .menu-toggle {
       display: inline-flex;
-      margin-left: auto;
     }
 
     html.js .site-menu {
@@ -613,7 +703,6 @@
       justify-content: space-between;
       gap: var(--space-m);
       padding-bottom: var(--space-s);
-      border-bottom: 1px solid var(--border);
     }
 
     .site-menu-title {
@@ -626,6 +715,7 @@
     }
 
     html.js .site-menu .site-nav {
+      order: 0;
       width: 100%;
       margin-left: 0;
     }
@@ -634,15 +724,13 @@
       flex-direction: column;
       flex-wrap: nowrap;
       align-items: stretch;
-      gap: 0;
+      gap: var(--space-s);
     }
 
-    html.js .site-menu .site-nav a,
-    html.js .site-menu .nav-factions-summary {
+    html.js .site-menu .site-nav a {
       width: 100%;
       min-height: 3rem;
       justify-content: space-between;
-      border-bottom: 1px solid var(--border);
     }
 
     html.js .site-menu .nav-factions-panel {
@@ -655,6 +743,7 @@
     }
 
     html.js .site-menu .site-actions {
+      order: 0;
       flex-direction: column;
       align-items: stretch;
       gap: var(--space-s);
@@ -688,7 +777,7 @@
     }
 
     .site-brand-name {
-      font-size: 1.3rem;
+      display: none;
     }
 
     .footer-grid {
@@ -701,9 +790,8 @@
   }
 
   @media all and (max-width: $viewport-s) {
-    .site-brand img {
-      width: 2rem;
-      height: 2rem;
+    .site-header-inner {
+      gap: var(--space-xs) var(--space-s);
     }
   }
 }

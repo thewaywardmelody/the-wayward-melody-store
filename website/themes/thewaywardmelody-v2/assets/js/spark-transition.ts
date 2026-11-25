@@ -235,18 +235,20 @@ function drawFooterField(
 
 function drawTop(width: number, height: number, rng: Rng): Buckets {
   const buckets = emptyBuckets();
-  const rows = 5;
-  const density = Math.max(0.5, Math.min(1.6, width / 900));
+  const rows = 6;
+  // A phone is narrow, but the fallout still has to read as a field rather than
+  // three stray dots, so the density floor sits well above the footer's.
+  const density = Math.max(0.9, Math.min(1.9, width / 820));
 
   for (let row = 0; row < rows; row += 1) {
     const t = row / (rows - 1);
-    const y = lerp(-height * 0.04, height * 0.92, Math.pow(t, 0.9));
-    const count = Math.max(1, Math.round(lerp(9, 2, t) * density));
+    const y = lerp(-height * 0.04, height * 0.94, Math.pow(t, 0.9));
+    const count = Math.max(2, Math.round(lerp(14, 3, t) * density));
 
     for (let index = 0; index < count; index += 1) {
       const x = rng() * width;
       const radius =
-        lerp(5.5, 1.6, Math.pow(t, 0.8)) * (0.7 + rng() * 0.7);
+        lerp(6, 2.1, Math.pow(t, 0.8)) * (0.75 + rng() * 0.6);
       buckets[VARIED[Math.floor(rng() * VARIED.length)] ?? "star"].push(
         sparklePath({ x, y, radius })
       );

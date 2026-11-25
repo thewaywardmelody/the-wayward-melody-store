@@ -42,61 +42,68 @@
         </div>
     </div>
 
+    {{/* Three columns: Factions on the left, the logo in the centre, the menu
+         on the right. The Factions disclosure is a native <details>, so it
+         folds out without JavaScript; on narrow screens its summary wears the
+         same control as the menu button, which keeps the two ends balanced
+         around the centred mark. */}}
     <div class="site-header-inner">
+        <div class="site-header-start">
+            <details class="nav-factions{{ if $is_faction }} is-active{{ end }}">
+                <summary class="nav-factions-summary"{{ if $is_faction }} aria-current="true"{{ end }}>{{ i18n "nav_factions" }}</summary>
+                <div class="nav-factions-panel">
+                    {{ partial "navigation/faction-list.html" (dict "context" $ "show_all" false "show_special" true "responsive" false "show_home" false "class" "faction-list-vertical") }}
+                    {{ with $faction_title }}
+                    <p class="nav-factions-current">{{ i18n "nav_factions_current" . }}</p>
+                    {{ end }}
+                </div>
+            </details>
+        </div>
+
         <a class="site-brand" href="{{ site.Home.RelPermalink }}" aria-label="{{ printf "%s — %s" (or site.Params.brandName site.Title) (i18n "nav_home") }}">
-            <img src="/css/logos/twwm_favicon_minimal.png" width="40" height="40" alt="">
+            <img src="/css/logos/twwm_favicon_minimal.png" width="64" height="64" alt="">
             <span class="site-brand-name">The Wayward Melody</span>
         </a>
 
-        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
-            <span class="menu-toggle-icon" aria-hidden="true"></span>
-            <span>{{ i18n "nav_menu" }}</span>
-        </button>
+        <div class="site-header-end">
+            <div class="site-menu" id="site-menu" data-menu>
+                <div class="site-menu-head">
+                    <span class="site-menu-title">{{ i18n "nav_menu" }}</span>
+                    <button class="site-menu-close" type="button" data-menu-close>{{ i18n "nav_close" }}</button>
+                </div>
 
-        <div class="site-menu" id="site-menu" data-menu>
-            <div class="site-menu-head">
-                <span class="site-menu-title">{{ i18n "nav_menu" }}</span>
-                <button class="site-menu-close" type="button" data-menu-close>{{ i18n "nav_close" }}</button>
+                <nav class="site-nav" aria-label="{{ i18n "nav_main" }}">
+                    <ul>
+                        {{ range site.Data.navigation.primary }}
+                        {{ if ne .type "factions" }}
+                        {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" .path) }}
+                        {{ $is_current := or (eq $url $path) (hasPrefix $path $url) }}
+                        {{ if and (eq .key "nav_curriculum") $is_taxonomy }}{{ $is_current = true }}{{ end }}
+                        <li><a href="{{ $url }}"{{ if $is_current }} aria-current="page"{{ end }}>{{ i18n .key }}</a></li>
+                        {{ end }}
+                        {{ end }}
+                    </ul>
+                </nav>
+
+                <div class="site-actions">
+                    {{ with $other_site }}
+                    <a class="language-switch" href="{{ $switch_url }}" hreflang="{{ .Language.LanguageCode }}" lang="{{ .Language.LanguageCode }}" aria-label="{{ i18n "language_switch_to" $switch_label_name }}">{{ $switch_name }}</a>
+                    {{ end }}
+                    {{ partial "commerce/provider.html" (dict "view" "cart-button" "class" "site-cart" "show_total" true) }}
+                    <button class="theme-toggle-button" type="button" data-theme-toggle
+                        data-label-light="{{ i18n "theme_switch_to_light" }}"
+                        data-label-dark="{{ i18n "theme_switch_to_dark" }}"
+                        aria-pressed="false">
+                        <span class="icon metadata-icon-dark-light-mode" aria-hidden="true"></span>
+                        <span class="visually-hidden" data-theme-toggle-label>{{ i18n "theme_switch_to_light" }}</span>
+                    </button>
+                </div>
             </div>
 
-            <nav class="site-nav" aria-label="{{ i18n "nav_main" }}">
-                <ul>
-                    {{ range site.Data.navigation.primary }}
-                    {{ if eq .type "factions" }}
-                    <li class="site-nav-factions">
-                        <details class="nav-factions{{ if $is_faction }} is-active{{ end }}">
-                            <summary class="nav-factions-summary"{{ if $is_faction }} aria-current="true"{{ end }}>{{ i18n .key }}</summary>
-                            <div class="nav-factions-panel">
-                                {{ partial "navigation/faction-list.html" (dict "context" $ "show_all" false "show_special" true "responsive" false "show_home" false "class" "faction-list-vertical") }}
-                                {{ with $faction_title }}
-                                <p class="nav-factions-current">{{ i18n "nav_factions_current" . }}</p>
-                                {{ end }}
-                            </div>
-                        </details>
-                    </li>
-                    {{ else }}
-                    {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" .path) }}
-                    {{ $is_current := or (eq $url $path) (hasPrefix $path $url) }}
-                    {{ if and (eq .key "nav_curriculum") $is_taxonomy }}{{ $is_current = true }}{{ end }}
-                    <li><a href="{{ $url }}"{{ if $is_current }} aria-current="page"{{ end }}>{{ i18n .key }}</a></li>
-                    {{ end }}
-                    {{ end }}
-                </ul>
-            </nav>
-
-            <div class="site-actions">
-                {{ with $other_site }}
-                <a class="language-switch" href="{{ $switch_url }}" hreflang="{{ .Language.LanguageCode }}" lang="{{ .Language.LanguageCode }}" aria-label="{{ i18n "language_switch_to" $switch_label_name }}">{{ $switch_name }}</a>
-                {{ end }}
-                {{ partial "commerce/provider.html" (dict "view" "cart-button" "class" "site-cart" "show_total" true) }}
-                <button class="theme-toggle-button" type="button" data-theme-toggle
-                    data-label-light="{{ i18n "theme_switch_to_light" }}"
-                    data-label-dark="{{ i18n "theme_switch_to_dark" }}"
-                    aria-pressed="false">
-                    <span class="icon metadata-icon-dark-light-mode" aria-hidden="true"></span>
-                    <span class="visually-hidden" data-theme-toggle-label>{{ i18n "theme_switch_to_light" }}</span>
-                </button>
-            </div>
+            <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+                <span class="menu-toggle-icon" aria-hidden="true"></span>
+                <span>{{ i18n "nav_menu" }}</span>
+            </button>
         </div>
     </div>
 
