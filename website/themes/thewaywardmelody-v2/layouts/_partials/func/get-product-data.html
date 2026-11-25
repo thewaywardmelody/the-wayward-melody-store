@@ -41,7 +41,7 @@
 {{ if and (not $images_default_raw) $has_listed_product }}
     {{ $images_default_raw = index (index (sort $products "image" "desc") 0) "image" }}
 {{ end }}
-{{ if not $images_default_raw }}{{ $images_default_raw = slice "https://picsum.photos/500/386" }}{{ end }}
+{{ if not $images_default_raw }}{{ $images_default_raw = slice "/css/logos/twwm_favicon_detailed.png" }}{{ end }}
 {{ if not (reflect.IsSlice $images_default_raw) }}{{ $images_default_raw = slice $images_default_raw }}{{ end }}
 {{ $images_default := slice }}
 {{ range $k, $v := $images_default_raw }}

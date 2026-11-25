@@ -27,7 +27,7 @@
         <ul class="footer-list">
             {{ range $key, $pages := .Site.Taxonomies.subject }}
                 <li>
-                    <a href="/subject/{{ $key }}" class="navigation-link">
+                    <a href="/subject/{{ $key }}/" class="navigation-link">
                         <span class="icon subject-icon-{{ $key }}" aria-hidden="true"></span>
                         <span>{{ $key | humanize }}</span>
                     </a>
@@ -41,8 +41,10 @@
         {{ $list := slice "my-first-numbers" "my-first-letters" "my-first-colors" "my-first-shapes" "phoneme-awareness" "my-first-comparisons" "my-first-groups" "my-first-directions" "pencil-control" "my-unbounded-imagination" }}
         <ul class="footer-list">
             {{ range $topic := $list }}
-                {{ $data := index $.Site.Data.spells $topic }}
-                <li><a href="/spell/{{ $topic }}/" class="navigation-link">{{ $data.label }}</a></li>
+                {{ if index $.Site.Taxonomies.spell $topic }}
+                    {{ $data := index $.Site.Data.spells $topic }}
+                    <li><a href="/spell/{{ $topic }}/" class="navigation-link">{{ $data.label }}</a></li>
+                {{ end }}
             {{ end }}
         </ul>
     </nav>

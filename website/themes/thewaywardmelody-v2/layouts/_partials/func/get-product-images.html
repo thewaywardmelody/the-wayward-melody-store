@@ -1,28 +1,37 @@
 {{/* M09: absolute image URLs for a product, first image first.
 
     The single `image` param can be a string or a slice; entries are page-bundle
-    filenames, site-absolute paths or full URLs. `get-product-data` already
-    resolves a single canonical image when the param is missing, so it is the
-    fallback here. */}}
+    filenames, site-absolute paths or full URLs. A page-bundle filename without
+    a matching resource is skipped so JSON-LD, Open Graph and Snipcart never get
+    a 404 URL. The canonical fallback is the first valid page resource, then the
+    local placeholder; `get-product-data` already supplies a local fallback.
+*/}}
+{{ $page := . }}
 {{ $data := partial "func/get-product-data.html" . }}
-{{ $list := .Params.image }}
-{{ if not $list }}{{ $list = slice }}{{ end }}
+{{ $list := or .Params.image slice }}
 {{ if not (reflect.IsSlice $list) }}{{ $list = slice $list }}{{ end }}
-
-{{ $base := strings.TrimSuffix "/" .RelPermalink }}
 {{ $images := slice }}
 {{ range $list }}
     {{ $value := string . }}
-    {{ if or (eq (substr $value 0 1) "/") (eq (substr $value 0 4) "http") }}
+    {{ if or (hasPrefix $value "/") (hasPrefix $value "http") }}
         {{ $images = $images | append $value }}
     {{ else }}
-        {{ $images = $images | append (printf "%s/%s" $base $value) }}
+        {{ with $page.Resources.Get $value }}{{ $images = $images | append .RelPermalink }}{{ end }}
     {{ end }}
 {{ end }}
 {{ if eq (len $images) 0 }}
-    {{ with $data.image }}{{ $images = $images | append . }}{{ end }}
+    {{ $fallback := $data.image }}
+    {{ $rel := replace $fallback $page.RelPermalink "" }}
+    {{ with $page.Resources.Get $rel }}
+        {{ $images = $images | append .RelPermalink }}
+    {{ else }}
+        {{ if and $fallback (not (hasPrefix $fallback $page.RelPermalink)) }}
+            {{ $images = $images | append $fallback }}
+        {{ else }}
+            {{ $images = $images | append "/css/logos/twwm_favicon_detailed.png" }}
+        {{ end }}
+    {{ end }}
 {{ end }}
-
 {{ $absolute := slice }}
 {{ range $images }}
     {{ $absolute = $absolute | append (cond (hasPrefix . "http") . (absURL .)) }}

@@ -3,7 +3,7 @@
 {{ $subject_data := partial "func/get-subject.html" . }}
 {{ $section := .Section }}
 {{ $tagline := partial "func/get-tagline.html" . }}
-<article id="product-{{ .Params.id }}" class="product-summary" data-section="{{ $section }}">
+<article class="product-summary" data-section="{{ $section }}">
     <div class="product-summary-band {{ $level_data.class }}">
         <a href="{{ $subject_data.url }}" class="hover_underline">
             <span class="icon subject-icon-{{ $subject_data.single }}" aria-hidden="true"></span>
@@ -23,6 +23,13 @@
     {{ $img_data := .Resources.Get $rel_image_url }}
     {{ $img_processed := false }}
     {{ $img_url := $data.image }}
+    {{ $is_placeholder := false }}
+    {{ if and (not $img_data) (hasPrefix $data.image .RelPermalink) }}
+        {{ $img_url = "/css/logos/twwm_favicon_detailed.png" }}
+        {{ $is_placeholder = true }}
+    {{ else if eq $img_url "/css/logos/twwm_favicon_detailed.png" }}
+        {{ $is_placeholder = true }}
+    {{ end }}
     <div class="product-summary-media">
         <a href="{{ .RelPermalink }}" tabindex="-1" aria-hidden="true">
         {{ if $img_data }}
@@ -48,8 +55,8 @@
             <img class="product-summary-image"
                     loading="lazy" decoding="async"
                     src="{{ $img_url }}"
-                    alt="Product Image for {{ .Params.title }}"
-                    width="1080" height="825">
+                    alt="{{ cond $is_placeholder "" (printf "Product Image for %s" .Params.title) }}"
+                    width="{{ cond $is_placeholder 512 1080 }}" height="{{ cond $is_placeholder 512 825 }}">
         {{ end }}
         </a>
     </div>

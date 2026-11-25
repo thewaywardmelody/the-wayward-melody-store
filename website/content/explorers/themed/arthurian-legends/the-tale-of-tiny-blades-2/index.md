@@ -36,6 +36,6 @@ _King Uther rules Britain with iron fist, mean and miserable. He has lost his on
 
 As we always say: _"Kids can handle deeper themes and serious events---they just don't know a lot of words yet."_ 
 
-After reading this book, you might want to continue with part 3 of The Tale of Tiny Blades: [Quest for a Queen](/explorers/arthurian-legends/the-tale-of-tiny-blades-3/).
+After reading this book, you might want to continue with part 3 of The Tale of Tiny Blades: [Quest for a Queen](/explorers/themed/arthurian-legends/the-tale-of-tiny-blades-3/).
 
 We are very proud of this set of stories. We hope they bring educational value (in teaching about the historic events that led to the Arthurian Legends) as well as exciting and emotional stories (about what it means to be honorable and a good man/king).

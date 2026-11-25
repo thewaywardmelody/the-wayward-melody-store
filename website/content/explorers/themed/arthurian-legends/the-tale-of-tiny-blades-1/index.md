@@ -35,8 +35,8 @@ _When the Romans suddenly leave Britain, three different kings believe the islan
 
 As we always say: _"Kids can handle deeper themes and serious events---they just don't know a lot of words yet."_ 
 
-You can see the level of this story in the example images. If you believe this is too advanced for your intended audience, then we recommend [Merlin & The Mushroom Myths](/explorers/arthurian-legends/merlin-and-the-mushroom-myths/). It's a prequel with far simpler stories and pictures, for an even younger audience.
+You can see the level of this story in the example images. If you believe this is too advanced for your intended audience, then we recommend [Merlin & The Mushroom Myths](/explorers/themed/arthurian-legends/merlin-and-the-mushroom-myths/). It's a prequel with far simpler stories and pictures, for an even younger audience.
 
-After reading this book, you might want to continue with part 2 of The Tale of Tiny Blades: [Quest for a Prince](/explorers/arthurian-legends/the-tale-of-tiny-blades-2/). It shows Arthur growing up further and assembling his first knights (and perhaps a round table).
+After reading this book, you might want to continue with part 2 of The Tale of Tiny Blades: [Quest for a Prince](/explorers/themed/arthurian-legends/the-tale-of-tiny-blades-2/). It shows Arthur growing up further and assembling his first knights (and perhaps a round table).
 
 We are very proud of this set of stories. We hope they bring educational value (in teaching about the historic events that led to the Arthurian Legends) as well as exciting and emotional stories (about what it means to be honorable and a good man/king).

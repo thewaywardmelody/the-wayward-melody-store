@@ -58,6 +58,14 @@ bash scripts/dev.sh --all                     # the whole site
 
 The script renders only the pages you name while keeping Hugo's fast incremental render on. Pages you did not name return 404 until you add them; run the full production build when the work is ready.
 
+## Production build
+
+```bash
+bash scripts/build.sh
+```
+
+This builds the V2 site with Hugo and then indexes `website/public` with Pagefind 1.6.0, so `/info/search/` works. The generated `pagefind/` directory is build output and is not committed.
+
 ## Why Open Source This?
 
 We're working towards a future where education is completely _free_ and _open_. Accessible for all, students and teachers alike, without being locked into some predatory ecosystem or paying through the nose. And that education should be done _right_, using interactivity, playfulness, techniques actually supported by research.

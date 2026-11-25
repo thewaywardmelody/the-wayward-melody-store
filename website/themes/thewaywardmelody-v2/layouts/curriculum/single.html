@@ -54,8 +54,9 @@
   <section class="section curriculum-level" id="level-{{ $level_num }}">
     <div class="curriculum-level-card">
       <div class="curriculum-level-head">
+        {{ $level_page := $.Site.GetPage (printf "/level/%d/" $level_num) }}
         <h2 id="level-{{ $level_num }}-overview" class="heading-decorations">
-          <a href="/level/{{ $level_num }}" class="hover_underline">{{ $level_num }}. {{ $level_data.label }}</a>
+          {{ if $level_page }}<a href="{{ $level_page.RelPermalink }}" class="hover_underline">{{ $level_num }}. {{ $level_data.label }}</a>{{ else }}{{ $level_num }}. {{ $level_data.label }}{{ end }}
         </h2>
         <p class="curriculum-level-ages">Ages: {{ $level_data.ages }}</p>
         <ul class="curriculum-level-mapping">

@@ -14,11 +14,13 @@
 {{ $media := partial "func/get-product-media.html" . }}
 {{ $total_media := len $media }}
 {{ $initial := dict "src" $data.image "srcset" "" "alt" .Title "width" 1080 "height" 825 }}
-{{ if gt $total_media 0 }}
-    {{ $initial = index $media 0 }}
-    {{ if ne $initial.type "image" }}
-        {{ range $media }}{{ if eq .type "image" }}{{ $initial = . }}{{ end }}{{ end }}
-    {{ end }}
+{{ $placeholder := dict "src" "/css/logos/twwm_favicon_detailed.png" "srcset" "" "alt" "" "width" 512 "height" 512 }}
+{{ $first_image := false }}
+{{ range $media }}{{ if and (eq .type "image") (not $first_image) }}{{ $first_image = . }}{{ end }}{{ end }}
+{{ if $first_image }}
+    {{ $initial = $first_image }}
+{{ else if or (not $data.image) (eq $data.image "/css/logos/twwm_favicon_detailed.png") (and (hasPrefix $data.image .RelPermalink) (not (.Resources.Get (replace $data.image .RelPermalink "")))) }}
+    {{ $initial = $placeholder }}
 {{ end }}
 
 <header class="product-header" data-pagefind-body>
@@ -48,7 +50,9 @@
                 <span aria-hidden="true">&raquo;</span>
             </button>
 
+            {{ if gt $total_media 1 }}
             <p class="product-gallery-hint">Click arrows/swipe to scroll through all images. Click an image to enlarge it.</p>
+            {{ end }}
 
             <ul class="product-gallery-thumbs remove-list-styling" data-gallery-thumbs>
                 {{ range $index, $item := $media }}
@@ -70,7 +74,9 @@
                 {{ end }}
             </ul>
 
+            {{ if gt $total_media 0 }}
             <p class="visually-hidden" data-gallery-status aria-live="polite">Media 1 of {{ $total_media }}</p>
+            {{ end }}
 
             {{ if gt $total_media 0 }}
             <noscript>

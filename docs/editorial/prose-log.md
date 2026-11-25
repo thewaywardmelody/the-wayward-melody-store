@@ -107,7 +107,7 @@ Every visible sentence an agent adds, changes, moves or removes goes here. The o
 
 ### M10 — Marketing, copy and landing pages
 
-The first twelve rows change the search-facing title or description, never a visible sentence. The rows after them add the two audience pages, the four FAQ answers, the footer links and the foldable Q&A conversion. Every M10 row is now **approved by the owner (2026-11-24)**; the two Q&A conversion rows are markup-only.
+The first twelve rows change the search-facing title or description, never a visible sentence. The rows after them add the two audience pages, the four FAQ answers, the footer links, the foldable Q&A conversion and the home tagline. Every M10 row is now **approved by the owner (2026-11-24)**; the two Q&A conversion rows and the staff-banner kicker slot are markup-only.
 
 | Date | Milestone | File | Before | After | Reason | Approved by |
 | --- | --- | --- | --- | --- | --- | --- |
@@ -132,6 +132,8 @@ The first twelve rows change the search-facing title or description, never a vis
 | 2026-11-24 | M10 | `website/themes/thewaywardmelody-v2/layouts/_partials/navigation/footer.html` | Learn group: `Curriculum`, `Helpful Hat`, `Free Resources`, `Library` | adds `For Teachers` and `For Parents` after `Library` | Make the approved audience pages reachable without adding two more items to the primary header. | owner |
 | 2026-11-24 | M10 | `website/content/info/for-teachers/index.md` | three Q&As as bold lead-in paragraphs | the same three Q&As inside `section-foldable` shortcodes | Owner requested FAQ-style fold/unfold for the question-answer sections; wording unchanged. | markup-only |
 | 2026-11-24 | M10 | `website/content/info/for-parents/index.md` | four Q&As as bold lead-in paragraphs | the same four Q&As inside `section-foldable` shortcodes | Owner requested FAQ-style fold/unfold for the question-answer sections; wording unchanged. | markup-only |
+| 2026-11-24 | M10 | `website/themes/thewaywardmelody-v2/layouts/home.html` | — (the hero had no kicker) | `Play games. Learn naturally.` | Owner's home-page tagline, placed as the hero kicker above the h1. | owner |
+| 2026-11-24 | M10 | `website/themes/thewaywardmelody-v2/layouts/_partials/views/staff-banner.html` | no kicker slot | optional `kicker` slot above the title | Reusable hero kicker for the home tagline; wording supplied by `home.html`. | markup-only |
 
 #### M10 new-page drafts (full visible text)
 

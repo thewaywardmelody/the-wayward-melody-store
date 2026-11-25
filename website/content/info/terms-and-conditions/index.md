@@ -72,7 +72,7 @@ Our Content and Marks are protected by copyright and trademark laws (and various
 The Content and Marks are provided in or through the Services 'AS IS' for your personal, non-commercial use or internal business purpose only.
 
 ### Your use of our Services
-Subject to your compliance with these Legal Terms, including the '[Prohibited Activities](#prohibited)' section below, we grant you a non-exclusive, non-transferable, revocable licence to:
+Subject to your compliance with these Legal Terms, including the '[Prohibited Activities](#8-prohibited-activities)' section below, we grant you a non-exclusive, non-transferable, revocable licence to:
 
 * access the Services; and
 * download or print a copy of any portion of the Content to which you have properly gained access,
@@ -89,13 +89,13 @@ Any breach of these Intellectual Property Rights will constitute a material brea
 
 ### Your submissions
 
-Please review this section and the '[Prohibited Activities](#prohibited)' section carefully prior to using our Services to understand the (a) rights you give us and (b) obligations you have when you post or upload any content through the Services.
+Please review this section and the '[Prohibited Activities](#8-prohibited-activities)' section carefully prior to using our Services to understand the (a) rights you give us and (b) obligations you have when you post or upload any content through the Services.
 
 **Submissions:** By directly sending us any question, comment, suggestion, idea, feedback, or other information about the Services ('Submissions'), you agree to assign to us all intellectual property rights in such Submission. You agree that we shall own this Submission and be entitled to its unrestricted use and dissemination for any lawful purpose, commercial or otherwise, without acknowledgment or compensation to you.
 
 **You are responsible for what you post or upload:** By sending us Submissions through any part of the Services you:
 
-* confirm that you have read and agree with our '[Prohibited Activities](#prohibited)' and will not post, send, publish, upload, or transmit through the Services any Submission that is illegal, harassing, hateful, harmful, defamatory, obscene, bullying, abusive, discriminatory, threatening to any person or group, sexually explicit, false, inaccurate, deceitful, or misleading;
+* confirm that you have read and agree with our '[Prohibited Activities](#8-prohibited-activities)' and will not post, send, publish, upload, or transmit through the Services any Submission that is illegal, harassing, hateful, harmful, defamatory, obscene, bullying, abusive, discriminatory, threatening to any person or group, sexually explicit, false, inaccurate, deceitful, or misleading;
 * to the extent permissible by applicable law, waive any and all moral rights to any such Submission;
 * warrant that any such Submission are original to you or that you have the necessary rights and licences to submit such Submissions and that you have full authority to grant us the above-mentioned rights in relation to your Submissions; and
 * warrant and represent that your Submissions do not constitute confidential information.

@@ -5,6 +5,7 @@
 {{ $matching_pages := where $all_pages "Section" "eq" $faction }}
 {{ $matching_pages = $matching_pages | shuffle }}
 {{ $url := printf "/spell/%s/" $spell }}
+{{ if eq (len $all_pages) 0 }}{{ $url = "/spell/" }}{{ end }}
 {{ if gt (len $matching_pages) 0 }}
     {{ $selected_page := index $matching_pages 0 }}
 <!--- This is merely to prevent selecting OURSELVES; if so, select the next one, or abort --->

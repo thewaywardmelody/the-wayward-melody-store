@@ -787,13 +787,27 @@
     font-size: var(--text-xxl);
   }
 
-  .staff-banner-subtitle {
+  .staff-banner-kicker {
+    margin: 0 0 var(--space-xs);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    color: var(--accent);
+}
+
+.staff-banner-subtitle {
     margin: var(--space-xs) 0 0;
     font-family: var(--font-accent);
     font-size: var(--text-s);
     letter-spacing: 0.04em;
     text-transform: uppercase;
     color: var(--text-muted);
+}
+
+.staff-banner-kicker,
+.staff-banner-subtitle {
     text-shadow:
       3px 0 0 var(--surface),
       -3px 0 0 var(--surface),
@@ -804,7 +818,7 @@
       2px -2px 0 var(--surface),
       -2px -2px 0 var(--surface),
       0 0 10px var(--surface);
-  }
+}
 
   .staff-banner-note {
     color: var(--staff-note);

@@ -1,0 +1,7 @@
+{{- $dest := .Destination -}}
+{{- $resource := .Page.Resources.GetMatch $dest -}}
+{{- if $resource -}}
+<img src="{{ $resource.RelPermalink }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }}{{ if and $resource.Width $resource.Height }} width="{{ $resource.Width }}" height="{{ $resource.Height }}"{{ end }} loading="lazy" decoding="async">
+{{- else -}}
+<img src="{{ $dest | safeURL }}" alt="{{ .Text }}"{{ with .Title }} title="{{ . }}"{{ end }} loading="lazy" decoding="async">
+{{- end -}}

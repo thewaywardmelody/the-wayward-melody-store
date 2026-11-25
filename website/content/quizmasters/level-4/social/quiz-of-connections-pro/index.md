@@ -77,6 +77,6 @@ The rounds included are,
 Unlike most of our quizzes, this one has NO images or interactive elements. We chose this to make it very easy to take the quiz with you on paper and play physically too, and to make this type of question more practical, because you're not wondering "what tiny detail in this image/song/video do I need to focus on".
 {{% /remark %}}
 
-We have an even simpler version for the youngest kids that is completely TEXTLESS (uses image/audio/video instead) at [Quiz of Connections Kids](/level-1/social/quiz-of-connections-kids/).
+We have an even simpler version for the youngest kids that is completely TEXTLESS (uses image/audio/video instead) at [Quiz of Connections Kids](/quizmasters/level-1/social/quiz-of-connections-kids/).
 
-We also have an easier and more generic version you can play with any family/group at [Quiz of Connections Family](/level-2/social/quiz-of-connections-family/).
+We also have an easier and more generic version you can play with any family/group at [Quiz of Connections Family](/quizmasters/level-2/social/quiz-of-connections-family/).

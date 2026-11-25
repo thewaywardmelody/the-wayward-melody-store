@@ -2,9 +2,9 @@
 
     The first image stays canonical for Snipcart, Pagefind and Open Graph; this
     helper only prepares display data. Images are resized for the stage and the
-    thumbnails; audio and video keep their original file. Pages without a
-    matching page resource fall back to the frontmatter path, so external or
-    shared images still render.
+    thumbnails; audio and video keep their original file. A page-bundle filename
+    that has no matching page resource is skipped instead of becoming a broken
+    URL; external and site-absolute paths still render.
 */}}
 {{ $page := . }}
 {{ $raw := or .Params.image slice }}
@@ -12,28 +12,38 @@
 {{ $image_exts := slice ".webp" ".png" ".jpg" ".jpeg" ".gif" ".avif" ".jxl" }}
 {{ $audio_exts := slice ".mp3" ".m4a" ".ogg" ".wav" ".flac" ".aac" }}
 {{ $video_exts := slice ".mp4" ".webm" ".ogv" }}
-{{ $total := len $raw }}
 
 {{ $first_image_src := "" }}
+{{ $valid_total := 0 }}
 {{ range $raw }}
-    {{ if not $first_image_src }}
-        {{ $ext := lower (path.Ext .) }}
-        {{ if in $image_exts $ext }}
-            {{ $res := $page.Resources.Get . }}
-            {{ if $res }}{{ $first_image_src = $res.RelPermalink }}{{ else }}{{ $first_image_src = . }}{{ end }}
+    {{ $filename := string . }}
+    {{ $is_external := or (hasPrefix $filename "/") (hasPrefix $filename "http") }}
+    {{ $res := $page.Resources.Get $filename }}
+    {{ if or $is_external $res }}
+        {{ $valid_total = add $valid_total 1 }}
+        {{ if not $first_image_src }}
+            {{ $ext := lower (path.Ext $filename) }}
+            {{ if in $image_exts $ext }}
+                {{ if $res }}{{ $first_image_src = $res.RelPermalink }}{{ else }}{{ $first_image_src = $filename }}{{ end }}
+            {{ end }}
         {{ end }}
     {{ end }}
 {{ end }}
 
 {{ $items := slice }}
-{{ range $index, $filename := $raw }}
-    {{ $ext := lower (path.Ext $filename) }}
+{{ $kept := 0 }}
+{{ range $filename := $raw }}
+    {{ $name := string $filename }}
+    {{ $ext := lower (path.Ext $name) }}
     {{ $type := "image" }}
     {{ if in $audio_exts $ext }}{{ $type = "audio" }}{{ end }}
     {{ if in $video_exts $ext }}{{ $type = "video" }}{{ end }}
 
-    {{ $res := $page.Resources.Get $filename }}
-    {{ $src := $filename }}
+    {{ $is_external := or (hasPrefix $name "/") (hasPrefix $name "http") }}
+    {{ $res := $page.Resources.Get $name }}
+    {{ if and (not $res) (not $is_external) }}{{ continue }}{{ end }}
+
+    {{ $src := $name }}
     {{ $srcset := "" }}
     {{ $thumb := "" }}
     {{ $width := 0 }}
@@ -41,7 +51,6 @@
     {{ $alt := "" }}
 
     {{ if eq $type "image" }}
-        {{ $alt = cond (eq $index 0) $page.Title "" }}
         {{ $width = 1080 }}
         {{ $height = 825 }}
     {{ end }}
@@ -70,11 +79,13 @@
         {{ end }}
     {{ end }}
 
+    {{ $kept = add $kept 1 }}
+    {{ if and (eq $type "image") (eq $kept 1) }}{{ $alt = $page.Title }}{{ end }}
     {{ $poster := cond (eq $type "video") $first_image_src "" }}
     {{ $label := "" }}
-    {{ if eq $type "image" }}{{ $label = printf "Show image %d of %d" (add $index 1) $total }}{{ end }}
-    {{ if eq $type "video" }}{{ $label = printf "Play video %d of %d" (add $index 1) $total }}{{ end }}
-    {{ if eq $type "audio" }}{{ $label = printf "Play audio %d of %d" (add $index 1) $total }}{{ end }}
+    {{ if eq $type "image" }}{{ $label = printf "Show image %d of %d" $kept $valid_total }}{{ end }}
+    {{ if eq $type "video" }}{{ $label = printf "Play video %d of %d" $kept $valid_total }}{{ end }}
+    {{ if eq $type "audio" }}{{ $label = printf "Play audio %d of %d" $kept $valid_total }}{{ end }}
 
     {{ $items = $items | append (dict "type" $type "src" $src "srcset" $srcset "thumb" $thumb "width" $width "height" $height "alt" $alt "poster" $poster "label" $label) }}
 {{ end }}

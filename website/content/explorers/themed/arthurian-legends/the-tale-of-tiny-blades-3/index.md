@@ -34,6 +34,6 @@ _Arthur has discovered he is the lost prince and returns to Camelot. He must hid
 * Each chapter is written as a **self-contained story**. It shows a new adventure in which Arthur meets a new knight---or a new enemy of his knights. That said, it is a _book_ (not a story bundle), which means there's an overarching plot and it's best read in order.
 * The book is written in our trademark style. **Language is simple and sentences are short.** It contains a lot of whimsy and **humor**. But this simple and playful approach allows it to show core themes of the Arthurian Legends (honor, knights, kingdoms) and be somewhat historically accurate. 
 
-After reading this book, you might want to continue with part 4 of The Tale of Tiny Blades: [Quest for a Kingdom](/explorers/arthurian-legends/the-tale-of-tiny-blades-4/). 
+After reading this book, you might want to continue with part 4 of The Tale of Tiny Blades: [Quest for a Kingdom](/explorers/themed/arthurian-legends/the-tale-of-tiny-blades-4/). 
 
 We are very proud of this set of stories. We hope they bring educational value (in teaching about the historic events that led to the Arthurian Legends) as well as exciting and emotional stories (about what it means to be honorable and a good man/king).

@@ -76,6 +76,6 @@ Of course, you can "connect" and "associate" in many ways, so the given answer i
 Unlike most of our quizzes, this one has no images or interactive elements. We chose this to make it very easy to take the quiz with you on paper and play physically too, and to make this type of question more practical, because you're not wondering "what tiny detail in this image/song/video do I need to focus on".
 {{% /remark %}}
 
-We have an even simpler version for the youngest kids that is completely TEXTLESS (uses image/audio/video instead) at [Quiz of Connections Kids](/level-1/social/quiz-of-connections-kids/).
+We have an even simpler version for the youngest kids that is completely TEXTLESS (uses image/audio/video instead) at [Quiz of Connections Kids](/quizmasters/level-1/social/quiz-of-connections-kids/).
 
-We also have an even more advanced version for older kids and adults at [Quiz of Connections Pro](/level-4/social/quiz-of-connections-pro/). That version is more akin to a pub quiz you can play with the family in a single night, though we warn you about its difficulty ...
+We also have an even more advanced version for older kids and adults at [Quiz of Connections Pro](/quizmasters/level-4/social/quiz-of-connections-pro/). That version is more akin to a pub quiz you can play with the family in a single night, though we warn you about its difficulty ...

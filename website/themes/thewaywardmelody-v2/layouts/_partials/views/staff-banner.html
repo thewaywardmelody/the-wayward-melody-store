@@ -4,6 +4,7 @@
     Params:
       context      the page; supplies the Faction theme
       title        heading text; falls back to the page, then the site title
+      kicker       optional small line above the heading
       subtitle     optional line under the heading
       size         s | m | l | hero
       density      0.6 quiet, 1.0 default, 1.4 busy
@@ -22,6 +23,7 @@
 {{ $title := .title }}
 {{ if not $title }}{{ $title = $context.Title }}{{ end }}
 {{ if not $title }}{{ $title = site.Title }}{{ end }}
+{{ $kicker := or .kicker "" }}
 {{ $subtitle := or .subtitle "" }}
 {{ $size := or .size "m" }}
 {{ if not (in (slice "s" "m" "l" "hero") $size) }}{{ $size = "m" }}{{ end }}
@@ -66,6 +68,7 @@
     </svg>
     {{ if not $decorative }}
     <div class="staff-banner-content">
+        {{ with $kicker }}<p class="staff-banner-kicker">{{ . }}</p>{{ end }}
         <h{{ $level }} class="staff-banner-title">{{ $title }}</h{{ $level }}>
         {{ with $subtitle }}<p class="staff-banner-subtitle">{{ . }}</p>{{ end }}
     </div>

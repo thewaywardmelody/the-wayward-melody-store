@@ -57,7 +57,7 @@ This quiz is about **piracy** in the broadest sense of the word. It contains a b
 You can play it (for example) in a classroom when talking about this era of history or at a pirate-themed party. It does expect a basic reading ability and some general knowledge, which is why we set the minimum age to ~9 years old.
 
 {{% remark %}}
-If you want quiz for younger ages, which is also more interactive and physical, consider our [Quiz of Pirates: A Treasure Hunt](/quizmasters/themed/pirates/quiz-of-piracy-a-treasure-hunt/) instead. As you answer simple questions about pirates you slowly uncover the location of a treasure ...
+If you want quiz for younger ages, which is also more interactive and physical, consider our [Quiz of Pirates: A Treasure Hunt](/quizmasters/themed/pirates/quiz-of-pirates-a-treasure-hunt/) instead. As you answer simple questions about pirates you slowly uncover the location of a treasure ...
 {{% /remark %}}
 
 Like all our quizzes, it uses our **simple system** that allows playing the quiz however you want: digitally, physically, hybrid, with custom answer sheets, and more. You can easily **skip rounds** if you don't like them or think the quiz is too long.

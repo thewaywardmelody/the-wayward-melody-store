@@ -4,7 +4,7 @@ title: "Halloween Puzzle Pack"
 id: "halloween-puzzle-pack"
 date: 2025-10-07
 price: 14.95
-image: ["halloween-puzzlepack-header.webp", "halloween-puzzlepack-1.webp", "halloween-puzzlepack-2.webp", "halloween-puzzlepack-3.webp", "halloween-puzzlepack-4.webp", "halloween-puzzlepack-5.webp"]
+image: ["halloween-puzzle-pack-header.webp", "halloween-puzzle-pack-1.webp", "halloween-puzzle-pack-2.webp", "halloween-puzzle-pack-3.webp", "halloween-puzzle-pack-4.webp", "halloween-puzzle-pack-5.webp"]
 file: "5d4cb6ac-3725-4ea1-bd03-df1e3e81a488"
 spell: "halloween"
 charm: "puzzle-pack"

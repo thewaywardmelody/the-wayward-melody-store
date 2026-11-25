@@ -69,7 +69,7 @@ This is the quintessential book of activities for the **youngest children** (Lev
 
 We put every kind of activity, challenge or fun experience into one cohesive "Busy Book". It allows children to explore the Easter holiday, while giving them something to do during the days _and_ challenging core skills such as counting or word recognition.
 
-One kind of activity has been left out, though. The one we actually like the most, which is something closer to _(board) games_ to play _together_ during Easter. That's why we put those into a separate invention we call a [Boardgame Book](/teachers/themed/easter/boardgame-book/)! 
+One kind of activity has been left out, though. The one we actually like the most, which is something closer to _(board) games_ to play _together_ during Easter. That's why we put those into a separate invention we call a [Boardgame Book](/gamiverses/themed/easter/boardgame-book/)! 
 
 {{% remark %}}
 It's a mixture between a busy book and board games, which means way fewer rules to learn or material to set up, educational value, and multiple "games" inside the same PDF.

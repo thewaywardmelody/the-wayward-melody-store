@@ -67,7 +67,7 @@ If you don't want your kids behind screens all the time, go play board games ins
 
 These other game types have the added benefit of being _physical_. They require setup and teardown. They require other players, socializing, compromises, getting tired after a while. They are not addictive or filled with ads. They are much healthier and much more effective than a solo video game could ever hope to be.
 
-That's why almost 100% of our games are the other types. We invented [One Button Games](/charm/one-button-games/) which you must play with a group behind the same device, which is possible because each player only gets _one button_. We made hundreds of [Board Games](/charm/board-games/) targeting specific skills and parts of the curriculum.
+That's why almost 100% of our games are the other types. We invented [One Button Games](/charm/one-button-game/) which you must play with a group behind the same device, which is possible because each player only gets _one button_. We made hundreds of [Board Games](/charm/board-game/) targeting specific skills and parts of the curriculum.
 
 Second of all, as stated, the games just need to be **good**. The educational part needs to be an integral part of the game, a core element that _defines_ the game. What does that mean?
 

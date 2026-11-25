@@ -71,5 +71,5 @@ The rounds included are,
 * Video Round
 
 {{% remark %}}
-We have advanced versions of the same idea in [Quiz of Connections Family](/level-2/social/quiz-of-connections-family/) and [Quiz of Connections Pro](/level-4/social/quiz-of-connections-pro/), which use language and more "grown-up" topics for grouping.
+We have advanced versions of the same idea in [Quiz of Connections Family](/quizmasters/level-2/social/quiz-of-connections-family/) and [Quiz of Connections Pro](/quizmasters/level-4/social/quiz-of-connections-pro/), which use language and more "grown-up" topics for grouping.
 {{% /remark %}}
