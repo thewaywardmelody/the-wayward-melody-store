@@ -35,6 +35,10 @@
 {{ if or (lt $level 1) (gt $level 6) }}{{ $level = 1 }}{{ end }}
 {{ $extra_class := or .class "" }}
 {{ $pagefind_meta := or .pagefind_meta "" }}
+{{/* Only the banner that opens a page draws the breadcrumb trail. Page 2 of a
+     listing reuses the same page object, so this is passed at the call site
+     rather than remembered in the page store. */}}
+{{ $breadcrumbs := eq (printf "%v" (.breadcrumbs | default false)) "true" }}
 {{ $seed := .seed }}
 {{ if not $seed }}{{ $seed = printf "%s#%s" $context.RelPermalink $title }}{{ end }}
 {{ $banner_class := printf "staff-banner staff-banner-size-%s" $size }}
@@ -73,6 +77,12 @@
         {{ with $kicker }}<p class="staff-banner-kicker">{{ . }}</p>{{ end }}
         <h{{ $level }} class="staff-banner-title"{{ with $pagefind_meta }} data-pagefind-meta="{{ . }}"{{ end }}>{{ $title }}</h{{ $level }}>
         {{ with $subtitle }}<p class="staff-banner-subtitle">{{ . }}</p>{{ end }}
+        {{/* Inside the banner's own content block, so the trail sits close under
+             the title instead of after the full staff stage. The home hero, the
+             404 and the footer coda never get one. */}}
+        {{ if and $breadcrumbs (not $decorative) (not $context.IsHome) (ne $context.Kind "404") }}
+            {{ partial "navigation/breadcrumbs.html" $context }}
+        {{ end }}
     </div>
     {{ if $interactive }}
     <button class="staff-banner-sound" type="button" data-staff-sound aria-pressed="true"><span data-staff-sound-label>Sound on</span></button>

@@ -81,6 +81,12 @@
     display: none;
   }
 
+  // The narrow panel's own cart and search rows. Above $viewport-l the header
+  // writes those controls out, so the block stays out of the layout.
+  .site-panel-tools {
+    display: none;
+  }
+
   // Only the header's own list: the panels below carry lists too, and those
   // must not inherit the header row.
   .site-nav > ul {
@@ -155,7 +161,8 @@
   .nav-factions-summary::after,
   .nav-languages-summary::after,
   .nav-menu-summary::after,
-  .nav-theme-summary::after {
+  .nav-theme-summary::after,
+  .menu-toggle::after {
     content: "";
     width: 0.4rem;
     height: 0.4rem;
@@ -168,7 +175,8 @@
   .nav-factions[open] .nav-factions-summary::after,
   .nav-languages[open] .nav-languages-summary::after,
   .nav-menu[open] .nav-menu-summary::after,
-  .nav-theme[open] .nav-theme-summary::after {
+  .nav-theme[open] .nav-theme-summary::after,
+  .menu-toggle[aria-expanded="true"]::after {
     transform: rotate(-135deg) translateY(-0.15rem);
   }
 
@@ -343,6 +351,85 @@
     gap: var(--space-s);
   }
 
+  // Header search (owner request, 2026-11-26): a small field with the
+  // magnifier as its submit button. It keeps the header's pill language and
+  // sits where the Search link used to be. The ring is drawn on the form, so
+  // the input itself can drop the default outline.
+  .site-search {
+    display: flex;
+    min-width: 0;
+  }
+
+  .site-search-form {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xxs);
+    min-height: 2.75rem;
+    padding: 0 var(--space-xxs) 0 var(--space-s);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-raised);
+  }
+
+  .site-search-form:focus-within {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 2px var(--accent);
+  }
+
+  .site-search-input {
+    width: clamp(8rem, 14vw, 12rem);
+    min-width: 0;
+    padding-block: var(--space-xs);
+    border: 0;
+    background: none;
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    color: var(--text);
+  }
+
+  .site-search-input::placeholder {
+    color: var(--text-muted);
+    opacity: 1;
+  }
+
+  .site-search-input:focus {
+    outline: none;
+  }
+
+  .site-search-submit {
+    display: inline-flex;
+    flex: none;
+    align-items: center;
+    justify-content: center;
+    width: 2rem;
+    height: 2rem;
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--text);
+    cursor: pointer;
+  }
+
+  .site-search-submit .icon {
+    width: 1.1em;
+    height: 1.1em;
+    margin: 0;
+  }
+
+  .site-search-submit:hover {
+    color: var(--accent);
+    background-color: var(--surface-sunken);
+  }
+
+  // Above this width the header is one row and the field must not push the
+  // nav into the centred mark; below it the nav owns a whole row.
+  @media all and (min-width: $viewport-2xl) {
+    .site-search-input {
+      width: 7rem;
+    }
+  }
+
   .nav-theme-summary,
   .footer-theme-toggle,
   .nav-languages-summary,
@@ -379,37 +466,42 @@
     display: none;
   }
 
+  // The button stacks the label over the cart total, which keeps the two pills
+  // clear of the centred mark at 360px.
+  .menu-toggle-label {
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 0.05rem;
+    line-height: 1.1;
+  }
+
+  .menu-toggle-cart {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.2rem;
+    font-size: var(--text-xs);
+    font-weight: 400;
+    letter-spacing: 0;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .menu-toggle-cart .icon {
+    width: 0.9em;
+    height: 0.9em;
+    margin: 0;
+  }
+
+  .menu-toggle:hover .menu-toggle-cart {
+    color: inherit;
+  }
+
   // Without JavaScript the mode controls cannot act. The default dark palette is
   // complete on its own, so hiding the dead controls loses nothing.
   html:not(.js) [data-theme-toggle],
   html:not(.js) .nav-theme {
     display: none;
-  }
-
-  .menu-toggle-icon {
-    position: relative;
-    display: block;
-    width: 1.25rem;
-    height: 2px;
-    background-color: currentColor;
-  }
-
-  .menu-toggle-icon::before,
-  .menu-toggle-icon::after {
-    content: "";
-    position: absolute;
-    left: 0;
-    width: 100%;
-    height: 2px;
-    background-color: currentColor;
-  }
-
-  .menu-toggle-icon::before {
-    top: -0.4rem;
-  }
-
-  .menu-toggle-icon::after {
-    top: 0.4rem;
   }
 
   html.menu-open,
@@ -478,6 +570,19 @@
 
   .section {
     margin-top: var(--section-space);
+  }
+
+  // The first block after a page banner belongs to that header, not to a new
+  // chapter, so it does not take the full section break. The icon strip already
+  // closes the header on faction and term pages, which is why it gets the
+  // tighter value.
+  .page > .staff-banner + .section,
+  .page > .staff-banner + article > .section:first-child {
+    margin-top: var(--space-l);
+  }
+
+  .taxonomy-icon-line + .section {
+    margin-top: var(--space-m);
   }
 
   .block-column-and-center {
@@ -705,43 +810,32 @@
     min-width: 0;
   }
 
+  // "We're magic!" is a footer section in its own right, not a disclosure: it
+  // follows the brand intro and keeps the owner's list in the page flow.
   .footer-promise {
-    margin-top: var(--space-xxl);
-    padding-top: var(--space-l);
-    border-top: 1px solid var(--border);
+    max-width: 46rem;
+    margin: 0 auto var(--space-xxl);
+    text-align: center;
   }
 
-  .footer-promise-summary {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    min-height: 2.75rem;
+  .footer-promise-kicker {
+    margin: 0 0 var(--space-s);
     font-family: var(--font-accent);
     font-size: var(--text-s);
     font-weight: 700;
     letter-spacing: 0.08em;
     text-transform: uppercase;
     color: var(--text-muted);
-    cursor: pointer;
-    list-style: none;
   }
 
-  .footer-promise-summary::-webkit-details-marker {
-    display: none;
+  .footer-promise h2 {
+    margin-top: 0;
   }
 
-  .footer-promise-summary::after {
-    content: "+";
-    font-size: var(--text-base);
-  }
-
-  .footer-promise[open] .footer-promise-summary::after {
-    content: "\2212";
-  }
-
-  .footer-promise-body {
-    max-width: 46rem;
-    margin-top: var(--space-m);
+  .footer-promise ul {
+    max-width: 42rem;
+    margin: var(--space-l) auto 0;
+    text-align: left;
   }
 
   // Two written-out lines until the row can hold both sides around the mark.
@@ -904,6 +998,58 @@
       padding-bottom: var(--space-s);
     }
 
+    // The Factions pill opens its own full-screen overlay, not the Menu panel.
+    // It is the native <details> panel promoted to the viewport, so opening it
+    // needs no script; the close control and scroll lock are enhancements.
+    html.js .nav-factions[open] .nav-factions-panel {
+      position: fixed;
+      inset: 0;
+      z-index: 55;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-l);
+      width: 100%;
+      min-width: 0;
+      max-width: none;
+      max-height: none;
+      overflow-y: auto;
+      overscroll-behavior: contain;
+      padding: var(--space-m);
+      border: 0;
+      border-radius: 0;
+      background-color: var(--surface);
+      box-shadow: none;
+    }
+
+    html.js .nav-factions-panel .faction-list {
+      flex-direction: column;
+      align-items: stretch;
+      justify-content: flex-start;
+      padding: 0;
+    }
+
+    html.js .nav-factions-panel .faction-list a {
+      min-height: 3rem;
+    }
+
+    // The panel's top rows: cart, then search. The header's own cart and field
+    // are hidden below so neither appears twice in the open panel.
+    html.js .site-menu .site-panel-tools {
+      display: grid;
+      gap: var(--space-s);
+    }
+
+    html.js .site-menu .site-panel-tools .site-cart {
+      width: 100%;
+      justify-content: center;
+      background-color: var(--surface-raised);
+    }
+
+    html.js .site-menu .site-actions .site-cart,
+    html.js .site-menu .site-nav .site-search {
+      display: none;
+    }
+
     .site-menu-title {
       font-family: var(--font-accent);
       font-size: var(--text-s);
@@ -930,6 +1076,16 @@
       width: 100%;
       min-height: 3rem;
       justify-content: space-between;
+    }
+
+    html.js .site-menu .site-search,
+    html.js .site-menu .site-search-form {
+      width: 100%;
+    }
+
+    html.js .site-menu .site-search-input {
+      flex: 1 1 auto;
+      width: auto;
     }
 
     // The pickers and menus expand in place inside the panel instead of
@@ -972,9 +1128,15 @@
       gap: var(--space-s);
     }
 
-    html.js .site-menu .site-actions .site-cart,
+    html.js .site-menu .site-actions .nav-languages,
+    html.js .site-menu .site-actions .nav-theme {
+      width: 100%;
+    }
+
     html.js .site-menu .site-actions .nav-languages-summary,
     html.js .site-menu .site-actions .nav-theme-summary {
+      display: flex;
+      width: 100%;
       justify-content: center;
       background-color: var(--surface-raised);
     }
@@ -1068,14 +1230,18 @@
     margin: 0;
   }
 
+  // The trail sits inside the first banner's content block, close under its
+  // title, and centres with it (owner request, 2026-11-26).
   .breadcrumbs {
-    margin-bottom: var(--space-m);
+    margin-block: var(--space-xs) 0;
+    text-align: center;
   }
 
   .breadcrumbs ol {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
+    justify-content: center;
     gap: 0 var(--space-xs);
     margin: 0;
     padding: 0;
@@ -1083,13 +1249,21 @@
     font-family: var(--font-accent);
     font-size: var(--text-s);
     color: var(--text-muted);
+    // The trail now sits inside the staff stage, so it needs the same surface
+    // halo as the subtitle to stay clear of a line or note behind it.
+    text-shadow:
+      2px 0 0 var(--surface),
+      -2px 0 0 var(--surface),
+      0 2px 0 var(--surface),
+      0 -2px 0 var(--surface),
+      0 0 8px var(--surface);
   }
 
   .breadcrumbs li {
     display: flex;
     align-items: center;
     gap: var(--space-xs);
-    min-height: 2.75rem;
+    min-height: 2rem;
     min-width: 0;
   }
 
@@ -1117,10 +1291,6 @@
   }
 
   @media all and (max-width: $viewport-m) {
-    .breadcrumbs li {
-      min-height: 2rem;
-    }
-
     .breadcrumbs-current {
       max-width: none;
       overflow: visible;

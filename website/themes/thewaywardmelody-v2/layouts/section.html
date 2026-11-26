@@ -4,7 +4,7 @@
 {{ $product_ids := .Params.productsBundled }}
 {{ $limit_width := or $is_bundle .Params.library }}
 
-{{ partial "views/staff-banner.html" (dict "context" . "size" "l") }}
+{{ partial "views/staff-banner.html" (dict "context" . "size" "l" "breadcrumbs" true) }}
 
 {{ if not $is_bundle }}
     {{ $section := .Section }}

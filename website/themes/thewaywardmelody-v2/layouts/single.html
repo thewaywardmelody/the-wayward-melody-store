@@ -29,7 +29,7 @@
      the product name. The old h1 in the intro is gone so the title is not
      repeated; the banner keeps the Pagefind title metadata. */}}
 <div class="product-header" data-pagefind-body>
-    {{ partial "views/staff-banner.html" (dict "context" . "size" "m" "pagefind_meta" "title") }}
+    {{ partial "views/staff-banner.html" (dict "context" . "size" "m" "pagefind_meta" "title" "breadcrumbs" true) }}
 
     <div class="product-level-band {{ $level_data.class }}">
         <span>{{ i18n "product_level" $level_data.string }} | {{ delimit $subjects " | " }} | {{ .Section }} | {{ $data_curriculum.same_spell }}</span>
@@ -203,7 +203,7 @@
     </div>
 </div>
 {{ else }}
-{{ partial "views/staff-banner.html" (dict "context" . "size" "m") }}
+{{ partial "views/staff-banner.html" (dict "context" . "size" "m" "breadcrumbs" true) }}
 {{ end }}
 
 <article data-pagefind-body>

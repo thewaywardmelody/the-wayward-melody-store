@@ -833,13 +833,15 @@
   // margins are measured by the module and set as custom properties. A plain
   // calc(50% - 50vw) bleed only works when the wrapper is centred in the
   // viewport, which most of these containers are not.
+  // An in-page staff heading opens a section, so it needs a full gap below its
+  // title before the copy starts (owner request, 2026-11-26).
   .staff-banner.staff-heading {
-    margin-block: var(--space-xxl) var(--space-m);
+    margin-block: var(--space-xxl) var(--space-l);
     margin-inline: var(--staff-bleed-start, 0) var(--staff-bleed-end, 0);
   }
 
   .staff-banner.staff-heading.staff-banner-size-s {
-    margin-block: var(--space-xl) var(--space-m);
+    margin-block: var(--space-xl) var(--space-l);
   }
 
   // A wider reading column than a page banner: an in-page title is often a
@@ -1018,19 +1020,22 @@
     }
   }
 
+  // The card has no padding of its own so the image can run to its edges; the
+  // body carries the inset instead. Shape follows the image: a portrait image
+  // sits beside the copy above $viewport-l, everything else stacks.
   .product-summary {
     display: grid;
-    grid-template-columns: minmax(0, 14rem) 1fr;
-    gap: var(--space-l);
-    padding: var(--space-m);
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
     border: var(--border-width) solid var(--border);
     border-radius: var(--radius-m);
     background-color: var(--surface-raised);
   }
 
   .product-summary-media img {
+    display: block;
     width: 100%;
-    border-radius: var(--radius-s);
+    border-radius: 0;
   }
 
   .product-summary-meta {
@@ -1057,8 +1062,9 @@
 
   .product-summary-actions {
     display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-s);
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-m);
     margin-top: var(--space-m);
   }
 
@@ -1151,11 +1157,6 @@
 
     .character-size-s {
       --character-size: 4rem;
-    }
-
-    .product-summary {
-      grid-template-columns: 1fr;
-      gap: var(--space-m);
     }
 
     .staff-banner {

@@ -1,0 +1,20 @@
+{{/* Compact header search (owner request, 2026-11-26).
+
+    The header used to offer Search as a plain link. The field submits a GET to
+    the language's search page, which Pagefind reads through ?query=, so the
+    header search works without JavaScript. The magnifier is the submit button;
+    its label comes from search_aria, and the field's own label from search_label,
+    both of which already exist in every language. */}}
+{{ $context := .context }}
+{{/* The mobile panel renders a second field, so callers can suffix the id to
+     keep both labels pointing at their own input. */}}
+{{ $suffix := or .suffix "" }}
+{{ $id := printf "site-search-input%s" $suffix }}
+<form class="site-search-form" action="{{ partial "func/get-localized-url.html" (dict "context" $context "path" "/info/search/") }}" method="get" role="search">
+    <label class="visually-hidden" for="{{ $id }}">{{ i18n "search_label" }}</label>
+    <input class="site-search-input" type="search" id="{{ $id }}" name="query"
+        placeholder="{{ i18n "search_label" }}" autocomplete="off">
+    <button class="site-search-submit" type="submit" aria-label="{{ i18n "search_aria" }}">
+        <span class="icon metadata-icon-search" aria-hidden="true"></span>
+    </button>
+</form>

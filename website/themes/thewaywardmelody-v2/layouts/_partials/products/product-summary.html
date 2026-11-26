@@ -16,7 +16,9 @@
 {{ $section := $page.Section }}
 {{ $tagline := partialCached "func/get-tagline.html" $page $page.RelPermalink }}
 {{ $preview := partialCached "func/get-product-preview.html" $page $page.RelPermalink }}
-<article class="product-summary" data-section="{{ $section }}"{{ with $preview }} data-preview-src="{{ . }}"{{ end }}>
+{{/* Landscape images stack above the copy; portrait images sit beside it. */}}
+{{ $layout := partialCached "func/get-card-layout.html" $page $page.RelPermalink }}
+<article class="product-summary product-summary--{{ $layout }}" data-section="{{ $section }}"{{ with $preview }} data-preview-src="{{ . }}"{{ end }}>
     <div class="product-summary-band {{ $level_data.class }}">
         <a href="{{ $subject_data.url }}" class="hover_underline">
             <span class="icon subject-icon-{{ $subject_data.single }}" aria-hidden="true"></span>
@@ -46,18 +48,19 @@
     <div class="product-summary-media">
         <a href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true">
         {{ if $img_data }}
-            {{/* The card slot is 250 px wide, so 500 px covers a 2x screen. A
-                 1080 px variant here was never selected and only cost build
-                 time and bytes. Large sources are resized rather than shipped
-                 whole: the old 512 KB escape hatch sent a 542 KB original to a
-                 250 px card. */}}
+            {{/* A full-bleed image is as wide as the card, not the old 250 px
+                 slot, so the sizes hint has to say so. A horizontal card keeps
+                 its narrow 14rem column; everything below $viewport-l is a
+                 stacked, full-width card. Large sources are resized rather
+                 than shipped whole. */}}
+            {{ $card_sizes := cond (eq $layout "horizontal") "(max-width: 959px) 92vw, 14rem" "(max-width: 959px) 92vw, 500px" }}
             {{ $img_data_small := $img_data.Process "resize 500x" }}
             {{ $img_data_smallest := $img_data.Process "resize 250x" }}
             {{ $img_processed = true }}
             {{ $img_url = $img_data_small.RelPermalink }}
             <img class="product-summary-image"
                 srcset="{{ $img_data_smallest.RelPermalink }} {{ $img_data_smallest.Width }}w, {{ $img_data_small.RelPermalink }} {{ $img_data_small.Width }}w"
-                sizes="(max-width: 640px) 90vw, 250px"
+                sizes="{{ $card_sizes }}"
                 loading="lazy" decoding="async"
                 src="{{ $img_data_small.RelPermalink }}"
                 alt="{{ i18n "product_image_alt" $page.Params.title }}"

@@ -82,6 +82,9 @@ $level-hue: (
 
     // Type. Astral Flourish is optically small and single-weight, so display
     // sizes carry the hierarchy far above the body size instead of faux bold.
+    // --text-xs exists for the product card's metadata band, which must stay on
+    // one line at 360px.
+    --text-xs: 0.78rem;
     --text-s: 0.9rem;
     --text-base: clamp(1.05rem, 0.98rem + 0.4vw, 1.2rem);
     --text-l: clamp(1.9rem, 1.5rem + 1.5vw, 2.9rem);

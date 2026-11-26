@@ -264,6 +264,7 @@ These matter only once physical goods or bundles are part of the opening catalog
 - [ ] Full keyboard Tab walk from the top of every page in the M12 matrix; no trap and visible focus throughout.
 - [ ] 200 % browser zoom check.
 - [ ] Responsive visual review at 360, 768 and 1440 px in light and dark mode; no horizontal scroll.
+- [ ] Confirm the header search field, the centred breadcrumb trail under the first banner, and the portrait/landscape product-card mosaic at 360, 768 and 1440 px in both modes ([ADR 0022](../adr/0022-header-search-breadcrumbs-and-card-shape.md)).
 - [ ] `prefers-reduced-motion` emulation check.
 - [ ] Print preview for a product page and a library article.
 - [ ] Review the nine caption files when supplied and confirm the player shows them.

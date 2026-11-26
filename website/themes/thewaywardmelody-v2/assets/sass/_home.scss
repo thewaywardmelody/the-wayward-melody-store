@@ -267,12 +267,10 @@
     margin: 0;
   }
 
-  // The product card is a horizontal card (a 14rem image beside its copy), so
-  // the home grids give it room instead of squeezing it into the site-wide
-  // narrow column count. Two columns at desktop, one below tablet.
+  // The home shelves use the same mosaic as every other listing; they are only
+  // narrowed so the section stays centred on a very wide screen.
   .home-free-section .product-list,
   .home-latest-section .product-list {
-    grid-template-columns: repeat(auto-fit, minmax(34rem, 1fr));
     max-width: 72rem;
     margin-inline: auto;
   }
@@ -405,11 +403,6 @@
 
     .home-hat-panel {
       padding: var(--space-m);
-    }
-
-    .home-free-section .product-list,
-    .home-latest-section .product-list {
-      grid-template-columns: minmax(0, 1fr);
     }
   }
 }

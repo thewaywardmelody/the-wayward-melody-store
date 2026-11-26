@@ -1,0 +1,27 @@
+{{/* The summary card's shape follows its displayed image (owner request,
+    2026-11-26).
+
+    A landscape image reads best above the copy, so the card is vertical; a
+    portrait image saves height beside it, so the card is horizontal. A square
+    image, a missing image or a resource the build cannot measure stays
+    vertical.
+
+    The image is the canonical one from get-product-data.html, not Params.image:
+    a product without its own image inherits the first variant's image, and the
+    card shows that same image. Measuring Params.image alone gave those cards
+    the wrong shape. */}}
+{{ $page := . }}
+{{ $layout := "vertical" }}
+{{ $data := partialCached "func/get-product-data.html" $page $page.RelPermalink }}
+{{ $image := or $data.image "" }}
+{{ if $image }}
+    {{ $relative := replace (string $image) $page.RelPermalink "" }}
+    {{ with $page.Resources.Get $relative }}
+        {{ if eq .ResourceType "image" }}
+            {{ if and (gt .Width 0) (gt .Height 0) (lt .Width .Height) }}
+                {{ $layout = "horizontal" }}
+            {{ end }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+{{ return $layout }}

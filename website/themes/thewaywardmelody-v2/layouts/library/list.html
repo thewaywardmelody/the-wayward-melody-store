@@ -1,5 +1,5 @@
 {{ define "main" }}
-  {{ partial "views/staff-banner.html" (dict "context" . "size" "l") }}
+  {{ partial "views/staff-banner.html" (dict "context" . "size" "l" "breadcrumbs" true) }}
   <div class="text-reader section">
     {{ .Content }}
   </div>

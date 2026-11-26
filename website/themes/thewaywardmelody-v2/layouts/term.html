@@ -29,7 +29,7 @@
     {{ $title = partial "func/get-term-label.html" (dict "context" . "key" $key "value" $value) }}
 {{ end }}
 
-{{ partial "views/staff-banner.html" (dict "context" . "title" $title "size" "m") }}
+{{ partial "views/staff-banner.html" (dict "context" . "title" $title "size" "m" "breadcrumbs" true) }}
 
 {{ if or $is_subject $is_charm }}
     {{ $type := cond $is_subject "subject" "charm" }}

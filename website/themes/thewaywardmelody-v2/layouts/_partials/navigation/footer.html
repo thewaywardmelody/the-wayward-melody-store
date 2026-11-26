@@ -3,10 +3,10 @@
     Four groups: Explore, Learn, Store, About. Destinations come from
     data/navigation.toml, labels from i18n/; the Faction list appears here once
     and in the header dropdown. The owner's "We're magic!" promises are kept
-    verbatim in a collapsed block so the full list no longer repeats at full
-    size on every page. The brand verse and the promise list are owner copy and
-    stay in English on every language; they are marked lang="en" so a Dutch
-    page does not claim they are Dutch.
+    verbatim as a normal footer section, after the brand intro, so the list
+    reads in the flow instead of hiding inside a disclosure. The brand verse and
+    the promise list are owner copy and stay in English on every language; they
+    are marked lang="en" so a Dutch page does not claim they are Dutch.
 */}}
 {{ $labels := dict "spell" (i18n "footer_topics") "charm" (i18n "footer_product_types") }}
 <footer class="site-footer">
@@ -18,6 +18,23 @@
             <p class="text-style-italic text-color-accent">Once upon a time, a boy made many works of art. Activities that bring you joy, activities that make you smart. He opened a store to sell them all. When asked to play, will you answer the call?</p>
             <p>What started as the dream of one person has grown into this massive online store innovating education. Join us on this adventure!</p>
         </div>
+
+        <section class="footer-promise" aria-labelledby="footer-promise-title">
+            {{/* The kicker is localized; the owner's promises stay in English. */}}
+            <p class="footer-promise-kicker">{{ i18n "footer_promise" }}</p>
+            <div lang="en">
+                <h2 class="heading-decorations" id="footer-promise-title">We're magic!</h2>
+                <p class="align-center text-style-italic">Ever dreamed of education that's done entirely through play? Dreamed of education that doesn't tear kids down but actually builds them up? A curriculum away from screens or textbooks, and with a higher focus on practical and social skills? Then we share the same dream!</p>
+                <ul class="remove-list-styling text-weight-bold list-items-spaced">
+                    <li>✅ Make learning magical and playful again, for everyone involved.</li>
+                    <li>✅ Pay once, use forever. No restrictions, surprises, or dark magic sales tactics.</li>
+                    <li>✅ Education based on what's fun and what works&mdash;because those are the same thing.</li>
+                    <li>✅ Healthy and natural: social activities, limited screens, lots of exercise.</li>
+                    <li>✅ Independent and principled: no ads, no agenda, no waste, no privacy issues, no nonsense.</li>
+                    <li>✅ No account or subscription required. Most resources are digital and available immediately.</li>
+                </ul>
+            </div>
+        </section>
 
         <div class="footer-grid">
             <div class="footer-group">
@@ -88,22 +105,6 @@
                 {{ end }}
             </ul>
         </nav>
-
-        <details class="footer-promise">
-            <summary class="footer-promise-summary">{{ i18n "footer_promise" }}</summary>
-            <div class="footer-promise-body" lang="en">
-                <h2 class="heading-decorations">We're magic!</h2>
-                <p class="align-center text-style-italic">Ever dreamed of education that's done entirely through play? Dreamed of education that doesn't tear kids down but actually builds them up? A curriculum away from screens or textbooks, and with a higher focus on practical and social skills? Then we share the same dream!</p>
-                <ul class="remove-list-styling text-weight-bold list-items-spaced">
-                    <li>✅ Make learning magical and playful again, for everyone involved.</li>
-                    <li>✅ Pay once, use forever. No restrictions, surprises, or dark magic sales tactics.</li>
-                    <li>✅ Education based on what's fun and what works&mdash;because those are the same thing.</li>
-                    <li>✅ Healthy and natural: social activities, limited screens, lots of exercise.</li>
-                    <li>✅ Independent and principled: no ads, no agenda, no waste, no privacy issues, no nonsense.</li>
-                    <li>✅ No account or subscription required. Most resources are digital and available immediately.</li>
-                </ul>
-            </div>
-        </details>
 
         <div class="footer-meta">
             <p><b>Rode Panda</b> 2025&mdash;{{ now.Year }} &middot; {{ i18n "footer_rights" }}&copy;</p>

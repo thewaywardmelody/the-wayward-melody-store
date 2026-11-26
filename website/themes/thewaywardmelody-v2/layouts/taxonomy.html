@@ -1,5 +1,5 @@
 {{ define "main" }}
-{{ partial "views/staff-banner.html" (dict "context" . "size" "s") }}
+{{ partial "views/staff-banner.html" (dict "context" . "size" "s" "breadcrumbs" true) }}
 
 {{ $context := . }}
 {{ $key := .Data.Plural }}

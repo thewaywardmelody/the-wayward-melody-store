@@ -51,6 +51,13 @@
         <details class="nav-factions{{ if $is_faction }} is-active{{ end }}" data-disclosure>
             <summary class="nav-factions-summary"{{ if $is_faction }} aria-current="true"{{ end }}>{{ i18n "nav_factions" }}</summary>
             <div class="nav-factions-panel">
+                {{/* On narrow screens this panel becomes its own overlay, so it
+                     needs a head and a close control; above $viewport-l both
+                     stay hidden and the panel is the small dropdown. */}}
+                <div class="site-menu-head">
+                    <span class="site-menu-title">{{ i18n "nav_factions" }}</span>
+                    <button class="site-menu-close" type="button" data-factions-close>{{ i18n "nav_close" }}</button>
+                </div>
                 {{ partial "navigation/faction-list.html" (dict "context" $ "show_all" false "show_special" true "responsive" false "show_home" false "class" "faction-list-vertical") }}
                 {{ with $faction_title }}
                 <p class="nav-factions-current">{{ i18n "nav_factions_current" . }}</p>
@@ -62,6 +69,15 @@
             <div class="site-menu-head">
                 <span class="site-menu-title">{{ i18n "nav_menu" }}</span>
                 <button class="site-menu-close" type="button" data-menu-close>{{ i18n "nav_close" }}</button>
+            </div>
+
+            {{/* The narrow panel's own top rows: cart first, then search, both
+                 hidden above $viewport-l where the header's own controls are
+                 written out. The Factions list is not in this panel; its pill
+                 opens a separate overlay. */}}
+            <div class="site-panel-tools">
+                {{ partial "commerce/provider.html" (dict "view" "cart-button" "class" "site-cart site-cart-panel" "show_total" true) }}
+                {{ partial "navigation/search-field.html" (dict "context" . "suffix" "-menu") }}
             </div>
 
             <div class="site-actions">
@@ -101,7 +117,10 @@
                     {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" .path) }}
                     {{ $is_current := or (eq $url $path) (hasPrefix $path $url) }}
                     {{ if and (eq .key "nav_curriculum") $is_taxonomy }}{{ $is_current = true }}{{ end }}
-                    {{ if .menu }}
+                    {{ if eq .key "nav_search" }}
+                    {{/* Search is a field, not a destination (owner request). */}}
+                    <li class="site-search">{{ partial "navigation/search-field.html" (dict "context" $) }}</li>
+                    {{ else if .menu }}
                     <li>{{ partial "navigation/menu.html" (dict "context" $ "menu" .menu "key" .key "path" .path "current" $is_current) }}</li>
                     {{ else }}
                     <li><a href="{{ $url }}"{{ if $is_current }} aria-current="page"{{ end }}>{{ i18n .key }}</a></li>
@@ -121,9 +140,17 @@
             <span class="site-brand-name">The Wayward Melody</span>
         </a>
 
+        {{/* The narrow-screen button carries the cart total, so the state is not
+             buried in the panel it opens. */}}
         <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
-            <span class="menu-toggle-icon" aria-hidden="true"></span>
-            <span>{{ i18n "nav_menu" }}</span>
+            <span class="menu-toggle-label">
+                <span>{{ i18n "nav_menu" }}</span>
+                <span class="menu-toggle-cart">
+                    <span class="icon metadata-icon-cart" aria-hidden="true"></span>
+                    <span class="visually-hidden">{{ i18n "cart_label" }}: </span>
+                    <span class="snipcart-total-price">&euro;0.00</span>
+                </span>
+            </span>
         </button>
     </div>
 

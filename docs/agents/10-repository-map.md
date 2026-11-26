@@ -273,7 +273,7 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Change an audience landing page | `layouts/audience.html`, `content/info/for-teachers/`, `content/info/for-parents/` (ADR 0015) |
 | Plan the Dutch edition | `roadmap/milestone-15-localization.md`, ADR 0014 |
 | Change the banner | `layouts/_partials/views/banner-image.html` (V1) / `staff-banner.html` (V2) |
-| Change the search | `layouts/search/single.html`, `assets/js/search.ts` |
+| Change the search | `layouts/_partials/navigation/search-field.html` (header), `layouts/search/single.html`, `assets/js/search.ts` |
 | Change the Helpful Hat | `layouts/the-helpful-hat/single.html`, `assets/js/helpful-hat.ts` |
 | Change the CSV feed | `layouts/home.csv.csv` |
 | Change a colour/token | `assets/sass/index.scss` (V1) / `_tokens.scss`, `_themes.scss` (V2) |
