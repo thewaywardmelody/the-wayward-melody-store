@@ -345,3 +345,12 @@ The owner instructed that the Dutch shell be finished first and that every missi
 | --- | --- | --- | --- | --- | --- | --- |
 | 2026-11-26 | — (owner request) | `website/i18n/en.toml`, `website/i18n/nl.toml` | — | `Format` / `Formaat`<br>`Bundle` / `Bundel`<br>`Load more products` / `Meer producten laden` | The Format facet returns now that physical products are planned, and the catalogue reveals results in batches. "Digital" and "Physical" reuse the existing product labels. | pending |
 | 2026-11-26 | — (owner request) | `website/data/navigation.toml` | Catalogue in the footer only | The same `Catalogue` label in the header's primary list | The owner asked for the catalogue in the header Menu as well; the label is reused, not rewritten. | pending |
+
+### Product page and card polish (owner request, 2026-11-26)
+
+| Date | Milestone | File | Before | After | Reason | Approved by |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-26 | — (owner request) | `website/i18n/en.toml`, `website/i18n/nl.toml` | — | `Lv{{ . }}` / `Niv{{ . }}` | The product-card band must stay on one line on narrow cards; the level is abbreviated, not the subject or Faction. | pending |
+| 2026-11-26 | — (owner request) | `website/i18n/en.toml` | `Use the buttons to navigate to the next or previous Spell. It selects a product of the same type if possible. Otherwise it brings you to the overview page.` | `Use the two links below to move to the next or previous Spell. Where possible the link opens a resource from the same Faction; otherwise it opens that Spell's overview.` | The pager is a panel with two link cards, not a pair of buttons; the explanation now names the Faction rule the helper actually uses. | pending |
+| 2026-11-26 | — (owner request) | `website/i18n/en.toml`, `website/i18n/nl.toml` | — | `Previous topic` / `Next topic`; `Vorig onderwerp` / `Volgend onderwerp` | Each pager destination needs a direction label, so the Spell name is not the only clue to what the link does. | pending |
+| 2026-11-26 | — (owner request) | `website/themes/thewaywardmelody-v2/layouts/single.html` | raw `explorers` and `rhyme-and-alliteration` slugs in the level band | `Level 1 · Language · Explorers · Rhyme & Alliteration` from the taxonomy, section and spell data | The band is a visible page label; slugs were leaking into it. Wording reuses existing names only. | markup-only |

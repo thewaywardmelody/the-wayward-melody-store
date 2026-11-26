@@ -93,7 +93,10 @@
         {{ $subject_page := .Site.GetPage $subject_url }}
         {{ if $subject_page }}
         <div class="section-foldable" data-foldable data-folded="true">
-            <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="subject-{{ $foldable_id }}">{{ i18n "product_details_subject" ($first_subject | humanize) }}</button>
+            <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="subject-{{ $foldable_id }}">
+                <img class="section-foldable-icon" src="/media/subjects/subject-{{ $first_subject }}.webp" alt="" width="36" height="36" loading="lazy" decoding="async">
+                <span class="section-foldable-title">{{ i18n "product_details_subject" ($first_subject | humanize) }}</span>
+            </button>
             <div class="section-foldable-content" id="subject-{{ $foldable_id }}" data-foldable-content>
                 <p class="align-center">
                     <img src="/media/subjects/subject-{{ $first_subject }}.webp" loading="lazy" decoding="async" width="128" height="128" alt="{{ i18n "product_details_subject_icon_alt" $first_subject }}" title="{{ i18n "product_details_subject_icon_alt" $first_subject }}">
@@ -111,7 +114,10 @@
     {{ $has_connections := gt (len $same_spell_pages) 0 }}
     {{ $section := .Section }}
     <div class="section-foldable" data-foldable data-folded="true">
-        <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="faction-{{ $foldable_id }}">{{ i18n "product_faction" }} {{ $section | humanize }}</button>
+        <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="faction-{{ $foldable_id }}">
+                <img class="section-foldable-icon" src="/media/factions/faction_{{ $section }}.webp" alt="" width="36" height="36" loading="lazy" decoding="async">
+                <span class="section-foldable-title">{{ i18n "product_faction" }} {{ $section | humanize }}</span>
+            </button>
         <div class="section-foldable-content" id="faction-{{ $foldable_id }}" data-foldable-content>
             <p class="align-center">
                 <img src="/media/factions/faction_{{ $section }}.webp" loading="lazy" decoding="async" width="128" height="128" alt="{{ i18n "product_details_faction_icon_alt" $section }}" title="{{ i18n "product_details_faction_icon_alt" $section }}">
@@ -138,7 +144,10 @@
     {{ $charm_page := .GetPage $charm_url }}
     {{ if and $charm_page $charm_page.Params.summary }}
     <div class="section-foldable" data-foldable data-folded="true">
-        <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="charm-{{ $foldable_id }}">{{ i18n "product_details_charm" $charm_page.Title }}</button>
+        <button class="section-foldable-header" type="button" data-foldable-toggle aria-expanded="true" aria-controls="charm-{{ $foldable_id }}">
+            <span class="icon icon-foldable charm-icon-{{ $charm }}" aria-hidden="true"></span>
+            <span class="section-foldable-title">{{ i18n "product_details_charm" $charm_page.Title }}</span>
+        </button>
         <div class="section-foldable-content" id="charm-{{ $foldable_id }}" data-foldable-content>
             <p class="align-center">
                 <span class="icon-big charm-icon-big-{{ $charm }}" aria-hidden="true"></span>
@@ -168,21 +177,8 @@
     </div>
     {{ end }}
 
-    {{ $prev_spell := $data_curriculum.previous_spell }}
-    {{ if $prev_spell }}
-        {{ $prev_spell_data := index .Site.Data.spells $prev_spell }}
-        {{ $prev_label := or $prev_spell_data.label (humanize $prev_spell) }}
-        {{ $url := partialCached "func/get-spell-matching-faction.html" (dict "context" . "spell" $prev_spell) (printf "%s|%s" .Section $prev_spell) }}
-        <a href="{{ $url }}" class="button button-secondary button-size-m">&laquo; {{ $prev_label }}</a>
-    {{ end }}
-
-    {{ $next_spell := $data_curriculum.next_spell }}
-    {{ if $next_spell }}
-        {{ $next_spell_data := index .Site.Data.spells $next_spell }}
-        {{ $next_label := or $next_spell_data.label (humanize $next_spell) }}
-        {{ $url := partialCached "func/get-spell-matching-faction.html" (dict "context" . "spell" $next_spell) (printf "%s|%s" .Section $next_spell) }}
-        <a href="{{ $url }}" class="button button-secondary button-size-m">{{ $next_label }} &raquo;</a>
-    {{ end }}
+    {{/* The previous/next Spell pager lives in the curriculum block under the
+         product body; it used to appear here as two bare buttons as well. */}}
 
     {{ $external := or .Params.external slice }}
     {{ if .Params.source }}

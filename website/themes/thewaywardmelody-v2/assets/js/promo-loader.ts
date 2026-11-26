@@ -30,9 +30,22 @@ const buildPromo = (promo: PromoData): HTMLElement => {
   const wrapper = document.createElement("div");
   wrapper.className = "promo";
 
+  // One emoji per edge, not two inline glyphs: the spans push to the band's
+  // left and right edges so the title stays centred in the space between.
   const heading = document.createElement("h2");
-  heading.className = "heading-decorations";
-  heading.textContent = `🎁 Promo: ${promo.title} 🎁`;
+  heading.className = "heading-decorations promo-heading";
+  const start = document.createElement("span");
+  start.className = "promo-heading-emoji";
+  start.setAttribute("aria-hidden", "true");
+  start.textContent = "🎁";
+  const title = document.createElement("span");
+  title.className = "promo-heading-text";
+  title.textContent = `Promo: ${promo.title}`;
+  const end = document.createElement("span");
+  end.className = "promo-heading-emoji";
+  end.setAttribute("aria-hidden", "true");
+  end.textContent = "🎁";
+  heading.append(start, title, end);
   wrapper.append(heading);
 
   const description = document.createElement("p");

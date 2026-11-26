@@ -13,6 +13,9 @@
 {{ $is_sub_section := ne $root_section $sub_section }}
 {{ $level_data := partialCached "func/get-level.html" $data.level (printf "%v" $data.level) }}
 {{ $subjects := index (partialCached "func/get-subject.html" . .RelPermalink) "all" }}
+{{ $primary_subject := or (index $subjects 0) "miscellaneous" }}
+{{ $spell_label := $data_curriculum.same_spell }}
+{{ with index .Site.Data.spells $spell_label }}{{ $spell_label = .label }}{{ end }}
 {{ $media := partialCached "func/get-product-media.html" . .RelPermalink }}
 {{ $total_media := len $media }}
 {{ $initial := dict "src" $data.image "srcset" "" "alt" .Title "width" 1080 "height" 825 }}
@@ -29,10 +32,22 @@
      the product name. The old h1 in the intro is gone so the title is not
      repeated; the banner keeps the Pagefind title metadata. */}}
 <div class="product-header" data-pagefind-body>
-    {{ partial "views/staff-banner.html" (dict "context" . "size" "m" "pagefind_meta" "title" "breadcrumbs" true) }}
+    {{/* The product metadata band below already carries the spell, so a
+         breadcrumb above the title only pushed the page further down. */}}
+    {{ partial "views/staff-banner.html" (dict "context" . "size" "m" "pagefind_meta" "title") }}
 
+    {{/* A shelf label, not a second banner: the level, subject, Faction and
+         Spell in their readable names, so a raw slug never reaches the page. */}}
     <div class="product-level-band {{ $level_data.class }}">
-        <span>{{ i18n "product_level" $level_data.string }} | {{ delimit $subjects " | " }} | {{ .Section }} | {{ $data_curriculum.same_spell }}</span>
+        <a href="{{ $level_data.url }}">{{ i18n "product_level_upper" $level_data.string }}</a>
+        <span class="product-level-band-separator" aria-hidden="true">&middot;</span>
+        <a href="/subject/{{ $primary_subject }}/">{{ $primary_subject | humanize }}</a>
+        <span class="product-level-band-separator" aria-hidden="true">&middot;</span>
+        <a href="{{ $root_section.Permalink }}">{{ $root_section.Title }}</a>
+        {{ with $data_curriculum.same_spell }}
+        <span class="product-level-band-separator" aria-hidden="true">&middot;</span>
+        <a href="/spell/{{ . | urlize }}/">{{ $spell_label }}</a>
+        {{ end }}
     </div>
 
     <div class="product-hero">
@@ -61,10 +76,10 @@
             </div>
 
             <button class="product-gallery-prev" type="button" data-gallery-prev aria-label="{{ i18n "product_gallery_prev" }}"{{ if le $total_media 1 }} hidden{{ end }}>
-                <span aria-hidden="true">&laquo;</span>
+                <span aria-hidden="true">&larr;</span>
             </button>
             <button class="product-gallery-next" type="button" data-gallery-next aria-label="{{ i18n "product_gallery_next" }}"{{ if le $total_media 1 }} hidden{{ end }}>
-                <span aria-hidden="true">&raquo;</span>
+                <span aria-hidden="true">&rarr;</span>
             </button>
 
             {{ if gt $total_media 1 }}
@@ -184,7 +199,7 @@
             {{ $has_curriculum := or (gt (len $data_curriculum.advances) 0) (gt (len $data_curriculum.shares) 0) (gt (len $data_curriculum.precedes) 0) }}
             {{ if $has_curriculum }}
             <nav class="product-curriculum" aria-label="{{ i18n "product_curriculum_nav" }}">
-                <ul class="list-reduced-offset font-size-s">
+                <ul class="remove-list-styling font-size-s">
                     {{ if gt (len $data_curriculum.advances) 0 }}
                     <li><span>{{ i18n "product_earlier" }}</span> {{ partial "views/link-list.html" $data_curriculum.advances }}</li>
                     {{ end }}

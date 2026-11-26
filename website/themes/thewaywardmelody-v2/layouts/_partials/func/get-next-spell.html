@@ -15,7 +15,10 @@
     {{ $spell_list := index (index $data_levels $level) $subject }}
     {{ $index := partial "func/get-index-of.html" (dict "list" $spell_list "element" $spell_id) }}
     {{ $max_index := sub (len $spell_list) 1 }}
-    {{ if (lt $index $max_level) }}
+    {{/* Compare against the list's last index, not the number of levels. The
+         old test let the last topic of every list fall through to the next
+         level, and a spell missing from the list jumped to its first topic. */}}
+    {{ if and (ge $index 0) (lt $index $max_index) }}
         {{ $output = index $spell_list (add $index 1) }}
     {{ end }}
 

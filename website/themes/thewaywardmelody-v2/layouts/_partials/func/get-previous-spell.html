@@ -14,7 +14,6 @@
     <!--- First try prev/next in same list --->
     {{ $spell_list := index (index $data_levels $level) $subject }}
     {{ $index := partial "func/get-index-of.html" (dict "list" $spell_list "element" $spell_id) }}
-    {{ $max_index := sub (len $spell_list) 1 }}
     {{ if (gt $index 0) }}
         {{ $output = index $spell_list (sub $index 1) }}
     {{ end }}

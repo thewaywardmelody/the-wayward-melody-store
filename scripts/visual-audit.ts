@@ -38,6 +38,7 @@ const pages = [
   { path: "/charm/activity-aid/", name: "charm" },
   { path: "/info/library/", name: "library" },
   { path: "/nl/", name: "dutch-home" },
+  { path: "/explorers/music/dawn/", name: "product" },
 ];
 
 const server = Bun.serve({
@@ -72,6 +73,15 @@ const openPage = async (browser: Browser, colorScheme: "light" | "dark", url: st
     colorScheme,
     deviceScaleFactor: 1,
   });
+  // The site stores the reader's choice; it does not follow the OS preference.
+  // Without this seed the "light" pass would still load the default dark theme.
+  await context.addInitScript((mode) => {
+    try {
+      window.localStorage.setItem("theme-mode", mode);
+    } catch (error) {
+      // A document without storage still renders its default theme.
+    }
+  }, colorScheme);
   const page = await context.newPage();
   await page.goto(url, { waitUntil: "networkidle" });
   await page.evaluate(() => document.fonts.ready);
@@ -95,6 +105,115 @@ const checkOverflow = async (page: Page, pageName: string, viewport: string) => 
   });
   if (result.scrolledX > 0) {
     record({ page: pageName, viewport, check: "horizontal scroll", detail: `page scrolled to x=${result.scrolledX} (scrollWidth ${result.scrollWidth}, viewport ${result.width})` });
+  }
+};
+
+// A page has one vertical scrollbar, the document's. Anything inside main that
+// sets overflow-y: auto/scroll and is actually overflowing creates a second,
+// nested one. Run on every audited page so a new panel or table cannot ship
+// with its own scrollbar.
+const checkNestedScroll = async (page: Page, pageName: string, viewport: string) => {
+  checks += 1;
+  const result = await page.evaluate(() => {
+    const main = document.querySelector<HTMLElement>("main");
+    if (!main) return { missing: true, scrollers: [] as { tag: string; cls: string; overflowY: string; scrollHeight: number; clientHeight: number }[] };
+    const candidates = [main, ...main.querySelectorAll<HTMLElement>("*")];
+    const scrollers = candidates.flatMap((element) => {
+      const style = getComputedStyle(element);
+      if (style.overflowY !== "auto" && style.overflowY !== "scroll") return [];
+      if (element.scrollHeight - element.clientHeight <= 1) return [];
+      return [{
+        tag: element.tagName.toLowerCase(),
+        cls: typeof element.className === "string" ? element.className : "",
+        overflowY: style.overflowY,
+        scrollHeight: element.scrollHeight,
+        clientHeight: element.clientHeight,
+      }];
+    });
+    return { missing: false, scrollers };
+  });
+
+  if (result.missing) {
+    record({ page: pageName, viewport, check: "main landmark", detail: "no <main> on the page" });
+    return;
+  }
+  for (const scroller of result.scrollers) {
+    record({
+      page: pageName,
+      viewport,
+      check: "nested vertical scroll",
+      detail: `${scroller.tag}.${scroller.cls || "(none)"} ${scroller.overflowY} ${scroller.scrollHeight}/${scroller.clientHeight}`,
+    });
+  }
+};
+
+// Icons are black sprites. Light mode must show them unfiltered and dark mode
+// must invert them, except on the summary band, which stays a light pastel in
+// both modes. A new icon on a light surface therefore cannot silently arrive
+// white in light mode.
+const checkIconMode = async (page: Page, pageName: string, viewport: string) => {
+  checks += 1;
+  const wrong = await page.evaluate(() => {
+    const light = document.documentElement.classList.contains("light-mode");
+    return [...document.querySelectorAll<HTMLElement>(".icon, .icon-big")].flatMap((icon) => {
+      const filter = getComputedStyle(icon).filter;
+      const pinned = icon.closest(".product-summary-band") !== null;
+      // The Miscellaneous fallback is a text glyph that follows currentColor.
+      const textFallback = icon.classList.contains("subject-icon-miscellaneous");
+      const expected = light || pinned || textFallback ? "none" : "invert(1)";
+      if (filter === expected) return [];
+      return [{ cls: typeof icon.className === "string" ? icon.className : "", filter, expected }];
+    });
+  });
+  for (const icon of wrong) {
+    record({ page: pageName, viewport, check: "icon colour mode", detail: `.${icon.cls} is ${icon.filter}, expected ${icon.expected}` });
+  }
+};
+
+// The compact product and promo cards use one full-bleed image strip and one
+// row height. Their source images have different aspect ratios, so only the
+// rendered geometry can prove the cards still match.
+const checkSmallCards = async (page: Page, pageName: string, viewport: string) => {
+  checks += 1;
+  const groups = await page.evaluate(() => {
+    return [...document.querySelectorAll<HTMLElement>(".product-list-small, .promo-list")].map((list) => ({
+      name: list.className,
+      cards: [...list.querySelectorAll<HTMLElement>(":scope > li")].flatMap((item) => {
+        const card = item.firstElementChild as HTMLElement | null;
+        if (!card) return [];
+        const media = card.querySelector<HTMLElement>(".product-summary-small-media, .promo-card-image");
+        const image = card.querySelector<HTMLImageElement>("img");
+        const cardRect = card.getBoundingClientRect();
+        const mediaRect = media?.getBoundingClientRect();
+        return [{
+          height: cardRect.height,
+          innerHeight: card.clientHeight,
+          mediaHeight: mediaRect?.height ?? 0,
+          mediaLeft: mediaRect?.left ?? 0,
+          cardLeft: cardRect.left,
+          fit: image ? getComputedStyle(image).objectFit : "missing",
+        }];
+      }),
+    }));
+  });
+
+  for (const group of groups) {
+    if (group.cards.length === 0) continue;
+    const heights = group.cards.map((card) => round(card.height));
+    if (heights.length > 1 && Math.max(...heights) - Math.min(...heights) > tolerance) {
+      record({ page: pageName, viewport, check: "small card heights", detail: `${group.name}: ${heights.join(", ")}` });
+    }
+    for (const card of group.cards) {
+      if (card.fit !== "cover") {
+        record({ page: pageName, viewport, check: "small card image fit", detail: `${card.fit} on ${group.name}` });
+      }
+      if (Math.abs(card.mediaHeight - card.innerHeight) > tolerance) {
+        record({ page: pageName, viewport, check: "small card image height", detail: `${round(card.mediaHeight)}px media in ${round(card.innerHeight)}px card on ${group.name}` });
+      }
+      if (card.mediaLeft > card.cardLeft + tolerance * 2) {
+        record({ page: pageName, viewport, check: "small card image edge", detail: `${round(card.mediaLeft - card.cardLeft)}px inset on ${group.name}` });
+      }
+    }
   }
 };
 
@@ -197,7 +316,7 @@ const checkFooter = async (page: Page, pageName: string, viewport: string, viewp
   }
 };
 
-const checkCards = async (page: Page, pageName: string, viewport: string, width: number) => {
+const checkCards = async (page: Page, pageName: string, viewport: string) => {
   const cards = await page.evaluate(() => {
     return [...document.querySelectorAll<HTMLElement>(".product-summary")].map((card) => {
       const media = card.querySelector<HTMLElement>(".product-summary-media");
@@ -229,35 +348,44 @@ const checkCards = async (page: Page, pageName: string, viewport: string, width:
     record({ page: pageName, viewport, check: "card variants", detail: "no horizontal card on this listing" });
   }
 
-  if (width >= 960) {
-    for (const card of horizontal) {
-      if (card.cardWidth > 860 || card.cardWidth < 700) {
-        record({ page: pageName, viewport, check: "horizontal card width", detail: `${round(card.cardWidth)}px (expected about 800px)` });
-      }
+  // The horizontal card's split now follows its own track (32rem), not the
+  // viewport, and a two-track card fills both tracks instead of a fixed 50rem.
+  // Compare it with the vertical cards on the same page so the check follows
+  // the fluid grid instead of a remembered pixel width.
+  const splitThreshold = 512;
+  for (const card of horizontal) {
+    if (card.cardWidth >= splitThreshold) {
       const ratio = card.mediaWidth / card.innerWidth;
       if (ratio < 0.44 || ratio > 0.56) {
         record({ page: pageName, viewport, check: "horizontal card split", detail: `media ${round(ratio * 100)}% of card` });
       }
-      if (card.cardHeight > 900) {
+      // The card may share a row with a taller vertical card in the fluid
+      // grid. This is only a runaway guard, not a target height.
+      if (card.cardHeight > 1200) {
         record({ page: pageName, viewport, check: "horizontal card stretch", detail: `${round(card.cardHeight)}px tall` });
       }
       if (card.fit !== "contain") {
         record({ page: pageName, viewport, check: "horizontal card image fit", detail: card.fit });
       }
+    } else if (!near(card.mediaWidth, card.innerWidth)) {
+      record({ page: pageName, viewport, check: "stacked horizontal card", detail: `media ${round(card.mediaWidth)} / card ${round(card.innerWidth)}` });
     }
-    for (const card of vertical) {
-      if (!near(card.mediaWidth, card.innerWidth)) {
-        record({ page: pageName, viewport, check: "vertical card image width", detail: `${round(card.mediaWidth)} / ${round(card.innerWidth)}` });
-      }
-    }
-  } else {
+  }
+
+  const reference = vertical[0]?.cardWidth ?? 0;
+  if (reference > 0) {
     for (const card of horizontal) {
-      if (!near(card.mediaWidth, card.innerWidth)) {
-        record({ page: pageName, viewport, check: "stacked horizontal card", detail: `media ${round(card.mediaWidth)} / card ${round(card.innerWidth)}` });
+      if (card.cardWidth < reference * 1.5) continue;
+      const ratio = card.cardWidth / reference;
+      if (ratio < 1.85 || ratio > 2.25) {
+        record({ page: pageName, viewport, check: "horizontal card span", detail: `${round(card.cardWidth)}px vs ${round(reference)}px vertical (${round(ratio * 100) / 100}x)` });
       }
-      if (card.cardWidth > 760) {
-        record({ page: pageName, viewport, check: "stacked horizontal card width", detail: `${round(card.cardWidth)}px` });
-      }
+    }
+  }
+
+  for (const card of vertical) {
+    if (!near(card.mediaWidth, card.innerWidth)) {
+      record({ page: pageName, viewport, check: "vertical card image width", detail: `${round(card.mediaWidth)} / ${round(card.innerWidth)}` });
     }
   }
 
@@ -282,9 +410,12 @@ const run = async () => {
           const label = `${colorScheme}-${viewport.name}`;
           try {
             await checkOverflow(page, target.name, label);
+            await checkNestedScroll(page, target.name, label);
+            await checkIconMode(page, target.name, label);
+            await checkSmallCards(page, target.name, label);
             await checkFooter(page, target.name, label, viewport.width, true);
             if (target.name === "home" || target.name === "teachers") {
-              await checkCards(page, target.name, label, viewport.width);
+              await checkCards(page, target.name, label);
             }
             await page.screenshot({
               path: path.join(screenshotRoot, `${target.name}-${label}.png`),
@@ -321,4 +452,4 @@ if (issues.length > 0) {
   }
   process.exit(1);
 }
-console.log("PASS — no overflow, footer rows aligned, icons visible, card geometry within bounds.");
+console.log("PASS — no overflow or nested scrollbar, footer rows aligned, icons visible, card geometry within bounds.");

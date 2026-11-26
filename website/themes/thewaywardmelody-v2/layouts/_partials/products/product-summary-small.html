@@ -7,16 +7,23 @@
 {{ $img_url := $data.image }}
 {{ $img_width := 250 }}
 {{ $img_height := 193 }}
+{{ $img_srcset := "" }}
 {{ if and (not $img_data) (hasPrefix $data.image .RelPermalink) }}
     {{ $img_url = "/css/logos/twwm_favicon_detailed.png" }}
     {{ $img_width = 512 }}
     {{ $img_height = 512 }}
 {{ end }}
 {{ with $img_data }}
-    {{ $small := .Process "resize 250x" }}
-    {{ $img_url = $small.RelPermalink }}
-    {{ $img_width = $small.Width }}
-    {{ $img_height = $small.Height }}
+    {{/* The visible strip is 7rem wide, but object-fit: cover crops it out of
+         a much taller part of the source. The old 250px image was picked for a
+         5.5rem square and looked soft; ship 500/750 and describe the wider
+         source crop in sizes so the browser does not fall back to 250. */}}
+    {{ $medium := .Process "resize 500x" }}
+    {{ $large := .Process "resize 750x" }}
+    {{ $img_url = $medium.RelPermalink }}
+    {{ $img_width = $medium.Width }}
+    {{ $img_height = $medium.Height }}
+    {{ $img_srcset = printf "%s %dw, %s %dw" $medium.RelPermalink $medium.Width $large.RelPermalink $large.Width }}
 {{ end }}
 {{ $description := or .Params.summary (.Params.description | markdownify | plainify | truncate 90) }}
 {{ $preview := partialCached "func/get-product-preview.html" . .RelPermalink }}
@@ -24,6 +31,7 @@
     <div class="product-summary-small-media">
         <a href="{{ .RelPermalink }}" class="product-summary-small-media-link" tabindex="-1" aria-hidden="true">
             <img src="{{ $img_url }}"
+                {{ with $img_srcset }}srcset="{{ . }}" sizes="21rem"{{ end }}
                 width="{{ $img_width }}" height="{{ $img_height }}"
                 loading="lazy" decoding="async"
                 alt="">

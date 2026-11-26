@@ -57,6 +57,29 @@
     text-overflow: ellipsis;
   }
 
+  // The band must stay one line. On a narrow card the type steps down and the
+  // icons leave, so the subject, level and Faction still fit instead of
+  // ellipsising. The query follows the card's track, not the viewport.
+  @container (max-width: 34rem) {
+    .product-summary-band {
+      gap: var(--space-xxs) var(--space-xs);
+      padding-inline: var(--space-xs);
+      font-size: calc(var(--text-xs) * 0.9);
+      letter-spacing: 0.015em;
+    }
+
+    .product-summary-band a {
+      gap: var(--space-xxxs);
+    }
+  }
+
+  @container (max-width: 24rem) {
+    .product-summary-band {
+      padding-inline: var(--space-xxs);
+      font-size: calc(var(--text-xs) * 0.82);
+    }
+  }
+
   .product-badge {
     display: inline-flex;
     align-items: center;
@@ -93,8 +116,11 @@
     object-fit: cover;
   }
 
-  // A portrait image fills the left column at full card height.
-  @media all and (min-width: $viewport-l) {
+  // A portrait image fills the left column at full card height. The card
+  // answers to its own track width rather than the viewport: a two-track card
+  // on a wide listing gets the side-by-side shape, while the same card in a
+  // narrow catalogue column keeps the stacked shape.
+  @container (min-width: 32rem) {
     .product-summary--horizontal {
       grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       grid-template-rows: auto 1fr;
@@ -434,19 +460,24 @@
     margin: 0;
   }
 
-  // A mosaic, not a uniform rack: cards flow into the shortest gap and a
-  // portrait card takes two columns so its image and copy still fit beside
-  // each other. Below $viewport-l every card stacks its own contents instead.
+  // A fluid mosaic, not a fixed rack: the track count follows the available
+  // space, so a narrow pane gets one card and a wide one three. Cards flow into
+  // the shortest gap; a portrait card takes two tracks when they exist and
+  // fills both, instead of being capped at a rigid width. Below two tracks it
+  // stays one normal column and stacks like every other card, so a portrait
+  // image never becomes a full-width billboard.
   .product-list {
+    container-type: inline-size;
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(19rem, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 19rem), 1fr));
     grid-auto-flow: dense;
-    gap: var(--space-l);
+    gap: clamp(var(--space-m), 2.4vw, var(--space-l));
     align-items: stretch;
     margin-block: var(--space-l);
   }
 
   .product-list > li {
+    container-type: inline-size;
     display: flex;
     min-width: 0;
   }
@@ -455,16 +486,13 @@
     flex: 1;
   }
 
-  // A horizontal card is a centred row about two vertical columns wide, split
-  // 50/50 between image and copy. It gets the whole grid row so it is never
-  // stretched by a taller neighbour, but the card itself is capped at 50rem.
-  // Below $viewport-l it stays one normal column and stacks like every other
-  // card, so a portrait image does not become a full-width billboard.
-  @media all and (min-width: $viewport-l) {
+  // 42rem is the first width where auto-fill can fit two 19rem tracks and
+  // their gap. Querying the grid itself, not the viewport, keeps the
+  // catalogue's narrower results column and a full-width listing consistent
+  // without a second breakpoint.
+  @container (min-width: 42rem) {
     .product-list > li:has(.product-summary--horizontal) {
-      grid-column: 1 / -1;
-      justify-self: center;
-      width: min(100%, 50rem);
+      grid-column: span 2;
     }
   }
 
@@ -481,6 +509,7 @@
   .product-list-small {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    grid-auto-rows: 1fr;
     gap: var(--space-m);
     align-items: stretch;
     margin-block: var(--space-l);
@@ -495,11 +524,18 @@
     flex: 1;
   }
 
+  // The image is a full-bleed strip on the card's left edge, not an inset
+  // thumbnail: a cover crop gives every card the same rectangle whatever the
+  // source dimensions are, and the row stretch makes the strip full height.
   .product-summary-small {
     display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    gap: var(--space-s);
-    padding: var(--space-s);
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: clip;
     border: var(--border-width) solid var(--border);
     border-radius: var(--radius-m);
     background-color: var(--surface-raised);
@@ -507,29 +543,32 @@
 
   .product-summary-small-media {
     position: relative;
-    align-self: start;
+    align-self: stretch;
+    min-height: 0;
   }
 
   .product-summary-small-media-link {
     display: block;
+    height: 100%;
   }
 
   .product-summary-small-media img {
     display: block;
     width: 100%;
-    height: auto;
-    aspect-ratio: 4 / 3;
-    object-fit: contain;
-    border-radius: var(--radius-xs);
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 0;
     background-color: var(--surface);
   }
 
   .product-summary-small-media .product-summary-preview {
-    border-radius: var(--radius-xs);
+    border-radius: 0;
   }
 
   .product-summary-small-body {
     min-width: 0;
+    padding: var(--space-s);
   }
 
   .product-summary-small-meta {
@@ -574,14 +613,53 @@
   }
 
   // Product page -------------------------------------------------------------
+  // The level band is the page's shelf label, not a second banner. It hangs
+  // from the lower edge of the staff banner as a centred ribbon: the level
+  // colour stays part of the page header, but it no longer draws a full-width
+  // stripe between the title and the product.
+  // The ribbon overlaps the banner, so the product banner needs the extra
+  // lower air that keeps the title's descenders clear of it.
+  .product-header .staff-banner {
+    padding-bottom: calc(var(--space-l) + var(--space-m));
+  }
+
   .product-level-band {
-    padding: var(--space-xs) var(--space-m);
+    position: relative;
+    z-index: 2;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xxs) var(--space-s);
+    width: fit-content;
+    max-width: calc(100% - var(--space-l));
+    margin: calc(var(--space-l) * -1) auto 0;
+    padding: var(--space-xxs) var(--space-l);
+    border-radius: var(--radius-m);
+    box-shadow: var(--shadow);
     font-family: var(--font-accent);
     font-size: var(--text-s);
     font-weight: 700;
     letter-spacing: 0.05em;
+    line-height: 1.4;
     text-align: center;
     text-transform: uppercase;
+  }
+
+  .product-level-band a {
+    color: inherit;
+    text-decoration: none;
+  }
+
+  .product-level-band a:hover,
+  .product-level-band a:focus-visible {
+    text-decoration: underline;
+    text-decoration-thickness: 2px;
+    text-underline-offset: 0.2em;
+  }
+
+  .product-level-band-separator {
+    opacity: 0.55;
   }
 
   .product-hero {
@@ -592,7 +670,7 @@
       "gallery buy";
     gap: var(--space-s) var(--space-xl);
     align-items: start;
-    margin-top: var(--space-xl);
+    margin-top: var(--space-m);
   }
 
   .product-gallery {
@@ -610,7 +688,7 @@
   }
 
   .product-verse {
-    margin: 0 0 var(--space-m);
+    margin: 0 0 var(--space-s);
     font-style: italic;
     white-space: pre-wrap;
   }
@@ -620,7 +698,7 @@
   }
 
   .product-facts {
-    margin: 0 0 var(--space-l);
+    margin: 0 0 var(--space-m);
     font-family: var(--font-accent);
     font-size: var(--text-s);
     line-height: 1.7;
@@ -635,7 +713,7 @@
 
   .product-body {
     gap: var(--space-xl);
-    margin-top: var(--space-xxl);
+    margin-top: var(--space-xl);
     align-items: start;
   }
 
@@ -648,18 +726,28 @@
   }
 
   .product-buybox {
-    margin-top: var(--space-m);
+    margin-top: var(--space-s);
     padding: var(--space-m);
     border: var(--border-width) solid var(--border);
     border-radius: var(--radius-m);
     background-color: var(--surface-raised);
   }
 
+  // A price tag, not a second display heading. The amount used to be the
+  // largest type on the page after the title; a pill keeps it prominent and
+  // readable without competing with the product name.
   .product-price {
-    margin: 0 0 var(--space-xxs);
+    display: inline-flex;
+    align-items: baseline;
+    margin: 0 0 var(--space-s);
+    padding: var(--space-xxs) var(--space-m);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-pill);
+    background-color: var(--surface-raised);
     font-family: var(--font-heading);
-    font-size: var(--text-xl);
-    line-height: 1.1;
+    font-size: var(--text-l);
+    font-variant-numeric: tabular-nums;
+    line-height: 1.15;
   }
 
   .product-shipping {
@@ -668,8 +756,18 @@
     color: var(--text-muted);
   }
 
+  // Six promises in one column made the buy column taller than the gallery.
+  // Two short columns balance the hero and keep the buy box compact.
   .product-buybox .product-promises {
+    display: block;
     margin: var(--space-m) 0 0;
+    columns: 2;
+    column-gap: var(--space-m);
+  }
+
+  .product-buybox .product-promises li {
+    margin-bottom: var(--space-xs);
+    break-inside: avoid;
   }
 
   .product-version {
@@ -699,13 +797,37 @@
   }
 
   .product-curriculum {
-    margin-top: var(--space-m);
+    margin-top: var(--space-l);
     font-family: var(--font-accent);
     font-size: var(--text-s);
   }
 
   .product-curriculum ul {
-    margin: 0;
+    display: grid;
+    gap: var(--space-m);
+  }
+
+  // The group label is a caption, not a link: small, spaced and muted so the
+  // underlined destinations below it cannot be mistaken for more labels.
+  .product-curriculum li > span:first-child {
+    display: block;
+    margin-bottom: var(--space-xs);
+    font-size: var(--text-xs);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .product-curriculum a {
+    color: var(--accent-contrast);
+    text-decoration: underline;
+    text-decoration-thickness: 0.08em;
+    text-underline-offset: 0.18em;
+  }
+
+  .product-curriculum a:hover,
+  .product-curriculum a:focus-visible {
+    color: var(--accent);
   }
 
   .bundle-note {
@@ -761,6 +883,13 @@
   }
 
   .product-details .section-foldable {
+    margin-top: var(--space-s);
+  }
+
+  // The foldable panels are lists of short blocks (a caption, an image, a
+  // paragraph, the table). Without a base paragraph margin they touched each
+  // other, so every block after the first gets a rhythm gap.
+  .product-details .section-foldable-content > * + * {
     margin-top: var(--space-m);
   }
 
@@ -797,6 +926,12 @@
 
   .section-foldable-content .metadata-item {
     text-decoration: none;
+  }
+
+  // The reset makes images block-level, so `text-align: center` on the wrapping
+  // paragraph does nothing. Centre the subject and Faction artwork itself.
+  .product-details .section-foldable-content img {
+    margin: var(--space-xs) auto var(--space-m);
   }
 
   .product-promises {
@@ -845,6 +980,9 @@
     cursor: zoom-in;
   }
 
+  // A large invisible hit area around a single Astral Flourish arrow: no pill,
+  // no fill, no border, so the gallery keeps its paper and the arrow reads as
+  // part of the artwork rather than a control bolted onto it.
   .product-gallery-prev,
   .product-gallery-next {
     display: inline-flex;
@@ -852,15 +990,16 @@
     justify-content: center;
     min-width: 2.75rem;
     min-height: 2.75rem;
-    border: var(--border-width) solid var(--border-strong);
-    border-radius: var(--radius-pill);
-    background-color: var(--surface-raised);
-    color: var(--text);
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
     font-family: var(--font-heading);
-    font-size: var(--text-l);
+    font-size: clamp(1.5rem, 1.2rem + 1vw, 2.25rem);
     line-height: 1;
     cursor: pointer;
-    transition: border-color var(--duration-s) var(--ease-out), color var(--duration-s) var(--ease-out);
+    text-shadow: 0 0 8px var(--surface), 0 0 2px var(--surface);
+    transition: color var(--duration-s) var(--ease-out), transform var(--duration-s) var(--ease-out);
   }
 
   .product-gallery-prev {
@@ -873,8 +1012,15 @@
 
   .product-gallery-prev:hover,
   .product-gallery-next:hover {
-    border-color: var(--accent);
     color: var(--accent);
+  }
+
+  .product-gallery-prev:hover {
+    transform: translateX(-2px);
+  }
+
+  .product-gallery-next:hover {
+    transform: translateX(2px);
   }
 
   .product-gallery-hint {
@@ -911,6 +1057,8 @@
   .product-gallery-thumbs {
     grid-area: thumbs;
     display: flex;
+    justify-content: center;
+    justify-content: safe center;
     gap: var(--space-xs);
     margin: 0;
     padding: var(--space-xs) 0;
@@ -966,7 +1114,16 @@
     display: none;
   }
 
+  // The dialog is in the top layer, but an explicit fixed position keeps the
+  // UA's absolute fallback from laying it out down the document. Without this,
+  // showModal() scrolls the page to bring the dialog into view, which read as
+  // "closing the enlarged image jumps to the top".
   .lightbox {
+    position: fixed;
+    inset: 0;
+    width: fit-content;
+    height: fit-content;
+    margin: auto;
     max-width: 92vw;
     max-height: 92vh;
     padding: var(--space-m);
@@ -1269,6 +1426,137 @@
     list-style: none;
   }
 
+  // Product curriculum pager. The Spell flow is one of the two navigation
+  // ideas on a product page, so it gets a real panel and two large
+  // destinations instead of two small buttons floating in the whitespace.
+  .curriculum-navigation.section {
+    margin-top: var(--space-xxl);
+  }
+
+  // The step is a section, not a panel: no border or fill, so the two
+  // destinations read as the page's own navigation instead of a boxed widget.
+  .curriculum-step {
+    max-width: 56rem;
+    margin: var(--space-l) auto 0;
+    padding: 0;
+    text-align: center;
+  }
+
+  .curriculum-step-intro {
+    margin: 0;
+    font-size: var(--text-base);
+  }
+
+  .curriculum-step-body {
+    max-width: 52ch;
+    margin: var(--space-s) auto var(--space-l);
+    font-size: var(--text-s);
+    color: var(--text-muted);
+  }
+
+  .curriculum-step-links {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: var(--space-m);
+    margin: 0;
+  }
+
+  .curriculum-step-item {
+    display: grid;
+    gap: var(--space-xxs);
+    min-width: 0;
+    // The section is centred; each destination's label belongs to its own
+    // outer edge instead.
+    text-align: left;
+  }
+
+  .curriculum-step-item:last-child {
+    text-align: right;
+  }
+
+  .curriculum-step-label {
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    letter-spacing: 0.05em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .curriculum-step-link,
+  .curriculum-step-status {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    width: 100%;
+    min-height: var(--space-xl);
+    padding: var(--space-s) var(--space-m);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-m);
+    background-color: var(--surface-sunken);
+  }
+
+  .curriculum-step-link {
+    color: var(--text);
+    font-family: var(--font-accent);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  // The next destination reads as the mirror of the previous one: its name
+  // and trailing arrow sit against the right edge.
+  .curriculum-step-item:last-child .curriculum-step-link {
+    justify-content: flex-end;
+  }
+
+  .curriculum-step-link:hover,
+  .curriculum-step-link:focus-visible {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .curriculum-step-arrow {
+    flex: none;
+    color: var(--accent);
+    font-size: var(--text-base);
+  }
+
+  .curriculum-step-name {
+    min-width: 0;
+    overflow-wrap: anywhere;
+  }
+
+  .curriculum-step-status {
+    justify-content: center;
+    border-style: dashed;
+    font-size: var(--text-s);
+    font-style: italic;
+    color: var(--text-muted);
+  }
+
+  .curriculum-step-full {
+    margin: var(--space-l) 0 0;
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+  }
+
+  .curriculum-step-full a {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.18em;
+  }
+
+  @media all and (max-width: $viewport-m) {
+    .curriculum-step-links {
+      grid-template-columns: 1fr;
+      gap: var(--space-s);
+    }
+
+    .product-buybox .product-promises {
+      columns: 1;
+    }
+  }
+
   .search-page {
     max-width: 52rem;
     margin: var(--space-l) auto 0;
@@ -1323,24 +1611,71 @@
 
   .promo-description {
     max-width: 40rem;
-    margin-inline: auto;
+    margin: 0 auto var(--space-xl);
+  }
+
+  // The promo title's emoji are edge decorations, not part of the sentence:
+  // one at each end of the band leaves the text centred between them.
+  .promo-heading {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-m);
+    width: 100%;
+  }
+
+  // The staff band owns the heading's decoration; the curly pair would fight
+  // the two emoji.
+  .promo-heading::before,
+  .promo-heading::after {
+    content: none;
+  }
+
+  .promo-heading-emoji {
+    flex: none;
+    font-size: var(--text-l);
+    line-height: 1;
+  }
+
+  .promo-heading-text {
+    flex: 1 1 auto;
+    min-width: 0;
+    text-align: center;
+  }
+
+  // A staff band centres a fit-content title; the promo heading needs the full
+  // band so its emoji can reach both edges.
+  .promo .staff-banner-content {
+    width: 100%;
   }
 
   .promo-list {
     display: grid;
     grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
+    grid-auto-rows: 1fr;
     gap: var(--space-m);
-    margin-block: var(--space-l);
-    padding: 0;
-    list-style: none;
   }
 
+  .promo-list > li {
+    display: flex;
+    min-width: 0;
+  }
+
+  .promo-list > li > * {
+    flex: 1;
+  }
+
+  // Same full-bleed strip as the compact product card: the promo image crops
+  // into one rectangle instead of sitting letterboxed in a small square.
   .promo-card {
     display: grid;
-    grid-template-columns: 5.5rem minmax(0, 1fr);
-    align-items: center;
-    gap: var(--space-s);
-    padding: var(--space-s);
+    grid-template-columns: 7rem minmax(0, 1fr);
+    align-items: stretch;
+    gap: 0;
+    width: 100%;
+    height: 100%;
+    padding: 0;
+    overflow: clip;
     border: var(--border-width) solid var(--border);
     border-radius: var(--radius-m);
     background-color: var(--surface-raised);
@@ -1355,17 +1690,19 @@
 
   .promo-card-image {
     width: 100%;
-    height: auto;
-    aspect-ratio: 1;
-    object-fit: contain;
-    border-radius: var(--radius-xs);
+    height: 100%;
+    aspect-ratio: auto;
+    object-fit: cover;
+    border-radius: 0;
     background-color: var(--surface);
   }
 
   .promo-card-body {
     display: grid;
+    align-content: center;
     gap: var(--space-xxs);
     min-width: 0;
+    padding: var(--space-s);
   }
 
   .promo-card-title {
@@ -1542,6 +1879,21 @@
         "buy";
     }
 
+    // Stacked, the intro is a single centred column: the facts, price and
+    // verse otherwise sit on a left edge with the gallery's full width above
+    // them. The buy box keeps its own left-aligned controls.
+    .product-info-intro {
+      text-align: center;
+    }
+
+    .product-info-intro .product-tagline {
+      justify-content: center;
+    }
+
+    .product-body .double-view-item.text-reader > h2 {
+      text-align: center;
+    }
+
     .product-details-column {
       max-width: none;
     }
@@ -1554,7 +1906,11 @@
     }
 
     .product-level-band {
-      padding-block: var(--space-xxs);
+      gap: var(--space-xxxs) var(--space-xs);
+      max-width: calc(100% - var(--space-s));
+      padding: var(--space-xxxs) var(--space-m);
+      font-size: var(--text-xs);
+      letter-spacing: 0.03em;
     }
 
     .product-hero {
@@ -1565,13 +1921,17 @@
       margin-bottom: var(--space-m);
     }
 
+    // Every visible child needs a named row, or the zoom button lands in an
+    // implicit column and halves the stage. It used to squeeze the image to
+    // 153px at 360px wide.
     .product-gallery {
       position: relative;
       grid-template-columns: 1fr;
       grid-template-areas:
         "stage"
         "thumbs"
-        "hint";
+        "hint"
+        "zoom";
     }
 
     .product-gallery-prev,
@@ -1580,7 +1940,6 @@
       top: 30%;
       z-index: 1;
       grid-area: auto;
-      background-color: var(--surface);
     }
 
     .product-gallery-prev {
@@ -1592,7 +1951,7 @@
     }
 
     .product-summary-small {
-      grid-template-columns: 4.5rem minmax(0, 1fr);
+      grid-template-columns: 6rem minmax(0, 1fr);
     }
 
     .product-summary-title,

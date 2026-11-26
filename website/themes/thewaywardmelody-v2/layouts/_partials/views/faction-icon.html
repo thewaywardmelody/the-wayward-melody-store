@@ -1,4 +1,4 @@
+{{/* The sprite is black; .icon inverts it on dark and high-contrast surfaces.
+    Do not pin a colour here: the same icon sits on light and dark cards. */}}
 {{ $faction_name := .context.Section }}
-{{ $invert := or .invert false }}
-{{ $class := cond $invert "icon-black" "icon-white" }}
-<div class="icon faction-icon-{{ $faction_name }} {{ $class }}" aria-hidden="true"></div>
+<div class="icon faction-icon-{{ $faction_name }}" aria-hidden="true"></div>

@@ -1,25 +1,31 @@
 {{/* Ported from the V1 theme for M03 parity. Keep the returned dictionary stable.
 
     M11: the pick is deterministic per (faction, spell) instead of shuffled, so
-    the same link is produced on every build and the result can be cached. */}}
+    the same link is produced on every build and the result can be cached.
+
+    An empty spell means "no previous/next topic". Without this guard the page
+    lookup matched products that have no spell at all and the empty-state
+    button opened an unrelated product instead of the Spell overview. */}}
 {{ $faction := .context.Section }}
 {{ $spell := .spell }}
-{{ $all_pages := partialCached "func/get-all-with-spell.html" (dict "context" .context "spell" $spell) $spell }}
-{{ $matching_pages := where $all_pages "Section" "eq" $faction }}
-{{ $matching_pages = partial "func/pick-seeded.html" (dict "pages" $matching_pages "seed" (printf "%s|%s|faction" $faction $spell) "count" 2) }}
 {{ $url := printf "/spell/%s/" $spell }}
-{{ if eq (len $all_pages) 0 }}{{ $url = "/spell/" }}{{ end }}
-{{ if gt (len $matching_pages) 0 }}
-    {{ $selected_page := index $matching_pages 0 }}
+{{ if $spell }}
+    {{ $all_pages := partialCached "func/get-all-with-spell.html" (dict "context" .context "spell" $spell) $spell }}
+    {{ $matching_pages := where $all_pages "Section" "eq" $faction }}
+    {{ $matching_pages = partial "func/pick-seeded.html" (dict "pages" $matching_pages "seed" (printf "%s|%s|faction" $faction $spell) "count" 2) }}
+    {{ if eq (len $all_pages) 0 }}{{ $url = "/spell/" }}{{ end }}
+    {{ if gt (len $matching_pages) 0 }}
+        {{ $selected_page := index $matching_pages 0 }}
 <!--- This is merely to prevent selecting OURSELVES; if so, select the next one, or abort --->
-    {{ if eq $selected_page .context }}
-        {{ $selected_page = "" }}
-        {{ if gt (len $matching_pages) 1 }}
-            {{ $selected_page = index $matching_pages 1 }}
+        {{ if eq $selected_page .context }}
+            {{ $selected_page = "" }}
+            {{ if gt (len $matching_pages) 1 }}
+                {{ $selected_page = index $matching_pages 1 }}
+            {{ end }}
         {{ end }}
-    {{ end }}
-    {{ if $selected_page }}
-        {{ $url = $selected_page.RelPermalink }}
+        {{ if $selected_page }}
+            {{ $url = $selected_page.RelPermalink }}
+        {{ end }}
     {{ end }}
 {{ end }}
 {{ return $url }}

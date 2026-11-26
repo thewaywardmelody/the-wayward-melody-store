@@ -327,9 +327,6 @@ other = "Contact"
 # M15: product page, gallery, 404 and curriculum shell strings. Agent drafts,
 # pending owner review in docs/editorial/prose-log.md.
 
-[product_level]
-other = "niveau {{ . }}"
-
 [product_faction]
 other = "Faction:"
 
@@ -449,6 +446,10 @@ other = "Talen:"
 
 [product_level_upper]
 other = "NIVEAU {{ . }}"
+
+# Product-card band only: the full word is too wide once the card is narrow.
+[product_level_short]
+other = "Niv{{ . }}"
 
 [product_media_image]
 other = "Afbeelding"
@@ -677,7 +678,7 @@ other = "Klaar voor de volgende stap?"
 other = "Het onderwerp (de \"spell\") van dit product is"
 
 [curriculum_next_body]
-other = "Gebruik de knoppen om <strong>naar het volgende of vorige onderwerp te gaan</strong>. Waar mogelijk kiest het een product van hetzelfde type. Anders kom je op de overzichtspagina uit."
+other = "Gebruik de twee knoppen hieronder om <strong>naar het volgende of vorige onderwerp te gaan</strong>. Waar mogelijk opent de link materiaal uit dezelfde Faction; anders kom je op de overzichtspagina van dat onderwerp uit."
 
 [curriculum_next_full_before]
 other = "Of bekijk het"
@@ -693,6 +694,12 @@ other = "Geen vorig onderwerp :("
 
 [curriculum_no_next]
 other = "Geen volgend onderwerp :("
+
+[curriculum_prev_label]
+other = "Vorig onderwerp"
+
+[curriculum_next_label]
+other = "Volgend onderwerp"
 
 [curriculum_other_title]
 other = "Een andere aanpak proberen?"

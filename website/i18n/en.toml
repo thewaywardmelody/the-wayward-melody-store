@@ -326,9 +326,6 @@ other = "Contact"
 # M15: product page, gallery, 404 and curriculum shell strings. English values
 # reproduce the visible text that used to be hard-coded in the templates.
 
-[product_level]
-other = "level {{ . }}"
-
 [product_faction]
 other = "Faction:"
 
@@ -448,6 +445,10 @@ other = "Languages:"
 
 [product_level_upper]
 other = "LEVEL {{ . }}"
+
+# Product-card band only: the full word is too wide once the card is narrow.
+[product_level_short]
+other = "Lv{{ . }}"
 
 [product_media_image]
 other = "Image"
@@ -676,7 +677,7 @@ other = "Ready for the next step?"
 other = "The Spell (or \"educational topic\") of this product is"
 
 [curriculum_next_body]
-other = "Use the buttons to <strong>navigate to the next or previous Spell</strong>. It selects a product of the same type if possible. Otherwise it brings you to the overview page."
+other = "Use the two links below to <strong>move to the next or previous Spell</strong>. Where possible the link opens a resource from the same Faction; otherwise it opens that Spell's overview."
 
 [curriculum_next_full_before]
 other = "Or visit the"
@@ -692,6 +693,12 @@ other = "No Previous Topic :("
 
 [curriculum_no_next]
 other = "No Next Topic :("
+
+[curriculum_prev_label]
+other = "Previous topic"
+
+[curriculum_next_label]
+other = "Next topic"
 
 [curriculum_other_title]
 other = "Try another approach?"

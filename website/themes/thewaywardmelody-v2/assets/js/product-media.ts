@@ -272,7 +272,10 @@ const createLightbox = (): HTMLDialogElement => {
   });
   dialog.addEventListener("close", () => {
     content.replaceChildren();
-    lightboxReturnFocus?.focus();
+    // Do not scroll the gallery back into view: the reader is usually exactly
+    // where they left it, and a focus scroll reads as a jump to the top when
+    // the opener sits above the fold.
+    lightboxReturnFocus?.focus({ preventScroll: true });
     lightboxReturnFocus = null;
   });
   document.body.append(dialog);

@@ -1334,6 +1334,12 @@
     text-align: center;
   }
 
+  // The footer search copy and its field are two blocks, not one line of
+  // text; the form needs its own breathing room below the paragraph.
+  .site-footer .search-block .search-form {
+    margin-top: var(--space-l);
+  }
+
   .search-form {
     display: flex;
     flex-wrap: wrap;

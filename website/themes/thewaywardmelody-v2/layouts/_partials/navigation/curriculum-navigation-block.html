@@ -6,33 +6,41 @@
 {{ if $spell_data_current }}
 <section class="section curriculum-navigation">
     <h2 class="heading-decorations">{{ i18n "curriculum_next_title" }}</h2>
-    <div class="text-reader align-center">
-        <p>{{ i18n "curriculum_next_before" }} <a href="/spell/{{ $curriculum_data.current }}/">{{ $spell_data_current.label }}</a>.</p>
-        <p>{{ i18n "curriculum_next_body" | safeHTML }}</p>
-        <p>{{ i18n "curriculum_next_full_before" }} <a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/curriculum/") }}">{{ i18n "curriculum_next_full_link" }}</a> {{ i18n "curriculum_next_full_after" }}</p>
+    <div class="curriculum-step">
+        <p class="curriculum-step-intro">{{ i18n "curriculum_next_before" }} <a href="/spell/{{ $curriculum_data.current }}/">{{ $spell_data_current.label }}</a>.</p>
+        <p class="curriculum-step-body">{{ i18n "curriculum_next_body" | safeHTML }}</p>
+
+        <nav class="curriculum-step-nav" aria-label="{{ i18n "nav_previous_next_spell" }}">
+            <ul class="curriculum-step-links remove-list-styling">
+                <li class="curriculum-step-item">
+                    <span class="curriculum-step-label">{{ i18n "curriculum_prev_label" }}</span>
+                    {{ $previous_spell_data := index .Site.Data.spells $curriculum_data.previous }}
+                    {{ if $previous_spell_data }}
+                        <a href="{{ $curriculum_data.previous_url }}" class="curriculum-step-link">
+                            <span class="curriculum-step-arrow" aria-hidden="true">&larr;</span>
+                            <span class="curriculum-step-name">{{ $previous_spell_data.label }}</span>
+                        </a>
+                    {{ else }}
+                        <span class="curriculum-step-status">{{ i18n "curriculum_no_prev" }}</span>
+                    {{ end }}
+                </li>
+                <li class="curriculum-step-item">
+                    <span class="curriculum-step-label">{{ i18n "curriculum_next_label" }}</span>
+                    {{ $next_spell_data := index .Site.Data.spells $curriculum_data.next }}
+                    {{ if $next_spell_data }}
+                        <a href="{{ $curriculum_data.next_url }}" class="curriculum-step-link">
+                            <span class="curriculum-step-name">{{ $next_spell_data.label }}</span>
+                            <span class="curriculum-step-arrow" aria-hidden="true">&rarr;</span>
+                        </a>
+                    {{ else }}
+                        <span class="curriculum-step-status">{{ i18n "curriculum_no_next" }}</span>
+                    {{ end }}
+                </li>
+            </ul>
+        </nav>
+
+        <p class="curriculum-step-full">{{ i18n "curriculum_next_full_before" }} <a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/curriculum/") }}">{{ i18n "curriculum_next_full_link" }}</a> {{ i18n "curriculum_next_full_after" }}</p>
     </div>
-
-    <nav aria-label="{{ i18n "nav_previous_next_spell" }}">
-        <ul class="curriculum-navigation-links remove-list-styling">
-            {{ if $curriculum_data.current }}
-                {{ $spell_data := index .Site.Data.spells $curriculum_data.previous }}
-                {{ if $spell_data }}
-                    <li><a href="{{ $curriculum_data.previous_url }}" class="button button-secondary button-size-m">&laquo; {{ $spell_data.label }}</a></li>
-                {{ else }}
-                    <li><span class="pagination-status">{{ i18n "curriculum_no_prev" }}</span></li>
-                {{ end }}
-            {{ end }}
-
-            {{ if $curriculum_data.current }}
-                {{ $spell_data := index .Site.Data.spells $curriculum_data.next }}
-                {{ if $spell_data }}
-                    <li><a href="{{ $curriculum_data.next_url }}" class="button button-secondary button-size-m">{{ $spell_data.label }} &raquo;</a></li>
-                {{ else }}
-                    <li><span class="pagination-status">{{ i18n "curriculum_no_next" }}</span></li>
-                {{ end }}
-            {{ end }}
-        </ul>
-    </nav>
 
     <h2 class="heading-decorations">{{ i18n "curriculum_other_title" }}</h2>
     <div class="text-reader align-center">

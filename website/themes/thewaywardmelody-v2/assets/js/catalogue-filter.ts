@@ -184,6 +184,10 @@ const initCatalogue = (): void => {
   };
 
   const render = (): void => {
+    // The grid backfills the one-column gap beside a two-track card only in
+    // the default browse order; an explicit sort keeps its reading order and
+    // therefore its row flow (see _catalogue.scss).
+    grid.dataset.sort = sort;
     const visible = items.filter((item) => matches(item, state));
     const shownSet = new Set(visible.slice(0, limit));
 

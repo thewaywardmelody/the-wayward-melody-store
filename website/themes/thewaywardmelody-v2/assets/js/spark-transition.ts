@@ -39,8 +39,8 @@ const ELONGATE = 1.5;
 // neighbours, and the row pitch is 2.1 radii, so the rows interlock. Because
 // every spark in a row is identical and evenly spaced, that spacing is enough
 // to guarantee that no two sparks touch.
-const PACK_GAP = 0.06;
-const ROW_PITCH = 2.1;
+const PACK_GAP = 0.04;
+const ROW_PITCH = 1.9;
 
 // Each row upward is this much smaller; the gaps therefore grow by the same
 // factor, which is what dissolves the dither into a loose drift.
@@ -177,7 +177,7 @@ function drawFooterField(
   rng: Rng
 ): Buckets {
   const buckets = emptyBuckets();
-  const pitch = height / FOOTER_ROWS;
+  const pitch = height / FOOTER_ROWS * 0.66;
   const baseRadius = Math.min(
     MAX_RADIUS,
     width * MAX_RADIUS_RATIO,
@@ -193,9 +193,9 @@ function drawFooterField(
     // because the footer is the same colour the cut is invisible.
     const y = height - row * pitch;
     const depth = clamp01(y / height);
-    const loose = row / (FOOTER_ROWS - 1);
+    const loose = 0.2 * row / (FOOTER_ROWS - 1);
     const shift = row % 2 === 1 ? 0.5 : 0;
-    const cell = width / (columns + shift);
+    const cell = width / columns;
 
     for (let index = 0; index < columns; index += 1) {
       const x = (index + 0.5 + shift) * cell;
@@ -235,7 +235,7 @@ function drawFooterField(
 
 function drawTop(width: number, height: number, rng: Rng): Buckets {
   const buckets = emptyBuckets();
-  const rows = 6;
+  const rows = 5;
   // A phone is narrow, but the fallout still has to read as a field rather than
   // three stray dots, so the density floor sits well above the footer's.
   const density = Math.max(0.9, Math.min(1.9, width / 820));
@@ -247,7 +247,7 @@ function drawTop(width: number, height: number, rng: Rng): Buckets {
     // the fallout reads as continuing off-screen. Each spark is then jittered
     // off its row line: an even start would draw a ruled edge at the top.
     const y = lerp(-height * 0.12, height * 0.94, Math.pow(t, 0.9));
-    const count = Math.max(2, Math.round(lerp(14, 3, t) * density));
+    const count = Math.max(2, Math.round(lerp(12, 3, t) * density));
 
     for (let index = 0; index < count; index += 1) {
       const x = rng() * width;

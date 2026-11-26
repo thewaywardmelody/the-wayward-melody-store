@@ -653,6 +653,10 @@ $heights: (
     "dark-light-mode": 36,
   );
 
+  // The sprite paths are near-black. Dark is the default even without a mode
+  // class (the boot script cannot run), so the base inverts to white; light
+  // mode is the explicit unfiltered state below. Do not add a filter to a new
+  // icon class.
   .icon {
     display: inline-block;
     width: 1em;
@@ -661,6 +665,15 @@ $heights: (
     margin-right: 0.15em;
     background-size: 800%;
     filter: invert(1);
+  }
+
+  // At the narrowest card sizes the product band keeps its three labels and
+  // drops the icons first. This lives in the utilities layer because .icon's
+  // display is declared here; a components-layer rule would lose to it.
+  @container (max-width: 24rem) {
+    .icon-card-band {
+      display: none;
+    }
   }
 
   // The footer icon is the first box in its link, so the utility's inline
@@ -680,8 +693,15 @@ $heights: (
     filter: invert(1);
   }
 
-  .icon-black {
-    filter: none;
+  // A sprite icon standing in for the subject/Faction artwork in a foldable
+  // header. The sprite offsets are in em, so the font size has to match the
+  // 36px box; sizing only the box cropped several cells at once.
+  .icon-foldable {
+    flex: none;
+    width: var(--space-l);
+    height: var(--space-l);
+    margin: 0;
+    font-size: var(--space-l);
   }
 
   html.light-mode .icon,
@@ -691,16 +711,37 @@ $heights: (
     filter: none;
   }
 
-  .mode-dark .icon,
-  .mode-dark .icon-big,
-  html.dark-mode .icon,
-  html.dark-mode .icon-big {
-    filter: invert(1);
+  // The summary band is a light pastel in every mode, so its icons stay dark
+  // even when the page is dark. Declared after the mode rules (same layer), so
+  // it also wins over the base inversion.
+  .product-summary-band a .icon {
+    filter: none;
   }
 
-  .mode-dark .icon-black,
-  html.dark-mode .icon-black {
+  // The taxonomy fallback has no artwork in any sprite. A drawn question mark
+  // keeps the slot's box and follows the surrounding text colour, so it reads
+  // in light and dark without relying on the icon filter.
+  .icon.subject-icon-miscellaneous,
+  .icon-big.subject-icon-miscellaneous {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background-image: none;
     filter: none;
+    color: currentColor;
+    font-family: var(--font-accent);
+    font-weight: 700;
+    line-height: 1;
+    text-align: center;
+  }
+
+  .icon.subject-icon-miscellaneous::before,
+  .icon-big.subject-icon-miscellaneous::before {
+    content: "?";
+  }
+
+  .icon-big.subject-icon-miscellaneous {
+    font-size: var(--text-xl);
   }
 
   @each $name, $offset in $metadata-icons {

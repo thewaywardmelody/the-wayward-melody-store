@@ -132,7 +132,7 @@
 
             {{/* data-pagefind-ignore: the product pages are the search results;
                  indexing 371 duplicate card snippets would bury them. */}}
-            <ul class="product-list catalogue-grid remove-list-styling" data-catalogue-grid data-pagefind-ignore>
+            <ul class="product-list catalogue-grid" data-catalogue-grid data-pagefind-ignore>
                 {{ range $products }}
                 {{ $facets := partialCached "func/get-product-facets.html" . .RelPermalink }}
                 <li class="catalogue-item" data-catalogue-item

@@ -368,7 +368,7 @@ Shape rules:
 
 **Faction / section page:** staff header with faction icon and title; one-paragraph intro; product grid; pagination; cross-links to levels/subjects/spells.
 
-**Product page:** the same staff banner as every other page, carrying the product name; then the level band, image on the left, metadata/buy box on the right; description and details below; curriculum navigation; related products. The name is not repeated below the banner. On mobile, image then facts and buy box then details.
+**Product page:** the same staff banner as every other page, carrying the product name; then the level ribbon hung from the banner's lower edge, image on the left, metadata/buy box on the right; description and details below; curriculum navigation; related products. The name is not repeated below the banner. On mobile, image then facts and buy box then details.
 
 **Article / library:** staff header; breadcrumbs; table of contents; prose measure; related articles.
 
@@ -453,7 +453,7 @@ It carries:
 - the title, the verse description, the primary "Explore" link and a buy button when available;
 - an optional language line.
 
-V2 rules: the card has no padding of its own; the body carries the inset, so the image runs to the card edge and is clipped by the card radius. Card actions stack in one column and every control fills the card width. The band is one line at every width (`--text-xs`, small gaps, `nowrap`, ellipsis rather than a second line). Listing grids are mosaics: `repeat(auto-fill, minmax(19rem, 1fr))` and `grid-auto-flow: dense`. Above `$viewport-l` a horizontal card gets its own grid row (`grid-column: 1 / -1`) so a taller neighbour cannot stretch it, but the card is centred and capped at **50rem** — about two vertical columns plus their gap — with a 50/50 image/copy split. It is not a full-width banner. Below `$viewport-l` it stays one normal column and stacks; a portrait image never becomes a full-width billboard. The card is a single link target plus explicit buttons, not a giant clickable div. The image keeps its width/height and responsive `srcset`. On mobile the card is full width, actions stack, and the title/links may centre.
+V2 rules: the card has no padding of its own; the body carries the inset, so the image runs to the card edge and is clipped by the card radius. Card actions stack in one column and every control fills the card width. The band is one line at every width: `--text-xs` steps down with the card's own container width, the icons leave below 24rem, and only then does the text ellipsise. Listing grids are mosaics: `repeat(auto-fill, minmax(19rem, 1fr))` and `grid-auto-flow: dense`. Above `$viewport-l` a horizontal card gets its own grid row (`grid-column: 1 / -1`) so a taller neighbour cannot stretch it, but the card is centred and capped at **50rem** — about two vertical columns plus their gap — with a 50/50 image/copy split. It is not a full-width banner. Below `$viewport-l` it stays one normal column and stacks; a portrait image never becomes a full-width billboard. The card is a single link target plus explicit buttons, not a giant clickable div. The image keeps its width/height and responsive `srcset`. On mobile the card is full width, actions stack, and the title/links may centre.
 
 ### 8.3 Metadata chips
 
@@ -655,7 +655,7 @@ Subject order: language 0, mathematics 1, science 2, skills 3, social 4, world 5
 
 Rules:
 
-- Icons are 1em by default and inherit text colour; `.icon` inverts for dark surfaces, `.icon-black` opts out.
+- Icons are 1em by default. The sprites are black, so light mode shows them unfiltered and dark/high-contrast mode inverts them to white. A surface that is light in every mode (the product summary band) keeps `filter: none`. `.icon-foldable` is the 36px size used beside a foldable header title; its font size must match the box because sprite offsets are in `em`. A subject with no artwork (Miscellaneous) renders a text question mark that follows the surrounding text colour instead of a sprite.
 - An icon next to a label is decorative; the label carries the meaning. An icon-only link needs an `aria-label` and a tooltip/title.
 - Do not mix icon styles. Do not add emoji as icons.
 - New icons require an updated sprite and a documented offset in this file.

@@ -190,7 +190,7 @@
   .section-foldable-header {
     display: flex;
     align-items: center;
-    justify-content: space-between;
+    justify-content: flex-start;
     gap: var(--space-s);
     width: 100%;
     padding: var(--space-s) var(--space-m);
@@ -207,9 +207,26 @@
     border: 0;
   }
 
+  // The title takes the free space so the chevron stays on the right edge,
+  // whether or not the header also carries an icon.
+  .section-foldable-title {
+    flex: 1 1 auto;
+    min-width: 0;
+  }
+
+  // A subject or Faction image reused as the foldable's own icon. Decorative:
+  // the header text already names it.
+  .section-foldable-icon {
+    flex: none;
+    width: var(--space-l);
+    height: var(--space-l);
+    object-fit: contain;
+  }
+
   .section-foldable-header::after {
     content: "▾";
     flex: none;
+    margin-left: auto;
     color: var(--accent);
   }
 
@@ -729,6 +746,14 @@
     margin-top: calc(var(--space-xl) * -1);
   }
 
+  // Product pages wrap the banner in .product-header for Pagefind, so the rule
+  // above never reached it and the product title paid the page's top padding a
+  // second time. Keep the product header as close to the site header as every
+  // other page banner.
+  .page > .product-header:first-child > .staff-banner:first-child {
+    margin-top: calc(var(--space-xl) * -1);
+  }
+
   .staff-banner-svg {
     position: absolute;
     top: 50%;
@@ -1119,7 +1144,8 @@
       padding-inline: var(--space-s);
     }
 
-    .page > .staff-banner:first-child {
+    .page > .staff-banner:first-child,
+    .page > .product-header:first-child > .staff-banner:first-child {
       margin-top: calc(var(--space-m) * -1);
     }
   }

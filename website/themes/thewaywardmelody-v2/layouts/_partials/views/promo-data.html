@@ -23,7 +23,7 @@
         {{ $first_image_name := replace $first_image_url .RelPermalink "" }}
         {{ with .Resources.Get $first_image_name }}
             {{ if eq .MediaType.MainType "image" }}
-                {{ $image_transformed := .Process "resize 250x" }}
+                {{ $image_transformed := .Process "resize 750x" }}
                 {{ $first_image_url = $image_transformed.RelPermalink }}
             {{ end }}
         {{ end }}

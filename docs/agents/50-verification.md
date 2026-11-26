@@ -117,9 +117,15 @@ bun scripts/visual-audit.ts _gen/stylecheck
 It serves the build on loopback and checks the home, Faction listing, charm
 listing, library and Dutch home at 1440 / 768 / 360 in light mode, plus the
 Faction listing in dark mode. It measures footer heading/icon/text edges and row pitch, the
-restored favourites and quick-links groups, horizontal-card width and 50/50
-split, vertical-card image width, failed images and actual horizontal
-scrollability. Screenshots land in `_gen/visual/`.
+restored favourites and quick-links groups, the horizontal card's two-track span
+and 50/50 split, vertical-card image width, failed images and actual horizontal
+scrollability. It also fails if anything inside `main` sets its own vertical
+scrollbar (the page owns the only one), if any icon on the page — header and footer
+included — does not match the active mode (black in light, inverted in dark;
+the always-light summary band and the text-only Miscellaneous fallback are the
+pinned exceptions), and if the compact product/promo cards differ in height or
+their image does not fill the left strip. Screenshots land in
+`_gen/visual/`.
 
 The first run needs `bun install` and `bunx playwright install chromium`.
 Playwright is a development dependency (ADR 0024); it is not part of the
@@ -141,6 +147,20 @@ narrow-screen Menu (present, labelled, `aria-current="page"`, laid out), the
 360 px overflow. It writes
 `catalogue-*.png` to `_gen/visual/` for the visual review (default, rail,
 load-more, filtered and empty, at 1440/768/360 in light and dark).
+
+### 3.4 Bundle audit
+
+```bash
+bun run audit:bundle
+```
+
+Bundle pages are drafts, so the script builds the draft site first. It checks
+every rendered bundle page: each card's buy button must still carry a non-empty
+`data-commerce-images` list (the gallery and variant picker read it), and Add
+Bundle must add exactly the button selected in each card's variant dropdown, not
+every variant in the card. The fixture under
+`website/content/magimerchants/test-bundle/` is permanent and deliberately
+stays a draft; do not replace it with an ad-hoc page when changing bundle code.
 
 ## 4. Accessibility
 

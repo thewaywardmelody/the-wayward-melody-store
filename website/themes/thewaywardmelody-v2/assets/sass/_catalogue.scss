@@ -81,12 +81,11 @@
 
   @media all and (min-width: $viewport-l) {
     // On a wide screen the rail is always open, so the disclosure would be a
-    // control that never closes.
+    // control that never closes. The rail used to be sticky with its own
+    // vertical scrollbar, which put a second scrollbar beside the page's. The
+    // page is the only scroller now: the rail starts at the top of its column
+    // and travels with it, so every filter stays reachable.
     .catalogue-filters {
-      position: sticky;
-      top: var(--space-m);
-      max-height: calc(100vh - var(--space-l));
-      overflow-y: auto;
       padding: var(--space-m);
     }
 
@@ -205,9 +204,22 @@
     font: inherit;
   }
 
-  // The card grid keeps the product-list mosaic, but sorted results must read
-  // in DOM order, so a row is never re-packed by the dense flow.
+  // The list reset lives here rather than in a utility class: the utility
+  // layer's margin:0 was winning over the grid's own spacing and pinning the
+  // cards to the toolbar's rule.
+  //
+  // A wide card is two tracks. In the default curriculum browse the next card
+  // backfills the one-column gap it leaves, so a row never ends half empty.
+  // An explicit sort keeps row flow: its visible order must match the sort, and
+  // backfilling would move a later card ahead of an earlier one.
   .catalogue-grid {
+    grid-auto-flow: row dense;
+    margin-block: var(--space-l);
+    padding: 0;
+    list-style: none;
+  }
+
+  .catalogue-grid[data-sort]:not([data-sort="curriculum"]) {
     grid-auto-flow: row;
   }
 

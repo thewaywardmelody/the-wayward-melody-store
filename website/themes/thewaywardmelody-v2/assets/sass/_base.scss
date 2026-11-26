@@ -71,6 +71,33 @@
     // The root has to clip, not body: only the root's overflow reaches the
     // viewport, so a body-only clip still scrolls sideways by the scrollbar.
     overflow-x: clip;
+    // The scrollbar is part of the page, not the operating system. `scrollbar-
+    // color` covers Firefox and current Chromium; the WebKit rules below cover
+    // older Safari, which ignores the standard properties.
+    scrollbar-color: var(--border-strong) var(--surface-sunken);
+  }
+
+  *::-webkit-scrollbar {
+    width: var(--space-s);
+    height: var(--space-s);
+  }
+
+  *::-webkit-scrollbar-track {
+    background-color: var(--surface-sunken);
+  }
+
+  *::-webkit-scrollbar-thumb {
+    border: var(--border-width) solid var(--surface-sunken);
+    border-radius: var(--radius-pill);
+    background-color: var(--border-strong);
+  }
+
+  *::-webkit-scrollbar-thumb:hover {
+    background-color: var(--accent);
+  }
+
+  *::-webkit-scrollbar-corner {
+    background-color: var(--surface-sunken);
   }
 
   body {

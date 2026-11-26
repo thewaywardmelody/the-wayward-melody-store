@@ -21,15 +21,15 @@
 <article class="product-summary product-summary--{{ $layout }}" data-section="{{ $section }}"{{ with $preview }} data-preview-src="{{ . }}"{{ end }}>
     <div class="product-summary-band {{ $level_data.class }}">
         <a href="{{ $subject_data.url }}" class="hover_underline">
-            <span class="icon subject-icon-{{ $subject_data.single }}" aria-hidden="true"></span>
+            <span class="icon icon-card-band subject-icon-{{ $subject_data.single }}" aria-hidden="true"></span>
             <span>{{ $subject_data.single | upper }}</span>
         </a>
         <a href="{{ $level_data.url }}" class="hover_underline">
-            <span class="icon metadata-icon-level" aria-hidden="true"></span>
-            <span>{{ i18n "product_level_upper" $level_data.string }}</span>
+            <span class="icon icon-card-band metadata-icon-level" aria-hidden="true"></span>
+            <span>{{ i18n "product_level_short" $level_data.string }}</span>
         </a>
         <a href="/{{ $section }}/" class="hover_underline">
-            <span class="icon faction-icon-{{ $section }}" aria-hidden="true"></span>
+            <span class="icon icon-card-band faction-icon-{{ $section }}" aria-hidden="true"></span>
             <span>{{ $section | upper }}</span>
         </a>
     </div>
@@ -91,7 +91,7 @@
             <p class="product-summary-tagline">{{ $tagline | safeHTML }}</p>
         {{ else }}
             <p class="product-summary-tagline">
-                {{ partial "views/faction-icon.html" (dict "context" $page "invert" true) }}
+                {{ partial "views/faction-icon.html" (dict "context" $page) }}
                 <a href="{{ $page.CurrentSection.RelPermalink }}" class="hover_underline">{{ $section | upper }}</a>
             </p>
         {{ end }}
@@ -101,11 +101,13 @@
             <a href="{{ $page.Permalink }}" class="button button-size-m">{{ i18n "product_explore" $page.Title }}</a>
             {{ if gt (len $data.products) 0 }}
                 {{ if $data.single_button }}
-                    {{/* A summary card has no variant picker and no gallery to
-                         swap, so the neutral image list has no reader here: it
-                         was the largest attribute on the page. Variant and
-                         bundle buttons keep theirs. */}}
-                    {{ partial "products/product-button.html" (merge (index $data.products 0) (dict "images" slice)) }}
+                    {{/* A plain summary card has no variant picker and no gallery
+                         to swap, so the neutral image list has no reader here:
+                         it was the largest attribute on the page. Bundle cards
+                         keep theirs for their variant picker and gallery. */}}
+                    {{ $button_data := index $data.products 0 }}
+                    {{ if not $bundle }}{{ $button_data = merge $button_data (dict "images" slice) }}{{ end }}
+                    {{ partial "products/product-button.html" $button_data }}
                 {{ else if $bundle }}
                     {{/* A bundle is bought product by product, so each card needs
                          its own variant choice; otherwise the bundle silently
