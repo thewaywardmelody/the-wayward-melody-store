@@ -927,3 +927,99 @@ other = "Vrolijk kerstfeest!"
 
 [seasonal_dismiss]
 other = "Sluit de seizoensgroet"
+
+# Catalogue labels. Drafts: /nl/catalogue/ is not published until the Dutch
+# product catalogue exists, but the rail should not need new copy when it is.
+
+[nav_catalogue]
+other = "Catalogus"
+
+[catalogue_filters]
+other = "Filters"
+
+[catalogue_clear]
+other = "Alles wissen"
+
+[catalogue_skip]
+other = "Naar de producten"
+
+[catalogue_sort]
+other = "Sorteer op"
+
+[catalogue_sort_curriculum]
+other = "Leerplan"
+
+[catalogue_sort_price_asc]
+other = "Prijs: laag naar hoog"
+
+[catalogue_sort_price_desc]
+other = "Prijs: hoog naar laag"
+
+[catalogue_sort_age_asc]
+other = "Leeftijd: jongst eerst"
+
+[catalogue_sort_newest]
+other = "Nieuwste"
+
+[catalogue_product_one]
+other = "product"
+
+[catalogue_product_many]
+other = "producten"
+
+[catalogue_empty]
+other = "Niets in de catalogus komt overeen met deze combinatie."
+
+[catalogue_noscript]
+other = "Alle producten staan hieronder. Filteren en sorteren vereisen JavaScript."
+
+[catalogue_group_age]
+other = "Leeftijd"
+
+[catalogue_group_subject]
+other = "Vak"
+
+[catalogue_group_type]
+other = "Producttype"
+
+[catalogue_group_level]
+other = "Niveau"
+
+[catalogue_group_price]
+other = "Prijs"
+
+[catalogue_group_format]
+other = "Formaat"
+
+[catalogue_format_bundle]
+other = "Bundel"
+
+[catalogue_group_faction]
+other = "Factie"
+
+[catalogue_load_more]
+other = "Meer producten laden"
+
+[catalogue_age_2_5]
+other = "Leeftijd 2–5"
+
+[catalogue_age_6_8]
+other = "Leeftijd 6–8"
+
+[catalogue_age_9_11]
+other = "Leeftijd 9–11"
+
+[catalogue_age_12_plus]
+other = "Leeftijd 12+"
+
+[catalogue_price_free]
+other = "Gratis"
+
+[catalogue_price_under_10]
+other = "€1–€9,99"
+
+[catalogue_price_10_20]
+other = "€10–€19,99"
+
+[catalogue_price_20_plus]
+other = "€20 en meer"

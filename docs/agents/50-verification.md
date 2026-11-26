@@ -126,6 +126,22 @@ Playwright is a development dependency (ADR 0024); it is not part of the
 deployed build. A pass is structural evidence, not an accessibility or pixel
 conformance result. Look at the screenshots before reporting a visual change.
 
+### 3.3 Catalogue audit
+
+```bash
+bun scripts/catalogue-audit.ts _gen/stylecheck
+```
+
+Checks the catalogue against the DOM rather than its own counter: initial
+batching and load more, OR/AND matching, every option count, price and format
+groups, clearing, URL restore (including unknown values), all four sort orders,
+keyboard toggling, the no-JavaScript state, the Catalogue entry in the
+narrow-screen Menu (present, labelled, `aria-current="page"`, laid out), the
+250 KB gzip HTML weight budget (the measured size is printed on every run) and
+360 px overflow. It writes
+`catalogue-*.png` to `_gen/visual/` for the visual review (default, rail,
+load-more, filtered and empty, at 1440/768/360 in light and dark).
+
 ## 4. Accessibility
 
 Manual, per [milestone 12](../../roadmap/milestone-12-accessibility.md):

@@ -25,6 +25,10 @@
   menu = "library"
 
 [[primary]]
+  key = "nav_catalogue"
+  path = "/catalogue/"
+
+[[primary]]
   key = "nav_search"
   path = "/info/search/"
 
@@ -60,6 +64,11 @@
   key = "footer_for_parents"
   path = "/info/for-parents/"
   icon = "metadata-icon-age"
+
+[[footer.store]]
+  key = "nav_catalogue"
+  path = "/catalogue/"
+  icon = "metadata-icon-categories"
 
 [[footer.store]]
   key = "nav_search"

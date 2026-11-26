@@ -23,7 +23,7 @@
         data-commerce-price="{{ $item.price }}"
         data-commerce-url="{{ $item.url }}"
         data-commerce-image="{{ $item.image }}"
-        data-commerce-images="{{ $images }}"
+        {{ with $images }}data-commerce-images="{{ . }}"{{ end }}
         data-commerce-description="{{ $item.description | plainify }}"
         data-commerce-categories="{{ $categories }}"
         data-commerce-shippable="{{ $item.shippable }}"
@@ -40,7 +40,6 @@
         data-item-price="{{ $item.price }}"
         {{ with $item.file }} data-item-file-guid="{{ . }}" {{ end }}
         data-item-image="{{ $item.image }}"
-        data-item-images="{{ $images }}"
         data-item-url="{{ $item.url }}"
         data-item-max-quantity="{{ $item.max_quantity }}"
         data-item-shippable="{{ $item.shippable }}"

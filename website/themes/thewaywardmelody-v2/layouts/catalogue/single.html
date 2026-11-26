@@ -1,0 +1,173 @@
+{{ define "main" }}
+{{ partial "views/staff-banner.html" (dict "context" . "size" "l" "breadcrumbs" true) }}
+
+{{/* The whole catalogue on one page (docs/store-filtering-plan.md, ADR 0025).
+     Every card is the normal products/product-summary.html partial, so a filter
+     can only hide or reorder a card; it can never introduce a second card
+     shape. The facet values live on the <li>, not on the card. */}}
+{{ $products := sort (where site.RegularPages "Type" "product") ".Title" "asc" }}
+
+{{/* The rail only offers values that this catalogue actually contains, so no
+     option can match nothing from the start. */}}
+{{ $subject_values := slice }}
+{{ $charm_values := slice }}
+{{ $faction_values := slice }}
+{{ range $products }}
+    {{ $facets := partialCached "func/get-product-facets.html" . .RelPermalink }}
+    {{ range $facets.subjects }}{{ $subject_values = $subject_values | append . }}{{ end }}
+    {{ range $facets.charms }}{{ $charm_values = $charm_values | append . }}{{ end }}
+    {{ $faction_values = $faction_values | append $facets.faction }}
+{{ end }}
+{{ $subject_values = $subject_values | uniq | sort }}
+{{ $charm_values = $charm_values | uniq | sort }}
+{{ $faction_values = $faction_values | uniq }}
+
+{{/* Factions keep the curriculum's path order; anything outside that list is
+     appended alphabetically so a new Faction still appears. */}}
+{{ $ordered_factions := slice }}
+{{ range site.Data.curriculum.factions }}
+    {{ if in $faction_values . }}{{ $ordered_factions = $ordered_factions | append . }}{{ end }}
+{{ end }}
+{{ range sort $faction_values }}
+    {{ if not (in $ordered_factions .) }}{{ $ordered_factions = $ordered_factions | append . }}{{ end }}
+{{ end }}
+
+{{ $subject_options := slice }}
+{{ range $subject_values }}
+    {{ $subject_options = $subject_options | append (dict "value" . "label" (partial "func/get-term-label.html" (dict "context" $ "key" "subject" "value" .))) }}
+{{ end }}
+
+{{ $charm_options := slice }}
+{{ range $charm_values }}
+    {{ $charm_options = $charm_options | append (dict "value" . "label" (partial "func/get-term-label.html" (dict "context" $ "key" "charm" "value" .))) }}
+{{ end }}
+
+{{ $level_options := slice }}
+{{ range $level_index, $level_data := site.Data.levels.levels }}
+    {{ if gt $level_index 0 }}
+        {{ $level_options = $level_options | append (dict "value" (string $level_index) "label" (printf "%d. %s" $level_index $level_data.label)) }}
+    {{ end }}
+{{ end }}
+
+{{ $faction_options := slice }}
+{{ range $ordered_factions }}
+    {{ $faction_options = $faction_options | append (dict "value" . "label" (humanize .)) }}
+{{ end }}
+
+{{ $age_options := slice
+    (dict "value" "2-5" "label" (i18n "catalogue_age_2_5"))
+    (dict "value" "6-8" "label" (i18n "catalogue_age_6_8"))
+    (dict "value" "9-11" "label" (i18n "catalogue_age_9_11"))
+    (dict "value" "12-plus" "label" (i18n "catalogue_age_12_plus"))
+}}
+
+{{ $price_options := slice
+    (dict "value" "free" "label" (i18n "catalogue_price_free"))
+    (dict "value" "under-10" "label" (i18n "catalogue_price_under_10"))
+    (dict "value" "10-20" "label" (i18n "catalogue_price_10_20"))
+    (dict "value" "20-plus" "label" (i18n "catalogue_price_20_plus"))
+}}
+
+{{/* Only Digital has products today; Physical and Bundle are here because the
+     owner expects physical goods, and a zero count is honest in the meantime. */}}
+{{ $format_options := slice
+    (dict "value" "digital" "label" (i18n "product_kind_digital"))
+    (dict "value" "physical" "label" (i18n "product_kind_physical"))
+    (dict "value" "bundle" "label" (i18n "catalogue_format_bundle"))
+}}
+
+<section class="section page-catalogue">
+    {{ with .Content }}<div class="text-reader align-center catalogue-intro">{{ . }}</div>{{ end }}
+
+    {{/* Reuses the shell's skip link: hidden until focused, so it does not sit
+         above the rail as a stray label. */}}
+    <a class="skip-link" href="#catalogue-results">{{ i18n "catalogue_skip" }}</a>
+
+    <div class="catalogue-layout">
+        {{/* A real button plus a plain form, not <details>: the module owns the
+             open state, so a phone collapses it and a wide screen never ends up
+             with a closed disclosure hiding the whole rail. */}}
+        <div class="catalogue-filters">
+            <button class="catalogue-filters-toggle" type="button" data-catalogue-toggle
+                    aria-expanded="true" aria-controls="catalogue-filters-form">
+                <span class="catalogue-filters-label">{{ i18n "catalogue_filters" }}<span class="catalogue-filters-active" data-catalogue-active></span></span>
+            </button>
+            <form class="catalogue-filter-form" id="catalogue-filters-form" data-catalogue-form>
+                {{ partial "products/catalogue-filter-group.html" (dict "group" "age" "legend" (i18n "catalogue_group_age") "options" $age_options) }}
+                {{ partial "products/catalogue-filter-group.html" (dict "group" "subject" "legend" (i18n "catalogue_group_subject") "options" $subject_options) }}
+                {{ partial "products/catalogue-filter-group.html" (dict "group" "charm" "legend" (i18n "catalogue_group_type") "options" $charm_options) }}
+                {{ partial "products/catalogue-filter-group.html" (dict "group" "level" "legend" (i18n "catalogue_group_level") "options" $level_options) }}
+                {{ partial "products/catalogue-filter-group.html" (dict "group" "price" "legend" (i18n "catalogue_group_price") "options" $price_options) }}
+                {{ partial "products/catalogue-filter-group.html" (dict "group" "format" "legend" (i18n "catalogue_group_format") "options" $format_options) }}
+                {{ partial "products/catalogue-filter-group.html" (dict "group" "faction" "legend" (i18n "catalogue_group_faction") "options" $faction_options) }}
+            </form>
+        </div>
+
+        <div class="catalogue-results" id="catalogue-results" tabindex="-1">
+            <div class="catalogue-toolbar">
+                <p class="catalogue-count" aria-live="polite">
+                    <strong data-catalogue-count>{{ len $products }}</strong>
+                    <span data-catalogue-count-label
+                          data-one="{{ i18n "catalogue_product_one" }}"
+                          data-many="{{ i18n "catalogue_product_many" }}">{{ i18n "catalogue_product_many" }}</span>
+                </p>
+                <button class="button button-secondary button-size-m catalogue-clear" type="button" data-catalogue-clear hidden>{{ i18n "catalogue_clear" }}</button>
+                <div class="catalogue-sort">
+                    <label class="catalogue-sort-label" for="catalogue-sort">{{ i18n "catalogue_sort" }}</label>
+                    <select class="catalogue-sort-select" id="catalogue-sort" data-catalogue-sort>
+                        <option value="curriculum">{{ i18n "catalogue_sort_curriculum" }}</option>
+                        <option value="price-asc">{{ i18n "catalogue_sort_price_asc" }}</option>
+                        <option value="price-desc">{{ i18n "catalogue_sort_price_desc" }}</option>
+                        <option value="age-asc">{{ i18n "catalogue_sort_age_asc" }}</option>
+                        <option value="newest">{{ i18n "catalogue_sort_newest" }}</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="catalogue-chips" data-catalogue-chips></div>
+
+            <noscript>
+                <p class="catalogue-noscript">{{ i18n "catalogue_noscript" }}</p>
+            </noscript>
+
+            {{/* data-pagefind-ignore: the product pages are the search results;
+                 indexing 371 duplicate card snippets would bury them. */}}
+            <ul class="product-list catalogue-grid remove-list-styling" data-catalogue-grid data-pagefind-ignore>
+                {{ range $products }}
+                {{ $facets := partialCached "func/get-product-facets.html" . .RelPermalink }}
+                <li class="catalogue-item" data-catalogue-item
+                    data-title="{{ .Title }}"
+                    data-age="{{ $facets.age_bucket }}"
+                    data-subjects="{{ delimit $facets.subjects " " }}"
+                    data-charms="{{ delimit $facets.charms " " }}"
+                    data-levels="{{ delimit $facets.levels " " }}"
+                    data-price-bucket="{{ $facets.price_bucket }}"
+                    data-format="{{ $facets.format }}"
+                    data-faction="{{ $facets.faction }}"
+                    data-level-sort="{{ if gt $facets.level_min 0 }}{{ $facets.level_min }}{{ end }}"
+                    data-price-sort="{{ if $facets.has_price }}{{ printf "%.2f" $facets.price }}{{ end }}"
+                    data-age-sort="{{ if gt $facets.age_min 0 }}{{ $facets.age_min }}{{ end }}"
+                    data-date="{{ $facets.date }}">
+                    {{ partial "products/product-summary.html" . }}
+                </li>
+                {{ end }}
+            </ul>
+
+            {{/* Every card is in the HTML for crawlers and for readers without
+                 JavaScript; this button only reveals the next batch, so the
+                 first screen stays light. Hidden until the module measures. */}}
+            <div class="catalogue-more" data-catalogue-more hidden>
+                <button class="button button-secondary button-size-m" type="button" data-catalogue-more-button>{{ i18n "catalogue_load_more" }}</button>
+            </div>
+
+            <p class="catalogue-empty" data-catalogue-empty hidden>{{ i18n "catalogue_empty" }} <button class="catalogue-clear-inline" type="button" data-catalogue-clear>{{ i18n "catalogue_clear" }}</button></p>
+        </div>
+    </div>
+</section>
+
+{{ with resources.Get "js/catalogue-filter.ts" }}
+    {{ $options := dict "minify" true "targetPath" "js/catalogue-filter.js" "target" "es2019" }}
+    {{ $script := . | js.Build $options | fingerprint }}
+    <script defer src="{{ $script.RelPermalink }}"></script>
+{{ end }}
+{{ end }}

@@ -40,6 +40,8 @@ The process and triggers are in [docs/agents/60-decisions-and-adrs.md](../agents
 | [0022](0022-header-search-breadcrumbs-and-card-shape.md) | Header search, breadcrumbs under the banner, and image-shaped product cards | Accepted | 2026-11-26 | Owner (direct request) |
 | [0023](0023-two-narrow-overlays-and-footer-promise.md) | Separate narrow-screen Factions and Menu overlays, cart total on the menu button, promise section in the footer flow | Accepted | 2026-11-26 | Owner (direct request) |
 | [0024](0024-playwright-visual-audits.md) | Playwright geometry and visual audits | Accepted | 2026-11-26 | Owner (direct request) |
+| [0025](0025-catalogue-page.md) | Filterable catalogue at `/catalogue/` | Accepted; facet set and rendering superseded by 0026 | 2026-11-26 | Owner (direct request) |
+| [0026](0026-format-facet-and-incremental-catalogue.md) | Format facet, incremental catalogue loading and a header entry | Accepted | 2026-11-26 | Owner (direct request) |
 
 The plan's expected decisions (D1–D5) are listed in the [decision log](../agents/60-decisions-and-adrs.md#6-decision-log). ADR 0002 records the owner's choice of **B — Storybook Parchment**. Do not pre-fill an ADR with a decision the owner has not made; create it as **Proposed** with options and a recommendation.
 

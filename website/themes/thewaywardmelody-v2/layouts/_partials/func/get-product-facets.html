@@ -1,0 +1,104 @@
+{{/* One product's catalogue facet values (docs/store-filtering-plan.md, ADR 0025).
+
+    This helper only normalises; it never describes a card. Price, format and
+    the canonical image still come from func/get-product-data.html, so the
+    catalogue and the card cannot disagree about the lowest variant price or
+    about digital/physical.
+
+    Arrays in the front matter are editions or ranges, not extra values, so the
+    age facet uses the lowest recommended age (the plan's rule). A product with
+    no age, price, subject or charm stays in the catalogue and is simply not
+    returned when that filter is active. */}}
+{{ $page := . }}
+{{ $product := partialCached "func/get-product-data.html" $page $page.RelPermalink }}
+
+{{/* Lowest price, matching the "From €x" card. `with` would skip a free
+     product's 0, so test for nil instead. */}}
+{{ $price := 0.0 }}
+{{ $has_price := false }}
+{{ if ne $page.Params.price nil }}
+    {{ $price = float $page.Params.price }}
+    {{ $has_price = true }}
+{{ end }}
+{{ if gt (len $product.products) 0 }}
+    {{ $first := true }}
+    {{ range $product.products }}
+        {{ $variant_price := float .price }}
+        {{ if $first }}
+            {{ $price = $variant_price }}
+            {{ $first = false }}
+        {{ else if lt $variant_price $price }}
+            {{ $price = $variant_price }}
+        {{ end }}
+    {{ end }}
+    {{ $has_price = true }}
+{{ end }}
+
+{{ $price_bucket := "" }}
+{{ if $has_price }}
+    {{ if le $price 0 }}
+        {{ $price_bucket = "free" }}
+    {{ else if lt $price 10 }}
+        {{ $price_bucket = "under-10" }}
+    {{ else if lt $price 20 }}
+        {{ $price_bucket = "10-20" }}
+    {{ else }}
+        {{ $price_bucket = "20-plus" }}
+    {{ end }}
+{{ end }}
+
+{{ $ages := or $page.Params.age slice }}
+{{ if not (reflect.IsSlice $ages) }}{{ $ages = slice $ages }}{{ end }}
+{{ $age_min := 0 }}
+{{ range $ages }}
+    {{ $age := int . }}
+    {{ if or (eq $age_min 0) (lt $age $age_min) }}{{ $age_min = $age }}{{ end }}
+{{ end }}
+
+{{ $age_bucket := "" }}
+{{ if gt $age_min 0 }}
+    {{ if le $age_min 5 }}
+        {{ $age_bucket = "2-5" }}
+    {{ else if le $age_min 8 }}
+        {{ $age_bucket = "6-8" }}
+    {{ else if le $age_min 11 }}
+        {{ $age_bucket = "9-11" }}
+    {{ else }}
+        {{ $age_bucket = "12-plus" }}
+    {{ end }}
+{{ end }}
+
+{{ $levels := or $page.Params.level slice }}
+{{ if not (reflect.IsSlice $levels) }}{{ $levels = slice $levels }}{{ end }}
+{{ $level_values := slice }}
+{{ $level_min := 0 }}
+{{ range $levels }}
+    {{ $level := int . }}
+    {{ $level_values = $level_values | append (string $level) }}
+    {{ if or (eq $level_min 0) (lt $level $level_min) }}{{ $level_min = $level }}{{ end }}
+{{ end }}
+
+{{ $subjects := or $page.Params.subject slice }}
+{{ if not (reflect.IsSlice $subjects) }}{{ $subjects = slice $subjects }}{{ end }}
+
+{{ $charms := or $page.Params.charm slice }}
+{{ if not (reflect.IsSlice $charms) }}{{ $charms = slice $charms }}{{ end }}
+
+{{ $format := "digital" }}
+{{ if $product.physical }}{{ $format = "physical" }}{{ end }}
+{{ if $page.Params.bundle }}{{ $format = "bundle" }}{{ end }}
+
+{{ return dict
+    "price" $price
+    "has_price" $has_price
+    "price_bucket" $price_bucket
+    "age_min" $age_min
+    "age_bucket" $age_bucket
+    "levels" $level_values
+    "level_min" $level_min
+    "subjects" $subjects
+    "charms" $charms
+    "format" $format
+    "faction" $page.Section
+    "date" ($page.Date.Format "2006-01-02")
+}}

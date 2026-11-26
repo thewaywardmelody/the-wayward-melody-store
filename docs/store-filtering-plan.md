@@ -1,6 +1,6 @@
 # Store filtering — research and implementation plan
 
-- **Status:** Proposal only. No store page, filter code or dependency has been added.
+- **Status:** Implemented 2026-11-26 at `/catalogue/` (alias `/product-quest/`). See [ADR 0025](adr/0025-catalogue-page.md) and §12 for the decisions taken during implementation.
 - **Date:** 2026-11-26
 - **Owner:** Tiamo Pastoor
 - **Scope:** browsing and filtering all products in one place; Pagefind stays the free-text search.
@@ -244,6 +244,24 @@ If the HTML is over 2MB, or filtering is visibly slow on a mid-range phone, swit
 4. Should `/store/` be in the header, footer only, or also the home page?
 5. Is an English-only first release acceptable while the Dutch product catalogue is still being written?
 6. Do products without a price or age need a visible “Not specified” filter, or is “excluded when that filter is active” enough?
+
+## 12. Implementation record (2026-11-26)
+
+Built as Pattern A at `/catalogue/`, with `/product-quest/` as a Hugo alias (a redirect stub, not a second page). Measured on the 2026-11-26 build: 315 cards, 1.53 MB raw HTML, 130 KB gzip, and 1.9 KB gzip of filter module. The raw page is 2 % over the suggested 1.5 MB ceiling but far below the 2 MB switch threshold; the gzip figure is 130 KB against a 200 KB ceiling. One data helper (`func/get-product-facets.html`), one template (`layouts/catalogue/single.html`), one group partial, one module (`assets/js/catalogue-filter.ts`) and one stylesheet (`assets/sass/_catalogue.scss`). No dependency was added.
+
+Decisions taken while implementing, because the data audit contradicted the draft values:
+
+- **Format became Faction at first.** All 315 published products (372 product files, 57 drafts) are digital (`physical` and `productsPlatform` are unset), so a Digital/Physical/Bundle group could never narrow anything. Faction has eight real values. This follows the plan's own rule that a group is only added when the data supports it. The owner restored Format alongside Faction the same day; see the follow-up below.
+- **Price buckets are Free / €1–€9.99 / €10–€19.99 / €20 and up.** The lowest paid price is €5.95, so “under €5” was an empty bucket.
+- **Age, subject, type, level and faction options come from the products**, not from every taxonomy term, so no option starts at zero.
+- **English only**, as the plan allowed. The Dutch labels are in `nl.toml`; `/nl/catalogue/` is not published.
+- **Footer link** in the first release, as the plan specified; the header Menu entry followed the same day (ADR 0026).
+
+**Follow-up (same day, [ADR 0026](adr/0026-format-facet-and-incremental-catalogue.md)).** The owner asked for Format back alongside Faction (physical products are coming), a header Menu entry, and incremental loading. The grid now reveals ten cards plus a “Load more products” button; every card is still in the HTML, so only paint and scroll length drop. Digital is the only format with products today, so Physical and Bundle render at zero and are disabled until such a product exists.
+
+**Trim and budget (same day).** Summary cards stopped writing the unused `data-commerce-images`/`data-item-images` lists (nothing on a listing reads either; `data-item-images` is not a Snipcart field). The page went from 1.54 MB raw / 130 KB gzip to **1.30 MB / 116 KB**, with the buttons, classes and copy unchanged. The audit now prints that size and fails above the 250 KB gzip pagination trigger, so the decision point is enforced rather than remembered.
+
+Still the owner's call (§11): whether a “Not specified” option is wanted for products without an age, and whether the six groups should change once the catalogue has physical goods.
 
 ## Sources
 

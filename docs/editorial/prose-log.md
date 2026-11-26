@@ -330,3 +330,18 @@ The owner instructed that the Dutch shell be finished first and that every missi
 - [ ] No fake reviews/claims were introduced.
 - [ ] Placeholders are registered separately.
 - [ ] Rows for reverted changes are removed or marked reverted.
+
+### Catalogue page (owner request, 2026-11-26)
+
+| Date | Milestone | File | Before | After | Reason | Approved by |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-26 | — (owner request) | `website/content/catalogue/index.md` | — (new page) | Page title `Catalogue`<br>Meta title `Catalogue — Every Product in One Place`<br>Meta description `Browse every resource in The Wayward Melody: filter by age, subject, product type, level or price, or sort the whole catalogue.`<br>Intro: `Every resource in the store, in one place. Narrow it down by age, subject, product type, level or price. Looking for something by name instead? Search the store.` | The catalogue needs a visible heading and one honest sentence explaining what the page does; the link points at the existing search page. | pending |
+| 2026-11-26 | — (owner request) | `website/i18n/en.toml`, `website/i18n/nl.toml` | — | `Catalogue` / `Catalogus`<br>`Filters` / `Filters`<br>`Clear all` / `Alles wissen`<br>`Skip to the products` / `Naar de producten`<br>`Sort by` / `Sorteer op`<br>`Curriculum` / `Leerplan`<br>`Price: low to high` / `Prijs: laag naar hoog`<br>`Price: high to low` / `Prijs: hoog naar laag`<br>`Age: youngest first` / `Leeftijd: jongst eerst`<br>`Newest` / `Nieuwste`<br>`product` / `product`, `products` / `producten`<br>`Nothing in the catalogue matches that combination.` / `Niets in de catalogus komt overeen met deze combinatie.`<br>`All products are shown below. Filtering and sorting need JavaScript.` / `Alle producten staan hieronder. Filteren en sorteren vereisen JavaScript.`<br>`Age`, `Subject`, `Product type`, `Level`, `Price`, `Faction` / `Leeftijd`, `Vak`, `Producttype`, `Niveau`, `Prijs`, `Factie`<br>`Ages 2–5`, `Ages 6–8`, `Ages 9–11`, `Ages 12 and up` / `Leeftijd 2–5`, `Leeftijd 6–8`, `Leeftijd 9–11`, `Leeftijd 12+`<br>`Free`, `€1–€9.99`, `€10–€19.99`, `€20 and up` / `Gratis`, `€1–€9,99`, `€10–€19,99`, `€20 en meer` | Screen-reader and visible labels for the new catalogue rail, its result count, its empty state and its no-JS note. Dutch is a draft; the page is English-only for now. | pending |
+| 2026-11-26 | — (owner request) | `website/data/navigation.toml` | — (no catalogue link) | Footer Store group: `Catalogue`, icon `metadata-icon-categories` | The page needs one discoverable entry; the header is left unchanged. | pending |
+
+### Catalogue follow-up (owner request, 2026-11-26)
+
+| Date | Milestone | File | Before | After | Reason | Approved by |
+| --- | --- | --- | --- | --- | --- | --- |
+| 2026-11-26 | — (owner request) | `website/i18n/en.toml`, `website/i18n/nl.toml` | — | `Format` / `Formaat`<br>`Bundle` / `Bundel`<br>`Load more products` / `Meer producten laden` | The Format facet returns now that physical products are planned, and the catalogue reveals results in batches. "Digital" and "Physical" reuse the existing product labels. | pending |
+| 2026-11-26 | — (owner request) | `website/data/navigation.toml` | Catalogue in the footer only | The same `Catalogue` label in the header's primary list | The owner asked for the catalogue in the header Menu as well; the label is reused, not rewritten. | pending |

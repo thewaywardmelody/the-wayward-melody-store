@@ -1,0 +1,31 @@
+{{/* One facet group in the catalogue rail.
+
+    Params:
+      group    the URL and data key (age, subject, charm, level, price, faction)
+      legend   the visible group name
+      options  a slice of dicts with "value" and "label"
+
+    Native checkboxes and a real <fieldset>/<legend>, so the rail works with a
+    keyboard and a screen reader before any script runs. The count span starts
+    empty: the module fills it, and without JavaScript the whole form is hidden
+    by CSS. The list stays in the page flow: a second scroll area inside the
+    page is awkward on a phone, and the rail is a collapsed disclosure there. */}}
+{{ $group := .group }}
+<fieldset class="catalogue-filter-group">
+    <legend class="catalogue-filter-legend">{{ .legend }}</legend>
+    <div class="catalogue-options">
+        {{ range .options }}
+        <label class="catalogue-option">
+            <input type="checkbox"
+                   name="{{ $group }}"
+                   value="{{ .value }}"
+                   data-catalogue-option
+                   data-group="{{ $group }}"
+                   data-value="{{ .value }}"
+                   data-label="{{ .label }}">
+            <span class="catalogue-option-label">{{ .label }}</span>
+            <span class="catalogue-option-count" data-catalogue-count-for="{{ $group }}:{{ .value }}"></span>
+        </label>
+        {{ end }}
+    </div>
+</fieldset>

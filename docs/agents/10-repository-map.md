@@ -274,6 +274,7 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Plan the Dutch edition | `roadmap/milestone-15-localization.md`, ADR 0014 |
 | Change the banner | `layouts/_partials/views/banner-image.html` (V1) / `staff-banner.html` (V2) |
 | Change the search | `layouts/_partials/navigation/search-field.html` (header), `layouts/search/single.html`, `assets/js/search.ts` |
+| Change the catalogue or its filters | `layouts/catalogue/single.html`, `_partials/products/catalogue-filter-group.html`, `_partials/func/get-product-facets.html`, `assets/js/catalogue-filter.ts`, `assets/sass/_catalogue.scss`, `scripts/catalogue-audit.ts` (ADR 0025, 0026) |
 | Change the Helpful Hat | `layouts/the-helpful-hat/single.html`, `assets/js/helpful-hat.ts` |
 | Change the CSV feed | `layouts/home.csv.csv` |
 | Change a colour/token | `assets/sass/index.scss` (V1) / `_tokens.scss`, `_themes.scss` (V2) |

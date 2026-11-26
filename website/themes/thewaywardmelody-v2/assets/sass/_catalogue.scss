@@ -1,0 +1,291 @@
+@use "tokens" as *;
+
+// Catalogue page (owner request, 2026-11-26; docs/store-filtering-plan.md and
+// ADR 0025). The product cards keep their existing owners; this file only adds
+// the facet rail, the toolbar, the active-filter chips and the empty state.
+@layer components {
+  .catalogue-intro {
+    margin-bottom: var(--space-l);
+  }
+
+  .catalogue-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: var(--space-l);
+    align-items: start;
+  }
+
+  @media all and (min-width: $viewport-l) {
+    .catalogue-layout {
+      grid-template-columns: 17rem minmax(0, 1fr);
+    }
+  }
+
+  // Rail ---------------------------------------------------------------------
+  .catalogue-filters {
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-m);
+    background-color: var(--surface-raised);
+  }
+
+  .catalogue-filters-toggle {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    width: 100%;
+    padding: var(--space-s) var(--space-m);
+    border: 0;
+    background: none;
+    color: var(--text);
+    font-family: var(--font-accent);
+    font-weight: 700;
+    text-align: left;
+    cursor: pointer;
+  }
+
+  .catalogue-filters-toggle::after {
+    content: "▾";
+    color: var(--accent);
+  }
+
+  .catalogue-filters-toggle[aria-expanded="true"]::after {
+    content: "▴";
+  }
+
+  .catalogue-filters-active {
+    font-weight: 400;
+    color: var(--text-muted);
+  }
+
+  .catalogue-filter-form {
+    padding: 0 var(--space-m) var(--space-m);
+  }
+
+  .catalogue-filter-form[hidden] {
+    display: none;
+  }
+
+  // Between the phone and the sidebar the rail is full width, so two columns
+  // of groups keep it from pushing the first card a screen and a half down.
+  @media all and (min-width: $viewport-m) and (max-width: 959px) {
+    .catalogue-filter-form {
+      columns: 2;
+      column-gap: var(--space-l);
+    }
+
+    .catalogue-filter-group {
+      break-inside: avoid;
+    }
+  }
+
+  @media all and (min-width: $viewport-l) {
+    // On a wide screen the rail is always open, so the disclosure would be a
+    // control that never closes.
+    .catalogue-filters {
+      position: sticky;
+      top: var(--space-m);
+      max-height: calc(100vh - var(--space-l));
+      overflow-y: auto;
+      padding: var(--space-m);
+    }
+
+    .catalogue-filters-toggle {
+      display: none;
+    }
+
+    .catalogue-filter-form {
+      padding: 0;
+    }
+  }
+
+  .catalogue-filter-group {
+    margin: 0;
+    padding: var(--space-s) 0 0;
+    border: 0;
+    border-top: var(--border-width) solid var(--border);
+  }
+
+  .catalogue-filter-group:first-of-type {
+    padding-top: 0;
+    border-top: 0;
+  }
+
+  .catalogue-filter-legend {
+    margin-bottom: var(--space-xs);
+    padding: 0;
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    letter-spacing: 0.04em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .catalogue-options {
+    display: grid;
+    gap: var(--space-xxs);
+  }
+
+  .catalogue-option {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: 2.75rem;
+    font-size: var(--text-s);
+    cursor: pointer;
+  }
+
+  .catalogue-option input {
+    width: 1.1rem;
+    height: 1.1rem;
+    accent-color: var(--accent);
+  }
+
+  .catalogue-option:has(input:disabled) {
+    color: var(--text-muted);
+    cursor: default;
+    opacity: 0.6;
+  }
+
+  .catalogue-option:has(input:checked) .catalogue-option-label {
+    color: var(--text-heading);
+    font-weight: 700;
+  }
+
+  .catalogue-option-count {
+    font-family: var(--font-accent);
+    font-size: var(--text-xs);
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+  }
+
+  // Results ------------------------------------------------------------------
+  .catalogue-results {
+    min-width: 0;
+  }
+
+  .catalogue-toolbar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+    padding-bottom: var(--space-s);
+    border-bottom: var(--border-width) solid var(--border);
+  }
+
+  .catalogue-count {
+    margin: 0;
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+  }
+
+  .catalogue-count strong {
+    font-size: var(--text-base);
+    color: var(--text-heading);
+  }
+
+  .catalogue-sort {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-xs);
+    margin-left: auto;
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+  }
+
+  .catalogue-sort-select {
+    padding: var(--space-xxs) var(--space-xs);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-xs);
+    background-color: var(--surface-raised);
+    color: var(--text);
+    font: inherit;
+  }
+
+  // The card grid keeps the product-list mosaic, but sorted results must read
+  // in DOM order, so a row is never re-packed by the dense flow.
+  .catalogue-grid {
+    grid-auto-flow: row;
+  }
+
+  .catalogue-item[hidden],
+  .catalogue-clear[hidden],
+  .catalogue-empty[hidden],
+  .catalogue-more[hidden],
+  .catalogue-chips:empty {
+    display: none;
+  }
+
+  .catalogue-more {
+    display: flex;
+    justify-content: center;
+    margin-top: var(--space-l);
+  }
+
+  .catalogue-chips {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin-top: var(--space-s);
+  }
+
+  .catalogue-chip {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xxs);
+    padding: var(--space-xxs) var(--space-s);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: 999px;
+    background-color: var(--surface-raised);
+    color: var(--text);
+    font-family: var(--font-accent);
+    font-size: var(--text-xs);
+    cursor: pointer;
+  }
+
+  .catalogue-chip:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .catalogue-noscript {
+    margin-top: var(--space-s);
+    padding: var(--space-s);
+    border: var(--border-width) dashed var(--border-strong);
+    border-radius: var(--radius-s);
+    color: var(--text-muted);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+  }
+
+  .catalogue-empty {
+    margin-top: var(--space-l);
+    padding: var(--space-l);
+    border: var(--border-width) dashed var(--border-strong);
+    border-radius: var(--radius-m);
+    font-family: var(--font-accent);
+    text-align: center;
+  }
+
+  .catalogue-clear-inline {
+    margin-left: var(--space-xs);
+    border: 0;
+    background: none;
+    color: var(--accent);
+    font: inherit;
+    text-decoration: underline;
+    cursor: pointer;
+  }
+
+  // Without JavaScript the whole catalogue is still listed; the controls that
+  // could not work are not shown.
+  html:not(.js) .catalogue-filters,
+  html:not(.js) .catalogue-sort,
+  html:not(.js) .catalogue-clear,
+  html:not(.js) .catalogue-more {
+    display: none;
+  }
+}

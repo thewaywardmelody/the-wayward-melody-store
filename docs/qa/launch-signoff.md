@@ -33,7 +33,7 @@ The sections below stay grouped by workstream. If you can only do part of the li
 ### Live checks, on the real HTTPS domain
 
 - [ ] Home renders; fonts load; the staff animates; the console is clean apart from the known Snipcart/Pagefind `en-us` → `en` locale fallback (a third-party 404/warning, not a functional failure).
-- [ ] Every Faction root, one product, one term, one article, curriculum, free resources, search, Helpful Hat and 404 render.
+- [ ] Every Faction root, one product, one term, one article, curriculum, free resources, catalogue, search, Helpful Hat and 404 render.
 - [ ] The cart opens and a test item can be added in Snipcart test mode; the checkout handoff opens.
 - [ ] Light/dark persists across navigation and reload.
 - [ ] Search returns results (the Pagefind index is present).
