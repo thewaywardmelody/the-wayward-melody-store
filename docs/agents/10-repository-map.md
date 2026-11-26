@@ -291,6 +291,8 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Change or add the print-provider webhook | `_partials/commerce/providers/snipcart/webhooks.html` + `assets/js/commerce/providers/snipcart/webhook/`; built for the active provider, then copied by `scripts/build.sh` to `website/functions/js/<name>/index.js` and `<name>.js/index.js` for Cloudflare Pages (routes `/js/<name>` and `/js/<name>.js`) (build output, gitignored, no secrets inline) (M13) |
 | Change the Merchant Center feed | `layouts/home.csv.csv`, `_partials/func/get-feed-description.html`, `scripts/validate-merchant-feed.ts` (M09) |
 | Check internal links and click depth | `scripts/check-internal-links.ts` (M09) |
+| Check style ownership, footer recipes and card variants | `bun scripts/style-audit.ts _gen/stylecheck`; [Visual review](80-visual-review.md) |
+| Check rendered geometry in a browser | `bun scripts/visual-audit.ts _gen/stylecheck` (Playwright 1.65.1; screenshots to `_gen/visual/`; ADR 0024) |
 | Add a document | `docs/`, then link it from `AGENTS.md`/`ROADMAP.md` |
 
 ## 10. Adding a Dutch page

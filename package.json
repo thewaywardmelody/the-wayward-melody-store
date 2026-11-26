@@ -1,0 +1,12 @@
+{
+  "name": "the-wayward-melody",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "audit:style": "bun scripts/style-audit.ts _gen/stylecheck",
+    "audit:visual": "bun scripts/visual-audit.ts _gen/stylecheck"
+  },
+  "devDependencies": {
+    "playwright": "1.65.1"
+  }
+}

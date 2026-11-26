@@ -180,6 +180,33 @@ other = "Wat we beloven"
 [footer_browse_by]
 other = "Bladeren op"
 
+[footer_favorites]
+other = "Favorieten van een wizard"
+
+[footer_favorites_body_before]
+other = "Je kunt al onze artikelen lezen in de "
+
+[footer_favorites_body_link]
+other = "bibliotheek"
+
+[footer_favorites_body_after]
+other = "."
+
+[footer_charms]
+other = "Charms"
+
+[footer_popular_topics]
+other = "Populaire onderwerpen"
+
+[footer_quick_links_body_before]
+other = "Hieronder staan snelle links naar de verschillende soorten producten en onderwijsonderwerpen. Je kunt ook "
+
+[footer_quick_links_body_link]
+other = "het volledige leerplan bekijken"
+
+[footer_quick_links_body_after]
+other = "."
+
 [footer_topics]
 other = "Onderwerpen"
 

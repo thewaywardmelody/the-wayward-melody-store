@@ -12,11 +12,14 @@
 {{- $show_class := cond $make_responsive "show-m" "" -}}
 {{- $hide_class := cond $make_responsive "hide-m" "" -}}
 {{- $class_extra := or .class "" -}}
+{{/* The footer supplies its own footer-link recipe; the header and menus keep
+     the navigation-link treatment. One class owns the link in each region. */}}
+{{- $link_class := or .link_class "navigation-link" -}}
 <nav aria-label="{{ i18n "nav_factions" }}">
     <ul class="faction-list remove-list-styling {{ $class_extra }}">
         {{ if and $show_home (not .context.IsHome) }}
         <li>
-            <a href="/" class="theme-general navigation-link">
+            <a href="/" class="theme-general {{ $link_class }}">
                 <span class="icon {{ $show_class }}" aria-hidden="true"></span>
                 <span class="{{ $hide_class }}">{{ i18n "nav_home" }}</span>
             </a>
@@ -28,7 +31,7 @@
             {{- $should_show := and (in $faction_keys $page.Section) (or $show_all $show_special (not $page.Params.special)) -}}
             {{- if $should_show -}}
             <li>
-                <a href="{{ $page.RelPermalink }}" class="theme-{{ $faction_name }} navigation-link" aria-label="{{ i18n "nav_faction_link" $faction_name }}" title="{{ i18n "nav_faction_link" $faction_name }}">
+                <a href="{{ $page.RelPermalink }}" class="theme-{{ $faction_name }} {{ $link_class }}" aria-label="{{ i18n "nav_faction_link" $faction_name }}" title="{{ i18n "nav_faction_link" $faction_name }}">
                     <span class="icon faction-icon-{{ $faction_name }} {{ $show_class }}" aria-hidden="true"></span>
                     <span class="{{ $hide_class }}">{{ $page.Title }}</span>
                 </a>

@@ -108,6 +108,23 @@ now in the tree:
 - the card shape reads the canonical variant-aware image, and the `sizes` hint
   no longer claims a 250 px slot.
 
+## Revision — 2026-11-26 (balanced horizontal card)
+
+The two-column span was wrong in practice. A horizontal card shared a grid row
+with a taller vertical card, so the equal-height row stretched it: a 224 px
+portrait image became a 224 × 866 px cropped strip beside an empty body, which
+reads as a broken vertical card. Giving it the whole row fixed the stretch but
+turned it into a 1208 px banner. The final shape is a **centred row about two
+vertical columns wide**: above `$viewport-l` the card takes its own grid row so
+it cannot be stretched, is capped at 50rem and split 50/50 between image and
+copy. Below `$viewport-l` it remains one normal column and stacks, so a portrait
+image never becomes a full-width billboard. STYLES.md §8.2 and
+`_components-parity.scss` follow this revision.
+
+The card also has a single stylesheet owner now. Its base block had been split
+between `_components.scss` and `_components-parity.scss`, so the parity file
+silently overrode the other. All card rules live in `_components-parity.scss`.
+
 ## Undo
 
 Revert the files listed above. The change adds no data, no dependency and no

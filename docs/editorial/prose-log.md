@@ -314,6 +314,10 @@ The owner instructed that the Dutch shell be finished first and that every missi
 | 2026-11-25 | M15 | `website/content/_index.nl.md` | `Het leerplan, de bibliotheek en de productpagina's blijven voorlopig in het Engels` and a two-page description of the edition | a list of the eleven Dutch info pages, plus the accurate note that products, product cards and library articles remain English | The earlier home described an edition that no longer matched the shipped pages. | pending |
 | 2026-11-25 | M15 | `website/i18n/nl.toml`, `website/i18n/en.toml` | `De rest van de winkel is Engelstalig` / `The rest of the store is in English`; `De catalogus is Engelstalig, dus de resultaten zijn in het Engels` | `De producten en de bibliotheekartikelen zijn voorlopig Engelstalig ...`; `De catalogus en de meeste artikelen zijn Engelstalig; je kunt in het Nederlands zoeken ...` | The Dutch home and the Dutch search page must not claim that no Dutch content exists. | pending |
 
+| 2026-11-26 | Owner request | `website/i18n/en.toml` | — | `A Wizard's Favorites`, `Charms`, `Popular Topics`, and the V1 quick-links sentence | Restored verbatim from the V1 footer at the owner's request. | n/a (owner copy) |
+| 2026-11-26 | Owner request | `website/i18n/nl.toml` | — | Dutch drafts for the restored footer: `Favorieten van een wizard`, `Charms`, `Populaire onderwerpen`, the favourites intro and the quick-links sentence | The owner asked for the restored V1 footer elements to be localized. | pending |
+| 2026-11-26 | Owner request | `website/i18n/en.toml` | — | `You can read all our articles in the Library.` | Restored the V1 favourites lead-in with the block. | n/a (owner copy) |
+
 ## Review checklist
 
 - [ ] Every visible change has a row, including the M13 zone names and bundle total label.

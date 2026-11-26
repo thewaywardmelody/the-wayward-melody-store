@@ -13,6 +13,7 @@ Master index for agents working in this repository. Read the [shared contract](r
 | [Code conventions](docs/agents/30-code-conventions.md) | Before writing Hugo, SCSS, TypeScript, HTML or data files. |
 | [Writing & editing](docs/agents/40-writing-and-editing.md) | Before changing any visible text. Permission gates and the prose log. |
 | [Verification](docs/agents/50-verification.md) | Before claiming a task is done. Commands, page matrix, quality gates. |
+| [Visual review](docs/agents/80-visual-review.md) | Before any style, layout or "sweep" change. Ownership, variants, evidence. |
 | [Decisions & ADRs](docs/agents/60-decisions-and-adrs.md) | Before deviating, adding tooling, changing architecture or public URLs. |
 | [Placeholders & assets](docs/agents/70-placeholders-and-assets.md) | When an image, illustration, font or missing sentence is required. |
 
@@ -27,6 +28,7 @@ Master index for agents working in this repository. Read the [shared contract](r
 | [Launch checklist](docs/qa/launch-checklist.md) | The repository build, route, link and quality record for the V2 cutover. |
 | [ADR index](docs/adr/README.md) | Recorded decisions and the ADR template. |
 | [Prose change log](docs/editorial/prose-log.md) | Log of every agent-written or agent-edited sentence. |
+| [Store filtering plan](docs/store-filtering-plan.md) | Proposal for browsing/filtering all products; not implemented. |
 
 ## The one-paragraph version
 

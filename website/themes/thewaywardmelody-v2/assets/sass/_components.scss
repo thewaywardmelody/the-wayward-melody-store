@@ -1020,53 +1020,9 @@
     }
   }
 
-  // The card has no padding of its own so the image can run to its edges; the
-  // body carries the inset instead. Shape follows the image: a portrait image
-  // sits beside the copy above $viewport-l, everything else stacks.
-  .product-summary {
-    display: grid;
-    grid-template-columns: minmax(0, 1fr);
-    gap: 0;
-    border: var(--border-width) solid var(--border);
-    border-radius: var(--radius-m);
-    background-color: var(--surface-raised);
-  }
-
-  .product-summary-media img {
-    display: block;
-    width: 100%;
-    border-radius: 0;
-  }
-
-  .product-summary-meta {
-    display: flex;
-    flex-wrap: wrap;
-    gap: var(--space-xs);
-    margin: 0 0 var(--space-s);
-  }
-
-  .product-summary-title {
-    margin: 0 0 var(--space-xs);
-    font-size: var(--text-l);
-  }
-
-  .product-summary-title a:hover {
-    color: var(--accent);
-  }
-
-  .product-summary-description {
-    margin: 0;
-    color: var(--text-muted);
-    font-style: italic;
-  }
-
-  .product-summary-actions {
-    display: flex;
-    flex-direction: column;
-    align-items: stretch;
-    gap: var(--space-m);
-    margin-top: var(--space-m);
-  }
+  // The product card is owned by _components-parity.scss. It used to be split
+  // across both files, so a change in one was silently overridden by the other.
+  // Do not add product-summary rules here.
 
   .plain-list {
     display: grid;

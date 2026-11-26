@@ -4,11 +4,18 @@
 // because both files are long; the layer order is unchanged and declared once.
 @layer components {
   // Product card -------------------------------------------------------------
+  // Single owner for the whole product card. Base shape, band, media, body and
+  // actions all live here; _components.scss must not repeat them.
   .product-summary {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    gap: 0;
     align-content: start;
-    row-gap: 0;
-    overflow: clip;
     width: 100%;
+    overflow: clip;
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-m);
+    background-color: var(--surface-raised);
   }
 
   // One line, always. The band is a label strip, not a section: it loses the
@@ -89,7 +96,7 @@
   // A portrait image fills the left column at full card height.
   @media all and (min-width: $viewport-l) {
     .product-summary--horizontal {
-      grid-template-columns: minmax(0, 14rem) minmax(0, 1fr);
+      grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
       grid-template-rows: auto 1fr;
     }
 
@@ -97,6 +104,13 @@
     .product-summary--horizontal .product-summary-media a,
     .product-summary--horizontal .product-summary-image {
       height: 100%;
+    }
+
+    // A portrait product image is information, not a crop source. Contain it
+    // in the column so a grid of cards or a diagram is never cut off; the
+    // card's own surface fills the letterbox.
+    .product-summary--horizontal .product-summary-image {
+      object-fit: contain;
     }
   }
 
@@ -155,6 +169,14 @@
     margin: 0 0 var(--space-l);
     font-style: italic;
     white-space: pre-wrap;
+  }
+
+  .product-summary-actions {
+    display: flex;
+    flex-direction: column;
+    align-items: stretch;
+    gap: var(--space-m);
+    margin-top: var(--space-m);
   }
 
   // Every card control fills the column (owner request, 2026-11-26). A wrapped
@@ -433,9 +455,16 @@
     flex: 1;
   }
 
+  // A horizontal card is a centred row about two vertical columns wide, split
+  // 50/50 between image and copy. It gets the whole grid row so it is never
+  // stretched by a taller neighbour, but the card itself is capped at 50rem.
+  // Below $viewport-l it stays one normal column and stacks like every other
+  // card, so a portrait image does not become a full-width billboard.
   @media all and (min-width: $viewport-l) {
     .product-list > li:has(.product-summary--horizontal) {
-      grid-column: span 2;
+      grid-column: 1 / -1;
+      justify-self: center;
+      width: min(100%, 50rem);
     }
   }
 
@@ -1423,6 +1452,85 @@
 
   .faction-list-vertical a {
     width: 100%;
+  }
+
+  // Footer sitemap links -----------------------------------------------------
+  // One recipe for every link and control in the footer. The Explore column
+  // arrives as a shared faction list with a pill hover, an inset and the
+  // heading font; stripping that here makes all four columns share the same
+  // font, left edge and row pitch. Classes, not descendant selectors, own the
+  // recipe so a future footer link cannot silently opt out.
+  .footer-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: flex-start;
+    gap: var(--space-xs);
+    min-height: 2.75rem;
+    padding: 0;
+    border: 0;
+    border-radius: 0;
+    background: none;
+    color: var(--text);
+    font-family: var(--font-body);
+    font-size: var(--text-base);
+    font-weight: 400;
+    text-align: left;
+    text-decoration: none;
+    cursor: pointer;
+  }
+
+  // One exception to the block-link recipe: a link inside a sentence keeps the
+  // footer-link class for the audit, but must flow with the text instead of
+  // becoming a 44px inline-flex row.
+  .footer-link-inline {
+    display: inline;
+    min-height: 0;
+    padding: 0;
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer-link:hover,
+  .footer-link:focus-visible {
+    color: var(--accent);
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer-link-inline:hover,
+  .footer-link-inline:focus-visible {
+    color: var(--text);
+  }
+
+  // Footer icons are visible again (owner request, 2026-11-26). Their inline
+  // margin is reset in _utilities.scss, where .icon's margins are declared.
+
+  .site-footer .faction-list {
+    display: grid;
+    gap: var(--space-s);
+    justify-content: stretch;
+    padding: 0;
+  }
+
+  .site-footer .faction-list a.footer-link {
+    padding-inline: 0;
+    border-radius: 0;
+  }
+
+  .site-footer .faction-list a.footer-link:hover,
+  .site-footer .faction-list a.footer-link:focus-visible {
+    background-color: transparent;
+  }
+
+  .footer-meta-link {
+    text-decoration: underline;
+    text-underline-offset: 0.2em;
+  }
+
+  .footer-meta-link:hover,
+  .footer-meta-link:focus-visible {
+    color: var(--accent);
   }
 
   @media all and (max-width: $viewport-l) {

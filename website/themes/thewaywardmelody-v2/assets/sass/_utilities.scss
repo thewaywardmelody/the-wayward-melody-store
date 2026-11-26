@@ -663,6 +663,14 @@ $heights: (
     filter: invert(1);
   }
 
+  // The footer icon is the first box in its link, so the utility's inline
+  // margin would push it off the column heading's left edge. The link gap
+  // already supplies the space. This belongs in the utilities layer because
+  // .icon's margin is declared here and a components-layer rule loses to it.
+  .site-footer .footer-link .icon {
+    margin-inline: 0;
+  }
+
   .icon-big {
     display: inline-block;
     width: 128px;

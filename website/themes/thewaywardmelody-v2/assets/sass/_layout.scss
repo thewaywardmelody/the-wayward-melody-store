@@ -709,10 +709,34 @@
     margin-inline: auto;
   }
 
+  // Explicit steps, not auto-fit: four groups at desktop, two even rows on a
+  // tablet, one column on a phone. auto-fit produced 3 + 1 at 768px, leaving
+  // About alone under the first column.
   .footer-grid {
     display: grid;
-    grid-template-columns: repeat(auto-fit, minmax(11rem, 1fr));
+    grid-template-columns: repeat(4, minmax(0, 1fr));
     gap: var(--space-xl);
+  }
+
+  @media all and (max-width: $viewport-l) {
+    .footer-grid {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+  }
+
+  @media all and (max-width: $viewport-m) {
+    .footer-grid {
+      grid-template-columns: 1fr;
+      gap: var(--space-l);
+    }
+  }
+
+  .footer-sitemap {
+    margin-top: 0;
+  }
+
+  .footer-quick-grid {
+    align-items: start;
   }
 
   .footer-heading {
@@ -725,33 +749,50 @@
     color: var(--text-muted);
   }
 
+  // The list shells only; the link recipe is owned by _components-parity.scss
+  // so the footer's faction links and its plain links cannot drift apart.
   .footer-list {
     display: grid;
+    justify-items: start;
     gap: var(--space-s);
     list-style: none;
     margin: 0;
     padding: 0;
   }
 
-  .footer-list a,
-  .footer-list button {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    min-height: 2.75rem;
-    color: var(--text);
-    text-align: left;
+  // Restored V1 footer sections. Favorites is a two-column reading list; the
+  // quick-links block reuses the same four-column grid as the sitemap.
+  .footer-favorites,
+  .footer-quick-links {
+    margin-top: var(--space-xxl);
   }
 
-  .footer-list button {
-    cursor: pointer;
+  .footer-favorites-intro {
+    max-width: 60ch;
+    margin: 0 0 var(--space-s);
+    color: var(--text-muted);
   }
 
-  .footer-list a:hover,
-  .footer-list button:hover {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
+  .footer-favorites-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 0 var(--space-xl);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .footer-quick-links-intro {
+    max-width: 60ch;
+    margin: 0 auto var(--space-l);
+    text-align: center;
+    color: var(--text-muted);
+  }
+
+  @media all and (max-width: $viewport-m) {
+    .footer-favorites-list {
+      grid-template-columns: 1fr;
+    }
   }
 
   .footer-browse {
@@ -765,19 +806,6 @@
     margin: 0;
     padding: 0;
     list-style: none;
-  }
-
-  .footer-taxonomy-list a {
-    display: inline-flex;
-    align-items: center;
-    min-height: 2.75rem;
-    color: var(--text);
-  }
-
-  .footer-taxonomy-list a:hover {
-    color: var(--accent);
-    text-decoration: underline;
-    text-underline-offset: 0.2em;
   }
 
   .footer-meta {
@@ -1298,9 +1326,6 @@
       overflow-wrap: anywhere;
     }
 
-    .footer-list {
-      justify-items: center;
-    }
   }
 
   .search-block {

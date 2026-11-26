@@ -91,6 +91,41 @@ For a small CSS-only change, the pages affected by that component are enough. Do
 - Staff title contrast.
 - No layout shift on load.
 
+### 3.1 Style ownership gate
+
+A build proves the template ran, not that the rule won. For any layout or
+style change, build to `_gen/stylecheck` and run:
+
+```bash
+bun scripts/style-audit.ts _gen/stylecheck
+```
+
+It fails on a component class owned by two SCSS files, a footer link that
+does not use the footer recipe, and a card variant defined in CSS but rendered
+on zero pages. Read and follow [Visual review](80-visual-review.md) before
+reporting the change; measure alignment and variant geometry, do not eyeball
+it.
+
+### 3.2 Browser geometry gate
+
+After the style audit, run the Playwright pass against the same build:
+
+```bash
+bun scripts/visual-audit.ts _gen/stylecheck
+```
+
+It serves the build on loopback and checks the home, Faction listing, charm
+listing, library and Dutch home at 1440 / 768 / 360 in light mode, plus the
+Faction listing in dark mode. It measures footer heading/icon/text edges and row pitch, the
+restored favourites and quick-links groups, horizontal-card width and 50/50
+split, vertical-card image width, failed images and actual horizontal
+scrollability. Screenshots land in `_gen/visual/`.
+
+The first run needs `bun install` and `bunx playwright install chromium`.
+Playwright is a development dependency (ADR 0024); it is not part of the
+deployed build. A pass is structural evidence, not an accessibility or pixel
+conformance result. Look at the screenshots before reporting a visual change.
+
 ## 4. Accessibility
 
 Manual, per [milestone 12](../../roadmap/milestone-12-accessibility.md):

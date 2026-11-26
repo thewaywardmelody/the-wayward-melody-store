@@ -1,51 +1,79 @@
-<h2 class="heading-decorations">Curriculum</h2>
-<p class="text-reader align-center">Below are quick links to the different types of products and educational topics. You can also <a href="/info/curriculum/">check out the full curriculum</a>.</p>
-<div class="footer-grid">
-    <nav aria-labelledby="quick-factions">
-        <h3 class="footer-heading" id="quick-factions">Factions</h3>
-        {{ partial "navigation/faction-list.html" (dict "context" . "show_all" true "responsive" false "show_home" false "class" "faction-list-vertical" ) }}
-    </nav>
+{{/* Restored from V1 (owner request, 2026-11-26) and localized in M15's shell.
 
-    <nav aria-labelledby="quick-charms">
-        <h3 class="footer-heading" id="quick-charms">Charms</h3>
-        <ul class="footer-list">
-            {{ range $key, $pages := .Site.Taxonomies.charm }}
-                {{ $url := printf "/charm/%s/" $key }}
-                {{ $page := $.Site.GetPage $url }}
-                <li>
-                    <a href="{{ $url }}" class="navigation-link">
-                        <span class="icon charm-icon-{{ $key }}" aria-hidden="true"></span>
-                        <span>{{ $page.Title }}</span>
-                    </a>
-                </li>
-            {{ end }}
-        </ul>
-    </nav>
+    The block is one footer section with four groups: Factions, Charms,
+    Subjects and Popular Topics. Labels come from i18n, page titles or
+    spells.json; every URL goes through get-localized-url.html. The Factions
+    list reuses the shared partial with the footer-link recipe, so its icons
+    and text align with the other groups. */}}
+{{ $ctx := . }}
+{{/* The Dutch edition has no translated charm/subject catalogue yet. Fall back to
+     the default language's term lists so the restored quick-links block is not
+     two empty columns; the links still resolve to the English pages through
+     get-localized-url.html, exactly like A Wizard's Favorites. */}}
+{{ $charm_taxonomy := $ctx.Site.Taxonomies.charm }}
+{{ if eq (len $charm_taxonomy) 0 }}{{ $charm_taxonomy = $ctx.Site.Sites.Default.Taxonomies.charm }}{{ end }}
+{{ $subject_taxonomy := $ctx.Site.Taxonomies.subject }}
+{{ if eq (len $subject_taxonomy) 0 }}{{ $subject_taxonomy = $ctx.Site.Sites.Default.Taxonomies.subject }}{{ end }}
+{{ $curriculum := partial "func/get-localized-url.html" (dict "context" $ctx "path" "/info/curriculum/") }}
+<section class="footer-quick-links" aria-labelledby="footer-quick-links-title">
+    <h2 class="footer-heading" id="footer-quick-links-title">{{ i18n "nav_curriculum" }}</h2>
+    <p class="footer-quick-links-intro">{{ i18n "footer_quick_links_body_before" }}<a class="footer-link footer-link-inline" href="{{ $curriculum }}">{{ i18n "footer_quick_links_body_link" }}</a>{{ i18n "footer_quick_links_body_after" }}</p>
+    <div class="footer-grid footer-quick-grid">
+        <div class="footer-group">
+            <h3 class="footer-heading" id="quick-factions">{{ i18n "nav_factions" }}</h3>
+            {{ partial "navigation/faction-list.html" (dict "context" $ctx "show_all" true "show_special" true "responsive" false "show_home" false "class" "faction-list-vertical" "link_class" "footer-link") }}
+        </div>
 
-    <nav aria-labelledby="quick-subjects">
-        <h3 class="footer-heading" id="quick-subjects">Subjects</h3>
-        <ul class="footer-list">
-            {{ range $key, $pages := .Site.Taxonomies.subject }}
-                <li>
-                    <a href="/subject/{{ $key }}/" class="navigation-link">
-                        <span class="icon subject-icon-{{ $key }}" aria-hidden="true"></span>
-                        <span>{{ $key | humanize }}</span>
-                    </a>
-                </li>
-            {{ end }}
-        </ul>
-    </nav>
-
-    <nav aria-labelledby="quick-topics">
-        <h3 class="footer-heading" id="quick-topics">Popular Topics</h3>
-        {{ $list := slice "my-first-numbers" "my-first-letters" "my-first-colors" "my-first-shapes" "phoneme-awareness" "my-first-comparisons" "my-first-groups" "my-first-directions" "pencil-control" "my-unbounded-imagination" }}
-        <ul class="footer-list">
-            {{ range $topic := $list }}
-                {{ if index $.Site.Taxonomies.spell $topic }}
-                    {{ $data := index $.Site.Data.spells $topic }}
-                    <li><a href="/spell/{{ $topic }}/" class="navigation-link">{{ $data.label }}</a></li>
+        <nav aria-labelledby="quick-charms">
+            <h3 class="footer-heading" id="quick-charms">{{ i18n "footer_charms" }}</h3>
+            <ul class="footer-list">
+                {{ range $key, $pages := $charm_taxonomy }}
+                {{ $path := printf "/charm/%s/" $key }}
+                {{ $page := $ctx.Site.GetPage $path }}
+                {{ if not $page }}{{ $page = $ctx.Site.Sites.Default.GetPage $path }}{{ end }}
+                {{ $title := $key | humanize }}
+                {{ with $page }}{{ $title = .Title }}{{ end }}
+                {{ $url := partial "func/get-localized-url.html" (dict "context" $ctx "path" $path) }}
+                <li><a class="footer-link" href="{{ $url }}">
+                    <span class="icon charm-icon-{{ $key }}" aria-hidden="true"></span>
+                    {{ $title }}
+                </a></li>
                 {{ end }}
-            {{ end }}
-        </ul>
-    </nav>
-</div>
+            </ul>
+        </nav>
+
+        <nav aria-labelledby="quick-subjects">
+            <h3 class="footer-heading" id="quick-subjects">{{ i18n "nav_subjects" }}</h3>
+            <ul class="footer-list">
+                {{ range $key, $pages := $subject_taxonomy }}
+                {{ $path := printf "/subject/%s/" $key }}
+                {{ $page := $ctx.Site.GetPage $path }}
+                {{ if not $page }}{{ $page = $ctx.Site.Sites.Default.GetPage $path }}{{ end }}
+                {{ $title := $key | humanize }}
+                {{ with $page }}{{ $title = .Title }}{{ end }}
+                {{ $url := partial "func/get-localized-url.html" (dict "context" $ctx "path" $path) }}
+                <li><a class="footer-link" href="{{ $url }}">
+                    <span class="icon subject-icon-{{ $key }}" aria-hidden="true"></span>
+                    {{ $title }}
+                </a></li>
+                {{ end }}
+            </ul>
+        </nav>
+
+        <nav aria-labelledby="quick-topics">
+            <h3 class="footer-heading" id="quick-topics">{{ i18n "footer_popular_topics" }}</h3>
+            <ul class="footer-list">
+                {{ range $ctx.Site.Data.navigation.footer.popular }}
+                {{ $spell := .spell }}
+                {{ with index $ctx.Site.Data.spells $spell }}
+                {{ $url := partial "func/get-localized-url.html" (dict "context" $ctx "path" (printf "/spell/%s/" $spell)) }}
+                <li><a class="footer-link" href="{{ $url }}">
+                    <span class="icon metadata-icon-spell" aria-hidden="true"></span>
+                    {{ .label }}
+                </a></li>
+                {{ end }}
+                {{ end }}
+            </ul>
+        </nav>
+    </div>
+</section>

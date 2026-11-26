@@ -36,10 +36,10 @@
             </div>
         </section>
 
-        <div class="footer-grid">
+        <div class="footer-grid footer-sitemap">
             <div class="footer-group">
                 <h2 class="footer-heading" id="footer-explore">{{ i18n "footer_explore" }}</h2>
-                {{ partial "navigation/faction-list.html" (dict "context" . "show_all" false "show_special" true "responsive" false "show_home" false "class" "faction-list-vertical") }}
+                {{ partial "navigation/faction-list.html" (dict "context" . "show_all" false "show_special" true "responsive" false "show_home" false "class" "faction-list-vertical" "link_class" "footer-link") }}
             </div>
 
             <nav aria-labelledby="footer-learn">
@@ -47,7 +47,10 @@
                 <ul class="footer-list">
                     {{ range site.Data.navigation.footer.learn }}
                     {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" .path) }}
-                    <li><a href="{{ $url }}">{{ i18n .key }}</a></li>
+                    <li><a class="footer-link" href="{{ $url }}">
+                        {{ with .icon }}<span class="icon {{ . }}" aria-hidden="true"></span>{{ end }}
+                        {{ i18n .key }}
+                    </a></li>
                     {{ end }}
                 </ul>
             </nav>
@@ -57,12 +60,15 @@
                 <ul class="footer-list">
                     {{ range site.Data.navigation.footer.store }}
                     {{ if eq .view "cart" }}
-                    <li>{{ partial "commerce/provider.html" (dict "view" "cart-button" "show_total" false) }}</li>
+                    <li>{{ partial "commerce/provider.html" (dict "view" "cart-button" "show_total" false "class" "footer-link") }}</li>
                     {{ else if eq .view "account" }}
-                    <li>{{ partial "commerce/provider.html" (dict "view" "account-button") }}</li>
+                    <li>{{ partial "commerce/provider.html" (dict "view" "account-button" "class" "footer-link") }}</li>
                     {{ else }}
                     {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" .path) }}
-                    <li><a href="{{ $url }}">{{ i18n .key }}</a></li>
+                    <li><a class="footer-link" href="{{ $url }}">
+                        {{ with .icon }}<span class="icon {{ . }}" aria-hidden="true"></span>{{ end }}
+                        {{ i18n .key }}
+                    </a></li>
                     {{ end }}
                     {{ end }}
                 </ul>
@@ -73,10 +79,13 @@
                 <ul class="footer-list">
                     {{ range site.Data.navigation.footer.about }}
                     {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" .path) }}
-                    <li><a href="{{ $url }}">{{ i18n .key }}</a></li>
+                    <li><a class="footer-link" href="{{ $url }}">
+                        {{ with .icon }}<span class="icon {{ . }}" aria-hidden="true"></span>{{ end }}
+                        {{ i18n .key }}
+                    </a></li>
                     {{ end }}
                     <li>
-                        <button class="footer-theme-toggle" type="button" data-theme-toggle
+                        <button class="footer-theme-toggle footer-link" type="button" data-theme-toggle
                             data-label-light="{{ i18n "theme_switch_to_light" }}"
                             data-label-dark="{{ i18n "theme_switch_to_dark" }}"
                             aria-pressed="false">
@@ -87,6 +96,30 @@
                 </ul>
             </nav>
         </div>
+
+        {{/* Restored from the V1 footer (owner request, 2026-11-26). */}}
+        {{ $favorites := site.Data.navigation.footer.favorites }}
+        {{ with $favorites }}
+        <section class="footer-favorites" aria-labelledby="footer-favorites-title">
+            <h2 class="footer-heading" id="footer-favorites-title">{{ i18n "footer_favorites" }}</h2>
+            {{ $library := partial "func/get-localized-url.html" (dict "context" $ "path" "/info/library/") }}
+            <p class="footer-favorites-intro">{{ i18n "footer_favorites_body_before" }}<a class="footer-link footer-link-inline" href="{{ $library }}">{{ i18n "footer_favorites_body_link" }}</a>{{ i18n "footer_favorites_body_after" }}</p>
+            <ul class="footer-favorites-list">
+                {{ $ctx := $ }}
+                {{ range . }}
+                {{ $path := .path }}
+                {{ $page := site.GetPage $path }}
+                {{ if not $page }}{{ $page = site.Sites.Default.GetPage $path }}{{ end }}
+                {{ with $page }}
+                {{ $url := partial "func/get-localized-url.html" (dict "context" $ctx "path" $path) }}
+                <li><a class="footer-link" href="{{ $url }}">{{ .Title }}</a></li>
+                {{ end }}
+                {{ end }}
+            </ul>
+        </section>
+        {{ end }}
+
+        {{ partial "navigation/quick-links-block.html" . }}
 
         <nav class="footer-browse" aria-labelledby="footer-browse">
             <h2 class="footer-heading" id="footer-browse">{{ i18n "footer_browse_by" }}</h2>
@@ -101,7 +134,7 @@
                     {{/* A Dutch taxonomy hub is only a real destination once it
                          has Dutch pages; until then the English hub is used. */}}
                     {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" (printf "/%s/" $plural) "minPages" 1) }}
-                    <li><a href="{{ $url }}">{{ $label }}</a></li>
+                    <li><a class="footer-link" href="{{ $url }}">{{ $label }}</a></li>
                 {{ end }}
             </ul>
         </nav>
@@ -109,10 +142,10 @@
         <div class="footer-meta">
             <p><b>Rode Panda</b> 2025&mdash;{{ now.Year }} &middot; {{ i18n "footer_rights" }}&copy;</p>
             <p>
-                <a class="underline hover_brighten" href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/about/") }}">{{ i18n "footer_about_page" }}</a> &middot;
-                <a class="underline hover_brighten" href="https://pandaqi.com">The Wayward Game Studio</a> &middot;
-                <a class="underline hover_brighten" href="https://tiamopastoor.com">The Wayward Storyteller</a> &middot;
-                <a class="underline hover_brighten" href="https://eltroubadour.com">Actual Wayward Melodies</a>
+                <a class="footer-meta-link" href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/about/") }}">{{ i18n "footer_about_page" }}</a> &middot;
+                <a class="footer-meta-link" href="https://pandaqi.com">The Wayward Game Studio</a> &middot;
+                <a class="footer-meta-link" href="https://tiamopastoor.com">The Wayward Storyteller</a> &middot;
+                <a class="footer-meta-link" href="https://eltroubadour.com">Actual Wayward Melodies</a>
             </p>
         </div>
     </div>

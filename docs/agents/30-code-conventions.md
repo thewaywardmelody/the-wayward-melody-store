@@ -206,6 +206,15 @@ Rules:
 - No BEM `__` requirement; the existing code is flat.
 - Avoid deep nesting; three levels max.
 - No `!important`, no ID selectors, no `@extend` across files.
+- A component class has exactly one owning SCSS file. Contextual rules start
+  with the context class (`.nav-factions-panel .faction-list`), so they do not
+  claim the component. Do not repeat a component's base block in two files.
+- A region with links or controls uses one recipe class for all of them
+  (`.footer-link`). Do not style the same region through four descendant
+  selectors; a new item then silently looks different.
+- A variant (`--horizontal`, `-small`) needs a page that renders it. Run
+  `bun scripts/style-audit.ts _gen/stylecheck` and [Visual review](80-visual-review.md)
+  before calling it done.
 
 ### 3.5 Responsive
 

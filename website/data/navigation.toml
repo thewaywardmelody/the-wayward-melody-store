@@ -28,33 +28,43 @@
   key = "nav_search"
   path = "/info/search/"
 
+# Every sitemap entry names an icon from the existing sprite. The footer uses
+# the same icon slot in all four columns so headings and text share one left
+# edge; a link without an icon would indent differently from its neighbours.
 [[footer.learn]]
   key = "nav_curriculum"
   path = "/info/curriculum/"
+  icon = "metadata-icon-level"
 
 [[footer.learn]]
   key = "footer_helpful_hat"
   path = "/info/the-helpful-hat/"
+  icon = "metadata-icon-spell"
 
 [[footer.learn]]
   key = "nav_free_resources"
   path = "/info/free-resources/"
+  icon = "metadata-icon-price"
 
 [[footer.learn]]
   key = "nav_library"
   path = "/info/library/"
+  icon = "metadata-icon-categories"
 
 [[footer.learn]]
   key = "footer_for_teachers"
   path = "/info/for-teachers/"
+  icon = "faction-icon-teachers"
 
 [[footer.learn]]
   key = "footer_for_parents"
   path = "/info/for-parents/"
+  icon = "metadata-icon-age"
 
 [[footer.store]]
   key = "nav_search"
   path = "/info/search/"
+  icon = "metadata-icon-search"
 
 [[footer.store]]
   view = "cart"
@@ -65,27 +75,99 @@
 [[footer.store]]
   key = "footer_faq"
   path = "/info/faq/"
+  icon = "metadata-icon-prior-wisdom"
 
 [[footer.store]]
   key = "footer_contact"
   path = "/info/contact/"
+  icon = "faction-icon-info"
 
 [[footer.about]]
   key = "footer_info"
   path = "/info/"
+  icon = "faction-icon-info"
 
 [[footer.about]]
   key = "footer_about_page"
   path = "/info/about/"
+  icon = "faction-icon-info"
 
 [[footer.about]]
   key = "footer_philosophy"
   path = "/info/philosophy/"
+  icon = "faction-icon-info"
 
 [[footer.about]]
   key = "footer_privacy"
   path = "/info/privacy-policy/"
+  icon = "faction-icon-info"
 
 [[footer.about]]
   key = "footer_terms"
   path = "/info/terms-and-conditions/"
+  icon = "faction-icon-info"
+
+# Restored from the V1 footer (owner request, 2026-11-26). Titles come from the
+# article pages so they follow the language of the page that exists; the URL is
+# resolved through get-localized-url.html.
+[[footer.favorites]]
+  path = "/info/library/wisdom/what-are-serious-games/"
+
+[[footer.favorites]]
+  path = "/info/library/wisdom/what-are-educational-games/"
+
+[[footer.favorites]]
+  path = "/info/library/wisdom/what-is-gamification/"
+
+[[footer.favorites]]
+  path = "/info/library/wisdom/what-is-game-based-learning/"
+
+[[footer.favorites]]
+  path = "/info/library/wisdom/the-world-needs-systems-learning/"
+
+[[footer.favorites]]
+  path = "/info/library/wisdom/can-games-beat-school/"
+
+[[footer.favorites]]
+  path = "/info/library/wisdom/do-brain-games-make-you-smarter/"
+
+[[footer.favorites]]
+  path = "/info/library/wisdom/how-to-install-our-games/"
+
+[[footer.favorites]]
+  path = "/info/library/wisdom/printing-tips/"
+
+[[footer.favorites]]
+  path = "/info/library/wisdom/why-are-there-no-reviews-or-comments/"
+
+# The quick-links block's Popular Topics column. Labels come from spells.json;
+# the paths are resolved through get-localized-url.html.
+[[footer.popular]]
+  spell = "my-first-numbers"
+
+[[footer.popular]]
+  spell = "my-first-letters"
+
+[[footer.popular]]
+  spell = "my-first-colors"
+
+[[footer.popular]]
+  spell = "my-first-shapes"
+
+[[footer.popular]]
+  spell = "phoneme-awareness"
+
+[[footer.popular]]
+  spell = "my-first-comparisons"
+
+[[footer.popular]]
+  spell = "my-first-groups"
+
+[[footer.popular]]
+  spell = "my-first-directions"
+
+[[footer.popular]]
+  spell = "pencil-control"
+
+[[footer.popular]]
+  spell = "my-unbounded-imagination"
