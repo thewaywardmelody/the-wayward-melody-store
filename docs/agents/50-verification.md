@@ -123,8 +123,8 @@ scrollability. It also fails if anything inside `main` sets its own vertical
 scrollbar (the page owns the only one), if any icon on the page — header and footer
 included — does not match the active mode (black in light, inverted in dark;
 the always-light summary band and the text-only Miscellaneous fallback are the
-pinned exceptions), and if the compact product/promo cards differ in height or
-their image does not fill the left strip. Screenshots land in
+pinned exceptions), and if the compact product cards (including the promo list)
+differ in height or their image does not fill the left strip. Screenshots land in
 `_gen/visual/`.
 
 The first run needs `bun install` and `bunx playwright install chromium`.

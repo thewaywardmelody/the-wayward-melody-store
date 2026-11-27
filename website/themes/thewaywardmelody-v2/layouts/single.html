@@ -50,6 +50,11 @@
         {{ end }}
     </div>
 
+    {{/* The spell pager sits below the banner, on the level ribbon's centred
+         axis. It disappears on small screens, where the ribbon overlaps it and
+         the level band and curriculum section already link the same spells. */}}
+    {{ partial "navigation/spell-nav.html" . }}
+
     <div class="product-hero">
         <div class="product-gallery" data-product-gallery data-gallery-index="0" data-gallery-alt="{{ .Title }}" role="group" aria-label="{{ i18n "product_gallery_aria" }}"
             data-label-image="{{ i18n "product_media_image" }}"

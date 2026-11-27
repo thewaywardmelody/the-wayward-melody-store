@@ -1254,6 +1254,15 @@
     color: var(--accent);
   }
 
+  // On a product page the pager hangs from the level ribbon: one centred row
+  // on the same axis as the level badge, not a second full-width header bar.
+  .product-header .site-spell-nav {
+    justify-content: center;
+    gap: var(--space-l);
+    margin-top: var(--space-s);
+    padding: 0;
+  }
+
   .footer-meta p {
     margin: 0;
   }
@@ -1355,8 +1364,10 @@
   }
 
   @media all and (max-width: $viewport-m) {
-    .site-spell-nav {
-      padding-inline: var(--space-s);
+    // The wrapped level ribbon needs this row's space; the level band's spell
+    // link and the curriculum section keep the navigation available.
+    .product-header .site-spell-nav {
+      display: none;
     }
   }
 }

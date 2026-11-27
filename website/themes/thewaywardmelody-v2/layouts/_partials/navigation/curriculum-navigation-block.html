@@ -50,10 +50,15 @@
     </div>
     <nav aria-label="{{ i18n "curriculum_other_nav" }}">
         {{ $pages := partialCached "func/get-all-with-spell.html" (dict "context" . "spell" $curriculum_data.current) $curriculum_data.current }}
+        {{/* This section suggests alternatives; the product being viewed is not
+             one of them. Filter before the seeded pick so it still fills five. */}}
+        {{ $pages = where $pages "RelPermalink" "ne" .RelPermalink }}
         {{ $pages = partial "func/pick-seeded.html" (dict "pages" $pages "seed" (printf "%s|other" .RelPermalink) "count" 5) }}
-        <ul class="curriculum-navigation-links remove-list-styling">
+        {{/* The alternatives are products, so they use the same compact card as
+             the related shelf and the promo instead of a row of text buttons. */}}
+        <ul class="product-list-small remove-list-styling">
             {{ range $pages }}
-                <li><a href="{{ .RelPermalink }}" class="button button-secondary button-size-m">{{ .Title }}</a></li>
+                <li>{{ partial "products/product-summary-small.html" . }}</li>
             {{ end }}
         </ul>
     </nav>

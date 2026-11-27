@@ -170,18 +170,19 @@ const checkIconMode = async (page: Page, pageName: string, viewport: string) => 
   }
 };
 
-// The compact product and promo cards use one full-bleed image strip and one
-// row height. Their source images have different aspect ratios, so only the
-// rendered geometry can prove the cards still match.
+// Every compact product card (related shelf, curriculum alternatives and the
+// date-driven promo) uses one full-bleed image strip and one row height. Their
+// source images have different aspect ratios, so only the rendered geometry can
+// prove the cards still match.
 const checkSmallCards = async (page: Page, pageName: string, viewport: string) => {
   checks += 1;
   const groups = await page.evaluate(() => {
-    return [...document.querySelectorAll<HTMLElement>(".product-list-small, .promo-list")].map((list) => ({
+    return [...document.querySelectorAll<HTMLElement>(".product-list-small")].map((list) => ({
       name: list.className,
       cards: [...list.querySelectorAll<HTMLElement>(":scope > li")].flatMap((item) => {
         const card = item.firstElementChild as HTMLElement | null;
         if (!card) return [];
-        const media = card.querySelector<HTMLElement>(".product-summary-small-media, .promo-card-image");
+        const media = card.querySelector<HTMLElement>(".product-summary-small-media");
         const image = card.querySelector<HTMLImageElement>("img");
         const cardRect = card.getBoundingClientRect();
         const mediaRect = media?.getBoundingClientRect();

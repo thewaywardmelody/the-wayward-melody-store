@@ -51,6 +51,17 @@
       transform: none;
     }
 
+    // Card lifts and image crop-ins are motion, not state: remove the
+    // transform while keeping border, shadow and colour feedback.
+    .product-summary-small:hover,
+    .product-summary-small:focus-within,
+    .product-summary-small:hover .product-summary-small-media img,
+    .product-summary-small:focus-within .product-summary-small-media img,
+    .curriculum-step-link:hover,
+    .curriculum-step-link:focus-visible {
+      transform: none;
+    }
+
     // The staff still draws its final state, but notes never move on hover.
     .staff-banner-note-shape,
     .staff-banner-note:hover .staff-banner-note-shape {

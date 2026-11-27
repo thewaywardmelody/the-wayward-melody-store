@@ -9,10 +9,40 @@ interface PromoData {
   images: string[];
   headings: string[];
   prices: string[];
+  descriptions: string[];
+  subjects: string[];
+  levels: string[];
 }
 
+const splitAttribute = (value: string | undefined): string[] =>
+  value ? value.split("|") : [];
+
+const readDescriptions = (value: string | undefined): string[] => {
+  if (!value) return [];
+  try {
+    const parsed: unknown = JSON.parse(value);
+    return Array.isArray(parsed) ? parsed.map((entry) => String(entry)) : [];
+  } catch {
+    // A malformed build attribute should leave the copy empty, not stop the
+    // promo from rendering.
+    return [];
+  }
+};
+
 const readPromo = (node: HTMLElement): PromoData | null => {
-  const { title, desc, start, end, urls, images, headings, prices } = node.dataset;
+  const {
+    title,
+    desc,
+    start,
+    end,
+    urls,
+    images,
+    headings,
+    prices,
+    descriptions,
+    subjects,
+    levels,
+  } = node.dataset;
   if (!title || !start || !end || !urls || !images || !headings) return null;
   return {
     title,
@@ -22,8 +52,69 @@ const readPromo = (node: HTMLElement): PromoData | null => {
     urls: urls.split(","),
     images: images.split(","),
     headings: headings.split(","),
-    prices: (prices ?? "").split("|"),
+    prices: splitAttribute(prices),
+    descriptions: readDescriptions(descriptions),
+    subjects: splitAttribute(subjects),
+    levels: splitAttribute(levels),
   };
+};
+
+// The promo pick is date-driven in the browser, so these cards cannot be
+// rendered by Hugo. They mirror products/product-summary-small.html exactly:
+// keep the element order and classes in step with that partial.
+const buildCard = (promo: PromoData, index: number): HTMLElement => {
+  const url = promo.urls[index] ?? "";
+  const item = document.createElement("li");
+  const card = document.createElement("article");
+  card.className = "product-summary-small";
+
+  const media = document.createElement("div");
+  media.className = "product-summary-small-media";
+
+  const image = document.createElement("img");
+  image.src = promo.images[index] ?? "";
+  image.alt = "";
+  image.width = 500;
+  image.height = 386;
+  image.loading = "lazy";
+  image.decoding = "async";
+  media.append(image);
+
+  const body = document.createElement("div");
+  body.className = "product-summary-small-body";
+
+  const meta = document.createElement("p");
+  meta.className = "product-summary-small-meta";
+  const subject = promo.subjects[index] ?? "miscellaneous";
+  const icon = document.createElement("span");
+  icon.className = `icon subject-icon-${subject}`;
+  icon.setAttribute("aria-hidden", "true");
+  const separator = document.createElement("span");
+  separator.setAttribute("aria-hidden", "true");
+  separator.textContent = "·";
+  const level = document.createElement("span");
+  level.textContent = promo.levels[index] ?? "";
+  meta.append(icon, document.createTextNode(subject.toUpperCase()), separator, level);
+
+  const title = document.createElement("h3");
+  title.className = "product-summary-small-title";
+  const titleLink = document.createElement("a");
+  titleLink.href = url;
+  titleLink.textContent = promo.headings[index] ?? "";
+  title.append(titleLink);
+
+  const description = document.createElement("p");
+  description.className = "product-summary-small-description";
+  description.textContent = promo.descriptions[index] ?? "";
+
+  const price = document.createElement("p");
+  price.className = "product-summary-small-price";
+  price.textContent = promo.prices[index] ?? "";
+
+  body.append(meta, title, description, price);
+  card.append(media, body);
+  item.append(card);
+  return item;
 };
 
 const buildPromo = (promo: PromoData): HTMLElement => {
@@ -54,37 +145,9 @@ const buildPromo = (promo: PromoData): HTMLElement => {
   wrapper.append(description);
 
   const list = document.createElement("ul");
-  list.className = "promo-list remove-list-styling";
-  promo.urls.forEach((url, index) => {
-    const item = document.createElement("li");
-    const link = document.createElement("a");
-    link.className = "promo-card";
-    link.href = url;
-
-    const image = document.createElement("img");
-    image.className = "promo-card-image";
-    image.src = promo.images[index] ?? "";
-    image.loading = "lazy";
-    image.decoding = "async";
-    image.alt = "";
-    image.width = 140;
-    image.height = 140;
-
-    const body = document.createElement("span");
-    body.className = "promo-card-body";
-
-    const itemTitle = document.createElement("span");
-    itemTitle.className = "promo-card-title";
-    itemTitle.textContent = promo.headings[index] ?? "";
-
-    const price = document.createElement("span");
-    price.className = "promo-card-price";
-    price.textContent = promo.prices[index] ?? "";
-
-    body.append(itemTitle, price);
-    link.append(image, body);
-    item.append(link);
-    list.append(item);
+  list.className = "product-list-small remove-list-styling";
+  promo.urls.forEach((_url, index) => {
+    list.append(buildCard(promo, index));
   });
   wrapper.append(list);
 

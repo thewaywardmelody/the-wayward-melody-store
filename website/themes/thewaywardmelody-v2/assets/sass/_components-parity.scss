@@ -528,6 +528,7 @@
   // thumbnail: a cover crop gives every card the same rectangle whatever the
   // source dimensions are, and the row stretch makes the strip full height.
   .product-summary-small {
+    position: relative;
     display: grid;
     grid-template-columns: 7rem minmax(0, 1fr);
     align-items: stretch;
@@ -539,17 +540,33 @@
     border: var(--border-width) solid var(--border);
     border-radius: var(--radius-m);
     background-color: var(--surface-raised);
+    text-align: left;
+    transition:
+      transform var(--duration-m) var(--ease-out),
+      border-color var(--duration-m) var(--ease-out),
+      box-shadow var(--duration-m) var(--ease-out);
+  }
+
+  // The whole card answers, not only the title: a short lift, a warm shadow
+  // and a small crop-in on the image strip. Focus-within gives keyboard focus
+  // the same feedback.
+  .product-summary-small:hover,
+  .product-summary-small:focus-within {
+    transform: translateY(-0.3rem);
+    border-color: var(--accent);
+    box-shadow: var(--shadow);
+  }
+
+  .product-summary-small:hover .product-summary-small-media img,
+  .product-summary-small:focus-within .product-summary-small-media img {
+    transform: scale(1.06);
   }
 
   .product-summary-small-media {
     position: relative;
     align-self: stretch;
     min-height: 0;
-  }
-
-  .product-summary-small-media-link {
-    display: block;
-    height: 100%;
+    overflow: hidden;
   }
 
   .product-summary-small-media img {
@@ -560,6 +577,7 @@
     object-fit: cover;
     border-radius: 0;
     background-color: var(--surface);
+    transition: transform var(--duration-l) var(--ease-out);
   }
 
   .product-summary-small-media .product-summary-preview {
@@ -593,6 +611,17 @@
     color: var(--text);
   }
 
+  // One link owns the whole card. The title link's pseudo-element stretches
+  // over the image, meta, copy and price, so a click anywhere navigates and
+  // there is no second focus target to explain. Keep the image out of an
+  // anchor of its own.
+  .product-summary-small-title a::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: 1;
+  }
+
   .product-summary-small-title a:hover {
     color: var(--accent);
   }
@@ -621,6 +650,15 @@
   // lower air that keeps the title's descenders clear of it.
   .product-header .staff-banner {
     padding-bottom: calc(var(--space-l) + var(--space-m));
+  }
+
+  // A product title is a short name, not a hero sentence. At the full display
+  // scale it reaches 115px on a wide monitor and overpowers the artwork; cap it
+  // at the home hero's 6rem once the desktop layout is active.
+  @media all and (min-width: $viewport-l) {
+    .product-header .staff-banner-title {
+      font-size: min(var(--text-xxl), 6rem);
+    }
   }
 
   .product-level-band {
@@ -733,21 +771,14 @@
     background-color: var(--surface-raised);
   }
 
-  // A price tag, not a second display heading. The amount used to be the
-  // largest type on the page after the title; a pill keeps it prominent and
-  // readable without competing with the product name.
+  // A price is a headline, not a chip: no box, no padding, just the display
+  // face large enough to scan before the buy button.
   .product-price {
-    display: inline-flex;
-    align-items: baseline;
-    margin: 0 0 var(--space-s);
-    padding: var(--space-xxs) var(--space-m);
-    border: var(--border-width) solid var(--border);
-    border-radius: var(--radius-pill);
-    background-color: var(--surface-raised);
+    margin: 0 0 var(--space-xxs);
     font-family: var(--font-heading);
-    font-size: var(--text-l);
+    font-size: var(--text-xl);
     font-variant-numeric: tabular-nums;
-    line-height: 1.15;
+    line-height: 1.1;
   }
 
   .product-shipping {
@@ -796,10 +827,14 @@
     text-underline-offset: 0.18em;
   }
 
+  // Earlier, same-Spell and later resources are one centred group: the little
+  // navigation note under the buy box, not a second column of prose. The room
+  // above and below also separates it from the metadata chips that follow.
   .product-curriculum {
-    margin-top: var(--space-l);
+    margin-block: var(--space-xl);
     font-family: var(--font-accent);
     font-size: var(--text-s);
+    text-align: center;
   }
 
   .product-curriculum ul {
@@ -1415,8 +1450,7 @@
     margin-block: var(--space-s);
   }
 
-  .bundle-actions,
-  .curriculum-navigation-links {
+  .bundle-actions {
     display: flex;
     flex-wrap: wrap;
     justify-content: center;
@@ -1501,6 +1535,10 @@
     font-family: var(--font-accent);
     font-weight: 700;
     text-decoration: none;
+    transition:
+      transform var(--duration-m) var(--ease-out),
+      border-color var(--duration-m) var(--ease-out),
+      box-shadow var(--duration-m) var(--ease-out);
   }
 
   // The next destination reads as the mirror of the previous one: its name
@@ -1511,7 +1549,9 @@
 
   .curriculum-step-link:hover,
   .curriculum-step-link:focus-visible {
+    transform: translateY(-0.2rem);
     border-color: var(--accent);
+    box-shadow: var(--shadow);
     color: var(--accent);
   }
 
@@ -1647,74 +1687,6 @@
   // band so its emoji can reach both edges.
   .promo .staff-banner-content {
     width: 100%;
-  }
-
-  .promo-list {
-    display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(17rem, 1fr));
-    grid-auto-rows: 1fr;
-    gap: var(--space-m);
-  }
-
-  .promo-list > li {
-    display: flex;
-    min-width: 0;
-  }
-
-  .promo-list > li > * {
-    flex: 1;
-  }
-
-  // Same full-bleed strip as the compact product card: the promo image crops
-  // into one rectangle instead of sitting letterboxed in a small square.
-  .promo-card {
-    display: grid;
-    grid-template-columns: 7rem minmax(0, 1fr);
-    align-items: stretch;
-    gap: 0;
-    width: 100%;
-    height: 100%;
-    padding: 0;
-    overflow: clip;
-    border: var(--border-width) solid var(--border);
-    border-radius: var(--radius-m);
-    background-color: var(--surface-raised);
-    color: var(--text);
-    text-align: left;
-  }
-
-  .promo-card:hover {
-    border-color: var(--accent);
-    text-decoration: none;
-  }
-
-  .promo-card-image {
-    width: 100%;
-    height: 100%;
-    aspect-ratio: auto;
-    object-fit: cover;
-    border-radius: 0;
-    background-color: var(--surface);
-  }
-
-  .promo-card-body {
-    display: grid;
-    align-content: center;
-    gap: var(--space-xxs);
-    min-width: 0;
-    padding: var(--space-s);
-  }
-
-  .promo-card-title {
-    font-size: var(--text-base);
-    font-weight: 700;
-    overflow-wrap: anywhere;
-  }
-
-  .promo-card-price {
-    font-family: var(--font-accent);
-    font-size: var(--text-s);
-    color: var(--text-muted);
   }
 
   // Illustration placeholders (development only) ----------------------------

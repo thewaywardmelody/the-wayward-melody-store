@@ -13,10 +13,18 @@
     {{ $images := slice }}
     {{ $headings := slice }}
     {{ $prices := slice }}
+    {{ $descriptions := slice }}
+    {{ $subjects := slice }}
+    {{ $levels := slice }}
     {{ range $pages }}
         {{ $urls = $urls | append .RelPermalink }}
         {{ $page_data := partialCached "func/get-product-data.html" . .RelPermalink }}
         {{ $prices = $prices | append $page_data.price }}
+        {{ $descriptions = $descriptions | append (or .Params.summary (.Params.description | markdownify | plainify | truncate 90)) }}
+        {{ $subject_data := partialCached "func/get-subject.html" . .RelPermalink }}
+        {{ $subjects = $subjects | append $subject_data.single }}
+        {{ $level_data := partialCached "func/get-level.html" $page_data.level (printf "%v" $page_data.level) }}
+        {{ $levels = $levels | append (i18n "product_level_upper" $level_data.string) }}
         {{/* get-product-data already picks the first actual image when the
              media list starts with a video. */}}
         {{ $first_image_url := $page_data.image }}
@@ -35,6 +43,9 @@
         data-start="{{ $dateStart }}" data-end="{{ $dateEnd }}"
         data-desc="{{ $desc }}" data-spell="{{ $spell }}"
         data-urls="{{ delimit $urls "," }}" data-images="{{ delimit $images "," }}" data-headings="{{ delimit $headings "," }}" data-prices="{{ delimit $prices "|" }}"
+        data-descriptions="{{ $descriptions | jsonify }}"
+        data-subjects="{{ delimit $subjects "|" }}"
+        data-levels="{{ delimit $levels "|" }}"
         ></div>
 {{ end }}
 <div class="promo-dynamic"></div>
