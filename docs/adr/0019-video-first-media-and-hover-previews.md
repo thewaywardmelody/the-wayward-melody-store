@@ -4,7 +4,7 @@
 - **Date:** 2026-11-25
 - **Decision owner:** Tiamo Pastoor (direct request, 2026-11-25)
 - **Milestone:** M12 follow-up
-- **Related:** [M12](../../roadmap/milestone-12-accessibility.md), [ADR 0018](0018-staff-banner-sound-control.md), `website/themes/thewaywardmelody-v2/assets/js/product-preview.ts`
+- **Related:** M12, [ADR 0018](0018-staff-banner-sound-control.md), `website/themes/thewaywardmelody-v2/assets/js/product-preview.ts`
 
 ## Context
 

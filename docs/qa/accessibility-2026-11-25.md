@@ -1,6 +1,6 @@
 # Accessibility audit — 2026-11-25 (M12)
 
-Scope: the V2 theme, WCAG 2.2 AA target, per [milestone 12](../../roadmap/milestone-12-accessibility.md). V1 is untouched.
+Scope: the V2 theme, WCAG 2.2 AA target, per milestone 12. V1 is untouched.
 
 ## Environment
 

@@ -5,7 +5,7 @@
 - **Decision owner:** Tiamo Pastoor (M12 milestone requirement)
 - **Milestone:** M12
 - **Supersedes:** [ADR 0006](0006-staff-banner-click-only-audio.md)
-- **Related:** [M12](../../roadmap/milestone-12-accessibility.md), [shared contract](../../roadmap/shared-contract.md) §8, `website/themes/thewaywardmelody-v2/assets/js/staff-banner.ts`
+- **Related:** M12, [shared contract](../../roadmap/shared-contract.md) §8, `website/themes/thewaywardmelody-v2/assets/js/staff-banner.ts`
 
 ## Context
 

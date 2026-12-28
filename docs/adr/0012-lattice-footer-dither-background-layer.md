@@ -5,7 +5,7 @@
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M05 shell revision
 - **Supersedes:** [ADR 0011](0011-spark-transitions-and-transparent-header.md) for the footer field only. The transparent header, the short top fallout, the shared partial/module and the staff finale remain as decided there.
-- **Related:** [STYLES.md](../../STYLES.md), [M05](../../roadmap/milestone-05-characters.md), [ADR 0010](0010-seeded-spark-footer-transition.md)
+- **Related:** [STYLES.md](../../STYLES.md), M05, [ADR 0010](0010-seeded-spark-footer-transition.md)
 
 ## Context
 

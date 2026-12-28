@@ -5,7 +5,7 @@
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M05 shell revision
 - **Supersedes:** [ADR 0012](0012-lattice-footer-dither-background-layer.md) for the footer field only. The background-layer placement, the transparent header, the shared partial/module, the short top fallout and the staff finale remain.
-- **Related:** [STYLES.md](../../STYLES.md), [M05](../../roadmap/milestone-05-characters.md), [ADR 0011](0011-spark-transitions-and-transparent-header.md)
+- **Related:** [STYLES.md](../../STYLES.md), M05, [ADR 0011](0011-spark-transitions-and-transparent-header.md)
 
 ## Context
 

@@ -130,8 +130,8 @@ Do not copy the old theme wholesale and then mutate it in place. Create the V2 t
 
 | Path | What it is | May edit? |
 | --- | --- | --- |
-| `ROADMAP.md`, `AGENTS.md`, `STYLES.md`, `VOICE.md` | Plan and contracts | Yes, with owner review. |
-| `roadmap/` | Milestones, shared contract, milestone template | Yes, keep links and status current. |
+| `AGENTS.md`, `STYLES.md`, `VOICE.md` | Contracts | Yes, with owner review. |
+| `roadmap/` | Shared contract | Yes, keep links and status current. |
 | `docs/agents/` | Agent operating docs | Yes, if the contract changes; keep them consistent. |
 | `docs/adr/` | Decision records | Add new ADRs; never rewrite accepted decisions. |
 | `docs/editorial/` | Prose log | Yes, append every change. |
@@ -386,7 +386,7 @@ A milestone is done only when all of these are true:
 - [ ] SEO metadata and structured data are valid for every new/changed template.
 - [ ] Prose changes are logged in `docs/editorial/prose-log.md`; placeholders are registered.
 - [ ] Any deviation is recorded in an ADR.
-- [ ] `ROADMAP.md` status is updated; handoff notes are written.
+- [ ] Handoff notes are written.
 - [ ] No forbidden path was touched.
 
 ---
@@ -411,12 +411,12 @@ Use [docs/adr/0000-template.md](../docs/adr/0000-template.md). Number sequential
 
 ## 14. Milestone rules
 
-- Work in dependency order from `ROADMAP.md`. Do not start a milestone whose dependencies are incomplete.
+- The V2 milestones are finished and are under the git tag `before-the-new-plan`. The only plan is `ecosystem/plan/README.md` in the root repository.
 - Read the milestone file end to end before editing. Read its linked references.
 - Do not combine milestones, and do not silently expand scope. If a milestone is wrong or incomplete, write a short proposal/ADR and ask.
 - Keep the old theme working for rollback. V2 is the default theme until the owner signs off.
 - Update the milestone checkboxes as you go, not at the end.
-- Update the ROADMAP status column (`Not started` → `In progress` → `Done`).
+- Update the task status in that plan.
 - Hand off with the template in [docs/agents/20-milestone-workflow.md](../docs/agents/20-milestone-workflow.md): what changed, what was checked, what was not, what the owner must decide.
 
 ---

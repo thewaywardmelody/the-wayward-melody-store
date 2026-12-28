@@ -4,7 +4,7 @@
 - **Date:** 2026-11-25
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M13
-- **Related:** [M13](../../roadmap/milestone-13-store-snipcart.md), [ADR 0005](0005-store-timing.md), [shared contract §3.2](../../roadmap/shared-contract.md)
+- **Related:** M13, [ADR 0005](0005-store-timing.md), [shared contract §3.2](../../roadmap/shared-contract.md)
 
 ## Context
 

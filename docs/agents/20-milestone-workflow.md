@@ -5,7 +5,7 @@ How to take a milestone from "Not started" to "Done" without losing the plot.
 ## 1. Before you start
 
 1. Read [shared-contract.md](../../roadmap/shared-contract.md) and the milestone file end to end.
-2. Check the dependency table in [ROADMAP.md](../../ROADMAP.md). Do not start if a dependency is incomplete.
+2. Check the task's dependencies in `ecosystem/plan/README.md` (root repository). Do not start if a dependency is incomplete.
 3. Check the milestone's "Owner decisions". If a required decision is missing, stop and ask. Do not guess.
 4. Read the files you will change, plus one similar pattern that already works.
 5. Run the current build once. Record the result. You need a green baseline before you change anything.
@@ -63,7 +63,7 @@ Run the check that covers the change, not every check in the repository. If a re
 - **Prose:** every visible sentence added/changed goes in [docs/editorial/prose-log.md](../editorial/prose-log.md).
 - **Placeholders:** every `[[OWNER: …]]`/`[[IMAGE: …]]` goes in [docs/qa/launch-signoff.md](../qa/launch-signoff.md).
 - **Decisions:** any lasting deviation/dependency/URL change goes in an ADR ([docs/adr/](../adr/README.md)).
-- **Status:** update the milestone's checkboxes and `ROADMAP.md` (`Not started` → `In progress` → `Done`).
+- **Status:** update the task status in the plan.
 - **Docs:** if you changed a convention, update the relevant agent doc, STYLES or VOICE. Do not leave the docs lying.
 
 ## 7. Handoff
@@ -128,5 +128,5 @@ Be honest. "Not checked" is acceptable; a false pass is not.
 - [ ] No new dependency.
 - [ ] No forbidden path.
 - [ ] Prose/placeholders/ADR logs updated.
-- [ ] ROADMAP status updated.
+- [ ] Plan status updated.
 - [ ] Handoff written.

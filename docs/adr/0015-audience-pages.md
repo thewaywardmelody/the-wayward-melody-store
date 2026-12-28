@@ -4,7 +4,7 @@
 - **Date:** 2026-11-24
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M10
-- **Related:** [M10 §4](../../roadmap/milestone-10-marketing-copy.md), [ADR 0014](0014-partial-localization.md), [placeholders](../placeholders.md), [prose log](../editorial/prose-log.md)
+- **Related:** M10 §4, [ADR 0014](0014-partial-localization.md), [placeholders](../placeholders.md), [prose log](../editorial/prose-log.md)
 
 ## Context
 

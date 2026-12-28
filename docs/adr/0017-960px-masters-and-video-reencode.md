@@ -4,7 +4,7 @@
 - **Date:** 2026-11-25
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M11
-- **Related:** [ADR 0016](0016-performance-budget-misses.md) (image parameters and output-size exception superseded here), [performance-2026-11-25.md](../audit/performance-2026-11-25.md), [milestone 11](../../roadmap/milestone-11-performance.md), [shared-contract.md](../../roadmap/shared-contract.md) §7
+- **Related:** [ADR 0016](0016-performance-budget-misses.md) (image parameters and output-size exception superseded here), [performance-2026-11-25.md](../audit/performance-2026-11-25.md), milestone 11, [shared-contract.md](../../roadmap/shared-contract.md) §7
 
 ## Context
 

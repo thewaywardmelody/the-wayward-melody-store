@@ -4,7 +4,7 @@
 - **Date:** 2026-11-23
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M01 (unblocks M02)
-- **Related:** [M01 D1](../../roadmap/milestone-01-foundations.md#d1--frontend-stack), [shared contract §5.4](../../roadmap/shared-contract.md#54-typescript-and-javascript), [baseline](../audit/baseline-2026-11-23.md)
+- **Related:** M01 D1, [shared contract §5.4](../../roadmap/shared-contract.md#54-typescript-and-javascript), [baseline](../audit/baseline-2026-11-23.md)
 
 ## Context
 

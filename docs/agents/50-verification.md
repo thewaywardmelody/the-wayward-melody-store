@@ -164,7 +164,7 @@ stays a draft; do not replace it with an ad-hoc page when changing bundle code.
 
 ## 4. Accessibility
 
-Manual, per [milestone 12](../../roadmap/milestone-12-accessibility.md):
+Manual, per milestone 12 (git tag `before-the-new-plan`):
 
 - Keyboard from top to bottom; visible focus; no traps.
 - Skip link.
@@ -268,5 +268,5 @@ You may not say:
 - [ ] No console errors or failed assets.
 - [ ] The milestone's specific gates pass.
 - [ ] Prose/placeholders/ADR logs updated.
-- [ ] ROADMAP status updated.
+- [ ] Plan status updated.
 - [ ] Handoff written, including what was not checked.

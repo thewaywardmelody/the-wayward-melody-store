@@ -1,6 +1,6 @@
 # Launch sign-off — The Wayward Melody V2
 
-**This is the only open-work list.** The repository implementation is complete: every milestone in [ROADMAP.md](../../ROADMAP.md) is Done, the V2 theme is the default in `website/hugo.toml`, and `scripts/build.sh` produces the production site with Pagefind. Everything that needs the owner, a live account, a human eye or a decision lives here, one checkbox per action.
+**This is the only open-work list.** The repository implementation is complete: every milestone in ROADMAP.md is Done, the V2 theme is the default in `website/hugo.toml`, and `scripts/build.sh` produces the production site with Pagefind. Everything that needs the owner, a live account, a human eye or a decision lives here, one checkbox per action.
 
 The repository checks that already pass are recorded in [launch-checklist.md](launch-checklist.md). No production deployment was performed.
 
@@ -228,7 +228,7 @@ The Privacy Policy and Terms & Conditions exist and are linked from the footer. 
 - [ ] Review `/nl/info/for-teachers/` and `/nl/info/for-parents/`.
 - [ ] Review `/nl/info/contact/` and `/nl/info/faq/`.
 - [ ] Decide whether to add 5–10 Dutch product pages, with Dutch titles and verse; every `data-item-id` must stay identical to the English page.
-- [ ] Freeze the Dutch page list for the edition; the current list is in [milestone 15](../../roadmap/milestone-15-localization.md).
+- [ ] Freeze the Dutch page list for the edition; the current list is in milestone 15.
 - [ ] Legal review for `/nl/info/privacy-policy/` and `/nl/info/terms-and-conditions/`; the pages stay English until then.
 - [ ] Set the Snipcart checkout language for Dutch customers in the Snipcart dashboard.
 

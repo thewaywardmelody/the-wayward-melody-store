@@ -32,7 +32,7 @@ Note: There are two more sections I have not mentioned.
 
 ## Roadmap (website, not products)
 
-See the [ROADMAP](ROADMAP.md) for the Version 2 plan and its status. Version 2 is implemented and the new theme is the site default. The remaining owner, live-site and review actions are in the [launch sign-off](docs/qa/launch-signoff.md).
+The finished Version 2 roadmap is under the git tag `before-the-new-plan`. Version 2 is implemented and the new theme is the site default. The remaining owner, live-site and review actions are in the [launch sign-off](docs/qa/launch-signoff.md).
 
 ## Technology Stack
 

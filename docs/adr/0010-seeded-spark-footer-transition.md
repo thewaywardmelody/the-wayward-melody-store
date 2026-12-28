@@ -4,7 +4,7 @@
 - **Date:** 2026-11-24
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M05 shell revision
-- **Related:** [STYLES.md](../../STYLES.md), [M05](../../roadmap/milestone-05-characters.md), [ADR 0006](0006-staff-banner-click-only-audio.md)
+- **Related:** [STYLES.md](../../STYLES.md), M05, [ADR 0006](0006-staff-banner-click-only-audio.md)
 
 ## Context
 

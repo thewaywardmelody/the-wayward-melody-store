@@ -4,7 +4,7 @@
 - **Date:** 2026-11-24
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M05 revision
-- **Related:** [STYLES.md](../../STYLES.md), [M05](../../roadmap/milestone-05-characters.md), [ADR 0003](0003-character-cast.md), [ADR 0007](0007-deeper-surface-and-anchored-cast.md) (character placement superseded here)
+- **Related:** [STYLES.md](../../STYLES.md), M05, [ADR 0003](0003-character-cast.md), [ADR 0007](0007-deeper-surface-and-anchored-cast.md) (character placement superseded here)
 
 ## Context
 

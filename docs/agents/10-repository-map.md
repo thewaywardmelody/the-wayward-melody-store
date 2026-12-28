@@ -6,11 +6,10 @@ Where everything lives, what you may touch, and how to run the site.
 
 | Path | What it is | Permission |
 | --- | --- | --- |
-| `ROADMAP.md` | Table of contents for the V2 plan | Edit with owner review |
 | `AGENTS.md` | Agent master index | Edit if the doc set changes |
 | `STYLES.md` | Visual system | Edit when the system changes |
 | `VOICE.md` | Writing system | Edit when the system changes |
-| `roadmap/` | Milestones, shared contract, template | Edit; keep status/links current |
+| `roadmap/` | Shared contract | Edit; keep links current |
 | `docs/agents/` | These operating docs | Edit if the contract changes |
 | `docs/adr/` | Architectural Decision Records | Add; never rewrite accepted ADRs |
 | `docs/editorial/` | Prose change log | Append every change |
@@ -271,7 +270,7 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Change the product page | `layouts/single.html` |
 | Change the home page | `layouts/home.html`, `assets/sass/_home.scss` |
 | Change an audience landing page | `layouts/audience.html`, `content/info/for-teachers/`, `content/info/for-parents/` (ADR 0015) |
-| Plan the Dutch edition | `roadmap/milestone-15-localization.md`, ADR 0014 |
+| Plan the Dutch edition | ADR 0014; milestone 15 under git tag `before-the-new-plan` |
 | Change the banner | `layouts/_partials/views/banner-image.html` (V1) / `staff-banner.html` (V2) |
 | Change the search | `layouts/_partials/navigation/search-field.html` (header), `layouts/search/single.html`, `assets/js/search.ts` |
 | Change the catalogue or its filters | `layouts/catalogue/single.html`, `_partials/products/catalogue-filter-group.html`, `_partials/func/get-product-facets.html`, `assets/js/catalogue-filter.ts`, `assets/sass/_catalogue.scss`, `scripts/catalogue-audit.ts` (ADR 0025, 0026) |
@@ -294,7 +293,7 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 | Check internal links and click depth | `scripts/check-internal-links.ts` (M09) |
 | Check style ownership, footer recipes and card variants | `bun scripts/style-audit.ts _gen/stylecheck`; [Visual review](80-visual-review.md) |
 | Check rendered geometry in a browser | `bun scripts/visual-audit.ts _gen/stylecheck` (Playwright 1.65.1; screenshots to `_gen/visual/`; ADR 0024) |
-| Add a document | `docs/`, then link it from `AGENTS.md`/`ROADMAP.md` |
+| Add a document | `docs/`, then link it from `AGENTS.md` |
 
 ## 10. Adding a Dutch page
 
@@ -315,7 +314,7 @@ Shipped Dutch pages (2026-11-25): `/nl/`, `/nl/info/search/`, `/nl/info/`, `/nl/
 
 Use explicit `/nl/.../` links inside Dutch content. Hugo `relref` is language-strict: it errors when the target has no Dutch translation, so it cannot be used for the shared English catalogue (`/teachers/`, printing tips, and so on). Template links keep using `func/get-localized-url.html`.
 
-The Dutch pages are part of the QA matrix in `roadmap/milestone-15-localization.md` §18: 360/768/1440, light/dark, keyboard and no-JS. The 360 px banner typography and the Pagefind dark-theme palette are the two fixes that pass produced.
+The Dutch pages are part of the QA matrix in milestone 15 §18 (git tag `before-the-new-plan`): 360/768/1440, light/dark, keyboard and no-JS. The 360 px banner typography and the Pagefind dark-theme palette are the two fixes that pass produced.
 
 ## 11. Environment notes
 

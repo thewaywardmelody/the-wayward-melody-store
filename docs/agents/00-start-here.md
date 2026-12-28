@@ -7,7 +7,7 @@ This is the first document to read after the [shared contract](../../roadmap/sha
 1. [Shared contract](../../roadmap/shared-contract.md) — non-negotiable rules.
 2. This file — operating principles and escalation.
 3. [Repository map](10-repository-map.md) — where everything is and what you may touch.
-4. The milestone you are working on (from [ROADMAP.md](../../ROADMAP.md)).
+4. The task you are working on (from `ecosystem/plan/README.md` in the root repository).
 5. [Code conventions](30-code-conventions.md) — before writing code.
 6. [Writing & editing](40-writing-and-editing.md) — before changing visible text.
 7. [Verification](50-verification.md) — before claiming done.
@@ -108,7 +108,7 @@ Use the shared contract §12. In short:
 - responsive, dark/light, keyboard, reduced motion, no-JS checked;
 - performance/a11y/SEO gates checked;
 - prose/placeholders/ADRs logged;
-- ROADMAP status updated;
+- plan status updated;
 - handoff written;
 - no forbidden path touched.
 

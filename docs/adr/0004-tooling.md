@@ -4,7 +4,7 @@
 - **Date:** 2026-11-23
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M01 (Pagefind pin implemented in M07)
-- **Related:** [M01 D4](../../roadmap/milestone-01-foundations.md#d4--tooling), [repository map §5](../agents/10-repository-map.md#5-build-and-run), [baseline](../audit/baseline-2026-11-23.md)
+- **Related:** M01 D4, [repository map §5](../agents/10-repository-map.md#5-build-and-run), [baseline](../audit/baseline-2026-11-23.md)
 
 ## Context
 

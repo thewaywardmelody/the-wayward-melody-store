@@ -4,7 +4,7 @@
 - **Date:** 2026-11-23
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M01 (implemented in M05)
-- **Related:** [M05](../../roadmap/milestone-05-characters.md#3-the-cast), [placeholders](../placeholders.md), [baseline](../audit/baseline-2026-11-23.md)
+- **Related:** M05, [placeholders](../placeholders.md), [baseline](../audit/baseline-2026-11-23.md)
 
 ## Context
 

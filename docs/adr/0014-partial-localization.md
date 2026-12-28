@@ -4,7 +4,7 @@
 - **Date:** 2026-11-24
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M10 (accepted); implementation in M15
-- **Related:** [shared contract §3](../../roadmap/shared-contract.md#3-architecture), [M10 §3](../../roadmap/milestone-10-marketing-copy.md), [VOICE.md §7](../../VOICE.md), [M09 meta partials](../agents/10-repository-map.md)
+- **Related:** [shared contract §3](../../roadmap/shared-contract.md#3-architecture), M10 §3, [VOICE.md §7](../../VOICE.md), [M09 meta partials](../agents/10-repository-map.md)
 
 ## Context
 

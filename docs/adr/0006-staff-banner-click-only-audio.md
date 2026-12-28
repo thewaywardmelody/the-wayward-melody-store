@@ -4,7 +4,7 @@
 - **Date:** 2026-11-24
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M04
-- **Related:** [M04](../../roadmap/milestone-04-staff-banner.md), [shared contract](../../roadmap/shared-contract.md), `website/themes/thewaywardmelody-v2/assets/js/staffBanner.ts`
+- **Related:** M04, [shared contract](../../roadmap/shared-contract.md), `website/themes/thewaywardmelody-v2/assets/js/staffBanner.ts`
 
 ## Context
 

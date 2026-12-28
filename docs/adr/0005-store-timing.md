@@ -4,7 +4,7 @@
 - **Date:** 2026-11-23
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M01 (revisited in M13 and M14)
-- **Related:** [M01 D5](../../roadmap/milestone-01-foundations.md#d5--store-timing), [M13](../../roadmap/milestone-13-store-snipcart.md), [placeholders](../placeholders.md)
+- **Related:** M01 D5, M13, [placeholders](../placeholders.md)
 
 ## Context
 

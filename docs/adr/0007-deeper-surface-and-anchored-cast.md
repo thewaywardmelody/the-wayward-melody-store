@@ -4,7 +4,7 @@
 - **Date:** 2026-11-24
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M05 design revision
-- **Related:** [STYLES.md](../../STYLES.md), [M05](../../roadmap/milestone-05-characters.md), [ADR 0002](0002-design-direction.md), [ADR 0003](0003-character-cast.md)
+- **Related:** [STYLES.md](../../STYLES.md), M05, [ADR 0002](0002-design-direction.md), [ADR 0003](0003-character-cast.md)
 
 ## Context
 

@@ -4,7 +4,7 @@
 - **Date:** 2026-11-23
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M02
-- **Related:** [M02](../../roadmap/milestone-02-design-system.md), [STYLES.md](../../STYLES.md), style tile `/dev/styleguide/`, [shared contract §15](../../roadmap/shared-contract.md#15-open-decisions)
+- **Related:** M02, [STYLES.md](../../STYLES.md), style tile `/dev/styleguide/`, [shared contract §15](../../roadmap/shared-contract.md#15-open-decisions)
 
 ## Context
 

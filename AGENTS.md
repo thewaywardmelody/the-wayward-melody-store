@@ -21,7 +21,7 @@ Master index for agents working in this repository. Read the [shared contract](r
 
 | Document | What it is |
 | --- | --- |
-| [Roadmap TOC](ROADMAP.md) | All V2 milestones in order. |
+| The plan | The only plan is `ecosystem/plan/README.md` in the root repository. The finished V2 milestones are under the git tag `before-the-new-plan`. |
 | [Style guide](STYLES.md) | Enforced visual system. |
 | [Voice guide](VOICE.md) | Enforced writing system. |
 | [Launch sign-off](docs/qa/launch-signoff.md) | The single owner checklist for launch, content, commerce, accessibility and post-launch decisions. |

@@ -1,6 +1,6 @@
 # Performance — 2026-11-25
 
-Milestone M11. Method follows [milestone-11-performance.md](../../roadmap/milestone-11-performance.md) §2. All builds: `hugo --config hugo.toml,hugo.v2.toml --gc --minify`, one at a time, no other work running. Machine: the owner's Windows laptop, Git Bash. Hugo `v0.153.4+extended`.
+Milestone M11. Method follows milestone-11-performance.md §2. All builds: `hugo --config hugo.toml,hugo.v2.toml --gc --minify`, one at a time, no other work running. Machine: the owner's Windows laptop, Git Bash. Hugo `v0.153.4+extended`.
 
 Two baselines are recorded because the milestone's target is "25 % faster than the M01 baseline" and "20 % smaller than the M01 baseline", but M01 measured the **V1** theme. The V2 theme was also measured before M11 changed anything, so the effect of this milestone is visible on its own.
 

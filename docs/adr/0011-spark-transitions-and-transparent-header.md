@@ -5,7 +5,7 @@
 - **Decision owner:** Tiamo Pastoor
 - **Milestone:** M05 shell revision
 - **Supersedes:** [ADR 0010](0010-seeded-spark-footer-transition.md) for the spark field and page header; the heading-free staff finale and its rationale remain.
-- **Related:** [STYLES.md](../../STYLES.md), [M05](../../roadmap/milestone-05-characters.md), [ADR 0006](0006-staff-banner-click-only-audio.md)
+- **Related:** [STYLES.md](../../STYLES.md), M05, [ADR 0006](0006-staff-banner-click-only-audio.md)
 
 ## Context
 
