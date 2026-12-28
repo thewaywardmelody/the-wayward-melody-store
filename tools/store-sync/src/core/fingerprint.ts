@@ -27,7 +27,7 @@ export const printsOf = (item: Item, files: FilePrints): Prints => {
 	const made = images === undefined;
 	return {
 		source: files.file,
-		image: made ? hashText(JSON.stringify([TEMPLATE_VERSION, item.title, item.text, item.contents])) : "",
+		image: made ? hashText(JSON.stringify([TEMPLATE_VERSION, item.title, item.text, item.contents, item.charm, item.level])) : "",
 		page: hashText(JSON.stringify([TEMPLATE_VERSION, words, files.images])),
 		price: priceText(price),
 	};

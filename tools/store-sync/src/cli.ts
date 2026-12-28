@@ -1,9 +1,12 @@
+import { mkdtemp, rm } from "node:fs/promises";
+import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs as parse } from "node:util";
+import { pictureMaker } from "../images/pictures.ts";
 import { run, type RunResult } from "./core/run.ts";
 import type { Action } from "./core/types.ts";
-import { httpStore, redact } from "./ports/api.ts";
-import { PICTURES_LATER } from "./ports/images.ts";
+import { httpStore, redact, type StoreApi } from "./ports/api.ts";
+import type { Images } from "./ports/images.ts";
 import { hugoPages } from "./ports/page.ts";
 import { SOURCES } from "./sources/index.ts";
 
@@ -44,13 +47,13 @@ const offline = () => httpStore({ baseUrl: "http://localhost", storeId: "", key:
 
 const connect = () => httpStore({ baseUrl: setting("KK_API_URL"), storeId: setting("KK_STORE_ID"), key: setting("KK_API_KEY") });
 
-const lineOf = (a: Action) => `${a.item}: ${a.do} (${a.do === "image" ? PICTURES_LATER : a.why})`;
+const lineOf = (a: Action) => `${a.item}: ${a.do} (${a.why})`;
 
 const productsIn = (actions: Action[]) => new Set(actions.map((a) => a.item)).size;
 
 const report = ({ actions, failed, gone }: RunResult, dryRun: boolean) => [
 	...actions.filter((a) => a.do !== "none").map(lineOf),
-	`products: ${productsIn(actions)}, failed: ${failed.length}, without pictures: ${productsIn(actions.filter((a) => a.do === "image"))}`,
+	`products: ${productsIn(actions)}, failed: ${failed.length}, pictures to make: ${productsIn(actions.filter((a) => a.do === "image"))}`,
 	`unchanged: ${actions.filter((a) => a.do === "none").length}`,
 	...gone.map((id) => `${id}: its source is gone, nothing was deleted`),
 	...failed.map((f) => `FAILED ${f.id}: ${f.reason}`),
@@ -63,9 +66,21 @@ const main = async () => {
 	if (names.length === 0 || names.some((name) => SOURCES[name] === undefined))
 		throw new Error(`there is no source "${source}"; sources: ${Object.keys(SOURCES).join(", ") || "none yet"}`);
 	const api = options.dryRun ? offline() : connect();
+	const pictureDir = await mkdtemp(join(tmpdir(), "store-sync-pictures-"));
+	const images = pictureMaker(pictureDir);
+	try {
+		await syncAll(names, options, api, images);
+	} finally {
+		await images.close();
+		await rm(pictureDir, { recursive: true, force: true });
+	}
+};
+
+const syncAll = async (names: string[], options: Omit<ReturnType<typeof parseArgs>, "source">, api: StoreApi, images: Images) => {
 	for (const name of names) {
 		const result = await run({
 			...options,
+			images,
 			source: SOURCES[name]!(STORE),
 			api,
 			pages: hugoPages(join(STORE, "website", "content")),
