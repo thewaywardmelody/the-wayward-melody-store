@@ -1,7 +1,9 @@
 import { join } from "node:path";
 import { parseArgs as parse } from "node:util";
 import { run, type RunResult } from "./core/run.ts";
+import type { Action } from "./core/types.ts";
 import { httpStore, redact } from "./ports/api.ts";
+import { PICTURES_LATER } from "./ports/images.ts";
 import { hugoPages } from "./ports/page.ts";
 import { SOURCES } from "./sources/index.ts";
 
@@ -42,8 +44,13 @@ const offline = () => httpStore({ baseUrl: "http://localhost", storeId: "", key:
 
 const connect = () => httpStore({ baseUrl: setting("KK_API_URL"), storeId: setting("KK_STORE_ID"), key: setting("KK_API_KEY") });
 
+const lineOf = (a: Action) => `${a.item}: ${a.do} (${a.do === "image" ? PICTURES_LATER : a.why})`;
+
+const productsIn = (actions: Action[]) => new Set(actions.map((a) => a.item)).size;
+
 const report = ({ actions, failed, gone }: RunResult, dryRun: boolean) => [
-	...actions.filter((a) => a.do !== "none").map((a) => `${a.item}: ${a.do} (${a.why})`),
+	...actions.filter((a) => a.do !== "none").map(lineOf),
+	`products: ${productsIn(actions)}, failed: ${failed.length}, without pictures: ${productsIn(actions.filter((a) => a.do === "image"))}`,
 	`unchanged: ${actions.filter((a) => a.do === "none").length}`,
 	...gone.map((id) => `${id}: its source is gone, nothing was deleted`),
 	...failed.map((f) => `FAILED ${f.id}: ${f.reason}`),

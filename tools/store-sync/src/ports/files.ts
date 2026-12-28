@@ -1,5 +1,6 @@
 import { stat } from "node:fs/promises";
 import { extname } from "node:path";
+import { inflateRawSync } from "node:zlib";
 import { type FilePrints, type IndexEntry, zipPrint } from "../core/fingerprint.ts";
 import type { ByteSource } from "../core/transfer.ts";
 import type { Item } from "../core/types.ts";
@@ -8,6 +9,8 @@ const END = 0x06054b50;
 const CENTRAL = 0x02014b50;
 const END_SIZE = 22;
 const CENTRAL_SIZE = 46;
+const LOCAL_SIZE = 30;
+const STORED = 0;
 const MAX_COMMENT = 0xffff;
 const MARK64 = 0xffffffff;
 const HASH_CHUNK = 8 * 1024 * 1024;
@@ -32,9 +35,9 @@ const directoryOf = async (path: string, source: ByteSource) => {
 	return { count, bytes: await source.slice(offset, offset + length) };
 };
 
-const zipIndex = async (path: string, source: ByteSource): Promise<IndexEntry[]> => {
+const zipIndex = async (path: string, source: ByteSource) => {
 	const { count, bytes } = await directoryOf(path, source);
-	const entries: IndexEntry[] = [];
+	const entries: Array<IndexEntry & { method: number; packed: number; offset: number }> = [];
 	let cursor = 0;
 	for (let index = 0; index < count; index += 1) {
 		const view = viewOf(bytes.subarray(cursor));
@@ -42,17 +45,34 @@ const zipIndex = async (path: string, source: ByteSource): Promise<IndexEntry[]>
 		const nameEnd = cursor + CENTRAL_SIZE + view.getUint16(28, true);
 		entries.push({
 			name: new TextDecoder().decode(bytes.subarray(cursor + CENTRAL_SIZE, nameEnd)),
+			method: view.getUint16(10, true),
 			crc32: view.getUint32(16, true),
+			packed: view.getUint32(20, true),
 			bytes: view.getUint32(24, true),
+			offset: view.getUint32(42, true),
 		});
 		cursor = nameEnd + view.getUint16(30, true) + view.getUint16(32, true);
 	}
 	return entries;
 };
 
-export const fileFingerprint = async (path: string) => {
+export const openZip = async (path: string) => {
 	const source = await fileSource(path);
-	if (ZIPS.has(extname(path).toLowerCase())) return zipPrint(await zipIndex(path, source));
+	const entries = await zipIndex(path, source);
+	const read = async (name: string) => {
+		const entry = entries.find((one) => one.name === name);
+		if (entry === undefined) throw new Error(`${path} has no "${name}"`);
+		const head = viewOf(await source.slice(entry.offset, entry.offset + LOCAL_SIZE));
+		const start = entry.offset + LOCAL_SIZE + head.getUint16(26, true) + head.getUint16(28, true);
+		const packed = await source.slice(start, start + entry.packed);
+		return new Uint8Array(entry.method === STORED ? packed : inflateRawSync(packed));
+	};
+	return { names: entries.map((entry) => entry.name), read };
+};
+
+export const fileFingerprint = async (path: string, unstable?: string) => {
+	const source = await fileSource(path);
+	if (ZIPS.has(extname(path).toLowerCase())) return zipPrint(await zipIndex(path, source), unstable);
 	const hash = new Bun.CryptoHasher("sha256");
 	for (let start = 0; start < source.size; start += HASH_CHUNK)
 		hash.update(await source.slice(start, Math.min(start + HASH_CHUNK, source.size)));
@@ -60,6 +80,6 @@ export const fileFingerprint = async (path: string) => {
 };
 
 export const filePrints = async (item: Item): Promise<FilePrints> => ({
-	file: await fileFingerprint(item.file),
-	images: await Promise.all((item.images ?? []).map(fileFingerprint)),
+	file: await fileFingerprint(item.file, item.unstable),
+	images: await Promise.all((item.images ?? []).map((path) => fileFingerprint(path))),
 });

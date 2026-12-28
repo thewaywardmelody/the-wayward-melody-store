@@ -19,29 +19,36 @@ const setLine = (page: string, key: string, value: string) => {
 	return page.replace(head, () => head.replace(new RegExp(`^${key}: [^\\r\\n]*`, "m"), () => `${key}: ${value}`));
 };
 
-export const renderPage = (item: Item, images: string[], old: string | null) => {
+const languageOf = ([first = "en", ...more]: string[]) => (more.length === 0 ? first : [first, ...more]);
+
+export const renderPage = (item: Item, images: string[], old: string | null, today: string) => {
 	const head = headOf(old ?? "");
-	const date = lineOf(head, "date");
+	const date = lineOf(head, "date") ?? today;
 	const fields: Array<[string, string]> = [
 		["type", JSON.stringify("product")],
 		["title", JSON.stringify(item.title)],
 		["id", JSON.stringify(item.id)],
-		...(date === undefined ? [] : [["date", date] as [string, string]]),
+		["date", date],
 		["price", String(item.price)],
 		["image", JSON.stringify(images.map((path) => basename(path)))],
 		["description", JSON.stringify(item.text.split("\n\n")[0])],
 		["contents", JSON.stringify(item.contents)],
 		["level", String(item.level)],
-		["language", JSON.stringify(item.languages[0] ?? "en")],
+		["language", JSON.stringify(languageOf(item.languages))],
 		["subject", JSON.stringify(item.subject)],
-		["spell", JSON.stringify(item.topics[0] ?? "")],
+		["categories", JSON.stringify(item.topics)],
+		["charm", JSON.stringify(item.charm ?? "")],
+		["file", JSON.stringify(`${item.id}.zip`)],
+		["metaTitle", JSON.stringify(item.searchTitle)],
 		["draft", lineOf(head, "draft") ?? "true"],
 		["generated", "true"],
 	];
 	return `---\n${fields.map(([key, value]) => `${key}: ${value}`).join("\n")}\n---\n\n${item.text}\n`;
 };
 
-export const hugoPages = (contentDir: string): Pages => {
+const isoToday = () => new Date().toISOString().slice(0, 10);
+
+export const hugoPages = (contentDir: string, today: () => string = isoToday): Pages => {
 	const folderOf = (item: Item) => join(contentDir, ...item.shelf.split("/"), item.id);
 	const read = (item: Item) =>
 		readFile(join(folderOf(item), "index.md"), "utf8").catch((error) => {
@@ -61,7 +68,7 @@ export const hugoPages = (contentDir: string): Pages => {
 			}
 			await mkdir(folderOf(item), { recursive: true });
 			for (const path of images) await copyFile(path, join(folderOf(item), basename(path)));
-			await save(item, renderPage(item, images, old));
+			await save(item, renderPage(item, images, old, today()));
 			return "written";
 		},
 		publish: async (item) => {

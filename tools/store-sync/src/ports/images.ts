@@ -4,8 +4,10 @@ export interface Images {
 	make(item: Item): Promise<string[]>;
 }
 
+export const PICTURES_LATER = "pictures come later, task P2-01";
+
 export const noImages: Images = {
 	make: async () => {
-		throw new Error("this product has no pictures and the picture maker is not built yet (task P2-01)");
+		throw new Error(`this product has no pictures yet: ${PICTURES_LATER}`);
 	},
 };

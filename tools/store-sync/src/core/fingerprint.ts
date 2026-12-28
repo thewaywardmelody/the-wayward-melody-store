@@ -15,13 +15,15 @@ export interface FilePrints {
 
 export const hashText = (text: string) => new Bun.CryptoHasher("sha256").update(text).digest("hex");
 
-export const zipPrint = (entries: readonly IndexEntry[]) =>
-	hashText(JSON.stringify(entries.map((e) => [e.name, e.bytes, e.crc32]).sort((a, b) => (String(a) < String(b) ? -1 : 1))));
+const checksum = (entry: IndexEntry, unstable?: string) => (unstable !== undefined && new RegExp(unstable).test(entry.name) ? 0 : entry.crc32);
+
+export const zipPrint = (entries: readonly IndexEntry[], unstable?: string) =>
+	hashText(JSON.stringify(entries.map((e) => [e.name, e.bytes, checksum(e, unstable)]).sort((a, b) => (String(a) < String(b) ? -1 : 1))));
 
 export const priceText = (price: number) => price.toFixed(2);
 
 export const printsOf = (item: Item, files: FilePrints): Prints => {
-	const { price, file, images, ...words } = item;
+	const { price, file, images, unstable, ...words } = item;
 	const made = images === undefined;
 	return {
 		source: files.file,

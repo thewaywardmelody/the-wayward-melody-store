@@ -16,6 +16,8 @@ export interface Item {
 	file: string;
 	images?: string[];
 	contains?: string[];
+	charm?: string;
+	unstable?: string;
 }
 
 export interface Source {
