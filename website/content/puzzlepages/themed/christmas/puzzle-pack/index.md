@@ -9,10 +9,13 @@ file: "@TODO"
 spell: "christmas"
 charm: "puzzle-pack"
 description: | 
-  @TODO
+  A pack full of puzzles, all wrapped up for you
+  With words, numbers, logic, and pictures too
+  They start out as easy as snow that falls
+  But the last ones might drive you up the walls!
 
 contents:
-- "@TODO"
+- PDF with all the puzzles (sorted from easiest to hardest, in 3 difficulty levels)
 
 level: 2
 language: "en"
@@ -51,6 +54,6 @@ This bundle contains **loads of puzzles with a Christmas theme**! Most pages con
 A very simple puzzle to teach the rules, then a harder one, then a harder one, then the hardest one, all on the same page.
 {{% /example %}}
 
-It contains a **wide variety of puzzles**. Some are about language, some about numbers, some about logic, some visual, and some about a mixture of those things. Some puzzles are adaptations/twists on a familiar formula, such as Sudoku, while others are unique Chrismast puzzles we invented ourselves. As this online store illustrates, we are puzzle enthusiasts and don't want to bore kids with five more Word Searches ;)
+It contains a **wide variety of puzzles**. Some are about language, some about numbers, some about logic, some visual, and some about a mixture of those things. Some puzzles are adaptations/twists on a familiar formula, such as Sudoku, while others are unique Christmas puzzles we invented ourselves. As this online store illustrates, we are puzzle enthusiasts and don't want to bore kids with five more Word Searches ;)
 
 The puzzles are sorted from **easiest to hardest**. This makes the bundle suitable for a wide range of ages and skill. Many of the 1-star puzzles can be played by young kids who can barely read or count; many of the 3-star puzzles are just as fun and challenging for adults. 

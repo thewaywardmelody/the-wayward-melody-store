@@ -9,6 +9,7 @@ image: ["potion-puzzle-header.webp", "potion-puzzle-video.webm", "potion-puzzle-
 file: "9cf0be2f-1c37-43a8-9414-3cc4f675a641"
 spell: ["my-first-colors", "my-first-shapes"]
 charm: "puzzle-game"
+metaDescription: "The wizards of Colorup mixed up all their potions! Move colors from one vial to another, until each one contains only one and the same color."
 description: | 
   Oh no! The wizards of Colorup
   Made a mess, their potions all mixed up

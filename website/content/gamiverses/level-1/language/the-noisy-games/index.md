@@ -7,6 +7,7 @@ date: 2025-02-18
 image: ["the-noisy-games-header.webp", "the-noisy-games-1.webp", "the-noisy-games-2.webp", "the-noisy-games-3.webp", "the-noisy-games-4.webp", "the-noisy-games-5.webp", "the-noisy-games-6.webp"]
 file: "e6c8652f-b50f-4e85-aa60-2ccab3de8a20"
 spell: ["my-first-sounds", "word-awareness", "syllable-awareness", "phoneme-awareness", "my-first-letters"]
+charm: "board-game"
 description: | 
   How do you play a language game
   With people who don't know the alphabet yet?
