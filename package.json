@@ -3,6 +3,7 @@
   "private": true,
   "type": "module",
   "scripts": {
+    "store:sync": "bun tools/store-sync/src/cli.ts",
     "audit:style": "bun scripts/style-audit.ts _gen/stylecheck",
     "audit:visual": "bun scripts/visual-audit.ts _gen/stylecheck",
     "audit:catalogue": "bun scripts/catalogue-audit.ts _gen/stylecheck",

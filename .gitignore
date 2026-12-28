@@ -33,3 +33,8 @@ inspiration/
 
 # Hugo-generated resource cache (rebuild with hugo --gc)
 website/resources/
+
+# keys for store-sync
+.env
+.env.*
+!.env.example
