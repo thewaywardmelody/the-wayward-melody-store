@@ -3,6 +3,7 @@ import { mkdir, readFile, writeFile } from "node:fs/promises";
 import { join } from "node:path";
 import { run, type RunOptions } from "../src/core/run.ts";
 import type { Item } from "../src/core/types.ts";
+import { httpStore } from "../src/ports/api.ts";
 import { hugoPages } from "../src/ports/page.ts";
 import { fakeStore, itemsIn, sourceOf, tempDir } from "./helpers.ts";
 
@@ -58,6 +59,26 @@ describe("run", () => {
 		expect(store.writes()).toEqual(["price prd_p2 12.50"]);
 		expect(result.actions.filter((a) => a.do !== "none").map((a) => [a.item, a.do])).toEqual([["p2", "price"]]);
 		expect(await page("p2")).toContain("price: 12.5");
+	});
+
+	test("a new price reaches the store through the real adapter", async () => {
+		await go();
+		let prices = [{ currency: "EUR", amount: "10.00" }];
+		const server = Bun.serve({
+			port: 0,
+			hostname: "127.0.0.1",
+			fetch: async (request) => {
+				if (request.method === "PATCH") prices = ((await request.json()) as { prices: typeof prices }).prices;
+				return Response.json({ id: "prd_p2", slug: "p2", status: "draft", variants: [{ id: "var_p2", prices }], files: [{ fileId: "fil_2" }] });
+			},
+		});
+		items[1] = { ...items[1]!, price: 12.5 };
+		const api = httpStore({ baseUrl: server.url.href, storeId: "st_1", key: "kk_test_local" });
+		const result = await go({ api });
+		await server.stop(true);
+		expect(result.failed).toEqual([]);
+		expect(prices).toEqual([{ currency: "EUR", amount: "12.50" }]);
+		expect((await ledger())["p2"].price).toBe("12.50");
 	});
 
 	test("a new file keeps the same fileId", async () => {

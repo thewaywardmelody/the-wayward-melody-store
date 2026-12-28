@@ -127,8 +127,11 @@ export const httpStore = (options: HttpStoreOptions): StoreApi => {
 			),
 		describeProduct: async (id, { title, description, locale }) =>
 			void (await call("PUT", `${products}/${id}/translations/${locale}`, { title, description })),
-		setPrice: async () => {
-			throw new Error("CheckoutEarth has no API call that changes a price; the price in the store is unchanged");
+		setPrice: async (id, price) => {
+			const variant = (await call("GET", `${products}/${id}`)).variants[0];
+			if (variant === undefined) throw new Error(`product ${id} has no variant to price`);
+			const prices = variant.prices.map((p: any) => (p.currency === CURRENCY ? { ...p, amount: price } : p));
+			await call("PATCH", `${products}/${id}/variants/${variant.id}`, { prices });
 		},
 		publish: async (id) => void (await call("PATCH", `${products}/${id}`, { status: "published" })),
 		attach: async (productId, fileId) => void (await call("POST", `${products}/${productId}/files`, { fileIds: [fileId] })),

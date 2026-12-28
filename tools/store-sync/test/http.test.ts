@@ -21,6 +21,8 @@ const server = Bun.serve({
 			return search === ""
 				? Response.json({ products: [], cursor: "next" })
 				: Response.json({ products: [{ id: "prd_1", slug: "one", status: "draft", variants: [{ prices: [{ currency: "EUR", amount: "10.00" }] }], files: [{ fileId: "f1" }] }], cursor: null });
+		if (pathname === "/v1/stores/st_1/products/priced" && request.method === "GET")
+			return Response.json({ id: "priced", slug: "priced", status: "draft", variants: [{ id: "var_1", prices: [{ currency: "EUR", amount: "10.00" }, { currency: "USD", amount: "14.00" }] }], files: [] });
 		if (pathname.endsWith("/denied")) return Response.json({ error: `bad key ${KEY}` }, { status: 401 });
 		return Response.json({ id: "prd_1", slug: "one", status: "draft", variants: [], files: [] });
 	},
@@ -57,10 +59,19 @@ describe("httpStore against a fake store on localhost", () => {
 		expect((error as Error).message).not.toContain(KEY);
 	});
 
-	test("says clearly that CheckoutEarth cannot change a price yet", async () => {
-		const before = seen.length;
-		await expect(api().setPrice("prd_1", "12.00")).rejects.toThrow("no API call");
-		expect(seen.length).toBe(before);
+	test("changes only the euro price of the variant", async () => {
+		await api().setPrice("priced", "12.00");
+		expect(seen.at(-1)).toMatchObject({
+			method: "PATCH",
+			path: "/v1/stores/st_1/products/priced/variants/var_1",
+			body: { prices: [{ currency: "EUR", amount: "12.00" }, { currency: "USD", amount: "14.00" }] },
+		});
+	});
+
+	test("a product without a variant has no price to change", async () => {
+		const before = seen.filter((call) => call.method === "PATCH").length;
+		await expect(api().setPrice("prd_1", "12.00")).rejects.toThrow("no variant");
+		expect(seen.filter((call) => call.method === "PATCH").length).toBe(before);
 	});
 
 	test("refuses to send the key over plain http to another host", () => {
