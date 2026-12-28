@@ -32,4 +32,4 @@ Master index for agents working in this repository. Read the [shared contract](r
 
 ## The one-paragraph version
 
-Never touch `/private/`; never modify `/products/`; never add a dependency or rewrite the owner's prose without explicit permission. The V2 theme is the site default; keep the old theme for rollback until the owner signs off. Verify with a real Hugo build, update the launch sign-off and the prose log, and hand off with an honest list of what was and was not checked.
+Never touch `/private/`; never modify `../products/`; never add a dependency or rewrite the owner's prose without explicit permission. The V2 theme is the site default; keep the old theme for rollback until the owner signs off. Verify with a real Hugo build, update the launch sign-off and the prose log, and hand off with an honest list of what was and was not checked.
