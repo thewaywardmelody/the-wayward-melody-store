@@ -10,6 +10,7 @@ file: "64ba6435-4820-4d8f-9229-c9b539efb5d7"
 description: "Run a potion shop covered in shadows, where one misstep is fatal."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [fantasy, logic-puzzles]
 contents:
 - The game for Windows operating systems
 - The game for Web (host anywhere and play in browser)

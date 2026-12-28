@@ -10,6 +10,7 @@ image: ["chronoclue-volume-0-header.webp", "chronoclue-volume-0-1.webp", "chrono
 file: "f4469cb9-be2f-46e1-8148-47384cbcce4f"
 spell: "murder-mystery-puzzles"
 charm: "logic-puzzle"
+topics: [mysteries, logic-puzzles]
 description: | 
   Fill in the timeline at your own pace
   With logic and reasoning

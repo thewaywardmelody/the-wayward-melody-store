@@ -8,6 +8,7 @@ image: ["chocolettero-header.webp", "chocolettero-1.webp", "chocolettero-2.webp"
 file: "abf04fde-1675-4a36-b812-9d3ae2ce8142"
 spell: "sinterklaas"
 charm: "board-game"
+topics: [sinterklaas, word-games]
 description: | 
   Maak zo slim mogelijk woorden
   Met de chocoladeletters in je hand

@@ -9,6 +9,7 @@ file: "922bc5d5-cd50-403d-bd07-edbf9657de11"
 description: "1-4 players try to deliver teddy bears to a warm bed ... whatever it takes."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [cooperative-games, logic-puzzles]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
 - The game for Android (an `.apk` file to install on your phone)

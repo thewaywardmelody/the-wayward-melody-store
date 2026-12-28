@@ -8,6 +8,7 @@ image: ["sinterklaas-doeboek-lv2-header.webp", "sinterklaas-doeboek-lv2-1.webp",
 file: "88daad25-9de1-4606-aabb-46748d5b1819"
 spell: "sinterklaas"
 charm: "busy-book"
+topics: [sinterklaas, my-first-addition, my-first-letters]
 description: | 
   Een doeboek voor Sinterklaastijd
   Voor kinder die net leren lezen of tellen

@@ -8,6 +8,7 @@ image: ["gravestones-header.webp", "gravestones-1.webp", "gravestones-2.webp", "
 file: "d9753b53-6581-4c57-9cfa-1982a67d6a82"
 spell: "halloween"
 charm: "printable-escape-kit"
+topics: [halloween, logic-puzzles]
 description: | 
   On all hallow's eve, the graveyard in a shamble
   All graves are shuffled and the villagers scramble

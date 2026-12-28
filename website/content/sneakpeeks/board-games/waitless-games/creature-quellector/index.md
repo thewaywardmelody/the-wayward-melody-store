@@ -12,6 +12,7 @@ level: 2
 categories: ["waitless-games"]
 spell: "pandaqi-games"
 charm: "board-game"
+topics: [fantasy, card-games]
 contents:
 - The `deliverables` folder contains the final rulebook and material PDFs for playing the game!
 - Rulebook images (`.webp`, editable `.afdesign` file).

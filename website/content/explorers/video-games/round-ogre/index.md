@@ -9,6 +9,7 @@ file: "96ec7822-aace-4cc2-9669-be1dd1b22875"
 description: "A puzzler about an Ogre who wants to see everything with her round eyes. The sort-of sequel to Square Ogre. "
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [logic-puzzles, fantasy]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
 - The game for Android (an `.apk` file to install on your phone)

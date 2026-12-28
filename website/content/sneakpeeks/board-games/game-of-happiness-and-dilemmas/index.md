@@ -13,6 +13,7 @@ level: 2
 categories: ["games-bundle"]
 spell: "pandaqi-games"
 charm: "board-game"
+topics: [party-games, cooperative-games]
 contents:
 - The `deliverables` folder contains the final rulebook and material PDFs for playing the game!
 - Rulebook images (`.webp`, editable `.afdesign` file).

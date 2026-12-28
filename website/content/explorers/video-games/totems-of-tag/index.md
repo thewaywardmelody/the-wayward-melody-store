@@ -10,6 +10,7 @@ file: "597ff400-5c9e-4065-aa7d-9d32011e522e"
 description: "It's dodgeball for 2-4 players, but without any of those pesky rules!"
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [sports, action-games]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
 - The game for Web (host on any server and play through browser)

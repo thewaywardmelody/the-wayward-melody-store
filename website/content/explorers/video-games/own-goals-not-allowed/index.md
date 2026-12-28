@@ -11,6 +11,7 @@ file: "91707f65-2ce0-41da-96dc-760cd3253fae"
 description: "1-6 players play soccer on multiple fields at the same time. Accidentally scoring an own goal somewhere is BAD."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [sports]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
 

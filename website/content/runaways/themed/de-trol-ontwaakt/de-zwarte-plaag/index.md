@@ -8,6 +8,7 @@ image: ["de-zwarte-plaag-header.webp", "de-zwarte-plaag-1.webp", "de-zwarte-plaa
 file: "fe28a0e9-f351-4cbd-bd72-22d45c7236fa"
 spell: "de-trol-ontwaakt"
 charm: "activity-aid"
+topics: [social-deduction, party-games, tv-shows]
 description: | 
   Op zoek naar een aanstekelijke activiteit en veel lol?
   Een feest met spanning en een saboterende Trol?

@@ -11,6 +11,7 @@ language: "en"
 level: 3
 spell: "pandaqi-games"
 charm: "board-game"
+topics: [mysteries, social-deduction]
 contents:
 - The `deliverables` folder contains the final rulebook and material PDFs for playing the game!
 - Rulebook images (`.webp`, editable `.afdesign` file).

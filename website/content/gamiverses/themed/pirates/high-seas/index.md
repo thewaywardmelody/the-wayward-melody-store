@@ -8,6 +8,7 @@ image: ["high-seas-header.webp", "high-seas-1.webp", "high-seas-2.webp", "high-s
 file: "363adb91-0962-4530-9399-016ca106bbb4"
 spell: ["pirates"]
 charm: "classroom-game"
+topics: [pirates, strategy-games]
 description: | 
   I've heard of treasures buried and pirates near
   Aye aye captain, we must jump aboard without any fear

@@ -10,6 +10,7 @@ file: "d8a63a99-47b7-4fd0-970c-1ebbec4e8a9a"
 description: "Blow up your friends by finding the hidden bombs first."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [action-games]
 contents:
 - The game for Web (host anywhere and play in browser)
 

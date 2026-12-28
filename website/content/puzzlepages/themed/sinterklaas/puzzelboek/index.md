@@ -8,6 +8,7 @@ image: ["sinterklaas-puzzelboek-header.webp", "sinterklaas-puzzelboek-1.webp", "
 file: "faafa087-70cc-4672-8053-99963c5cd566"
 spell: "sinterklaas"
 charm: "puzzle-pack"
+topics: [sinterklaas, logic-puzzles, word-games]
 description: | 
   Strooipiet is weer langs gekomen
   En hij heeft puzzels en raadsels gestrooid

@@ -8,6 +8,7 @@ image: ["busy-book-level2-header.webp", "busy-book-level2-1.webp", "busy-book-le
 file: "f6c5c595-f92e-4a90-956b-463def302d01"
 spell: "easter"
 charm: "busy-book"
+topics: [easter, my-first-numbers, my-first-letters]
 description: | 
   When Easter rolls around
   Children want to explore and play

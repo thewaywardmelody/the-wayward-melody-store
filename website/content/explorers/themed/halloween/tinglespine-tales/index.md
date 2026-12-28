@@ -8,6 +8,7 @@ image: ["tinglespine-tales-header.webp", "tinglespine-tales-1.webp", "tinglespin
 file: "3282404a-31da-487e-8e6c-a6ec3eec513f"
 spell: "halloween"
 charm: "novel"
+topics: [halloween, stories-and-books]
 description: | 
   Come listen to the Tinglespine Tales 
   that happened over in Tinglespine Town

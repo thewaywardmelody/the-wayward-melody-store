@@ -8,6 +8,7 @@ image: ["duo-dengames-classics-header.webp", "duo-dengames-classics-screenshot-1
 file: "a882d3ce-fd26-47a6-806e-2ba4c87aa015"
 spell: ["duo-dengames"]
 charm: "boardgame-book"
+topics: [strategy-games, history]
 description: | 
   The earliest games humans invented
   Were abstract games, simple rules and no text

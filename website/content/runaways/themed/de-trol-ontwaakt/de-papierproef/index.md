@@ -8,6 +8,7 @@ image: ["de-papierproef-header.webp", "de-papierproef-1.webp", "de-papierproef-2
 file: "e2300864-1a2b-4216-b6fa-dffe91d6a267"
 spell: "de-trol-ontwaakt"
 charm: "activity-aid"
+topics: [social-deduction, party-games, tv-shows]
 description: | 
   Op zoek naar een spannende activiteit?
   Opdrachten en saboteurs voor een kinderfeest?

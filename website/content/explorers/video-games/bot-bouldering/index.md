@@ -10,6 +10,7 @@ file: "67b318c5-c78f-42d4-9415-a531b2777bc0"
 description: "Guide your robot to the top of the mountain by drawing to-scale instructions on a piece of paper."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [logic-puzzles]
 contents:
 - The game for Web (host anywhere and play in browser)
 

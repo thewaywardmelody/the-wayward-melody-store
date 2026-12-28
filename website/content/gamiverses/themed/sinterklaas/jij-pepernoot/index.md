@@ -9,6 +9,7 @@ image: ["jij-pepernoot-header.webp", "jij-pepernoot-1.webp", "jij-pepernoot-2.we
 file: "7c40b35e-0117-48c1-aac2-ce0b329609ca"
 spell: "sinterklaas"
 charm: "board-game"
+topics: [sinterklaas, social-deduction]
 description: | 
   Je wilt Sinterklaas graag helpen in nood
   Alles op een rijtje voor het grote feest

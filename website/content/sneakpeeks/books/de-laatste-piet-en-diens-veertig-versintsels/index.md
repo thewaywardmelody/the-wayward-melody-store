@@ -9,6 +9,7 @@ file: "da92695d-9a3c-4b8d-8c27-085aad08382b"
 spell: ["sinterklaas", "books-and-other-writing"]
 description: "Alle originele teksten, notities en tekeningen achter het boek."
 charm: "novel"
+topics: [sinterklaas, stories-and-books]
 contents:
 - Het gebruikte lettertype.
 - De originele bestanden voor de cover (`.png` bestandsformaat, bewerkbaar `.afdesign` bestand)

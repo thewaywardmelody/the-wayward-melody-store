@@ -9,6 +9,7 @@ image: ["sinterklaaskaarten-1.webp", "sinterklaaskaarten-2.webp"]
 file: "cf516c1e-447c-42d6-9662-78ac50a85254"
 spell: "sinterklaas"
 charm: "activity-aid"
+topics: [sinterklaas, vocabulary-and-automation]
 description: | 
   Een verzameling illustraties
   Die te maken hebben met de Sint

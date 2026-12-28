@@ -10,6 +10,7 @@ file: "c98cdea7-b970-43ef-b311-420f11e1b7d3"
 description: "Ward off the evil spirits by looking the right way and wearing the right goggles."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [fantasy]
 contents:
 - The game for Web (host anywhere and play in browser)
 

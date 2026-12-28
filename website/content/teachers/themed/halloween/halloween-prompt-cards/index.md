@@ -10,6 +10,7 @@ image: ["halloween-prompt-cards-1.webp", "halloween-prompt-cards-2.webp", "hallo
 file: "c7587a81-788b-4173-a2ba-7cdfd84ef68f"
 spell: "halloween"
 charm: "activity-aid"
+topics: [halloween, vocabulary-and-automation]
 description: | 
   A collection of illustrations and vocabulary
   For basic concepts that are very Halloweeny

@@ -9,6 +9,7 @@ file: "3910d8ea-b1b9-4389-bacc-ec20c46607ef"
 description: "Baking breads by throwing hats. Chaotic co-op game for 1-4 players trying to run a bakery."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [food-and-cooking, cooperative-games]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
 - The game for Android (`.apk` to install on phone)

@@ -8,6 +8,7 @@ image: ["dakenraad-header.webp", "dakenraad-1.webp", "dakenraad-2.webp", "dakenr
 file: "330f6e13-5d1a-4e6a-88d1-1181b17feb5f"
 spell: "sinterklaas"
 charm: "board-game"
+topics: [sinterklaas, cooperative-games]
 description: | 
   Werk samen en bezorg alle pakjes
   Voordat op Pakjesavond de klok slaat

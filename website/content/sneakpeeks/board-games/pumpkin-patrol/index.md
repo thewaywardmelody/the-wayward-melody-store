@@ -12,6 +12,7 @@ description: "All original notes, assets, illustrations and other work behind th
 language: "en"
 level: 1
 charm: "board-game"
+topics: [halloween, strategy-games]
 contents:
 - The `deliverables` folder contains the final rulebook and material PDFs for playing the game!
 - Rulebook images (`.webp`, editable `.afdesign` file).

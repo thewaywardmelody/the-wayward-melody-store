@@ -8,6 +8,7 @@ image: ["halloween-puzzle-pack-header.webp", "halloween-puzzle-pack-1.webp", "ha
 file: "5d4cb6ac-3725-4ea1-bd03-df1e3e81a488"
 spell: "halloween"
 charm: "puzzle-pack"
+topics: [halloween, logic-puzzles]
 description: | 
   These puzzles may sound difficult and scary
   But you'll feel great when the answer is found

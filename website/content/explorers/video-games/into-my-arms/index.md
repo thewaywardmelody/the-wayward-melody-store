@@ -9,6 +9,7 @@ file: "67029264-432a-4ca8-8add-3ec3a9867512"
 description: "A 1-2 player puzzle game about love, faith and a witch who might be the hero of the story."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [logic-puzzles, fantasy]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
 - The game for Web (host anywhere and play in browser)

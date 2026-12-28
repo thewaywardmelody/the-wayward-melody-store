@@ -8,6 +8,7 @@ image: ["quiz-of-glee-header.webp", "quiz-of-glee-1.webp", "quiz-of-glee-2.webp"
 file: "ce6a31c5-54d7-447b-994e-3e152d06d01b"
 spell: ["tv-shows"]
 charm: "trivia-kit"
+topics: [tv-shows, music]
 description: | 
   Are you a true Gleek?
   Know all the songs and think they're peak?

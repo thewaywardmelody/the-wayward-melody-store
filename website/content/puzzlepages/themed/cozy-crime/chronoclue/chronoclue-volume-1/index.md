@@ -8,6 +8,7 @@ image: ["chronoclue-volume-1-header.webp", "chronoclue-volume-1-1.webp", "chrono
 file: "@TODO"
 spell: "murder-mystery-puzzles"
 charm: "logic-puzzle"
+topics: [mysteries, logic-puzzles]
 description: | 
   Fill in the timeline at your own pace
   With logic and reasoning

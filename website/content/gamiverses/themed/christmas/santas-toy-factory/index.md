@@ -9,6 +9,7 @@ image: ["santas-toy-workshop-header.webp", "santas-toy-workshop-video.webm", "sa
 file: "35bb571c-d8c4-4fa4-93b1-566fb8a465c9"
 spell: "christmas"
 charm: "one-button-game"
+topics: [christmas, cooperative-games]
 description: | 
   Control the machines going up and down
   And help gifts roll into the right place

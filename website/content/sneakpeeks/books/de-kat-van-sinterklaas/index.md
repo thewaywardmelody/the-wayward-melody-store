@@ -9,6 +9,7 @@ file: "c2a32379-95c1-46d2-9503-ef26799b7e82"
 description: "Alle losse tekeningen achter het prentenboek."
 spell: ["sinterklaas", "books-and-other-writing"]
 charm: "novella-interactiva"
+topics: [sinterklaas, stories-and-books]
 contents:
 - De originele plaatjes van het prentenboek (`.webp` bestandsformaat, bewerkbaar `.ai` bestand voor openen in **Adobe Illustrator**).
 - De originele cover in verschillende versies (`.webp` bestand, bewerkbaar `.ai` bestand).

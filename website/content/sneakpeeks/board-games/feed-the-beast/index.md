@@ -11,6 +11,7 @@ language: "en"
 level: 1
 spell: "pandaqi-games"
 charm: "board-game"
+topics: [fantasy, strategy-games]
 contents:
 - The `deliverables` folder contains the final rulebook and material PDFs for playing the game!
 - Rulebook images (`.webp`, editable `.afdesign` file).

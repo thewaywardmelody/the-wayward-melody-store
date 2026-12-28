@@ -8,6 +8,7 @@ image: ["santaspotters-header.webp", "santaspotters-1.webp", "santaspotters-2.we
 file: "49630e77-2df3-42aa-8fc8-a9c9ba120b4f"
 spell: "christmas"
 charm: "board-game"
+topics: [christmas, social-deduction, party-games]
 description: | 
   It's the same ever year, Santa said
   Some kids try to stay awake and spot him in the act!

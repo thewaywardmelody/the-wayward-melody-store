@@ -10,6 +10,7 @@ file: "1649533d-5a28-49a1-9d63-00c2689b08f3"
 description: "Collect resources to build a tower into the sky ... but don't forget the monsters trying to tear down your beautiful creation."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [strategy-games, cooperative-games]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
 

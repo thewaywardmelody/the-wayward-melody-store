@@ -9,6 +9,7 @@ file: "2952156b-72b4-40ce-8844-6c392ce337ca"
 description: "Place post offices to send letters to the people. A simple puzzle to bring people together."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [logic-puzzles]
 contents:
 - The game for Windows operating systems.
 - The game for Android (`.apk` to install on phone)

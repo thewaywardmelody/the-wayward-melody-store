@@ -10,6 +10,7 @@ file: "beaa92f9-68a0-4a53-af00-03853690010d"
 description: "Defend your treeheart by distracting animals with the right flowers."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [animals, strategy-games]
 contents:
 - The game for Web (host anywhere and play in browser)
 

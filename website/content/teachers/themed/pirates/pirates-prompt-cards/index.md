@@ -9,6 +9,7 @@ image: ["pirates-prompt-cards-1.webp", "pirates-prompt-cards-2.webp", "pirates-p
 file: "188e43be-8ac2-404a-a512-a6ed747bc3bd"
 spell: "pirates"
 charm: "activity-aid"
+topics: [pirates, vocabulary-and-automation]
 description: | 
   A collection of illustrations and vocabulary
   For basic concepts that are very Piraty

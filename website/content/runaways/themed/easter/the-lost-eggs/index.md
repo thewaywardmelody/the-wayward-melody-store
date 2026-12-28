@@ -8,6 +8,7 @@ image: ["the-lost-eggs-header.webp", "the-lost-eggs-1.webp", "the-lost-eggs-2.we
 file: "7ac78a37-651b-44b5-be2c-30ec310c828a"
 spell: "easter"
 charm: "printable-escape-kit"
+topics: [easter, logic-puzzles]
 description: | 
   When puzzles are hidden inside Easter eggs
   Magical, lost, mysterious, and in doubt

@@ -9,6 +9,7 @@ file: "dda572dd-cda8-4f00-9cd9-1ff8c035fb9b"
 description: "Alle originele teksten, illustraties en andere bestanden achter het prentenboek."
 spell: "books-and-other-writing"
 charm: "novella-interactiva"
+topics: [fantasy, stories-and-books]
 contents:
 - De originele illustraties van het prentenboek (bewerkbaar `.afdesign` / `.ai` bestand)
 - De originele puzzels van het prentenboek (bewerkbaar `.afdesign` / `.ai` bestand)

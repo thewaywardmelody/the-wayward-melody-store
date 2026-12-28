@@ -8,6 +8,7 @@ image: ["quiz-of-holiday-pro-header.webp", "quiz-of-holiday-pro-1.webp", "quiz-o
 file: "a003f0ab-58c8-4970-8605-a8827d7878f9"
 spell: "summer-holiday"
 charm: "trivia-kit"
+topics: [summer-holiday, holidays]
 description: | 
   A quiz for a summer night
   On holiday, below sunlight

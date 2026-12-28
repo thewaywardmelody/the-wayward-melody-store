@@ -10,6 +10,7 @@ file: "9cecdec5-a757-4032-af38-c0be3e33b43b"
 description: "Brush your friends aside and draw out their defenses in this creative game of air hockey ... with a twist."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [sports]
 contents:
 - The game for Android (`.apk` to install on phone)
 

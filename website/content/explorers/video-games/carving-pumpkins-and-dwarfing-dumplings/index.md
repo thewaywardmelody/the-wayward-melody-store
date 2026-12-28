@@ -10,6 +10,7 @@ file: "70de386a-2f07-4d19-aac9-746f9bba2748"
 description: "A party game for 2-8 players about slicing your friends into smaller pieces, or preventing a huge dumpling from meeting the same fate."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [party-games, action-games]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
 

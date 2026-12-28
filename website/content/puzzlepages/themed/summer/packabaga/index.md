@@ -8,6 +8,7 @@ image: ["packabaga-header.webp", "packabaga-1.webp", "packabaga-2.webp", "packab
 file: "791afa5e-e2a6-48bd-8736-c33b8b51e358"
 spell: "summer-holiday"
 charm: "logic-puzzle"
+topics: [summer-holiday, logic-puzzles]
 description: | 
   You're ready to go on holiday
   Packing your things, but something is wrong

@@ -10,6 +10,7 @@ image: ["christmas-prompt-cards-1.webp", "christmas-prompt-cards-2.webp"]
 file: "66229bfe-b049-4495-9922-b5bb8a5d5f3d"
 spell: "christmas"
 charm: "activity-aid"
+topics: [christmas, vocabulary-and-automation]
 description: | 
   A collection of illustrations and vocabulary
   For basic concepts that are very Christmassy

@@ -9,6 +9,7 @@ file: "1a1f6803-5fab-44a2-a2e4-a39a43e265e9"
 description: "Blackout bunnies chewed through the electric cables. Only one thing can save you now: windup toys."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [logic-puzzles, fantasy]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
 - The game for Android (an `.apk` file to install on your phone).

@@ -8,6 +8,7 @@ image: ["murderooms-volume-1-header.webp", "murderooms-volume-1-1.webp", "murder
 file: "30c170d7-0c8c-4aa2-9238-92cf44d19357"
 spell: "murder-mystery-puzzles"
 charm: "logic-puzzle"
+topics: [mysteries, word-games, logic-puzzles]
 description: | 
   Find words that share a theme
   Connect them into a room

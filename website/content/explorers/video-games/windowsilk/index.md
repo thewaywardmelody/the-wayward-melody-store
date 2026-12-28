@@ -10,6 +10,7 @@ file: "ba914ee1-a086-43db-a962-bf00a8948ef8"
 description: "1-6 spiders compete to eat more bugs than the others, growing and changing their spider web as they go."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [animals, party-games]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
 - The game for web (host anywhere and play in a browser).

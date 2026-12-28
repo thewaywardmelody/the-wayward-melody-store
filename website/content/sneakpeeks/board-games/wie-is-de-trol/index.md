@@ -11,6 +11,7 @@ language: "nl"
 level: 3
 spell: "pandaqi-games"
 charm: "hybrid-game"
+topics: [social-deduction]
 contents:
 - Spelregelplaatjes (`.png`, bewerkbaar `.afdesign` bestand) en uiteindelijke spelregels PDF.
 - Marketingplaatjes (`.webp`, bewerkbaar `.psd` bestand om te openen in **Photoshop**).

@@ -10,6 +10,7 @@ image: ["sleigh-header.webp", "sleigh-video.webm", "sleigh-1.webp"]
 file: "ec3e26de-6896-49ae-a643-ea2a96009c43"
 spell: "christmas"
 charm: "one-button-game"
+topics: [christmas, cooperative-games]
 description: | 
   Santa needs some help moving the sleigh
   To deliver gifts where they need to go

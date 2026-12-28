@@ -8,6 +8,7 @@ image: ["minimas-escape-header.webp", "minimas-escape-1.webp"]
 file: "20f2d267-c504-4ff7-bf10-fa02e82f8123"
 spell: "christmas"
 charm: "printable-escape-kit"
+topics: [christmas, logic-puzzles]
 description: | 
   A pocket escape kit
   To enjoy together near Christmas

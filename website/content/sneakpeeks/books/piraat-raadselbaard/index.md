@@ -9,6 +9,7 @@ file: "4941da06-92f0-48b1-bba2-4e2d7c39513e"
 description: "Alle originele teksten, notities en tekeningen achter het boek."
 spell: "books-and-other-writing"
 charm: "novella-interactiva"
+topics: [pirates, logic-puzzles, stories-and-books]
 contents:
 - De originele illustraties/icoontjes in de lay-out (`.png` bestandsformaat)
 - De originele bestanden met de piratenkaarten (als bewerkbaar `.afdesign` / `.ai` bestand)

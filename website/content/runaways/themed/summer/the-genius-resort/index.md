@@ -8,6 +8,7 @@ image: ["the-genius-resort-header.webp", "the-genius-resort-1.webp", "the-genius
 file: "82fb66df-1b6c-4f00-960b-e6d5ee3cb4d0"
 spell: "summer-holiday"
 charm: "escape-calendar"
+topics: [summer-holiday, logic-puzzles]
 description: | 
   An escape calender to track the days
   Solve a little puzzle each summer day, like a sport

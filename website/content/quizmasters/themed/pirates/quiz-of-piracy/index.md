@@ -8,6 +8,7 @@ image: ["quiz-of-piracy-header.webp", "quiz-of-piracy-1.webp", "quiz-of-piracy-2
 file: "e043a774-797d-497e-91ed-4a7b94d677ec"
 spell: "pirates"
 charm: "trivia-kit"
+topics: [pirates, history]
 description: | 
   A quiz about legendary pirates and loot
   Sea battles, treasures, and more

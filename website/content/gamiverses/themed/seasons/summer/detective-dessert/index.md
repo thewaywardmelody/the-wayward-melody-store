@@ -8,6 +8,7 @@ image: ["detective-dessert-header.webp", "detective-dessert-1.webp", "detective-
 file: "a2c99c6b-957e-45b6-a126-73bbbe5174ed"
 spell: "summer-holiday"
 charm: "board-game"
+topics: [summer-holiday, cooperative-games, logic-puzzles]
 description: | 
   Everyone has a hand of ice cream
   With secret numbers only they know

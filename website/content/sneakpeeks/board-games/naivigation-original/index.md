@@ -12,6 +12,7 @@ language: ["en", "nl"]
 level: 3
 spell: "pandaqi-games"
 charm: "board-game"
+topics: [cooperative-games, party-games]
 contents:
 - Contains the **old version** of the Naivigation game idea, both in **English** and **Dutch**.
 - "Dutch: all `.ai` files to be opened in **Adobe Illustrator** + final material PDFs"

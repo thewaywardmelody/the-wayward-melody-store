@@ -8,6 +8,7 @@ image: ["egg-hunt-template-header.webp", "egg-hunt-template-1.webp", "egg-hunt-t
 file: "dace2362-281b-440c-b950-a2d9201c5ce7"
 spell: "easter"
 charm: "printable-escape-kit"
+topics: [easter, logic-puzzles]
 description: | 
   When Easter rolls around
   Children want to explore and play

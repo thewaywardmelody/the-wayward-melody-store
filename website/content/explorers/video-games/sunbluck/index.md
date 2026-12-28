@@ -10,6 +10,7 @@ file: "ac9066e5-9dbd-4764-97f5-c8ba3c99259d"
 description: "Throw shade at your beach tourists to prevent them getting sunburned."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [summer-holiday, action-games]
 contents:
 - The game for Web (host anywhere and play in browser)
 

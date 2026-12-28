@@ -8,6 +8,7 @@ image: ["the-tale-of-tiny-blades-1-header.webp", "the-tale-of-tiny-blades-1-1.we
 file: "ed0a59f1-2b39-44ed-90bc-deeb716d31ef"
 spell: "arthurian-legends"
 charm: "novel"
+topics: [arthurian-legends, stories-and-books]
 description: | 
   A boy named Arthur, long ago
   Was taught by the wizard Merlin, so

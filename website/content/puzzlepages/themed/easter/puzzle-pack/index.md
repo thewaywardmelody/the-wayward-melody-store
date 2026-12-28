@@ -8,6 +8,7 @@ image: ["easter-puzzle-pack-header.webp", "easter-puzzle-pack-1.webp", "easter-p
 file: "2fe72572-77b3-452d-a8d2-981b5dc4c43b"
 spell: "easter"
 charm: "puzzle-pack"
+topics: [easter, logic-puzzles]
 description: | 
   A set of puzzles Easter-themedish
   That present challenges so fiendish

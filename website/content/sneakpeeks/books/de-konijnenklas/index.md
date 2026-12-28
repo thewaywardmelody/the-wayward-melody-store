@@ -9,6 +9,7 @@ file: "06cc1732-8a6b-4621-aae8-cd6a4da01449"
 description: "Alle losse tekeningen achter het prentenboek."
 spell: "books-and-other-writing"
 charm: "novel"
+topics: [animals, stories-and-books]
 contents:
 - De originele plaatjes van het prentenboek (`.webp` bestandsformaat, bewerkbaar `.krz` bestand voor openen in **Krita**).
 - De originele cover (`.webp` bestand, bewerkbaar `.krz` bestand, en `.ai` bestand voor openen in **Adobe Illustrator**).

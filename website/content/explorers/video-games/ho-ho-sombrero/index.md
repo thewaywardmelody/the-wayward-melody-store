@@ -10,6 +10,7 @@ file: "c50cf35b-3be1-4d6b-b942-23fe271bc7ad"
 description: "Help Santa Claus keep presents in eggcelent condition by catching them on your sombrero before they hit the ground."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [christmas, action-games]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
 - The game for web (host anywhere and play in a browser).

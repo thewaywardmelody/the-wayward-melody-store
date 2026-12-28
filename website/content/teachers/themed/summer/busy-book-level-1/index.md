@@ -8,6 +8,7 @@ image: ["summer-busy-book-lv1-header.webp", "summer-busy-book-lv1-1.webp", "summ
 file: "0b2c412a-1167-4508-b009-9fcb5bf3d62b"
 spell: "summer-holiday"
 charm: "busy-book"
+topics: [summer-holiday, pencil-control, my-first-shapes]
 description: | 
   What to do on a long car trip?
   Or a lazy summer afternoon?

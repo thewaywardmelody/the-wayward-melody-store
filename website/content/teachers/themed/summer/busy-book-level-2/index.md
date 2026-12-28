@@ -10,6 +10,7 @@ image: ["summer-busy-book-lv2-header.webp", "summer-busy-book-lv2-1.webp", "summ
 file: "8c1438a4-2dc3-45b4-8227-88049bfe9ca5"
 spell: "summer-holiday"
 charm: "busy-book"
+topics: [summer-holiday, my-first-numbers, my-first-letters]
 description: | 
   What to do on a long car trip?
   Or a lazy summer afternoon?

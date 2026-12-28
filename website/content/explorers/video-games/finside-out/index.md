@@ -10,6 +10,7 @@ file: "7797febf-cbde-4ad8-a218-217bc93bc1c7"
 description: "Race your canoe through the raging rapids while escaping your friends or piranhas."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [sports, action-games]
 contents:
 - The game for Web (host anywhere and play in browser)
 

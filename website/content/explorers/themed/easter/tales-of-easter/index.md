@@ -8,6 +8,7 @@ image: ["tales-of-easter-header.webp", "tales-of-easter-screenshot-1.webp", "tal
 file: "bb150642-849e-483b-93e5-fad842579f1a"
 spell: "easter"
 charm: "novel"
+topics: [easter, stories-and-books]
 description: | 
   The origin of the celebrated Easter feast
   Has many an interesting magical myth

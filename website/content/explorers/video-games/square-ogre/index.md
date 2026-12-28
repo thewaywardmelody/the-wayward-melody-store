@@ -9,6 +9,7 @@ file: "ae50e75e-6b94-439a-b480-0fb61effc526"
 description: "Help Ogre improve his eyesight and leave his cave across 500 puzzles."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [logic-puzzles, fantasy]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
 - The game for Android (an `.apk` file to install on your phone)

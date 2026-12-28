@@ -11,6 +11,7 @@ language: "nl"
 level: 2
 spell: "pandaqi-games"
 charm: "board-game"
+topics: [sinterklaas, card-games, social-deduction]
 contents:
 - De `deliverables` folder bevat de spelregels en het uiteindelijke speelmateriaal (als `.pdf`)!
 - Spelregelplaatjes (`.webp`, bewerkbaar `.afdesign` bestand).

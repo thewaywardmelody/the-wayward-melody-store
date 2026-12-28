@@ -8,6 +8,7 @@ image: ["enjoy-your-stay-header.webp", "enjoy-your-stay-1.webp", "enjoy-your-sta
 file: "dc988aea-40ac-4f46-a2d4-7035c8a7e526"
 spell: "summer-holiday"
 charm: "board-game"
+topics: [summer-holiday, strategy-games]
 description: | 
   Race around the dynamic game board
   Buying or improving hotels, resorts, and more

@@ -8,6 +8,7 @@ image: ["christmas-busy-book-lv2-header.webp", "christmas-busy-book-lv2-1.webp",
 file: "4b360666-d991-418c-ac98-e3aa0cc38a30"
 spell: "christmas"
 charm: "busy-book"
+topics: [christmas, my-first-numbers, my-first-letters]
 description: | 
   A busy book for a busy season
   Fun Christmas challenges, activities and more

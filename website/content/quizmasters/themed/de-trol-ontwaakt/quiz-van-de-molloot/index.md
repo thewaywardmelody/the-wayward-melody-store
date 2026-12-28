@@ -8,6 +8,7 @@ image: ["quiz-van-de-molloot-header.webp", "quiz-van-de-molloot-1.webp", "quiz-v
 file: "ec9ddb60-aec5-40f3-876a-b5deb7e190f5"
 spell: "de-trol-ontwaakt"
 charm: "trivia-kit"
+topics: [tv-shows, social-deduction]
 description: | 
   Een spannende quiz over Wie is de Mol?
   Voor echte molloten die al vele mollen zagen

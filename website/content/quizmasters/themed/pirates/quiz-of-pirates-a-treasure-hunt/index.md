@@ -8,6 +8,7 @@ image: ["quiz-of-pirates-header.webp", "quiz-of-pirates-1.webp", "quiz-of-pirate
 file: "8d81661e-ab2d-467f-b6cd-14a503e760b5"
 spell: "pirates"
 charm: "trivia-kit"
+topics: [pirates, history]
 description: | 
   An interactive quiz about pirates and loot
   Every right answer brings you closer to treasure

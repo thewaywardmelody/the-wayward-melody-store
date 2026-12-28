@@ -8,6 +8,7 @@ image: ["de-heksenketel-header.webp", "de-heksenketel-1.webp", "de-heksenketel-2
 file: "41f65a09-5287-47a1-a1a0-2536f2f29091"
 spell: "de-trol-ontwaakt"
 charm: "activity-aid"
+topics: [social-deduction, party-games, tv-shows]
 description: | 
   Op zoek naar een spannende activiteit?
   Een feest met opdrachten en een Trol die saboteert?

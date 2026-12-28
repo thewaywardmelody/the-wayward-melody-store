@@ -8,6 +8,7 @@ image: ["crossmurds-volume-1-header.webp", "crossmurds-volume-1-1.webp", "crossm
 file: "3e971e1b-08ce-4426-aedd-94e574663797"
 spell: "murder-mystery-puzzles"
 charm: "logic-puzzle"
+topics: [mysteries, word-games, logic-puzzles]
 description: | 
   A crossword puzzle with a major twist
   A person was killed; do you know who the killer is?

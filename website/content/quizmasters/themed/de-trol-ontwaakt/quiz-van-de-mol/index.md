@@ -8,6 +8,7 @@ image: ["quiz-van-de-mol-header.webp", "quiz-van-de-mol-1.webp", "quiz-van-de-mo
 file: "062264ab-cb5a-4f44-8e43-307c97b823a8"
 spell: "de-trol-ontwaakt"
 charm: "trivia-kit"
+topics: [tv-shows, social-deduction]
 description: | 
   Een spannende quiz over Wie is de Mol?
   Voor families, liefhebbers, en fanaten

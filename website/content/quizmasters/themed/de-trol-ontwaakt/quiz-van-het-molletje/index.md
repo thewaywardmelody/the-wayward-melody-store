@@ -9,6 +9,7 @@ image: ["quiz-van-het-molletje-header.webp", "quiz-van-het-molletje-1.webp", "qu
 file: "fff4a59a-f49d-45ae-b946-6c90687b6f4f"
 spell: "de-trol-ontwaakt"
 charm: "trivia-kit"
+topics: [tv-shows, social-deduction]
 description: | 
   Een spannende quiz over Wie is de Mol?
   Voor jonge kinderen of zij die pas net kijkt

@@ -8,6 +8,7 @@ image: ["cant-escape-the-sun-header.webp", "cant-escape-the-sun-1.webp", "cant-e
 file: "ddf0e9f2-d21f-4a43-a9ad-dcadec1b3cf3"
 spell: "summer-holiday"
 charm: "printable-escape-kit"
+topics: [summer-holiday, logic-puzzles]
 description: | 
   A sort of mini escape kit
   For kids and families, some holiday fun

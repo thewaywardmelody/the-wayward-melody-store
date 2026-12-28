@@ -10,6 +10,7 @@ image: ["countdown-code-header.webp", "countdown-code-1.webp"]
 file: "8398af53-fe1e-4651-a518-916ea20c1b1a"
 spell: "new-years-eve"
 charm: "printable-escape-kit"
+topics: [new-years-eve, logic-puzzles]
 description: | 
   A pocket escape kit
   To enjoy together near New Year's Eve

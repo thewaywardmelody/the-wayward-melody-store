@@ -9,6 +9,7 @@ file: "4607f857-bada-4f0f-86dc-ef658d91383c"
 description: "1-6 sheep compete to roll to the finish first, with many treacherous obstacles trying to turn them into The Unrollable Triangle."
 spell: "video-games-pandaqi"
 charm: "video-game"
+topics: [sports, animals]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
 

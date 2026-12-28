@@ -8,6 +8,7 @@ date: 2025-11-30
 image: ["de-pepernotenfabriek-header.webp", "de-pepernotenfabriek-video.webm"]
 file: "36684f91-ec95-4531-86c5-3351e346b9ad"
 charm: "one-button-game"
+topics: [sinterklaas, cooperative-games]
 spell: "sinterklaas"
 description: | 
   Bestuur samen de Pepernotenfabriek

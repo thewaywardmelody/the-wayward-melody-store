@@ -8,6 +8,7 @@ image: ["blankety-beach-header.webp", "blankety-beach-1.webp", "blankety-beach-2
 file: "f27e66e1-1562-41f5-9e54-694799feacd4"
 spell: "summer-holiday"
 charm: "board-game"
+topics: [summer-holiday, strategy-games]
 description: | 
   A busy summer day at the beach
   Will you find the space for all your blankets?
