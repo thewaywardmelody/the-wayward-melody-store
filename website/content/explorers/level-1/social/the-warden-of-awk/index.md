@@ -4,7 +4,7 @@ type: "product"
 title: "The Warden of Awk"
 id: "the-warden-of-awk"
 date: 2025-04-26
-price: 9.95
+price: 10
 image: ["the-warden-of-awk-header.webp", "the-warden-of-awk-1.webp", "the-warden-of-awk-2.webp", "the-warden-of-awk-3.webp"]
 file: "@TODO"
 spell: "social-situations"

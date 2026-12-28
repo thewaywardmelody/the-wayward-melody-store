@@ -4,7 +4,7 @@ type: "product"
 title: "Prachtige Pakjespuzzel"
 id: "prachtige-pakjes-puzzel"
 date: 2025-11-05
-price: 9.95
+price: 10
 image: ["prachtige-pakjes-puzzel-header.webp", "prachtige-pakjes-puzzel-1.webp", "prachtige-pakjes-puzzel-2.webp", "prachtige-pakjes-puzzel-3.webp", "prachtige-pakjes-puzzel-4.webp", "prachtige-pakjes-puzzel-5.webp"]
 file: "@TODO"
 spell: "sinterklaas"

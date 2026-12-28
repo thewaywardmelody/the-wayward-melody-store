@@ -3,7 +3,7 @@ type: "product"
 title: "Numnogram"
 id: "numnogram"
 date: 2025-09-26
-price: 9.95
+price: 10
 image: ["numnogram-header.webp", "numnogram-1.webp", "numnogram-2.webp", "numnogram-3.webp", "numnogram-4.webp", "numnogram-5.webp"]
 file: "0efe0dbb-5733-4e88-9dd7-fd05ac802870"
 spell: "my-first-groups"

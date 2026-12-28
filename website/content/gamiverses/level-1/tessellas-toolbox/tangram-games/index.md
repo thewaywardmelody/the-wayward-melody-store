@@ -2,7 +2,7 @@
 type: "product"
 title: "Tangram Games"
 id: "tangram-games"
-price: 8.95
+price: 10
 date: 2025-02-18
 image: ["tangram-games-header.webp", "tangram-games-1.webp", "tangram-games-2.webp", "tangram-games-3.webp"]
 file: "@TODO"

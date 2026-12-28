@@ -4,7 +4,7 @@ type: "product"
 title: "The Alfables III"
 id: "the-alfables-iii"
 date: 2025-05-26
-price: 8.95
+price: 10
 image: "the-alfables-iii-header.webp"
 file: "@TODO"
 spell: ["my-first-letters"]

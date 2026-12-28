@@ -3,7 +3,7 @@ type: "product"
 title: "Tinglespine Tales"
 id: "tinglespine-tales"
 date: 2025-10-26
-price: 9.95
+price: 10
 image: ["tinglespine-tales-header.webp", "tinglespine-tales-1.webp", "tinglespine-tales-2.webp", "tinglespine-tales-3.webp", "tinglespine-tales-4.webp", "tinglespine-tales-5.webp", "tinglespine-tales-6.webp", "tinglespine-tales-7.webp"]
 file: "3282404a-31da-487e-8e6c-a6ec3eec513f"
 spell: "halloween"

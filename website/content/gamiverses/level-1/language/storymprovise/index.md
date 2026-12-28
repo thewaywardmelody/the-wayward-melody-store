@@ -3,7 +3,7 @@ draft: true
 type: "product"
 title: "Storymprovise"
 id: "storymprovise"
-price: 9.95
+price: 10
 date: 2025-07-18
 image: ["storymprovise-header.webp", "storymprovise-1.webp", "storymprovise-2.webp", "storymprovise-3.webp", "storymprovise-4.webp"]
 file: "@TODO"

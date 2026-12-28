@@ -2,7 +2,7 @@
 type: "product"
 title: "T-Rex Tells"
 id: "t-rex-tells"
-price: 9.95
+price: 10
 date: 2026-01-01
 image: ["t-rex-tells-header.webp", "t-rex-tells-1.webp", "t-rex-tells-2.webp", "t-rex-tells-3.webp", "t-rex-tells-4.webp"]
 file: "6076ba97-d2d2-43eb-8674-9dfcbd8dea28"

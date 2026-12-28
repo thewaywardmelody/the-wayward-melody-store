@@ -3,4 +3,4 @@
     Pure helper: returns the provider name from data/commerce.toml, defaulting to
     snipcart so an empty config never breaks a build.
 */}}
-{{ return (or site.Data.commerce.provider "snipcart") }}
+{{ return (or hugo.Data.commerce.provider "snipcart") }}

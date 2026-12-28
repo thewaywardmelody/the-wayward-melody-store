@@ -51,9 +51,18 @@ parallel-play: true
 
 ---
 
-This is a **pocket escape room** themed around **New Year's Eve**. It's only two pages to print (one if you print double-sided!), with each puzzle fitting in your hand or pocket. Easy to take with you, or to play in a small space, or to play in other non-ideal circumstances (such as candlelight).
+This is a **pocket escape room** themed around **New Year's Eve**. 
 
-It has 10 puzzles, structured around the famous countdown (10 ... 9 ...). Yes, this means the puzzles are very "mathy": you don't need to read anything, but you surely need to know your numbers and addition/multiplication. Similarly, Each puzzle has a clever "answer check" that allows you to know if you did it right without consulting the solutions or some complicated codex.
+* It's only two pages to print (one if you print double-sided!)
+* Each puzzle fits in your hand or pocket. 
+* Easy to take with you, or to play in a small space, or to play in other non-ideal circumstances (such as candlelight).
+
+**It has 10 puzzles, structured around the famous countdown (10 ... 9 ...).** 
+
+* Yes, this means the puzzles are very **"mathy"**. You don't need to read anything, but you surely need to know your numbers and addition/multiplication. 
+* Similarly, each puzzle has a clever numeric **"answer check"** that tells you if you did it right. (Without consulting the solutions and accidentally seeing more than you should, or some complicated codex to print/learn.)
+
+You can hand out one copy of the pocket escape room per student. Or let them work in small groups. Students at the high end of primary school can solve the hardest math puzzles, high school students certainly can.
 
 You can solve different puzzles "in parallel", which is nice for larger groups. Yes, the puzzles get harder as you go on, and some might ask you to look at another puzzle (or some other part of the material) for clues. But you never need the _solution_ to an earlier puzzle for the next one.
 

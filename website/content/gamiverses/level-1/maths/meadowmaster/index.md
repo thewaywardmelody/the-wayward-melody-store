@@ -3,7 +3,7 @@ draft: true
 type: "product"
 title: "Meadowmaster"
 id: "meadowmaster"
-price: 9.95
+price: 10
 date: 2026-04-10
 image: ["meadowmaster-header.webp", "meadowmaster-1.webp", "meadowmaster-2.webp", "meadowmaster-3.webp", "meadowmaster-4.webp"]
 file: "@TODO"

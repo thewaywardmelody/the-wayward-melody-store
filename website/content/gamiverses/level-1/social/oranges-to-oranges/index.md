@@ -3,7 +3,7 @@ draft: true
 type: "product"
 title: "Oranges to Oranges"
 id: "oranges-to-oranges"
-price: 9.95
+price: 10
 date: 2025-07-18
 image: ["oranges-to-oranges-header.webp", "oranges-to-oranges-1.webp", "oranges-to-oranges-2.webp", "oranges-to-oranges-3.webp", "oranges-to-oranges-4.webp"]
 file: "@TODO"

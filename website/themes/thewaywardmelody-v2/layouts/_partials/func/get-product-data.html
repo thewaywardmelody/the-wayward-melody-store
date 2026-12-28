@@ -113,7 +113,7 @@
 
 {{/* Zone names for display. Codes stay the machine value (frontmatter, cart,
      webhook); the site never prints "EU" or "NA" to a visitor. */}}
-{{ $zone_data := or (index site.Data "shipping-zones") dict }}
+{{ $zone_data := or (index hugo.Data "shipping-zones") dict }}
 {{ $zone_names := slice }}
 {{ range $zones }}
     {{ $zone_code := . }}

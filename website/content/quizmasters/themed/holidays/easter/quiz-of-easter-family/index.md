@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Easter Family"
 id: "quiz-of-easter-family"
 date: 2025-03-01
-price: 8.95
+price: 10
 image: ["quiz-of-easter-family-header.webp", "quiz-of-easter-family-sc1.webp", "quiz-of-easter-family-sc2.webp", "quiz-of-easter-family-sc3.webp"]
 file: "c738d28f-f026-4a82-9472-0a50648b89f7"
 spell: "easter"

@@ -4,7 +4,7 @@ type: "product"
 title: "Junior Murderooms"
 id: "murderooms-volume-2"
 date: 2026-08-10
-price: 9.95
+price: 10
 image: ["murderooms-volume-2-header.webp", "murderooms-volume-2-1.webp", "murderooms-volume-2-2.webp", "murderooms-volume-2-3.webp", "murderooms-volume-2-4.webp", "murderooms-volume-2-5.webp", "murderooms-volume-2-6.webp"]
 file: "@TODO"
 spell: ["my-first-letters", "my-first-words", "murder-mystery-puzzles"]

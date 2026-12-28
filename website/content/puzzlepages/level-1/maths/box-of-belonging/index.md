@@ -3,7 +3,7 @@ type: "product"
 title: "Box of Belonging (Pre-Reader)"
 id: "box-of-belonging-pre-reader"
 date: 2025-09-26
-price: 9.95
+price: 10
 image: ["box-of-belonging-header.webp", "box-of-belonging-1.webp", "box-of-belonging-2.webp", "box-of-belonging-3.webp", "box-of-belonging-4.webp", "box-of-belonging-5.webp", "box-of-belonging-6.webp"]
 file: "9037b763-0d0a-4715-bdd3-5ba15523163c"
 spell: "my-first-groups"

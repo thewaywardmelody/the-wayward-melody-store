@@ -25,7 +25,7 @@
 {{/* Factions keep the curriculum's path order; anything outside that list is
      appended alphabetically so a new Faction still appears. */}}
 {{ $ordered_factions := slice }}
-{{ range site.Data.curriculum.factions }}
+{{ range hugo.Data.curriculum.factions }}
     {{ if in $faction_values . }}{{ $ordered_factions = $ordered_factions | append . }}{{ end }}
 {{ end }}
 {{ range sort $faction_values }}
@@ -43,7 +43,7 @@
 {{ end }}
 
 {{ $level_options := slice }}
-{{ range $level_index, $level_data := site.Data.levels.levels }}
+{{ range $level_index, $level_data := hugo.Data.levels.levels }}
     {{ if gt $level_index 0 }}
         {{ $level_options = $level_options | append (dict "value" (string $level_index) "label" (printf "%d. %s" $level_index $level_data.label)) }}
     {{ end }}
@@ -130,9 +130,9 @@
                 <p class="catalogue-noscript">{{ i18n "catalogue_noscript" }}</p>
             </noscript>
 
-            {{/* data-pagefind-ignore: the product pages are the search results;
+            {{/*: the product pages are the search results;
                  indexing 371 duplicate card snippets would bury them. */}}
-            <ul class="product-list catalogue-grid" data-catalogue-grid data-pagefind-ignore>
+            <ul class="product-list catalogue-grid" data-catalogue-grid>
                 {{ range $products }}
                 {{ $facets := partialCached "func/get-product-facets.html" . .RelPermalink }}
                 <li class="catalogue-item" data-catalogue-item

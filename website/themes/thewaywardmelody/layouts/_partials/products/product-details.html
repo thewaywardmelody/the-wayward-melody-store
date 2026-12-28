@@ -16,7 +16,7 @@
 {{ $contents := or $params.contents slice }}
 {{ $has_contents := gt (len $contents) 0 }}
 {{ if $has_contents }}
-<div data-pagefind-weight="2">
+<div>
     <div class="section-foldable" data-folded="false">
         <div class="section-foldable-header"><h3>Product Contents</h3></div>
         <div class="section-foldable-content font-size-s">
@@ -35,7 +35,7 @@
 {{ if not (reflect.IsSlice $languages) }}{{ $languages = slice $languages }}{{ end }}
 {{ $is_multilang := gt (len $languages) 1 }}
 {{ if $is_multilang }}
-<div data-pagefind-weight="3">
+<div>
     <div class="section-foldable" data-folded="false">
         <div class="section-foldable-header"><h3>Languages Supported</h3></div>
         <div class="section-foldable-content font-size-s">
@@ -43,7 +43,7 @@
             <ul class="list-reduced-offset">
                 {{ range $languages }}
                     {{ $language_code := . }}
-                    {{ $language_name := index $.Site.Data.languages $language_code }}
+                    {{ $language_name := index hugo.Data.languages $language_code }}
                     <li>{{ $language_name }} (<code>{{ . }}</code>)</li>
                 {{ end }}
             </ul>
@@ -67,7 +67,7 @@
 {{ end }}
 {{ $has_details := gt (len $details) 0 }}
 {{ if $has_details }}
-<div data-pagefind-weight="1">
+<div>
     <div class="section-foldable" data-folded="false">
         <div class="section-foldable-header"><h3>Fine Details</h3></div>
         <div class="section-foldable-content font-size-s">
@@ -75,7 +75,7 @@
                 <thead><tr><td>Detail</td><td>Value</td></tr></thead>
                 {{ range $k,$v := $details }}
                     {{ $title := "" }}
-                    {{ $metadata_details := index $.Site.Data.metadata $k }}
+                    {{ $metadata_details := index hugo.Data.metadata $k }}
                     {{ if $metadata_details }}
                         {{ $title = index $metadata_details "desc" }}
                         {{ $k = or (index $metadata_details "name") ($k | humanize) }}
@@ -94,7 +94,7 @@
     {{ $subject_url := printf "/subject/%s/" $first_subject }}
     {{ $subject_page := .Site.GetPage $subject_url }}
     {{ if $subject_page }}
-        <div data-pagefind-weight="1">
+        <div>
             <div class="align-center">
                 <!--- AS FLAT ICON: <div class="icon-big subject-icon-big-{{ $first_subject }}" title="Subject icon for {{ $first_subject }}"></div> --->
                 <img src="/media/subjects/subject-{{ $first_subject }}.webp" loading="lazy" decoding="async" width="128" height="128" alt="Subject icon for {{ $first_subject }}" title="Subject icon for {{ $first_subject }}">
@@ -116,7 +116,7 @@
 {{ $same_spell_pages := $data_curriculum.shares }}
 {{ $has_connections := gt (len $same_spell_pages) 0 }}
 {{ $section := .Section }}
-<div data-pagefind-weight="2">
+<div>
     <div class="align-center">
         <img src="/media/factions/faction_{{ $section }}.webp" loading="lazy" decoding="async" width="128" height="128" alt="Faction icon for {{ $section }}" title="Faction icon for {{ $section }}">
     </div>
@@ -130,7 +130,7 @@
 
             {{ if $has_connections }}
             <p>For example,</p>
-            <nav data-pagefind-weight="1">
+            <nav>
                 <ul class="list-reduced-offset">
                     {{ range $same_spell_pages }}
                         <li>{{ partial "views/faction-icon" (dict "context" .) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
@@ -148,7 +148,7 @@
 {{ $charm_url := printf "/charm/%s" $charm }}
 {{ $charm_page := .GetPage $charm_url }}
 {{ if and $charm_page $charm_page.Params.summary }}
-<div data-pagefind-weight="2">
+<div>
     <div class="align-center">
         <div class="icon-big charm-icon-big-{{ $charm }}" title="Charm icon for {{ $charm_page.Title }}"></div>
     </div>
@@ -166,10 +166,10 @@
 
 <!--- Explanation of TOPIC being taught + place in curriculum --->
 {{ $spell := $data_curriculum.same_spell }}
-{{ $spell_data := index .Site.Data.spells $spell }}
+{{ $spell_data := index hugo.Data.spells $spell }}
 {{ $has_multiple_spells := gt (len $data_curriculum.same_spells) 1 }}
 {{ if $spell_data }}
-<div data-pagefind-weight="3">
+<div>
     <div class="section-foldable" data-folded="false">
         <div class="section-foldable-header"><h3>Spell: {{ $spell_data.label }}</h3></div>
         <div class="section-foldable-content font-size-s">
@@ -186,14 +186,14 @@
 
 {{ $prev_spell := $data_curriculum.previous_spell }}
 {{ if $prev_spell }}
-    {{ $prev_spell_data := index .Site.Data.spells $prev_spell }}
+    {{ $prev_spell_data := index hugo.Data.spells $prev_spell }}
     {{ $url := partial "func/get-spell-matching-faction.html" (dict "context" . "spell" $prev_spell) }}
     <a href="{{ $url }}" class="link-button">« {{ $prev_spell_data.label }}</a>
 {{ end }}
 
 {{ $next_spell := $data_curriculum.next_spell }}
 {{ if $next_spell }}
-    {{ $next_spell_data := index .Site.Data.spells $next_spell }}
+    {{ $next_spell_data := index hugo.Data.spells $next_spell }}
     {{ $url := partial "func/get-spell-matching-faction.html" (dict "context" . "spell" $next_spell) }}
     <a href="{{ $url }}" class="link-button">{{ $next_spell_data.label }} »</a>
 {{ end }}
@@ -205,7 +205,7 @@
 {{ end }}
 {{ $has_external := gt (len $external) 0 }}
 {{ if $has_external }}
-<div data-pagefind-weight="1">
+<div>
     <div class="section-foldable" data-folded="false">
         <div class="section-foldable-header"><h3>External Enchantments</h3></div>
         <div class="section-foldable-content font-size-s">

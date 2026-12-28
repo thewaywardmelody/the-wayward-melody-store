@@ -21,18 +21,18 @@
         {{ if eq $key "level" }}
             {{ $level_index := int .Data.Term }}
             {{ $title = printf "Level %d" $level_index }}
-            {{ with index site.Data.levels.levels $level_index }}
+            {{ with index hugo.Data.levels.levels $level_index }}
                 {{ $title = printf "Level %d — %s" $level_index .label }}
             {{ end }}
         {{ else if eq $key "spell" }}
             {{ $label := .Data.Term | humanize }}
-            {{ with index site.Data.spells .Data.Term }}{{ $label = .label }}{{ end }}
+            {{ with index hugo.Data.spells .Data.Term }}{{ $label = .label }}{{ end }}
             {{ $title = printf "%s — Teaching Resources" $label }}
         {{ else if eq $key "subject" }}
             {{ $title = printf "%s Teaching Resources" ($data.value_readable | humanize) }}
         {{ else if eq $key "language" }}
             {{ $label := $data.value_readable }}
-            {{ with index site.Data.languages .Data.Term }}{{ $label = . }}{{ end }}
+            {{ with index hugo.Data.languages .Data.Term }}{{ $label = . }}{{ end }}
             {{ $title = printf "Language: %s" $label }}
         {{ else }}
             {{ $value := $data.value_readable }}

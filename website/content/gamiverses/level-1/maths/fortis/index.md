@@ -2,7 +2,7 @@
 type: "product"
 title: "Fortis"
 id: "fortis"
-price: 7.95
+price: 10
 date: 2025-02-18
 image: ["fortis-header.webp", "fortis-1.webp", "fortis-2.webp", "fortis-3.webp"]
 file: "d477da2e-c088-4c29-96a4-e60db200b266"

@@ -2,7 +2,7 @@
 type: "product"
 title: "Duo Dengames: Classics"
 id: "duo-dengames-classics"
-price: 9.95
+price: 10
 date: 2025-02-18
 image: ["duo-dengames-classics-header.webp", "duo-dengames-classics-screenshot-1.webp", "duo-dengames-classics-screenshot-2.webp", "duo-dengames-classics-screenshot-3.webp"]
 file: "a882d3ce-fd26-47a6-806e-2ba4c87aa015"

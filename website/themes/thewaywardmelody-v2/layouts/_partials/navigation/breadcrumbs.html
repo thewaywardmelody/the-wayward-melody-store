@@ -5,7 +5,7 @@
     M15: the /info/ hub is skipped in every language, not only at "/info/". */}}
 {{ if not .IsHome }}
 {{ $items := partialCached "func/get-breadcrumbs.html" . .RelPermalink }}
-<nav class="breadcrumbs" aria-label="{{ i18n "breadcrumb_aria" }}" data-pagefind-ignore>
+<nav class="breadcrumbs" aria-label="{{ i18n "breadcrumb_aria" }}">
     <ol>
         {{ range $items }}
         <li>

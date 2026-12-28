@@ -3,7 +3,7 @@ draft: true
 type: "product"
 title: "Test Item Two"
 id: "test-bundle-item-2"
-price: 9.95
+price: 10
 file: "test-bundle-item-2"
 image: "/media/subjects/subject-language.webp"
 description: "Second item in the permanent bundle audit fixture."

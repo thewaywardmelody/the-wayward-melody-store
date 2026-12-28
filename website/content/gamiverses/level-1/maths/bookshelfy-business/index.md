@@ -3,7 +3,7 @@ draft: true
 type: "product"
 title: "Bookshelfy Business"
 id: "bookshelfy-business"
-price: 6.95
+price: 10
 date: 2026-04-10
 image: ["bookshelfy-business-header.webp", "bookshelfy-business-1.webp", "bookshelfy-business-2.webp", "bookshelfy-business-3.webp", "bookshelfy-business-4.webp"]
 file: "@TODO"

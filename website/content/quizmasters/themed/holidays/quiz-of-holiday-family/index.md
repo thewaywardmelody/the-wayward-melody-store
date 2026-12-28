@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Holiday Family"
 id: "quiz-of-holiday-family"
 date: 2025-03-01
-price: 7.95
+price: 10
 image: ["quiz-of-holiday-family-header.webp", "quiz-of-holiday-family-1.webp", "quiz-of-holiday-family-2.webp", "quiz-of-holiday-family-3.webp", "quiz-of-holiday-family-4.webp"]
 file: "bbdbed1b-2a80-47b3-bbbf-be8b994eac40"
 spell: "summer-holiday"

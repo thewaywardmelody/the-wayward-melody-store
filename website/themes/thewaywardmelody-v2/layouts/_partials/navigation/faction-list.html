@@ -4,7 +4,7 @@
      list; otherwise the disclosure and the footer Explore group are empty. */}}
 {{- $has_factions := false -}}
 {{- range $all_factions -}}{{- if in $faction_keys .Section -}}{{- $has_factions = true -}}{{- end -}}{{- end -}}
-{{- if not $has_factions -}}{{- $all_factions = .context.Site.Sites.Default.Sections -}}{{- end -}}
+{{- if not $has_factions -}}{{- $all_factions = hugo.Sites.Default.Sections -}}{{- end -}}
 {{- $show_home := or .show_home false -}}
 {{- $show_all := or .show_all false -}}
 {{- $show_special := or .show_special false -}}

@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Spring"
 id: "quiz-of-spring"
 date: 2026-03-01
-price: 9.95
+price: 10
 image: ["quiz-of-spring-header.webp", "quiz-of-spring-1.webp", "quiz-of-spring-2.webp", "quiz-of-spring-3.webp", "quiz-of-spring-4.webp", "quiz-of-spring-5.webp"]
 file: "@TODO"
 spell: "seasons"

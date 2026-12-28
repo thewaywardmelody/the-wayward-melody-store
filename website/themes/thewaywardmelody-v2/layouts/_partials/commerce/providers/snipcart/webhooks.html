@@ -13,7 +13,7 @@
 */}}
 {{/* format=esm matters: a Pages Function needs an exported onRequest, and the
     default iife output would bury it in an uncalled closure. */}}
-{{ $settings := or (or site.Data.commerce dict).snipcart dict }}
+{{ $settings := or (or hugo.Data.commerce dict).snipcart dict }}
 {{/* minimumOrderCost comes from data/commerce.toml, so the €35 rule lives in
     one place instead of drifting between the worker and the site copy. */}}
 {{ $params := dict "minimumOrderCost" (or $settings.minimum_order_cost 35) }}

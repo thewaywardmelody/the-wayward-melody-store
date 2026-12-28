@@ -270,6 +270,24 @@ other = "Lees de bibliotheek"
 [search_catalogue_note]
 other = "De catalogus en de meeste artikelen zijn Engelstalig; je kunt in het Nederlands zoeken, maar veel resultaten zijn in het Engels."
 
+[search_loading]
+other = "Zoeken…"
+
+[search_result]
+other = "resultaat voor"
+
+[search_results]
+other = "resultaten voor"
+
+[search_none]
+other = "Geen resultaten gevonden. Probeer een korter of ander woord."
+
+[search_unavailable]
+other = "Zoeken is nu niet beschikbaar."
+
+[search_more]
+other = "Meer resultaten laden"
+
 [pagination_aria]
 other = "Paginering"
 

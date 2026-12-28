@@ -14,7 +14,6 @@
       decorative   true renders only the staff, with no heading; used at the
                    very end of the footer as a visual coda
       class        extra class
-      pagefind_meta  Pagefind metadata key for the heading, e.g. "title"
 
     The SVG is a static five-line staff with the same fixed 13px line gap as the
     animated artwork, drawn in a 160px-tall band so a tall banner cannot stretch
@@ -34,7 +33,6 @@
 {{ $level := int (or .level 1) }}
 {{ if or (lt $level 1) (gt $level 6) }}{{ $level = 1 }}{{ end }}
 {{ $extra_class := or .class "" }}
-{{ $pagefind_meta := or .pagefind_meta "" }}
 {{/* Only the banner that opens a page draws the breadcrumb trail. Page 2 of a
      listing reuses the same page object, so this is passed at the call site
      rather than remembered in the page store. */}}
@@ -75,7 +73,7 @@
     {{ if not $decorative }}
     <div class="staff-banner-content">
         {{ with $kicker }}<p class="staff-banner-kicker">{{ . }}</p>{{ end }}
-        <h{{ $level }} class="staff-banner-title"{{ with $pagefind_meta }} data-pagefind-meta="{{ . }}"{{ end }}>{{ $title }}</h{{ $level }}>
+        <h{{ $level }} class="staff-banner-title">{{ $title }}</h{{ $level }}>
         {{ with $subtitle }}<p class="staff-banner-subtitle">{{ . }}</p>{{ end }}
         {{/* Inside the banner's own content block, so the trail sits close under
              the title instead of after the full staff stage. The home hero, the

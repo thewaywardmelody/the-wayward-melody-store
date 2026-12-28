@@ -2,7 +2,7 @@
 type: "product"
 title: "Defend the Palishapes!"
 id: "palishapes"
-price: 7.95
+price: 10
 date: 2025-02-18
 image: ["palishapes-header.webp", "palishapes-screenshot-0.webp", "palishapes-screenshot-1.webp"]
 file: "7c7025a2-4810-490e-bf86-bb388b316fd8"

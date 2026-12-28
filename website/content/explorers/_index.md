@@ -32,7 +32,7 @@ Below are the common Charms (_types of products_) you'll find in this Faction. V
 
 {{% section-foldable header="What can I find here?" %}}
 
-Most of this category contains **stories**. Educational fairy tales or children's stories, or the "Type B" stories for _Saga of Life_. 
+Most of this category contains **stories**. Educational fairy tales or children's storie. Or the "Harmony" (spin-off/side) stories for _Saga of Life_ and other story collections within _The Wayward Melody_ shared story universe.
 
 It also contains a lot of **music** and some **paid (video) games**. 
 
@@ -50,7 +50,7 @@ Of course, the most important reason to enjoy art is ... **to enjoy it!** You do
 
 Explore the explorers category and see what happens.
 
-For those who need more reasons: the stories are often clearly linked to (eductional) products in later categories. Such as fairy tales about shapes that lead into the educational material for it, or a story about wonderful magic that mimics the rules in a board game. Or the "Type B" stories for _Saga of Life_, a large storytelling project about turning history and science into fairy tales.
+For those who need more reasons: the stories are often clearly linked to (eductional) products in later categories. Such as fairy tales about shapes that lead into the educational material for it, or a story about wonderful magic that mimics the rules in a board game. Or the "Harmony" stories for _Saga of Life_, a large storytelling project about turning history and science into fairy tales.
 
 {{% /section-foldable %}}
 

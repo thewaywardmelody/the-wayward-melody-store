@@ -3,7 +3,7 @@ type: "product"
 title: "Shapefruit"
 id: "shapefruit"
 date: 2025-09-26
-price: 9.95
+price: 10
 image: ["shapefruit-header.webp", "shapefruit-1.webp", "shapefruit-2.webp", "shapefruit-3.webp", "shapefruit-4.webp", "shapefruit-5.webp", "shapefruit-6.webp", "shapefruit-7.webp"]
 file: "b7c09a9b-fe92-4d02-ace8-53c31bffd023"
 spell: "my-first-groups"

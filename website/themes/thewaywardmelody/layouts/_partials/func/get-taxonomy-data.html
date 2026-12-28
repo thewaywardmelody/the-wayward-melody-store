@@ -1,5 +1,5 @@
 {{ $key := .key }}
-{{ $data := index .context.Site.Data.metadata $key }}
+{{ $data := index hugo.Data.metadata $key }}
 {{ $key_readable := or (index $data "name") ($key | humanize) }}
 {{ $value := or .value (index .context.Params $key) }}
 {{ $value_url := $value }}

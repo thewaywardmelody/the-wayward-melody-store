@@ -4,7 +4,7 @@ type: "product"
 title: "My First Letters"
 id: "my-first-letters"
 date: 2025-08-26
-price: 9.95
+price: 10
 image: ""
 file: "@TODO"
 spell: "my-first-letters"

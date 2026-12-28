@@ -3,7 +3,7 @@ type: "product"
 title: "Snacker Tracker: Day of the Bread"
 id: "snacker-tracker-day-of-the-bread"
 date: 2026-10-12
-price: 9.95
+price: 10
 image: ["snacker-tracker-day-of-the-bread-header.webp", "snacker-tracker-day-of-the-bread-1.webp", "snacker-tracker-day-of-the-bread-2.webp", "snacker-tracker-day-of-the-bread-3.webp", "snacker-tracker-day-of-the-bread-4.webp", "snacker-tracker-day-of-the-bread-5.webp"]
 file: "689467ff-2c15-497c-bc68-d7d249bb648a"
 spell: ["halloween", "day-of-the-dead", "culture-and-society"]

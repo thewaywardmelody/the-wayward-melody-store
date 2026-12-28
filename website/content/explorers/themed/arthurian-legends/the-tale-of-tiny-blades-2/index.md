@@ -4,7 +4,7 @@ type: "product"
 title: "Quest for a Prince"
 id: "the-tale-of-tiny-blades-2"
 date: 2026-06-06
-price: 9.95
+price: 10
 image: ["the-tale-of-tiny-blades-2-header.webp", "the-tale-of-tiny-blades-2-1.webp", "the-tale-of-tiny-blades-2-2.webp"]
 file: "@TODO"
 spell: "arthurian-legends"

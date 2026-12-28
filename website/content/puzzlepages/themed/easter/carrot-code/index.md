@@ -4,7 +4,7 @@ type: "product"
 title: "Carrot Code"
 id: "carrot-code"
 date: 2025-03-01
-price: 6.95
+price: 10
 image: ""
 file: "@TODO"
 spell: "easter"

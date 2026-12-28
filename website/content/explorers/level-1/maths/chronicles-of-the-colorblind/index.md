@@ -3,7 +3,7 @@ type: "product"
 title: "Chronicles of the Colorblind"
 id: "chronicles-of-the-colorblind"
 date: 2025-04-26
-price: 9.95
+price: 10
 image: ["chronicles-of-the-colorblind-header.webp", "chronicles-of-the-colorblind-1.webp", "chronicles-of-the-colorblind-2.webp", "chronicles-of-the-colorblind-3.webp", "chronicles-of-the-colorblind-4.webp", "chronicles-of-the-colorblind-5.webp"]
 file: "96c05080-6482-49e1-adc1-328419f921fa"
 spell: ["my-first-colors", "my-first-emotions"]

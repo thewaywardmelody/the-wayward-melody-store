@@ -2,7 +2,7 @@
 type: "product"
 title: "Falling Leaves"
 id: "falling-leaves"
-price: 4.95
+price: 10
 date: 2026-10-05
 image: ["falling-leaves-header.webp", "falling-leaves-1.webp", "falling-leaves-2.webp", "falling-leaves-3.webp", "falling-leaves-4.webp", "falling-leaves-5.webp"]
 file: "49c3bf7e-18a1-4f22-95f6-465088f91605"

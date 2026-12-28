@@ -52,9 +52,13 @@ interactive-media: true
 
 This is a fun **Christmas quiz** for **young kids**! Ideal for use in a classroom or for a family activity at home if your kids are the right age.
 
-The questions are simple and as textless as possible. Almost all questions have an **image, audio fragment or video fragment**. It aims to introduce some basic Christmas vocabulary and concepts, as well as other media (songs/movies). The quiz is probably too easy for any child above the age of ~7, in which case we recommend [Quiz of Christmas Family](/quizmasters/themed/holidays/christmas/quiz-of-christmas-family/).
+The questions are simple and as textless as possible. Almost all questions have an **image, audio fragment or video fragment**. It aims to introduce some basic Christmas vocabulary and concepts, as well as other media (songs/movies). 
 
-It contains 6 rounds, 32 questions, as follows,
+The quiz is probably too easy for any child above the age of ~7, in which case we recommend [Quiz of Christmas Family](/quizmasters/themed/holidays/christmas/quiz-of-christmas-family/).
+
+## Content
+
+It contains **32 questions total** spread over **6 rounds**, as follows.
 
 * General Knowledge
 * Party Pictures
@@ -62,6 +66,17 @@ It contains 6 rounds, 32 questions, as follows,
 * Merry Movies
 * Yuletide Yes/No
 * Odd Reindeer Out
+
+## Quiz System
+
+It uses our **custom quizzing system**, which allows it to be highly interactive and to be **played both digitally and physically**. 
+
+* No prep needed. Just unpack the ZIP file, double-click `index.html` to open it in your browser and get started!
+* Want to play on paper, without a screen? No problem! Use the PDF files included.
+* Skip rounds you don't like or if it takes too long. Or edit the original questions to completely change the quiz.
+* The questions are short, simple, and varied. Almost all of them include an image, audio, or video.
+* Tailored answer forms and answer sheets are available.
+* Upon revealing the answer, we often include an extra comment or fun fact to make sure you understand the _why_ of the answer.
 
 {{% remark %}}
 Je krijgt de quiz ook in het Nederlands! Kies simpelweg je taal voordat je begint. Jammer genoeg zijn veel populaire kerstliedjes en kerstfilms exclusief Engels, dus die vragen kunnen voor jonge kinderen nog lastig zijn.

@@ -1,4 +1,4 @@
-{{ $data := .Site.Data.promo }}
+{{ $data := hugo.Data.promo }}
 {{ range $key,$content := $data }}
     <!--- Collect all info in nice variables --->
     {{ $spell := index $content "spell" }}

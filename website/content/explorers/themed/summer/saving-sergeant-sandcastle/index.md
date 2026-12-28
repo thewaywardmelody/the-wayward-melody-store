@@ -4,7 +4,7 @@ type: "product"
 title: "Saving Sergeant Sandcastle"
 id: "saving-sergeant-sandcastle"
 date: 2025-05-05
-price: 9.95
+price: 10
 image: ["saving-sergeant-sandcastle-header.webp", "saving-sergeant-sandcastle-1.webp", "saving-sergeant-sandcastle-2.webp", "saving-sergeant-sandcastle-3.webp"]
 file: "@TODO"
 spell: "summer-holiday"

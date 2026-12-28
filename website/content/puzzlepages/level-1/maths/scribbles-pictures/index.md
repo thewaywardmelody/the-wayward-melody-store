@@ -3,7 +3,7 @@ type: "product"
 title: "Scribbles Pictures"
 id: "scribbles-pictures"
 date: 2025-09-26
-price: 9.95
+price: 10
 image: ["scribbles-pictures-header.webp", "scribbles-pictures-1.webp", "scribbles-pictures-2.webp", "scribbles-pictures-3.webp", "scribbles-pictures-4.webp"]
 file: "585ea86a-8fe4-4fea-a5c2-3723003a1c29"
 spell: "my-first-comparisons"

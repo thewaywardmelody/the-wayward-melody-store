@@ -57,11 +57,19 @@ Looking for a shorter quiz or one with a different difficulty? Check out our oth
 
 The questions vary in difficulty, topic and method of answering. They are simple enough that anyone can understand and try to play, and are often textless (featuring image/audio/video). 
 
-Moreover, this quiz has a special trick up its sleeve: **every round has a secret theme**. All players/teams get a beautiful **"Santa Map"** at the start, split into regions, each of which is linked to _one specific round_. Teams can use the map to figure out this shared theme ("oh, I think this entire round must be about _that_ region!") and score points. By studying the details and answers closely, they can get clues, can solve the high-scoring final question, and the quiz becomes more than just a long list of textual questions.
+## Bonus: Santa Map!
+
+Moreover, this quiz has a special trick up its sleeve: **every round has a secret theme**. 
+
+* All players/teams get a beautiful **"Santa Map"** at the start. It's split into regions, each of which is linked to _one specific round_. 
+* Teams can use the map to figure out this shared theme ("oh, I think this entire round must be about _that_ region!") and score points. 
+* By studying the details and answers closely, they can get clues, can solve the high-scoring final question, and the quiz becomes more than just a long list of textual questions.
 
 You can ignore this map or leave it out if you want. Don't worry! It's just a bonus to score some more points and help you out when stuck.
 
-The quiz contains 7 rounds, 70 questions, as follows,
+## Content
+
+The quiz contains **70 questions** divided over **7 rounds**, as follows.
 
 * Common Knowledge
 * Finish The Song
@@ -70,6 +78,17 @@ The quiz contains 7 rounds, 70 questions, as follows,
 * Seasonal Shuffle
 * Christmas Around The World
 * Feasty Food
+
+## Quiz System
+
+It uses our **custom quizzing system**, which allows it to be highly interactive and to be **played both digitally and physically**. 
+
+* **No prep needed.** Just unpack the ZIP file, double-click `index.html` to open it in your browser and get started!
+* Want to **play on paper, without a screen?** No problem! Use the PDF files included.
+* **Skip rounds** you don't like or if it takes too long. Or edit the original questions to completely change the quiz.
+* The questions are short, simple, and varied. Almost all of them **include an image, audio, or video**.
+* **Tailored answer forms** and answer sheets are available.
+* Upon revealing the answer, we often include an extra comment or fun fact to make sure you **understand the _why_ of the answer**.
 
 {{% remark %}}
 Je krijgt de quiz ook in het Nederlands! Kies simpelweg je taal voordat je begint. Jammer genoeg zijn veel populaire kerstliedjes en kerstfilms exclusief Engels, dus die vragen kunnen voor (jonge) kinderen nog lastig zijn.

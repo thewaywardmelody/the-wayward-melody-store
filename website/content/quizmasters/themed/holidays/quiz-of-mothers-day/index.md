@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Mother's Day"
 id: "quiz-of-mothersday"
 date: 2025-03-01
-price: 7.95
+price: 10
 image: ["quiz-of-mothersday-header.webp", "quiz-of-mothersday-screenshot-1.webp", "quiz-of-mothersday-screenshot-2.webp", "quiz-of-mothersday-screenshot-3.webp"]
 file: "8b18cd73-d5a9-4a3b-b184-1e1ed8d1132e"
 spell: "mothers-day"

@@ -75,7 +75,7 @@ Wil je onze andere websites zien? Ze zijn allemaal volledig gratis en toegankeli
 * [Pandaqi Tutorials](https://pandaqi.com/tutorials/) => meer dan 500 gratis hoogwaardige tutorials over vaardigheden die we dagelijks gebruiken, van programmeren tot ontwerpen, productiviteit en mentale gezondheid.
 * [The Saga of Life](https://thesagaoflife.com) => een enorme website met onderling verbonden korte verhalen (in het Engels en Nederlands). Wordt elk jaar bijgewerkt. Volledig gratis, ontworpen om de verhalen te _lezen_ en ervan te _genieten_.
 * [Tiamo Pastoor](https://tiamopastoor.com) => Tiamo's auteurswebsite met links en updates over al zijn boeken, plus zijn _persoonlijke_ blog.
-* [El Troubadour](https://eltroubadour.com) => Tiamo's muziekwebsite met songteksten en akkoorden van mijn nummers, en links plus achtergrondinformatie bij al mijn streamingalbums.
-* [Rode Panda](https://rodepanda.com) => Tiamo's portfolio dat alles wat ik ooit maakte op een makkelijk te navigeren manier verbindt.
+* [El Troubadour](https://music.tiamopastoor.com) => Tiamo's muziekwebsite met songteksten en akkoorden van mijn nummers, en links plus achtergrondinformatie bij al mijn streamingalbums.
+* [Rode Panda](https://portfolio.tiamopastoor.com) => Tiamo's portfolio dat alles wat ik ooit maakte op een makkelijk te navigeren manier verbindt.
 
 Ga nu heen en maak het leven magisch!

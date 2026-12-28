@@ -3,7 +3,7 @@ type: "product"
 title: "Potent Pentominoes"
 id: "potent-pentominoes"
 date: 2025-04-26
-price: 9.95
+price: 10
 image: ["potent-pentominoes-header.webp", "potent-pentominoes-1.webp", "potent-pentominoes-2.webp", "potent-pentominoes-3.webp", "potent-pentominoes-4.webp"]
 file: "e1f77178-be4b-4b78-a4ca-e1f02aa7809f"
 spell: ["my-first-shapes", "tessellas-toolbox"]

@@ -2,7 +2,7 @@
 type: "product"
 title: "Snakepaint"
 id: "snakepaint"
-price: 8.95
+price: 10
 date: 2026-01-10
 image: ["snakepaint-header.webp", "snakepaint-1.webp", "snakepaint-2.webp", "snakepaint-3.webp", "snakepaint-4.webp", "snakepaint-5.webp"]
 file: "b4c9de27-3da3-4704-885a-00df5eac0ee1"

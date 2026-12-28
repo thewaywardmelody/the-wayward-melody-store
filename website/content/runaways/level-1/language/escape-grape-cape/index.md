@@ -3,7 +3,7 @@ type: "product"
 title: "Escape Grape Cape"
 id: "escape-grape-cape"
 date: 2025-07-10
-price: 7.95
+price: 10
 image: ["escape-grape-cape-header.webp", "escape-grape-cape-1.webp", "escape-grape-cape-2.webp", "escape-grape-cape-3.webp", "escape-grape-cape-4.webp", "escape-grape-cape-5.webp"]
 file: "f0a17bdd-9605-481d-b7f1-f142857e1518"
 spell: ["rhyme-and-alliteration"]

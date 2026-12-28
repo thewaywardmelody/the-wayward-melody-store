@@ -3,7 +3,7 @@ type: "product"
 title: "Once Upon A Rhyme"
 id: "once-upon-a-rhyme"
 date: 2025-04-26
-price: 9.95
+price: 10
 image: ["once-upon-a-rhyme-header.webp", "once-upon-a-rhyme-1.webp", "once-upon-a-rhyme-2.webp", "once-upon-a-rhyme-3.webp", "once-upon-a-rhyme-4.webp"]
 file: "22013a07-a9e4-4813-ab84-b6008d93e99a"
 charm: "novel"

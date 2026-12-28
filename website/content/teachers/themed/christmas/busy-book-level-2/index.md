@@ -49,10 +49,25 @@ parallel-play: true
 
 ---
 
-This is a book of exercises and solo/group activities for the youngest children (Level 2; up to age 6/7) about **Christmas**! It's colorful and thematic. It's fun to look at and play around with. It helps your kid explore different challenges, vocabulary and exercises, all covered in a nice Christmassy theme.
+This is a book of exercises and solo/group activities for young children about **Christmas**! 
 
-About half of the pages require cutting out some material, and half do not. A large chunk of the busy book is educational, practicing core skills like counting, alphabet, logical problem solvoing, and more. As the name suggests, however, the _busy book_ is first and foremost meant as a fun and easy way to kill some time during the summer!
+* It contains 32 pages, each one a unique and interesting challenge to explore.
+* It fits in "Level 2" of our store, which means it's most suitable for kids in roughly the 4-7 age range. 
+* It's colorful and thematic. It's fun to look at and play around with. 
+* It helps your kid explore different challenges, vocabulary and exercises, all covered in a nice Christmassy theme.
 
-Because this book is for _Level 2_, it assumes children have at least a very basic understanding of numbers and letters. If their understanding is good enough, they can enjoy and understand this book completely on their own. Otherwise, a bit of help by a Guardian might be necessary. (For younger children, try the [Level 1 Busy Book](/teachers/themed/christmas/busy-book-level-1).)
+**About half of the pages require cutting out some material, and half do not.**
 
-For actual _puzzles_ (e.g. sudoku, crosswords), as always, check out the Christmas materials in the Puzzlepages section.
+Large chunks of the busy book are educational, **practicing core skills like counting, alphabet, logical problem solving, and more**. As the name suggests, however, the _busy book_ is first and foremost meant as a fun and easy way to kill some time during the holidays!
+
+Because this book is for _Level 2_, it assumes children have at least a very basic understanding of numbers and letters. The book teaches a little bit, but mostly helps them practice what they've already learned. If their understanding is good enough, they can enjoy and understand this book completely on their own. Otherwise, a bit of help from a Guardian might be necessary. 
+
+For younger children, try our [Level 1 Christmas Busy Book](/teachers/themed/christmas/busy-book-level-1).
+
+For actual _puzzles_ (e.g. sudoku, crosswords), as always, check out the Christmas materials in our store's Puzzlepages section.
+
+Have fun and learn!
+
+{{% update %}}
+You also get the original source file! It's an `.af` file, which you can open and edit easily, no restrictions, in the free Affinity software. We always try to give you the source files (unless they're too big to share or contain private data ;)
+{{% /update %}}

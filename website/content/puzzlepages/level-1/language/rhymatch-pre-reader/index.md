@@ -3,7 +3,7 @@ type: "product"
 title: "Rhymatch (Pre-Reader)"
 id: "rhymatch-pre-reader"
 date: 2025-04-26
-price: 6.95
+price: 10
 image: ["rhymatch-pre-reader-header.webp", "rhymatch-pre-reader-1.webp", "rhymatch-pre-reader-2.webp", "rhymatch-pre-reader-3.webp"]
 file: "1f09dd1e-b0fe-4e4f-9f03-b859f4686e8d"
 spell: ["rhyme-and-alliteration"]

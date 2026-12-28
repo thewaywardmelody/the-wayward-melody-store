@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Pirates: A Treasure Hunt"
 id: "quiz-of-pirates"
 date: 2026-09-30
-price: 9.95
+price: 10
 image: ["quiz-of-pirates-header.webp", "quiz-of-pirates-1.webp", "quiz-of-pirates-2.webp", "quiz-of-pirates-3.webp", "quiz-of-pirates-4.webp", "quiz-of-pirates-5.webp", "quiz-of-pirates-6.webp"]
 file: "8d81661e-ab2d-467f-b6cd-14a503e760b5"
 spell: "pirates"

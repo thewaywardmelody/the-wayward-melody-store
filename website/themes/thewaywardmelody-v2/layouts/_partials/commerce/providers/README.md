@@ -46,14 +46,11 @@ the page scripts read, so no page script needs to know the provider:
         data-commerce-shipping-zones="EU|NA"  (optional)
         data-commerce-weight="…"         (optional)
         data-commerce-size="w|h|l"       (optional)
-        data-commerce-file-guid="…"      (optional)
-        data-pagefind-filter="…" data-pagefind-meta="…">
+        data-commerce-file-guid="…"      (optional)>
     Add To Cart (&euro;15.00)
 </button>
 ```
 
-The `data-pagefind-*` attributes are index-time only; keep them on the button so
-search facets keep coming from real products.
 
 `.item` for `buy-button.html` is the provider-neutral dictionary built by
 `layouts/_partials/products/product-button.html`: `id`, `name`, `price`, `url`,

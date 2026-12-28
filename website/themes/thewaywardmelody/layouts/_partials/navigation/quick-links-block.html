@@ -47,7 +47,7 @@
         {{ $list := slice "my-first-numbers" "my-first-letters" "my-first-colors" "my-first-shapes" "phoneme-awareness" "my-first-comparisons" "my-first-groups" "my-first-directions" "pencil-control" "my-unbounded-imagination" }}
         <ul class="remove-list-styling flex flex-wrap flex-vertical-list gap-xs">
             {{ range $topic := $list }}
-                {{ $data := index $.Site.Data.spells $topic }}
+                {{ $data := index hugo.Data.spells $topic }}
                 <li><a href="/spell/{{ $topic }}" class="navigation-link">{{ $data.label }}</a></li>
             {{ end }}
         </ul>

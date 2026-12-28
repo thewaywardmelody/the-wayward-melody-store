@@ -1,10 +1,9 @@
 #!/usr/bin/env bash
-# Production V2 build plus the Pagefind search index.
+# Production V2 build with Hugo's built-in search.
 #
 #   bash scripts/build.sh
 #
-# Pagefind 1.6.0 is the version approved by ADR 0004. The generated
-# `website/public/pagefind/` directory is build output and is not committed.
+# The search index is build output; it is not committed.
 set -euo pipefail
 
 SELF="$(cd "$(dirname "${BASH_SOURCE[0]}")" && pwd)/$(basename "${BASH_SOURCE[0]}")"
@@ -57,5 +56,3 @@ for existing in functions/js/*; do
     echo "pruned stale webhook route: js/$name"
   fi
 done
-
-bunx pagefind@1.6.0 --site public

@@ -40,7 +40,7 @@
             <p class="font-size-s">{{ i18n "product_details_languages_body" }}</p>
             <ul class="list-reduced-offset font-size-s">
                 {{ range $languages }}
-                    {{ $language_name := index $.Site.Data.languages . }}
+                    {{ $language_name := index hugo.Data.languages . }}
                     <li>{{ $language_name }} (<code>{{ . }}</code>)</li>
                 {{ end }}
             </ul>
@@ -69,7 +69,7 @@
                 <tbody>
                 {{ range $k,$v := $details }}
                     {{ $title := "" }}
-                    {{ $metadata_details := index $.Site.Data.metadata $k }}
+                    {{ $metadata_details := index hugo.Data.metadata $k }}
                     {{ $detail_label := $k }}
                     {{ if $metadata_details }}
                         {{ $title = index $metadata_details "desc" }}
@@ -128,7 +128,7 @@
             <p class="font-size-s">{{ i18n "product_details_faction_play" | safeHTML }}</p>
             {{ if $has_connections }}
             <p class="font-size-s">{{ i18n "product_details_example" }}</p>
-            <nav data-pagefind-weight="1">
+            <nav>
                 <ul class="list-reduced-offset font-size-s">
                     {{ range $same_spell_pages }}
                         <li>{{ partial "views/faction-icon.html" (dict "context" .) }}<a href="{{ .RelPermalink }}">{{ .Title }}</a></li>
@@ -160,7 +160,7 @@
     {{ end }}
 
     {{ $spell := $data_curriculum.same_spell }}
-    {{ $spell_data := index .Site.Data.spells $spell }}
+    {{ $spell_data := index hugo.Data.spells $spell }}
     {{ $has_multiple_spells := gt (len $data_curriculum.same_spells) 1 }}
     {{ if $spell_data }}
     <div class="section-foldable" data-foldable data-folded="true">

@@ -50,7 +50,7 @@
     {{ $language := . }}
     {{ if reflect.IsSlice $language }}{{ $language = index $language 0 }}{{ end }}
     {{ $language = string $language }}
-    {{ with index site.Data.languages $language }}{{ $language = . }}{{ end }}
+    {{ with index hugo.Data.languages $language }}{{ $language = . }}{{ end }}
     {{ $facts = $facts | append $language }}
 {{ end }}
 {{ with .Params.age }}
@@ -85,7 +85,7 @@
 {{ if reflect.IsSlice $spell }}{{ $spell = index $spell 0 }}{{ end }}
 {{ with $spell }}
     {{ $label := humanize (string .) }}
-    {{ with index site.Data.spells (string .) }}{{ $label = .label }}{{ end }}
+    {{ with index hugo.Data.spells (string .) }}{{ $label = .label }}{{ end }}
     {{ $full = printf "%s Part of the %s topic." $full $label }}
 {{ end }}
 

@@ -3,7 +3,7 @@ type: "product"
 title: "Pre-Reader Prompt Cards"
 id: "pre-reader-prompt-cards"
 date: 2025-04-26
-price: 9.95
+price: 10
 image: "pre-reader-prompt-cards-header.webp"
 file: "@TODO"
 spell: "word-awareness"

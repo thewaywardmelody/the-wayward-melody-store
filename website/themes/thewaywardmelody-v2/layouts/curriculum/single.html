@@ -3,7 +3,7 @@
 {{ .Content }}
 
 {{ $context := . }}
-{{ $data := .Site.Data }}
+{{ $data := hugo.Data }}
 {{ $levels := $data.curriculum.levels }}
 {{ $factions := $data.curriculum.factions }}
 
@@ -50,7 +50,7 @@
 
 {{ range $index, $subjects := $levels }}
   {{ $level_num := add $index 1 }}
-  {{ $level_data := index $.Site.Data.levels.levels $level_num }}
+  {{ $level_data := index hugo.Data.levels.levels $level_num }}
   <section class="section curriculum-level" id="level-{{ $level_num }}">
     <div class="curriculum-level-card">
       <div class="curriculum-level-head">

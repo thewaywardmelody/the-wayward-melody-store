@@ -2,7 +2,7 @@
 type: "product"
 title: "Froggy Feast"
 id: "froggy-feast"
-price: 6.95
+price: 10
 date: 2026-04-05
 image: ["froggy-feast-header.webp", "froggy-feast-video.webm", "froggy-feast-1.webp", "froggy-feast-2.webp", "froggy-feast-3.webp", "froggy-feast-4.webp"]
 file: "c5c8642d-2565-4f32-9ebe-1bcc3bac5300"

@@ -3,7 +3,7 @@ type: "product"
 title: "Feed The Beast"
 id: "feed-the-beast-sneakpeek"
 date: 2024-05-26
-price: 6.95
+price: 10
 image: [feed-the-beast-header.webp]
 file: "6eabc1ff-c761-4aa1-9d71-77db014e6b2e"
 description: "All original notes, assets, illustrations and other work behind the game."

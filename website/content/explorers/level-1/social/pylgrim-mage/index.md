@@ -4,7 +4,7 @@ type: "product"
 title: "Pylgrim Mage (Level 1)"
 id: "pylgrim-mage-level-1"
 date: 2025-10-08
-price: 9.95
+price: 10
 image: ["pylgrim-mage-level-1-header.webp", "pylgrim-mage-level-1-1.webp", "pylgrim-mage-level-1-2.webp", "pylgrim-mage-level-1-3.webp"]
 file: "@TODO"
 spell: "school-and-learning"

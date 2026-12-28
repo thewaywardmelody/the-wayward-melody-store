@@ -2,7 +2,7 @@
 type: "product"
 title: "Detective Dessert"
 id: "detective-dessert"
-price: 9.95
+price: 10
 date: 2025-05-05
 image: ["detective-dessert-header.webp", "detective-dessert-1.webp", "detective-dessert-2.webp", "detective-dessert-3.webp"]
 file: "a2c99c6b-957e-45b6-a126-73bbbe5174ed"

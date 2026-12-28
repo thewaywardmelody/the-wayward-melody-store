@@ -4,7 +4,7 @@ type: "product"
 title: "The Dragon Expedition"
 id: "the-dragon-expedition"
 date: 2025-07-10
-price: 9.95
+price: 10
 image: ["the-dragon-expedition-header.webp", "the-dragon-expedition-1.webp", "the-dragon-expedition-2.webp", "the-dragon-expedition-3.webp", "the-dragon-expedition-4.webp", "the-dragon-expedition-5.webp"]
 file: "@TODO"
 spell: "my-first-stories"

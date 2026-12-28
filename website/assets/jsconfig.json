@@ -1,6 +1,5 @@
 {
  "compilerOptions": {
-  "baseUrl": ".",
   "paths": {
    "*": [
     "..\\themes\\thewaywardmelody-v2\\assets\\*"

@@ -13,10 +13,10 @@
     {{ if eq .Kind "term" }}
         {{ $key := .Data.Plural }}
         {{ if eq $key "spell" }}
-            {{ with index .Site.Data.spells .Data.Term }}{{ $title = .label }}{{ end }}
+            {{ with index hugo.Data.spells .Data.Term }}{{ $title = .label }}{{ end }}
         {{ else if eq $key "level" }}
             {{ $level_index := int .Data.Term }}
-            {{ with index .Site.Data.levels.levels $level_index }}{{ $title = printf "%d. %s" $level_index .label }}{{ end }}
+            {{ with index hugo.Data.levels.levels $level_index }}{{ $title = printf "%d. %s" $level_index .label }}{{ end }}
         {{ else }}
             {{ $title = partial "func/get-term-label.html" (dict "context" . "key" $key "value" .Data.Term) }}
         {{ end }}

@@ -2,7 +2,7 @@
 type: "product"
 title: "The Colorympic Games"
 id: "the-colorympic-games"
-price: 9.95
+price: 10
 date: 2025-02-18
 image: ["the-colorympic-games-header.webp", "the-colorympic-games-1.webp", "the-colorympic-games-2.webp", "the-colorympic-games-3.webp", "the-colorympic-games-4.webp"]
 file: "015cb8be-28eb-4efb-a818-cebd59f9f052"

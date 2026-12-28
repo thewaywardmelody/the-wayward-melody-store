@@ -3,7 +3,7 @@ type: "product"
 title: "Brainblankets"
 id: "brainblankets"
 date: 2025-09-26
-price: 9.95
+price: 10
 image: ["brainblankets-header.webp", "brainblankets-1.webp", "brainblankets-2.webp", "brainblankets-3.webp", "brainblankets-4.webp", "brainblankets-5.webp", "brainblankets-6.webp"]
 file: "082404a5-389a-48c0-8603-158471b87632"
 spell: "my-first-groups"

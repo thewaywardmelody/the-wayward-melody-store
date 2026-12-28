@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Valentine"
 id: "quiz-of-valentine"
 date: 2026-02-09
-price: 9.95
+price: 10
 image: ["quiz-of-valentine-header.webp", "quiz-of-valentine-1.webp", "quiz-of-valentine-2.webp", "quiz-of-valentine-3.webp", "quiz-of-valentine-4.webp", "quiz-of-valentine-5.webp", "quiz-of-valentine-6.webp", "quiz-of-valentine-7.webp"]
 file: "b7d5c5a2-f3d3-4364-bdcf-0681eb8eef0b"
 spell: "valentine"

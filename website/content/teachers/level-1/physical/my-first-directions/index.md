@@ -3,7 +3,7 @@ draft: true
 type: "product"
 title: "My First Directions"
 id: "my-first-directions"
-price: 9.95
+price: 10
 date: 2025-04-26
 image: ["my-first-directions-header.webp", "my-first-directions-1.webp", "my-first-directions-2.webp", "my-first-directions-3.webp"]
 file: "@TODO"

@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Linebreak"
 id: "quiz-of-linebreak"
 date: 2025-04-26
-price: 8.95
+price: 10
 image: ["quiz-of-linebreak-header.webp", "quiz-of-linebreak-screenshot.webp"]
 file: "21ab2ceb-0839-4509-92eb-7ad68fd5200a"
 spell: ["word-awareness"]

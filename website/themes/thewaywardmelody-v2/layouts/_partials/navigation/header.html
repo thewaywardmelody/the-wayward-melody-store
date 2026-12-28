@@ -25,17 +25,17 @@
      is one and to that language's home otherwise, so the picker never leads to
      a 404 in a partial edition. Adding a language to hugo.toml is enough. */}}
 {{ $languages := slice }}
-{{ range site.Sites }}
+{{ range hugo.Sites }}
     {{ $language_site := . }}
     {{ $target := .Home }}
     {{ range $.AllTranslations }}
-        {{ if eq .Language.Lang $language_site.Language.Lang }}{{ $target = . }}{{ end }}
+        {{ if eq .Language.Name $language_site.Language.Name }}{{ $target = . }}{{ end }}
     {{ end }}
     {{ $languages = $languages | append (dict
-        "code" .Language.LanguageCode
-        "name" .Language.LanguageName
+        "code" .Language.Locale
+        "name" .Language.Label
         "url" $target.RelPermalink
-        "current" (eq .Language.Lang site.Language.Lang)
+        "current" (eq .Language.Name site.Language.Name)
     ) }}
 {{ end }}
 
@@ -82,7 +82,7 @@
 
             <div class="site-actions">
                 <details class="nav-languages" data-disclosure>
-                    <summary class="nav-languages-summary"><span class="visually-hidden">{{ i18n "nav_language" }}: </span>{{ site.Language.LanguageName }}</summary>
+                    <summary class="nav-languages-summary"><span class="visually-hidden">{{ i18n "nav_language" }}: </span>{{ site.Language.Label }}</summary>
                     <div class="nav-languages-panel">
                         <ul>
                             {{ range $languages }}
@@ -112,7 +112,7 @@
 
             <nav class="site-nav" aria-label="{{ i18n "nav_main" }}">
                 <ul>
-                    {{ range site.Data.navigation.primary }}
+                    {{ range hugo.Data.navigation.primary }}
                     {{ if ne .type "factions" }}
                     {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" .path) }}
                     {{ $is_current := or (eq $url $path) (hasPrefix $path $url) }}

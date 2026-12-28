@@ -4,7 +4,7 @@ type: "product"
 title: "The Crackel Collective"
 id: "the-crackel-collective"
 date: 2025-04-26
-price: 9.95
+price: 10
 image: ["the-crackel-collective-header.webp", "the-crackel-collective-1.webp", "the-crackel-collective-2.webp", "the-crackel-collective-3.webp"]
 file: "@TODO"
 spell: "collaboration"

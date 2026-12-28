@@ -2,7 +2,7 @@
 type: "product"
 title: "Snack Thief"
 id: "snack-thief"
-price: 7.95
+price: 10
 date: 2026-01-05
 image: ["snack-thief-header.webp", "snack-thief-1.webp", "snack-thief-2.webp", "snack-thief-3.webp", "snack-thief-4.webp", "snack-thief-5.webp"]
 file: "fd5428af-d661-4df3-b6de-48957d444442"

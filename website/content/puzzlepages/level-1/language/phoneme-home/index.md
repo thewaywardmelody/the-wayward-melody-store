@@ -3,7 +3,7 @@ type: "product"
 title: "Phoneme Home"
 id: "phoneme-home"
 date: 2026-04-04
-price: 8.95
+price: 10
 image: ["phoneme-home-header.webp", "phoneme-home-video.webm", "phoneme-home-1.webp", "phoneme-home-2.webp", "phoneme-home-3.webp", "phoneme-home-4.webp", "phoneme-home-5.webp", "phoneme-home-6.webp"]
 file: "96f074af-bd30-4e49-9dbb-75e0c4c268e1"
 spell: ["phoneme-awareness", "word-awareness"]

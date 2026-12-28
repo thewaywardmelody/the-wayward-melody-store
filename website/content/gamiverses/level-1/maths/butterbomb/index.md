@@ -3,7 +3,7 @@ draft: true
 type: "product"
 title: "Butterbomb"
 id: "butterbomb"
-price: 6.95
+price: 10
 date: 2026-04-10
 image: ["butterbomb-header.webp", "butterbomb-1.webp", "butterbomb-2.webp", "butterbomb-3.webp", "butterbomb-4.webp"]
 file: "@TODO"

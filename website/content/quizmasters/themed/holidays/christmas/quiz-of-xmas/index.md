@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Xmas"
 id: "quiz-of-xmas"
 date: 2025-12-05
-price: 9.95
+price: 10
 image: ["quiz-of-xmas-header.webp", "quiz-of-xmas-1.webp", "quiz-of-xmas-2.webp", "quiz-of-xmas-3.webp", "quiz-of-xmas-4.webp", "quiz-of-xmas-5.webp", "quiz-of-xmas-6.webp"]
 file: "c87200c6-84f4-45be-a805-4e7cc303fd20"
 spell: "christmas"
@@ -49,19 +49,36 @@ interactive-media: true
 
 ---
 
-This is a fun **Christmas quiz** for **the whole family**! Ideal for playing with friends or family on Christmas Day, or a group of teenagers/young adults, or even in a classroom.
+This is a fun **Christmas quiz** for **all ages**! And, most of all, for when you don't have the time or energy for a more intense quiz!
 
-It's called _Quiz of Xmas_ because it's a shorter and simpler quiz than our big [Quiz of Christmas](/quizmasters/themed/holidays/christmas/quiz-of-christmas-family/). That doesn't mean it's any easier, though! That bigger quiz is simply meant to fill an evening (and include special material and rounds), while this Xmas quiz is shorter and more "ordinary".
+We've designed several other Christmas quizzes that take at least a few hours to play, and include special gimmicks and twists. (Like a big Santa Map with secret hints for [Quiz of Christmas](/quizmasters/themed/holidays/christmas/quiz-of-christmas-family/). That's nice, we thought, but we really want to have something shorter and more "ordinary" too.
+
+That's why it's called "Quiz of Xmas"! Ideal for playing one round, a short classroom session, a group of teenagers/young adults, or playing with friends or family on Christmas Day.
+
+That doesn't mean it's any easier, though! That bigger quiz is simply meant to fill an evening (and include special material and rounds), while this Xmas quiz is shorter, standalone, and more "ordinary". Faster questions. You can play just one round if you want.
 
 The questions vary in difficulty, topic and method of answering. They are simple enough that anyone can understand and try to play, and often feature an image/audio/video. 
 
-It contains 5 rounds, 50 questions, as follows,
+## Content
+
+It contains **50 questions** split over **5 rounds**, as follows.
 
 * XMas Essentials
 * Merry Media
 * Christmas Carols
 * 'Tis the Season of Snacks
 * Holly Jolly History
+
+## Quiz System
+
+It uses our **custom quizzing system**, which allows it to be highly interactive and to be **played both digitally and physically**. 
+
+* **No prep needed.** Just unpack the ZIP file, double-click `index.html` to open it in your browser and get started!
+* Want to **play on paper, without a screen?** No problem! Use the PDF files included.
+* **Skip rounds** you don't like or if it takes too long. Or edit the original questions to completely change the quiz.
+* The questions are short, simple, and varied. Almost all of them **include an image, audio, or video**.
+* **Tailored answer forms** and answer sheets are available.
+* Upon revealing the answer, we often include an extra comment or fun fact to make sure you **understand the _why_ of the answer**.
 
 {{% remark %}}
 Je krijgt de quiz ook in het Nederlands! Kies simpelweg je taal voordat je begint. Jammer genoeg zijn veel populaire kerstliedjes en kerstfilms exclusief Engels, dus die vragen kunnen voor (jonge) kinderen nog lastig zijn.

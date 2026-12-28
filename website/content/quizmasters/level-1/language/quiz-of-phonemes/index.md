@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Phonemes"
 id: "quiz-of-phonemes"
 date: 2025-06-26
-price: 9.95
+price: 10
 image: ["quiz-of-phonemes-header.webp", "quiz-of-phonemes-1.webp", "quiz-of-phonemes-2.webp", "quiz-of-phonemes-3.webp", "quiz-of-phonemes-4.webp", "quiz-of-phonemes-5.webp"]
 file: "df36a1e2-98a3-4490-acf3-1bfdfe993f61"
 spell: ["phoneme-awareness"]

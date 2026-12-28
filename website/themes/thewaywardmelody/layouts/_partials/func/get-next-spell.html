@@ -1,13 +1,13 @@
 <!--- Gather data about our spell --->
 {{ $spell_id := .spell }}
-{{ $data_spell := index .context.Site.Data.spells $spell_id }}
+{{ $data_spell := index hugo.Data.spells $spell_id }}
 {{ $output := "" }}
 
 <!--- If we HAVE data, use it to find the previous/next --->
 {{ if $data_spell }}
     {{ $level := sub (int $data_spell.level) 1 }}
     {{ $subject := $data_spell.subject }}
-    {{ $data_levels := .context.Site.Data.curriculum.levels }}
+    {{ $data_levels := hugo.Data.curriculum.levels }}
     {{ $max_level := sub (len $data_levels) 1 }}
 
     <!--- First try prev/next in same list --->

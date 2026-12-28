@@ -10,7 +10,8 @@
              page lives under it. Those pages have nothing to rank; keeping
              them out means the Dutch sitemap only advertises real Dutch pages. */}}
         {{ $indexable := true }}
-        {{ $is_default_language := eq site.Language.Lang site.Sites.Default.Language.Lang }}
+        {{ if or .Params.noindex (and (or (eq .Kind "term") (eq .Kind "taxonomy")) (lt (len .Pages) 2)) }}{{ $indexable = false }}{{ end }}
+        {{ $is_default_language := eq site.Language.Name hugo.Sites.Default.Language.Name }}
         {{ if not $is_default_language }}
             {{ if or (eq .Kind "taxonomy") (eq .Kind "term") }}
                 {{ if eq (len .Pages) 0 }}{{ $indexable = false }}{{ end }}

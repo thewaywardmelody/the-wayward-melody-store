@@ -2,7 +2,7 @@
 type: "product"
 title: "Spinnershapes"
 id: "spinnershapes"
-price: 7.95
+price: 10
 date: 2025-02-18
 image: ["spinnershapes-header.webp", "spinnershapes-1.webp", "spinnershapes-2.webp", "spinnershapes-3.webp"]
 file: "1c40a3dc-8386-455e-ac37-5eca6cdcf0ee"

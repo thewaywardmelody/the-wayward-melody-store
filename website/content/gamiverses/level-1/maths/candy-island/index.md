@@ -2,7 +2,7 @@
 type: "product"
 title: "Candy Island (Bundle)"
 id: "candy-island"
-price: 8.95
+price: 10
 date: 2026-04-10
 image: ["candy-island-header.webp", "candy-island-1.webp", "candy-island-2.webp", "candy-island-3.webp", "candy-island-4.webp", "candy-island-5.webp", "candy-island-6.webp", "candy-island-7.webp"]
 file: "fcbca6ce-36a1-42d7-a473-b65d1980e453"

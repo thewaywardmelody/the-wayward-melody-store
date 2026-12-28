@@ -14,7 +14,7 @@
     "url" $base
     "logo" (absURL "/css/logos/twwm_favicon_detailed.png")
     "founder" (dict "@type" "Person" "name" "Tiamo Pastoor")
-    "sameAs" (slice "https://pandaqi.com" "https://tiamopastoor.com" "https://eltroubadour.com")
+    "sameAs" (slice "https://pandaqi.com" "https://tiamopastoor.com" "https://music.tiamopastoor.com")
 ) }}
 
 {{ if .IsHome }}
@@ -56,7 +56,7 @@
     {{ $schemas = $schemas | append (partial "seo/schema/product.html" .) }}
 {{ end }}
 
-{{ if and (not .IsNode) (hasPrefix .RelPermalink "/info/library/") (not .Date.IsZero) }}
+{{ if and (not .IsBranch) (hasPrefix .RelPermalink "/info/library/") (not .Date.IsZero) }}
     {{ $schemas = $schemas | append (partial "seo/schema/article.html" .) }}
 {{ end }}
 

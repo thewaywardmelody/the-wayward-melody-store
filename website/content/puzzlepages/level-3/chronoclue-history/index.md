@@ -4,7 +4,7 @@ type: "product"
 title: "Chronoclue: History"
 id: "chronoclue-history"
 date: 2026-08-10
-price: 9.95
+price: 10
 image: ["chronoclue-history-header.webp", "chronoclue-history-1.webp", "chronoclue-history-2.webp", "chronoclue-history-3.webp", "chronoclue-history-4.webp", "chronoclue-history-5.webp", "chronoclue-history-6.webp"]
 file: "@TODO"
 spell: ["my-first-history"]

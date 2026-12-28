@@ -3,7 +3,7 @@ type: "product"
 title: "Crossgroups"
 id: "crossgroups"
 date: 2025-09-26
-price: 9.95
+price: 10
 image: ["crossgroups-header.webp", "crossgroups-1.webp", "crossgroups-2.webp", "crossgroups-3.webp", "crossgroups-4.webp", "crossgroups-5.webp", "crossgroups-6.webp"]
 file: "269504c3-24eb-4872-9587-00da90025e30"
 spell: "my-first-groups"

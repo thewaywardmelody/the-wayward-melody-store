@@ -4,7 +4,7 @@ type: "product"
 title: "Bunnyhop Brigade"
 id: "bunnyhop-brigade"
 date: 2025-03-01
-price: 6.95
+price: 10
 image: ""
 file: "@TODO"
 spell: "easter"

@@ -3,7 +3,7 @@ type: "product"
 title: "Quest for a Home"
 id: "the-tale-of-tiny-blades-1"
 date: 2026-01-05 # update once I release next part(s)?
-price: 9.95
+price: 10
 image: ["the-tale-of-tiny-blades-1-header.webp", "the-tale-of-tiny-blades-1-1.webp", "the-tale-of-tiny-blades-1-2.webp", "the-tale-of-tiny-blades-1-3.webp", "the-tale-of-tiny-blades-1-4.webp"]
 file: "ed0a59f1-2b39-44ed-90bc-deeb716d31ef"
 spell: "arthurian-legends"

@@ -4,7 +4,7 @@ type: "product"
 title: "Sinterklaas Escape: Pakjespaniek"
 id: "sinterklaas-escape-pakjespaniek"
 date: 2026-11-01
-price: 9.95
+price: 10
 image: ["sinterklaas-escape-pakjespaniek-header.webp", "sinterklaas-escape-pakjespaniek-1.webp", "sinterklaas-escape-pakjespaniek-2.webp", "sinterklaas-escape-pakjespaniek-3.webp", "sinterklaas-escape-pakjespaniek-4.webp", "sinterklaas-escape-pakjespaniek-5.webp"]
 file: "@TODO"
 spell: "sinterklaas"

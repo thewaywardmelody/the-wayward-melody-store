@@ -4,7 +4,7 @@ type: "product"
 title: "Eggpainters"
 id: "eggpainters"
 date: 2025-03-01
-price: 9.95
+price: 10
 image: ""
 file: "@TODO"
 spell: "easter"

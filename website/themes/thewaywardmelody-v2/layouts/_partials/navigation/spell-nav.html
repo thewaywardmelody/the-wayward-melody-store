@@ -1,12 +1,12 @@
 {{ $curriculum_data := partialCached "func/get-curriculum-navigation-data.html" . .RelPermalink }}
 {{ if $curriculum_data.current }}
-<nav class="site-spell-nav" aria-label="{{ i18n "nav_previous_next_spell" }}" data-pagefind-ignore>
-    {{ $previous_data := index .Site.Data.spells $curriculum_data.previous }}
+<nav class="site-spell-nav" aria-label="{{ i18n "nav_previous_next_spell" }}">
+    {{ $previous_data := index hugo.Data.spells $curriculum_data.previous }}
     {{ if $previous_data }}
         {{ $previous_label := or $previous_data.label (humanize $curriculum_data.previous) }}
         <a href="{{ $curriculum_data.previous_url }}" class="hover_underline">&laquo; {{ $previous_label }}</a>
     {{ end }}
-    {{ $next_data := index .Site.Data.spells $curriculum_data.next }}
+    {{ $next_data := index hugo.Data.spells $curriculum_data.next }}
     {{ if $next_data }}
         {{ $next_label := or $next_data.label (humanize $curriculum_data.next) }}
         <a href="{{ $curriculum_data.next_url }}" class="hover_underline">{{ $next_label }} &raquo;</a>

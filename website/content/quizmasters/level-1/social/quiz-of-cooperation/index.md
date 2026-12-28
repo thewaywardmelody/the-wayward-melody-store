@@ -4,7 +4,7 @@ type: "product"
 title: "Quiz of Cooperation"
 id: "quiz-of-cooperation"
 date: 2025-09-26
-price: 9.95
+price: 10
 image: ["quiz-of-grouping-header.webp", "quiz-of-grouping-1.webp", "quiz-of-grouping-2.webp"]
 file: "@TODO"
 spell: "my-first-groups"

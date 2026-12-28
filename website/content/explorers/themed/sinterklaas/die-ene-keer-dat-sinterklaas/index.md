@@ -4,7 +4,7 @@ type: "product"
 title: "Die ene keer dat Sinterklaas..."
 id: "die-ene-keer-dat-sinterklaas"
 date: 2026-11-01
-price: 9.95
+price: 10
 image: ["die-ene-keer-dat-sinterklaas-header.webp", "die-ene-keer-dat-sinterklaas-1.webp", "die-ene-keer-dat-sinterklaas-2.webp", "die-ene-keer-dat-sinterklaas-3.webp", "die-ene-keer-dat-sinterklaas-4.webp", "die-ene-keer-dat-sinterklaas-5.webp"]
 file: "@TODO"
 spell: "sinterklaas"

@@ -2,7 +2,7 @@
 type: "product"
 title: "Chocolettero"
 id: "chocolettero"
-price: 9.95
+price: 10
 date: 2025-11-05
 image: ["chocolettero-header.webp", "chocolettero-1.webp", "chocolettero-2.webp", "chocolettero-3.webp"]
 file: "abf04fde-1675-4a36-b812-9d3ae2ce8142"

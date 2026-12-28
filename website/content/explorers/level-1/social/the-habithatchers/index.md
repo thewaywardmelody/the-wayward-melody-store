@@ -4,7 +4,7 @@ type: "product"
 title: "The Habithatchers"
 id: "the-habithatchers"
 date: 2025-04-26
-price: 9.95
+price: 10
 image: ["the-habithatchers-header.webp", "the-habithatchers-1.webp", "the-habithatchers-2.webp", "the-habithatchers-3.webp"]
 file: "@TODO"
 spell: "schedule-and-routine"

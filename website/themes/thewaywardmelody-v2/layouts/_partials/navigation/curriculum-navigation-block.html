@@ -1,7 +1,7 @@
 {{ $curriculum_data := partialCached "func/get-curriculum-navigation-data.html" . .RelPermalink }}
 {{ $spell_data_current := "" }}
 {{ if $curriculum_data }}
-    {{ $spell_data_current = index .Site.Data.spells $curriculum_data.current }}
+    {{ $spell_data_current = index hugo.Data.spells $curriculum_data.current }}
 {{ end }}
 {{ if $spell_data_current }}
 <section class="section curriculum-navigation">
@@ -14,7 +14,7 @@
             <ul class="curriculum-step-links remove-list-styling">
                 <li class="curriculum-step-item">
                     <span class="curriculum-step-label">{{ i18n "curriculum_prev_label" }}</span>
-                    {{ $previous_spell_data := index .Site.Data.spells $curriculum_data.previous }}
+                    {{ $previous_spell_data := index hugo.Data.spells $curriculum_data.previous }}
                     {{ if $previous_spell_data }}
                         <a href="{{ $curriculum_data.previous_url }}" class="curriculum-step-link">
                             <span class="curriculum-step-arrow" aria-hidden="true">&larr;</span>
@@ -26,7 +26,7 @@
                 </li>
                 <li class="curriculum-step-item">
                     <span class="curriculum-step-label">{{ i18n "curriculum_next_label" }}</span>
-                    {{ $next_spell_data := index .Site.Data.spells $curriculum_data.next }}
+                    {{ $next_spell_data := index hugo.Data.spells $curriculum_data.next }}
                     {{ if $next_spell_data }}
                         <a href="{{ $curriculum_data.next_url }}" class="curriculum-step-link">
                             <span class="curriculum-step-name">{{ $next_spell_data.label }}</span>

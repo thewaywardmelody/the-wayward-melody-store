@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Sims Pro"
 id: "quiz-of-sims-pro"
 date: 2025-03-01
-price: 9.95
+price: 10
 image: ["quiz-of-sims-pro-header.webp", "quiz-of-sims-pro-1.webp", "quiz-of-sims-pro-2.webp", "quiz-of-sims-pro-3.webp", "quiz-of-sims-pro-4.webp", "quiz-of-sims-pro-5.webp", "quiz-of-sims-pro-6.webp"]
 file: "34b84721-09e9-41d2-b128-06c1ab1c3ee3"
 spell: "video-games"

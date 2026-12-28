@@ -30,11 +30,11 @@
     {{ else if eq .Kind "term" }}
         {{ $key := .Data.Plural }}
         {{ if eq $key "level" }}
-            {{ with index site.Data.levels.levels (int .Data.Term) }}
+            {{ with index hugo.Data.levels.levels (int .Data.Term) }}
                 {{ $body = .text | markdownify | plainify }}
             {{ end }}
         {{ else if eq $key "spell" }}
-            {{ with index site.Data.spells .Data.Term }}
+            {{ with index hugo.Data.spells .Data.Term }}
                 {{ $body = printf "%s: %s" .label .text }}
             {{ end }}
             {{ if not $body }}{{ $body = .Content | plainify }}{{ end }}

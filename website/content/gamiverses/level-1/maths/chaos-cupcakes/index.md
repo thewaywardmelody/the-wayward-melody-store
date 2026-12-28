@@ -2,7 +2,7 @@
 type: "product"
 title: "Chaos Cupcakes"
 id: "chaos-cupcakes"
-price: 7.95
+price: 10
 date: 2026-01-05
 image: ["chaos-cupcakes-header.webp", "chaos-cupcakes-1.webp", "chaos-cupcakes-2.webp", "chaos-cupcakes-3.webp", "chaos-cupcakes-4.webp", "chaos-cupcakes-5.webp"]
 file: "161c9e81-ee77-493c-bed2-a73fda0e5b87"

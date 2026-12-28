@@ -1,11 +1,20 @@
-baseURL = "https://thewaywardmelody.com"
-languageCode = "en-us"
+baseURL = "https://thewaywardmelody.com/"
+locale = "en-us"
 title = "The Wayward Melody | Online Store selling educational games, quizzes, books, puzzles, and more"
 theme = "thewaywardmelody-v2"
 enableRobotsTXT = true # otherwise robots.txt will just fail and lead back to home page and that confuses search engines
 summaryLength = 8
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
+
+[search]
+  enable = true
+
+  [[search.includes]]
+    kind = "page"
+
+  [[search.excludes]]
+    path = "/info/search/**"
 
 [outputs]
   home = ['html', 'csv'] # this builds data for Google Merchant Center at `/index.csv`
@@ -26,13 +35,13 @@ defaultContentLanguageInSubdir = false
 [languages]
 
   [languages.en]
-    languageCode = "en-us"
-    languageName = "English"
+    locale = "en-us"
+    label = "English"
     weight = 1
 
   [languages.nl]
-    languageCode = "nl-NL"
-    languageName = "Nederlands"
+    locale = "nl-NL"
+    label = "Nederlands"
     weight = 2
 
     # The Merchant Center feed is English-only; a Dutch home would otherwise

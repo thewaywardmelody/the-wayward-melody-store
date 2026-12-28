@@ -269,6 +269,24 @@ other = "Read the library"
 [search_catalogue_note]
 other = "The catalogue and most articles are in English; you can search in Dutch, but many results will be in English."
 
+[search_loading]
+other = "Searching…"
+
+[search_result]
+other = "result for"
+
+[search_results]
+other = "results for"
+
+[search_none]
+other = "No results found. Try a shorter or different word."
+
+[search_unavailable]
+other = "Search is unavailable right now."
+
+[search_more]
+other = "Load more results"
+
 [pagination_aria]
 other = "Pagination"
 

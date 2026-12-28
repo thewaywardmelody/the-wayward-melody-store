@@ -2,7 +2,7 @@
 type: "product"
 title: "I Donut Remember"
 id: "i-donut-remember"
-price: 9.95
+price: 10
 date: 2026-01-05
 image: ["i-donut-remember-header.webp", "i-donut-remember-1.webp", "i-donut-remember-2.webp", "i-donut-remember-3.webp", "i-donut-remember-4.webp", "i-donut-remember-5.webp"]
 file: "e9e7b47b-3a25-4753-8356-2cad8c02afa0"

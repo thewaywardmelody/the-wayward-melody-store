@@ -1,4 +1,4 @@
-{{ $data := .Site.Data.promo }}
+{{ $data := hugo.Data.promo }}
 {{ range $key,$content := $data }}
     {{ $spell := index $content "spell" }}
     {{/* M11: a deterministic pick keeps the build reproducible; the client still

@@ -3,7 +3,7 @@ type: "product"
 title: "ChronoClue (Volume 1)"
 id: "chronoclue-volume-1"
 date: 2026-08-05
-price: 9.95
+price: 10
 image: ["chronoclue-volume-1-header.webp", "chronoclue-volume-1-1.webp", "chronoclue-volume-1-2.webp", "chronoclue-volume-1-3.webp", "chronoclue-volume-1-4.webp"]
 file: "@TODO"
 spell: "murder-mystery-puzzles"

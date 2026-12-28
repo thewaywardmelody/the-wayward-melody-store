@@ -5,10 +5,10 @@
 <a class="metadata-item" title="{{ $data.desc }}" href="{{ $data.url }}">
     <span class="icon {{ $data.icon }}" aria-hidden="true"></span>
     {{- if .value_only -}}
-        <span class="metadata-value" data-pagefind-meta="{{ $search_key }}" data-pagefind-filter="{{ $search_key }}">{{ $data.value_readable }}</span>
+        <span class="metadata-value">{{ $data.value_readable }}</span>
     {{- else -}}
         <span class="metadata-label">{{ $data.key_readable }}</span>
-        <span class="metadata-value" data-pagefind-meta="{{ $search_key }}" data-pagefind-filter="{{ $search_key }}">{{ $data.value_readable }}</span>
+        <span class="metadata-value">{{ $data.value_readable }}</span>
     {{- end -}}
 </a>
 {{- end -}}

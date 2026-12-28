@@ -4,7 +4,7 @@ type: "product"
 title: "Trick or Treat Escape"
 id: "trick-or-treat-escape"
 date: 2026-10-01
-price: 9.95
+price: 10
 image: ["trick-or-treat-escape-header.webp", "trick-or-treat-escape-1.webp", "trick-or-treat-escape-2.webp", "trick-or-treat-escape-3.webp"]
 file: "@TODO"
 spell: "halloween"

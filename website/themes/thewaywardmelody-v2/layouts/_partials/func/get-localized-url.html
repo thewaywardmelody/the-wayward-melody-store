@@ -14,7 +14,7 @@
 {{ $context := .context }}
 {{ $path := .path }}
 {{ $min_pages := int (or .minPages 0) }}
-{{ $sites := site.Sites }}
+{{ $sites := hugo.Sites }}
 {{ $default := $sites.Default }}
 {{ $target := false }}
 
@@ -25,7 +25,7 @@
      readers on the English page until the Dutch page has real content. This
      catches both a taxonomy hub below minPages and a section that Hugo created
      only because one translated page lives under it (e.g. /nl/info/). */}}
-{{ if and $target (ne $target.Language.Lang $default.Language.Lang) }}
+{{ if and $target (ne $target.Language.Name $default.Language.Name) }}
     {{ $fallback := false }}
     {{ if and (gt $min_pages 0) (lt (len $target.Pages) $min_pages) }}{{ $fallback = true }}{{ end }}
     {{ if eq $target.Kind "section" }}

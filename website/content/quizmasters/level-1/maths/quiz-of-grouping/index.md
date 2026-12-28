@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Grouping"
 id: "quiz-of-grouping"
 date: 2025-09-26
-price: 9.95
+price: 10
 image: ["quiz-of-grouping-header.webp", "quiz-of-grouping-1.webp", "quiz-of-grouping-2.webp", "quiz-of-grouping-3.webp", "quiz-of-grouping-4.webp", "quiz-of-grouping-5.webp"]
 file: "b8a0a46f-e4b8-4d03-a364-a3a93f409afd"
 spell: "my-first-groups"

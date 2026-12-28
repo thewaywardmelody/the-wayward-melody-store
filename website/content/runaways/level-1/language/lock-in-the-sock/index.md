@@ -3,7 +3,7 @@ type: "product"
 title: "Lock in the Sock"
 id: "lock-in-the-sock"
 date: 2025-07-10
-price: 8.95
+price: 10
 image: ["lock-in-the-sock-header.webp", "lock-in-the-sock-1.webp", "lock-in-the-sock-2.webp", "lock-in-the-sock-3.webp", "lock-in-the-sock-4.webp"]
 file: "80907404-ab33-4d91-9a5c-1fae03b9e812"
 spell: "phoneme-awareness"

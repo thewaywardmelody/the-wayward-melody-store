@@ -11,7 +11,7 @@
 
 {{ $title := .Title }}
 {{ if $is_spell }}
-    {{ $spell_data = index $.Site.Data.spells $value }}
+    {{ $spell_data = index hugo.Data.spells $value }}
     {{ if $spell_data }}
         {{ $title = $spell_data.label }}
     {{ end }}
@@ -19,7 +19,7 @@
 
 {{ if $is_level }}
     {{ $level_index := (int $value) }}
-    {{ $level_data = index $.Site.Data.levels.levels $level_index }}
+    {{ $level_data = index hugo.Data.levels.levels $level_index }}
     {{ if $level_data }}
         {{ $title = printf "%s. %s" (string $level_index) $level_data.label }}
     {{ end }}
@@ -82,7 +82,7 @@
 {{ partial "views/banner-image" (dict "context" . "title" $title_product_list) }}
 </header>
 
-{{ range $index, $faction := $.Site.Data.curriculum.factions }}
+{{ range $index, $faction := hugo.Data.curriculum.factions }}
     {{ $pages := where $all_pages "Section" "eq" $faction }}
     {{ $num_pages := len $pages }}
     {{ $no_pages := eq (len $pages) 0 }}

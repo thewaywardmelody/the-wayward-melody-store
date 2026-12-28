@@ -1,0 +1,9 @@
+<button type="button" class="{{ with .class }}{{ . }} {{ end }}checkoutearth-checkout">
+    <span class="icon metadata-icon-cart" aria-hidden="true"></span>
+    {{ if .show_total }}
+    <span class="site-cart-count">{{ i18n "cart_label" }} (<span class="checkoutearth-items-count">0</span>)</span>
+    <span class="site-cart-total checkoutearth-total-price">&euro;0.00</span>
+    {{ else }}
+    {{ i18n "cart_label" }} (<span class="checkoutearth-items-count">0</span>)
+    {{ end }}
+</button>

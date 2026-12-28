@@ -2,7 +2,8 @@
 type: "product"
 title: "Jij Pepernoot!"
 id: "jij-pepernoot"
-price: 6.95
+price: 0
+free: true
 date: 2025-11-05
 image: ["jij-pepernoot-header.webp", "jij-pepernoot-1.webp", "jij-pepernoot-2.webp", "jij-pepernoot-3.webp", "jij-pepernoot-4.webp", "jij-pepernoot-5.webp"]
 file: "7c40b35e-0117-48c1-aac2-ce0b329609ca"

@@ -87,7 +87,7 @@ There's practically no waste in this process. Every illustration we make is used
 At the same time, this limits what we can do and forces us to use AI or shortcuts more often than we'd like. **As soon as funds allow, we are set on hiring other creatives to help out, and/or buying proper equipment for ourselves.** Products on this store _could_ be 100% AI-less, and even prettier and better, but that's a future goal. We know, more than most, how tough it is to earn a living as a creative, and so we want to support others as soon as we can.
 
 {{% example %}}
-You can check out [this Dutch picture book](https://tiamopastoor.com/books/de-konijnenklas/), or any of the other picture books, to see what the team could illustrate if they still had the means. Or you can [listen to Tiamo's old music](https://eltroubadour.com/albums/a-ship-to-something/) on your favorite streaming platform.
+You can check out [this Dutch picture book](https://tiamopastoor.com/books/de-konijnenklas/), or any of the other picture books, to see what the team could illustrate if they still had the means. Or you can [listen to Tiamo's old music](https://music.tiamopastoor.com/albums/a-ship-to-something/) on your favorite streaming platform.
 {{% /example %}}
 
 ## The Shared Assets

@@ -3,7 +3,7 @@ type: "product"
 title: "Chainsharks"
 id: "chainsharks"
 date: 2025-09-26
-price: 9.95
+price: 10
 image: ["chainsharks-header.webp", "chainsharks-1.webp", "chainsharks-2.webp", "chainsharks-3.webp", "chainsharks-4.webp", "chainsharks-5.webp", "chainsharks-6.webp"]
 file: "940d461f-9e0c-4f3b-bdfc-bc988f1c3f4f"
 spell: "my-first-comparisons"

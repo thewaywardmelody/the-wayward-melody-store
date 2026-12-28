@@ -34,8 +34,6 @@
         {{ with $item.weight }}data-commerce-weight="{{ . }}"{{ end }}
         {{ with $size }}data-commerce-size="{{ . }}"{{ end }}
         {{ with $item.file }}data-commerce-file-guid="{{ . }}"{{ end }}
-        data-pagefind-filter="price[data-commerce-price], platform[data-commerce-platform], shipping[data-commerce-shipping-zones]"
-        data-pagefind-meta="price[data-commerce-price], platform[data-commerce-platform], shipping[data-commerce-shipping-zones]"
         data-item-id="{{ $item.id }}" data-item-name="{{ $item.name }}"
         data-item-price="{{ $item.price }}"
         {{ with $item.file }} data-item-file-guid="{{ . }}" {{ end }}

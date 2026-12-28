@@ -3,7 +3,7 @@ type: "product"
 title: "Shapelings"
 id: "shapelings"
 date: 2025-04-26
-price: 9.95
+price: 10
 image: ["shapelings-header.webp", "shapelings-screenshot-1.webp", "shapelings-screenshot-2.webp", "shapelings-screenshot-3.webp"]
 file: "bc1f02f8-a79c-4fc4-944f-a7d451a4647a"
 spell: ["my-first-shapes"]

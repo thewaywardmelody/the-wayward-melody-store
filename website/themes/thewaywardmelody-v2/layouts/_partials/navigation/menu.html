@@ -28,11 +28,11 @@
     {{/* Levels 1-6: the term page when it exists, the curriculum anchor when
          the level has no page of its own yet. */}}
     {{ $levels := slice }}
-    {{ range $index, $level := site.Data.levels.levels }}
+    {{ range $index, $level := hugo.Data.levels.levels }}
         {{ if $index }}
             {{ $url := printf "/info/curriculum/#level-%d-overview" $index }}
             {{ $page := site.GetPage (printf "/level/%d/" $index) }}
-            {{ if not $page }}{{ $page = site.Sites.Default.GetPage (printf "/level/%d/" $index) }}{{ end }}
+            {{ if not $page }}{{ $page = hugo.Sites.Default.GetPage (printf "/level/%d/" $index) }}{{ end }}
             {{ with $page }}{{ $url = .RelPermalink }}{{ end }}
             {{ $levels = $levels | append (dict "label" (printf "%d. %s" $index $level.label) "url" $url "here" (eq $url $here)) }}
         {{ end }}
@@ -40,11 +40,11 @@
     {{ $groups = $groups | append (dict "label" (i18n "nav_levels") "items" $levels) }}
 
     {{ $subjects := site.Taxonomies.subject }}
-    {{ if not $subjects }}{{ $subjects = site.Sites.Default.Taxonomies.subject }}{{ end }}
+    {{ if not $subjects }}{{ $subjects = hugo.Sites.Default.Taxonomies.subject }}{{ end }}
     {{ $subject_items := slice }}
     {{ range $term, $_ := $subjects }}
         {{ $page := site.GetPage (printf "/subject/%s/" $term) }}
-        {{ if not $page }}{{ $page = site.Sites.Default.GetPage (printf "/subject/%s/" $term) }}{{ end }}
+        {{ if not $page }}{{ $page = hugo.Sites.Default.GetPage (printf "/subject/%s/" $term) }}{{ end }}
         {{ with $page }}
             {{ $subject_items = $subject_items | append (dict "label" .Title "url" .RelPermalink "here" (eq .RelPermalink $here)) }}
         {{ end }}

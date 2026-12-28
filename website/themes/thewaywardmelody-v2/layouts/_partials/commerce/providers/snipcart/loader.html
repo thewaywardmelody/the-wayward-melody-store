@@ -1,7 +1,7 @@
 {{/* Snipcart loader (M13, ADR 0020). Settings come from data/commerce.toml, so the
     provider is configured without touching a template. The loader below is
     Snipcart's own snippet: it fetches nothing until the visitor interacts. */}}
-{{ $settings := or (or site.Data.commerce dict).snipcart dict }}
+{{ $settings := or (or hugo.Data.commerce dict).snipcart dict }}
 {{ $load_css := true }}
 {{ if isset $settings "load_css" }}{{ $load_css = $settings.load_css }}{{ end }}
 <script>

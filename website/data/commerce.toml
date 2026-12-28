@@ -10,7 +10,7 @@
 #   2. Add assets/js/commerce/providers/<name>.ts implementing the adapter.
 #   3. Register that adapter in assets/js/commerce/index.ts (one line).
 #   4. Set provider below to <name> and add a [<name>] settings table.
-provider = "snipcart"
+provider = "checkoutearth"
 
 [snipcart]
 # Intentionally public client key; it is shipped in the HTML by design and is
@@ -24,6 +24,15 @@ public_api_key = "MDdmNDg0YmEtODRjZi00MGEzLTkzZmMtNGNlODViZGMwY2JiNjM4NzExOTU4MT
 minimum_order_cost = 35
 currency = "eur"
 version = "3.7.1"
+load_strategy = "on-user-interaction"
+modal_style = "side"
+load_css = true
+
+[checkoutearth]
+public_api_key = "@TODO"
+minimum_order_cost = 35
+currency = "eur"
+version = "@TODO"
 load_strategy = "on-user-interaction"
 modal_style = "side"
 load_css = true

@@ -3,7 +3,8 @@ type: "product"
 title: "Riddles of Rhymo (Pre-Reader)"
 id: "riddles-of-rhymo-pre-reader"
 date: 2025-04-26
-price: 5.95
+price: 0
+free: true
 image: ["riddles-of-rhymo-pre-reader-header.webp", "riddles-of-rhymo-pre-reader-1.webp", "riddles-of-rhymo-pre-reader-2.webp", "riddles-of-rhymo-pre-reader-3.webp", "riddles-of-rhymo-pre-reader-4.webp"]
 file: "079c9e03-2063-42dc-b72b-74b32df0fe3a"
 spell: ["rhyme-and-alliteration"]

@@ -3,7 +3,7 @@ type: "product"
 title: "CrossMurds (Volume 1)"
 id: "crossmurds-volume-1"
 date: 2026-09-18
-price: 9.95
+price: 10
 image: ["crossmurds-volume-1-header.webp", "crossmurds-volume-1-1.webp", "crossmurds-volume-1-2.webp", "crossmurds-volume-1-3.webp", "crossmurds-volume-1-4.webp", "crossmurds-volume-1-5.webp"]
 file: "3e971e1b-08ce-4426-aedd-94e574663797"
 spell: "murder-mystery-puzzles"

@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Rhyme"
 id: "quiz-of-rhyme"
 date: 2025-06-26
-price: 9.95
+price: 10
 image: ["quiz-of-rhyme-header.webp", "quiz-of-rhyme-1.webp", "quiz-of-rhyme-2.webp", "quiz-of-rhyme-3.webp", "quiz-of-rhyme-4.webp", "quiz-of-rhyme-5.webp"]
 file: "94cf3688-22c8-4f6c-a7b9-a5610b9e6053"
 spell: ["rhyme-and-alliteration"]

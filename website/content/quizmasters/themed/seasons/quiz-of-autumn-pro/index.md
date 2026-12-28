@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Autumn (Pro)"
 id: "quiz-of-autumn-pro"
 date: 2025-09-26
-price: 9.95
+price: 10
 image: ["quiz-of-autumn-pro-header.webp", "quiz-of-autumn-pro-1.webp", "quiz-of-autumn-pro-2.webp", "quiz-of-autumn-pro-3.webp", "quiz-of-autumn-pro-4.webp", "quiz-of-autumn-pro-5.webp", "quiz-of-autumn-pro-6.webp"]
 file: "ab5fda0b-43e3-406b-98f5-42c3f454b5e5"
 spell: "seasons"

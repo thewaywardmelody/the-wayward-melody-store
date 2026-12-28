@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz van de Mol"
 id: "quiz-van-de-mol"
 date: 2026-01-26
-price: 9.95
+price: 10
 image: ["quiz-van-de-mol-header.webp", "quiz-van-de-mol-1.webp", "quiz-van-de-mol-2.webp", "quiz-van-de-mol-3.webp", "quiz-van-de-mol-4.webp", "quiz-van-de-mol-5.webp", "quiz-van-de-mol-6.webp"]
 file: "062264ab-cb5a-4f44-8e43-307c97b823a8"
 spell: "de-trol-ontwaakt"

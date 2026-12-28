@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of (Outer) Space"
 id: "quiz-of-outer-space"
 date: 2026-09-10
-price: 9.95
+price: 10
 image: ["quiz-of-outer-space-header.webp", "quiz-of-outer-space-1.webp", "quiz-of-outer-space-2.webp", "quiz-of-outer-space-3.webp", "quiz-of-outer-space-4.webp", "quiz-of-outer-space-5.webp"]
 file: "bb499818-7bc6-44b8-a884-fbfe0f52a7f3"
 spell: "my-first-adventures-in-space"

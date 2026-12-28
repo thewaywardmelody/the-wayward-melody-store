@@ -3,7 +3,7 @@ draft: true
 type: "product"
 title: "Morsel Code"
 id: "morsel-code"
-price: 6.95
+price: 10
 date: 2026-04-10
 image: ["morsel-code-header.webp", "morsel-code-1.webp", "morsel-code-2.webp", "morsel-code-3.webp", "morsel-code-4.webp"]
 file: "@TODO"

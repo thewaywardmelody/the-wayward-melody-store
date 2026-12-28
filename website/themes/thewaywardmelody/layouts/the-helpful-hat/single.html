@@ -13,7 +13,7 @@
     <input type="text" list="spell-selector-datalist" id="spell-selector-input" />
     <datalist id="spell-selector-datalist">
         {{ range $spell, $pages := .Site.Taxonomies.spell }}
-            {{ $spell_data := index $.Site.Data.spells $spell }}
+            {{ $spell_data := index hugo.Data.spells $spell }}
             {{ if $spell_data }}
                 {{ $spell_library = $spell_library | merge (dict $spell_data.label $pages) }}
                 <option value="{{ $spell_data.label }}">{{ $spell_data.label }}</option>

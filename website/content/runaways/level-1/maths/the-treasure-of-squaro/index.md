@@ -3,7 +3,7 @@ type: "product"
 title: "The Treasure of Squaro"
 id: "the-treasure-of-squaro"
 date: 2025-04-26
-price: 8.95
+price: 10
 image: ["the-treasure-of-squaro-header.webp", "the-treasure-of-squaro-1.webp", "the-treasure-of-squaro-2.webp"]
 file: "17b4a1f0-8cc3-4365-a6de-5ce112786f8c"
 spell: ["my-first-shapes"]

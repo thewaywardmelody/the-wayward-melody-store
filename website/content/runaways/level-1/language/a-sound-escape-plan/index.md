@@ -4,7 +4,7 @@ type: "product"
 title: "A Sound Escape Plan"
 id: "a-sound-escape-plan"
 date: 2025-04-26
-price: 9.95
+price: 10
 image: ""
 file: "@TODO"
 spell: ["my-first-sounds", "word-awareness", "syllable-awareness", "phoneme-awareness", "my-first-letters"]

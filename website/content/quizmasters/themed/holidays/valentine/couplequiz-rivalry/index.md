@@ -3,7 +3,7 @@ type: "product"
 title: "CoupleQuiz: Rivalry"
 id: "couplequiz-rivalry"
 date: 2026-02-10
-price: 9.95
+price: 10
 image: ["couplequiz-rivalry-header.webp", "couplequiz-rivalry-1.webp", "couplequiz-rivalry-2.webp", "couplequiz-rivalry-3.webp", "couplequiz-rivalry-4.webp", "couplequiz-rivalry-5.webp", "couplequiz-rivalry-6.webp"]
 file: "be8c0668-4dd5-4c29-ae2e-1745cfe213eb"
 spell: "valentine"

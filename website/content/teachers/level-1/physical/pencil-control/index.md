@@ -3,7 +3,7 @@ draft: true
 type: "product"
 title: "Pencil Control"
 id: "pencil-control"
-price: 9.95
+price: 10
 date: 2025-04-26
 image: ["pencil-control-header.webp", "pencil-control-1.webp", "pencil-control-2.webp", "pencil-control-3.webp"]
 file: "@TODO"

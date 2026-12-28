@@ -7,8 +7,8 @@
        The term is looked up in the current language first and in the default
        site otherwise: the Dutch edition has no catalogue terms of its own, so
        a Dutch page links to the English shelf instead of nowhere. */ -}}
-{{- $default := site.Sites.Default -}}
-{{- with site.Data.seasons.themes -}}
+{{- $default := hugo.Sites.Default -}}
+{{- with hugo.Data.seasons.themes -}}
 <div data-seasonal-theme hidden>
     {{- range . -}}
     {{- $url := "" -}}

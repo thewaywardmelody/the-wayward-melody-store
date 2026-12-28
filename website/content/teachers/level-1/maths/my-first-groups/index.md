@@ -3,7 +3,7 @@ type: "product"
 title: "My First Groups"
 id: "my-first-groups"
 date: 2025-06-26
-price: 9.95
+price: 10
 image: ["my-first-groups-header.webp", "my-first-groups-1.webp", "my-first-groups-2.webp", "my-first-groups-3.webp", "my-first-groups-4.webp", "my-first-groups-5.webp"]
 file: "f5267a71-5575-46fa-a681-6d673a359b7e"
 spell: "my-first-groups"

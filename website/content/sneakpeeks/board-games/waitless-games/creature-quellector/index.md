@@ -3,7 +3,7 @@ type: "product"
 title: "Creature Quellector"
 id: "creature-quellector-sneakpeek"
 date: 2024-02-25
-price: 5.95
+price: 10
 image: [creature_quellector_header.webp]
 file: "976748d9-6915-48b8-b854-a31294d708ed"
 description: "All original notes, assets, illustrations and other work behind the game."

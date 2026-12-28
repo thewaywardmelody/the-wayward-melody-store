@@ -4,7 +4,7 @@ type: "product"
 title: "The Mysterious Disappearance of Hannah's House"
 id: "the-mysterious-disappearance-of-hannahs-house"
 date: 2025-07-10
-price: 9.95
+price: 10
 image: ["the-mysterious-disappearance-of-hannahs-house-header.webp", "the-mysterious-disappearance-of-hannahs-house-1.webp", "the-mysterious-disappearance-of-hannahs-house-2.webp", "the-mysterious-disappearance-of-hannahs-house-3.webp", "the-mysterious-disappearance-of-hannahs-house-4.webp", "the-mysterious-disappearance-of-hannahs-house-5.webp"]
 file: "@TODO"
 spell: "my-first-stories"

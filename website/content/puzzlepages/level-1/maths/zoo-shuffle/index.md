@@ -3,7 +3,8 @@ type: "product"
 title: "Zoo Shuffle"
 id: "zoo-shuffle"
 date: 2025-04-26
-price: 5.95
+price: 0
+free: true
 image: ["zoo-shuffle-header.webp", "zoo-shuffle-1.webp", "zoo-shuffle-2.webp", "zoo-shuffle-3.webp", "zoo-shuffle-4.webp", "zoo-shuffle-5.webp"]
 file: "35a1aac5-4ef6-43d1-a670-3cbef44d6c02"
 spell: "recognition-and-discrimination"

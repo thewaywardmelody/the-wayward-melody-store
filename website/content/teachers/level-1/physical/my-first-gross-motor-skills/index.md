@@ -3,7 +3,7 @@ draft: true
 type: "product"
 title: "My First Gross Motor Skills"
 id: "my-first-fine-motor-skills"
-price: 9.95
+price: 10
 date: 2025-04-26
 image: ["my-first-gross-motor-skills-header.webp", "my-first-gross-motor-skills-1.webp", "my-first-gross-motor-skills-2.webp", "my-first-gross-motor-skills-3.webp"]
 file: "@TODO"

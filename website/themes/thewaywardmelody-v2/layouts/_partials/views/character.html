@@ -17,7 +17,7 @@
 */}}
 {{ $context := .context }}
 {{ $id := .id | default "" }}
-{{ $characters := $context.Site.Data.characters }}
+{{ $characters := hugo.Data.characters }}
 {{ $character := false }}
 {{ with $characters }}{{ $character = index . $id }}{{ end }}
 

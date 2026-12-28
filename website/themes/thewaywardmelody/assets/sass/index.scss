@@ -891,21 +891,6 @@ $viewport-xl: 1280px;
         }
     }
 
-    // Fixed search results override (as this is out of my control for modularization)
-    #search-results-container
-    {
-        //--pagefind-ui-scale: 0.8;
-        --pagefind-ui-primary: var(--color-accent);
-        --pagefind-ui-text: var(--color-light-xx);
-        --pagefind-ui-background: var(--color-dark-x); // this is only the search bar + checkboxes; all results are actually transparent
-        --pagefind-ui-border: var(--color-light-x);
-        --pagefind-ui-tag: var(--color-mid);
-        --pagefind-ui-border-width: 0.1em;
-        --pagefind-ui-border-radius: 0.35em;
-        --pagefind-ui-image-border-radius: 0.28rem;
-        //--pagefind-ui-image-box-ratio: 3 / 2;
-        --pagefind-ui-font: "Lora";
-    }
 }
 
 @layer modules

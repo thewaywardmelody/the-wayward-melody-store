@@ -2,7 +2,7 @@
 type: "product"
 title: "Rhyme & Alliteration"
 id: "rhyme-and-alliteration"
-price: 9.95
+price: 10
 date: 2025-04-12
 image: ["rhyme-and-alliteration-header.webp", "rhyme-and-alliteration-1.webp", "rhyme-and-alliteration-2.webp", "rhyme-and-alliteration-3.webp", "rhyme-and-alliteration-4.webp"]
 file: "@TODO"

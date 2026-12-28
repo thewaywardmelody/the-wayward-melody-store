@@ -3,12 +3,12 @@
 {{ .Content }}
 
 {{ $context := . }}
-{{ $data := .Site.Data }}
+{{ $data := hugo.Data }}
 {{ $all_pages := .Site.RegularPages }}
 {{ $levels := $data.curriculum.levels }}
 {{ range $index, $subjects := $levels }}
   {{ $level_num := add $index 1 }}
-  {{ $level_data := index $.Site.Data.levels.levels $level_num }}
+  {{ $level_data := index hugo.Data.levels.levels $level_num }}
   <h2 id="level-{{ $level_num }}-overview" class="heading-decorations margin-top-xxxl">
     <a href="/level/{{ $level_num }}" class="hover_underline">{{ $level_num }}. {{ $level_data.label }}</a>
   </h2>

@@ -1,0 +1,74 @@
+{{/* Snipcart add-to-cart button (M13).
+
+    Snipcart reads the declarative data-item-* attributes itself; the
+    data-commerce-* hooks are the neutral interface the page scripts use.
+    See ../README.md.
+*/}}
+{{ $item := .item }}
+{{ $categories := delimit $item.categories "|" }}
+{{ $images := delimit $item.images "|" }}
+{{ $zones := "" }}
+{{ with $item.shipping_zones }}{{ $zones = delimit . "|" }}{{ end }}
+{{ $size := "" }}
+{{ if and $item.width $item.height $item.length }}
+    {{ $size = printf "%s|%s|%s" $item.width $item.height $item.length }}
+{{ end }}
+<div>
+    <button
+        type="button"
+        class="checkoutearth-add-item button {{ $item.size_class }}"
+        data-commerce-buy
+        data-commerce-id="{{ $item.id }}"
+        data-commerce-name="{{ $item.name }}"
+        data-commerce-price="{{ $item.price }}"
+        data-commerce-url="{{ $item.url }}"
+        data-commerce-image="{{ $item.image }}"
+        {{ with $images }}data-commerce-images="{{ . }}"{{ end }}
+        data-commerce-description="{{ $item.description | plainify }}"
+        data-commerce-categories="{{ $categories }}"
+        data-commerce-shippable="{{ $item.shippable }}"
+        data-commerce-max-quantity="{{ $item.max_quantity }}"
+        {{ with $item.sku }}data-commerce-sku="{{ . }}"{{ end }}
+        {{ with $item.platform }}data-commerce-platform="{{ . }}"{{ end }}
+        {{ with $zones }}data-commerce-shipping-zones="{{ . }}"{{ end }}
+        {{ with $item.weight }}data-commerce-weight="{{ . }}"{{ end }}
+        {{ with $size }}data-commerce-size="{{ . }}"{{ end }}
+        {{ with $item.file }}data-commerce-file-guid="{{ . }}"{{ end }}
+        data-item-id="{{ $item.id }}" data-item-name="{{ $item.name }}"
+        data-item-price="{{ $item.price }}"
+        {{ with $item.file }} data-item-file-guid="{{ . }}" {{ end }}
+        data-item-image="{{ $item.image }}"
+        data-item-url="{{ $item.url }}"
+        data-item-max-quantity="{{ $item.max_quantity }}"
+        data-item-shippable="{{ $item.shippable }}"
+        {{ with $categories }} data-item-categories="{{ . }}" {{ end }}
+        {{ with $item.weight }}
+        data-item-weight="{{ . }}"
+        {{ end }}
+        {{ with $size }}
+        data-item-width="{{ $item.width }}"
+        data-item-height="{{ $item.height }}"
+        data-item-length="{{ $item.length }}"
+        {{ end }}
+        {{ with $item.sku }}
+        data-item-sku="{{ . }}"
+        data-item-custom1-name="sku"
+        data-item-custom1-type="hidden"
+        data-item-custom1-value="{{ . }}"
+        {{ end }}
+        {{ with $item.platform }}
+        data-item-platform="{{ . }}"
+        data-item-custom2-name="platform"
+        data-item-custom2-type="hidden"
+        data-item-custom2-value="{{ . }}"
+        {{ end }}
+        {{ with $zones }}
+        data-item-shipping-zones="{{ . }}"
+        data-item-custom3-name="zones"
+        data-item-custom3-type="hidden"
+        data-item-custom3-value="{{ . }}"
+        {{ end }}
+        data-item-description="{{ $item.description | markdownify }}">
+        {{ i18n "add_to_cart" }} (&euro;{{ $item.price }})
+    </button>
+</div>

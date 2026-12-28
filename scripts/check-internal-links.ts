@@ -74,7 +74,6 @@ for (const page of pages) {
   for (const match of html.matchAll(linkPattern)) {
     const resolved = resolveTarget(page, match[1] ?? match[2] ?? match[3] ?? "");
     if (resolved === null) continue;
-    if (resolved.startsWith("/pagefind/")) continue;
     const file = toFile(resolved, page);
     internalLinks += 1;
     if (!existsSync(path.join(root, file))) {

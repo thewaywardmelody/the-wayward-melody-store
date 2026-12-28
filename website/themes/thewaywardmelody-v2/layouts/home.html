@@ -44,7 +44,7 @@
      every chip is a live /spell/ page with owner-written labels. */}}
 {{ $topics := slice }}
 {{ range $id, $term := site.Taxonomies.spell }}
-    {{ with index site.Data.spells $id }}
+    {{ with index hugo.Data.spells $id }}
         {{ with .label }}
             {{ $topics = $topics | append (dict "id" $id "label" . "count" $term.Count) }}
         {{ end }}
@@ -127,7 +127,7 @@
     <h2 class="heading-decorations">Start where they are</h2>
     <p class="home-lede">Six levels, from first steps to independent exploration. Each one lists the ages and the school years it roughly covers.</p>
     <ul class="home-levels remove-list-styling">
-        {{ range $index, $level := site.Data.levels.levels }}
+        {{ range $index, $level := hugo.Data.levels.levels }}
         {{ if gt $index 0 }}
         {{/* Levels without products have no term page yet; send those cards to
              the level's own section on the curriculum page instead of a 404. */}}

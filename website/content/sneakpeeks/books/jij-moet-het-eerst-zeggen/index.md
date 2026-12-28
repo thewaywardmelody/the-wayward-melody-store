@@ -3,7 +3,7 @@ type: "product"
 title: "Jij moet het eerst zeggen"
 id: "jij-moet-het-eerst-zeggen-sneakpeek"
 date: 2023-03-17
-price: 7.95
+price: 10
 image: jij-moet-het-eerst-zeggen-header.webp
 file: "834f7135-d0d4-4237-ab86-c5ef3697b29a"
 description: "Alle originele teksten, notities en tekeningen achter het boek."

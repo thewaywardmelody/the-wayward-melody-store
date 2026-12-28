@@ -3,7 +3,7 @@ type: "product"
 title: "CoupleQuiz: Sexuality"
 id: "couplequiz-sexuality"
 date: 2025-02-10
-price: 9.95
+price: 10
 image: ["couplequiz-sexuality-header.webp", "couplequiz-sexuality-1.webp", "couplequiz-sexuality-2.webp", "couplequiz-sexuality-3.webp", "couplequiz-sexuality-4.webp", "couplequiz-sexuality-5.webp", "couplequiz-sexuality-6.webp", "couplequiz-sexuality-7.webp"]
 file: "3ee64965-d2a4-4d7a-a84e-aa63a8fb374b"
 spell: "valentine"

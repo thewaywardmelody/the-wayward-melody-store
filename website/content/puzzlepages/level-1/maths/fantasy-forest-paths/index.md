@@ -3,7 +3,7 @@ type: "product"
 title: "Fantasy Forest Paths Puzzle"
 id: "fantasy-forest-paths-puzzle"
 date: 2025-04-26
-price: 9.95
+price: 10
 image: ["fantasy-forest-paths-header.webp", "fantasy-forest-paths-1.webp", "fantasy-forest-paths-2.webp", "fantasy-forest-paths-3.webp", "fantasy-forest-paths-4.webp"]
 file: "c0452b25-8839-45a4-89a2-bc938b492697"
 spell: "my-first-comparisons"

@@ -3,7 +3,7 @@ type: "product"
 title: "Cows & Effox"
 id: "cows-and-effox"
 date: 2026-01-01
-price: 8.95
+price: 10
 image: ["cows-and-effox-header.webp", "cows-and-effox-1.webp", "cows-and-effox-2.webp", "cows-and-effox-3.webp", "cows-and-effox-4.webp"]
 file: "786f75ab-6753-45f7-817d-99f0db8caa7b"
 spell: my-first-stories

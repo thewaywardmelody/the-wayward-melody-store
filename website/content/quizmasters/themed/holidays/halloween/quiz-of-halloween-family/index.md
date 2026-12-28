@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Halloween (Family)"
 id: "quiz-of-halloween-family"
 date: 2025-09-26
-price: 9.95
+price: 10
 image: ["quiz-of-halloween-family-header.webp", "quiz-of-halloween-family-1.webp", "quiz-of-halloween-family-2.webp", "quiz-of-halloween-family-3.webp", "quiz-of-halloween-family-4.webp", "quiz-of-halloween-family-5.webp", "quiz-of-halloween-family-6.webp", "quiz-of-halloween-family-7.webp", "quiz-of-halloween-family-8.webp"]
 file: "f59aa26b-3aaa-4bfe-b612-7af58664069b"
 spell: "halloween"

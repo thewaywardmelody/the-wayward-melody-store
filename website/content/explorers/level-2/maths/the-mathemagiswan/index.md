@@ -4,7 +4,7 @@ type: "product"
 title: "The Mathemagiswan"
 id: "the-mathemagiswan"
 date: 2025-04-26
-price: 9.95
+price: 10
 image: ["the-mathemagiswan-header.webp", "the-mathemagiswan-1.webp", "the-mathemagiswan-2.webp", "the-mathemagiswan-3.webp"]
 file: "@TODO"
 spell: ["my-first-numbers"]

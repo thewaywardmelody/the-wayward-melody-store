@@ -22,7 +22,7 @@
         <p class="helpful-hat-help" id="spell-selector-help">{{ i18n "hat_help" }}</p>
         <datalist id="spell-selector-datalist">
             {{ range $spell, $pages := .Site.Taxonomies.spell }}
-                {{ $spell_data := index $.Site.Data.spells $spell }}
+                {{ $spell_data := index hugo.Data.spells $spell }}
                 {{ if $spell_data }}
                     {{ $spell_library = $spell_library | merge (dict $spell_data.label $pages) }}
                     {{ if not $example }}{{ $example = $spell_data.label }}{{ end }}
@@ -52,7 +52,7 @@
             <div class="section-foldable-content">
                 <ul>
                     {{ range $spell, $pages := .Site.Taxonomies.spell }}
-                        {{ $spell_data := index $.Site.Data.spells $spell }}
+                        {{ $spell_data := index hugo.Data.spells $spell }}
                         {{ if $spell_data }}
                             <li><a href="/spell/{{ $spell }}/">{{ $spell_data.label }}</a></li>
                         {{ end }}

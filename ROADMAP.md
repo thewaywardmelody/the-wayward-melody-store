@@ -52,6 +52,10 @@ Start with the [shared contract](roadmap/shared-contract.md). Every milestone as
 | --- | --- | --- | --- |
 | 15 | [Localization (English and Dutch)](roadmap/milestone-15-localization.md) | 10, 14 | Done |
 
+## Dynamic / Post-Release To-Do
+
+For a dynamic to-do list with small tasks and updates, post-release and not major milestones, see the informal [todo.md](./todo.md)
+
 ## Supporting documents
 
 | Document | What it is |

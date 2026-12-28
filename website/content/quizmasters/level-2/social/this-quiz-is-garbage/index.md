@@ -3,7 +3,7 @@ type: "product"
 title: "This Quiz Is Garbage"
 id: "this-quiz-is-garbage"
 date: 2026-09-15
-price: 9.95
+price: 10
 image: ["this-quiz-is-garbage-header.webp", "this-quiz-is-garbage-1.webp", "this-quiz-is-garbage-2.webp", "this-quiz-is-garbage-3.webp", "this-quiz-is-garbage-4.webp", "this-quiz-is-garbage-5.webp"]
 file: "0d3dac5e-9f60-4d8d-8d5f-37b9ec88ba05"
 spell: "waste-and-littering"

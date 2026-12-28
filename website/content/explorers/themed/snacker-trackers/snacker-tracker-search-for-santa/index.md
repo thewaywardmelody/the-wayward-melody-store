@@ -4,7 +4,7 @@ type: "product"
 title: "Snacker Tracker: Search for Santa" # @TODO: name subject to change
 id: "snacker-tracker-search-for-santa"
 date: 2026-10-12
-price: 9.95
+price: 10
 image: ["snacker-tracker-search-for-santa-header.webp", "snacker-tracker-search-for-santa-1.webp", "snacker-tracker-search-for-santa-2.webp", "snacker-tracker-search-for-santa-3.webp", "snacker-tracker-search-for-santa-4.webp", "snacker-tracker-search-for-santa-5.webp"]
 file: "@TODO"
 spell: ["christmas", "new-years-eve", "culture-and-society"]

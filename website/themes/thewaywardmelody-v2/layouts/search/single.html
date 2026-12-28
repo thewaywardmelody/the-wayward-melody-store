@@ -5,10 +5,33 @@
     <div class="text-reader align-center">
         <h2 class="heading-decorations" id="search-heading">{{ i18n "search_heading" }}</h2>
         <p>{{ i18n "search_intro" }}</p>
-        {{ if ne site.Language.Lang "en" }}<p>{{ i18n "search_catalogue_note" }}</p>{{ end }}
+        {{ if ne site.Language.Name "en" }}<p>{{ i18n "search_catalogue_note" }}</p>{{ end }}
     </div>
 
-    <div id="search-results-container" aria-labelledby="search-heading" aria-live="polite"></div>
+    {{ with site.SearchClient }}
+        {{ $client := . }}
+        {{ if not hugo.IsDevelopment }}{{ $client = $client | minify | fingerprint }}{{ end }}
+        <div data-search-page
+            data-search-client="{{ $client.RelPermalink }}"
+            data-page-size="10"
+            data-label-loading="{{ i18n "search_loading" }}"
+            data-label-result="{{ i18n "search_result" }}"
+            data-label-results="{{ i18n "search_results" }}"
+            data-label-none="{{ i18n "search_none" }}"
+            data-label-unavailable="{{ i18n "search_unavailable" }}">
+            <form class="search-form" role="search" data-search-form>
+                <label class="visually-hidden" for="search-input">{{ i18n "search_label" }}</label>
+                <input class="search-input" id="search-input" name="q" type="search"
+                    placeholder="{{ i18n "search_placeholder" }}" autocomplete="off" spellcheck="false"
+                    data-search-input>
+                <button class="button button-size-m search-submit" type="submit">{{ i18n "search_submit" }}</button>
+            </form>
+
+            <p class="search-status" role="status" aria-live="polite" data-search-status></p>
+            <ol class="search-results" data-search-results></ol>
+            <button class="button button-size-m search-more" type="button" data-search-more hidden>{{ i18n "search_more" }}</button>
+        </div>
+    {{ end }}
 
     <noscript>
         <p class="text-reader align-center">{{ i18n "search_noscript_lead" }} <a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/curriculum/") }}">{{ i18n "search_noscript_curriculum" }}</a> {{ i18n "search_noscript_or" }} <a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/library/") }}">{{ i18n "search_noscript_library" }}</a>.</p>
@@ -25,7 +48,7 @@
     </div>
 </section>
 
-{{ with resources.Get "js/search.ts" }}
+{{ with resources.Get "js/search.js" }}
     {{ $options := dict "minify" true "targetPath" "js/search.js" "target" "es2019" }}
     {{ $script := . | js.Build $options | fingerprint }}
     <script defer src="{{ $script.RelPermalink }}"></script>

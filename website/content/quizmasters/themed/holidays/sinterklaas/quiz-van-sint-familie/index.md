@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz van Sint: Familie"
 id: "quiz-van-sint-familie"
 date: 2025-11-11
-price: 9.95
+price: 10
 image: ["quiz-van-sint-familie-header.webp", "quiz-van-sint-familie-1.webp", "quiz-van-sint-familie-2.webp", "quiz-van-sint-familie-3.webp", "quiz-van-sint-familie-4.webp", "quiz-van-sint-familie-5.webp", "quiz-van-sint-familie-6.webp", "quiz-van-sint-familie-7.webp"]
 file: "141f5792-9f1e-4eb8-b7cd-df3a7d1c23d5"
 spell: "sinterklaas"

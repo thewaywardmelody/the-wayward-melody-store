@@ -3,7 +3,7 @@ type: "product"
 title: "Quiz of Connections (Pro)"
 id: "quiz-of-connections-pro"
 date: 2025-09-26
-price: 9.95
+price: 10
 image: ["quiz-of-connections-pro-header.webp", "quiz-of-connections-pro-1.webp", "quiz-of-connections-pro-2.webp", "quiz-of-connections-pro-3.webp", "quiz-of-connections-pro-4.webp", "quiz-of-connections-pro-5.webp", "quiz-of-connections-pro-6.webp", "quiz-of-connections-pro-7.webp", "quiz-of-connections-pro-8.webp", "quiz-of-connections-pro-9.webp", "quiz-of-connections-pro-10.webp"]
 file: "4fc8029f-4ab9-4303-95e1-01b11f317fd4"
 spell: "my-unbounded-imagination"

@@ -3,7 +3,7 @@ type: "product"
 title: "The Whimsylympics"
 id: "the-whimsylympics"
 date: 2025-04-26
-price: 9.95
+price: 10
 image: ["the-whimsylympics-header.webp", "the-whimsylympics-1.webp", "the-whimsylympics-2.webp", "the-whimsylympics-3.webp"]
 file: "@TODO"
 spell: "my-first-gross-motor-skills"

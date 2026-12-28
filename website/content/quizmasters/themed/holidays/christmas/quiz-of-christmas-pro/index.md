@@ -50,15 +50,25 @@ duration: 120
 
 ---
 
-This is a fun **Christmas quiz** for **"experts"**! It's a great quiz for when your players are mostly adults, or perhaps with young adults at university. It contains our hardest questions about Christmas.
+This is a fun **Christmas quiz** for **"experts"**! It's a great quiz for when your players are young adults or adults, for the highest grades and university. It contains our hardest questions about Christmas.
 
-If you prefer something simpler for the whole family, check out our [Quiz of Christmas Family](/quizmasters/themed/holidays/christmas/quiz-of-christmas-family/). If you've already played that quiz last year and enjoyed it, then yes, this Pro version is a great upgrade to try this year! As opposed to the other Christmas quizzes, this one is harder and does not have any interactive media (audio/video).
+If you prefer something simpler for the whole family, check out our [Quiz of Christmas Family](/quizmasters/themed/holidays/christmas/quiz-of-christmas-family/). 
 
-Moreover, this quiz has a special trick up its sleeve: **all players get a little "advent calendar"**. Once in a while, questions allow you to eliminate one of the days. As the quiz continues, more and more days will be gone, which will give clues about what the right answers could be on other questions. Then, at the end, there's a high-scoring question about the only day on your calendar that is left untouched ...
+If you've already played that quiz last year and enjoyed it, then yes, this Pro version is a great upgrade to try this year! As opposed to the other Christmas quizzes, this one is harder and does not have any interactive media (audio/video).
+
+## Bonus: Advent Calendar!
+
+Moreover, this quiz has a special trick up its sleeve: **all players get a little "advent calendar"**. 
+
+* Once in a while, questions allow you to eliminate one of the days. 
+* As the quiz continues, more and more days will be gone, which will give clues about what the right answers could be on other questions. 
+* Then, at the end, there's a high-scoring question about the only day on your calendar that is left untouched ...
 
 You can ignore this extra calendar or leave it out entirely. Don't worry! It's just some extra fun to make the quiz a more unique (team) puzzling adventure.
 
-It contains 7 rounds, 70 questions, as follows,
+## Content
+
+It contains **70 questions** divided over **7 rounds**, as follows.
 
 * Not So Common Knowledge
 * Merry Media
@@ -67,6 +77,17 @@ It contains 7 rounds, 70 questions, as follows,
 * Advent of Angels
 * The Christ in Christmas
 * Christmas Around The World
+
+## Quiz System
+
+It uses our **custom quizzing system**, which allows it to be highly interactive and to be **played both digitally and physically**. 
+
+* **No prep needed.** Just unpack the ZIP file, double-click `index.html` to open it in your browser and get started!
+* Want to **play on paper, without a screen?** No problem! Use the PDF files included.
+* **Skip rounds** you don't like or if it takes too long. Or edit the original questions to completely change the quiz.
+* The questions are short, simple, and varied. Almost all of them **include an image, audio, or video**.
+* **Tailored answer forms** and answer sheets are available.
+* Upon revealing the answer, we often include an extra comment or fun fact to make sure you **understand the _why_ of the answer**.
 
 {{% remark %}}
 Je krijgt de quiz ook in het Nederlands! Kies simpelweg je taal voordat je begint. Veel Kerstgerelateerde dingen hebben natuurlijk alleen Engelse titels of uitvoeringen, maar we gaan ervan uit dat de doelgroep van deze quiz die taal goed genoeg beheerst om alles te begrijpen.

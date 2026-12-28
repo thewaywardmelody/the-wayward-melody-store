@@ -2,7 +2,7 @@
 type: "product"
 title: "Fruity Finish"
 id: "fruity-finish"
-price: 6.95
+price: 10
 date: 2026-01-01
 image: ["fruity-finish-header.webp", "fruity-finish-1.webp", "fruity-finish-2.webp", "fruity-finish-3.webp", "fruity-finish-4.webp", "fruity-finish-5.webp"]
 file: "b37b1a16-37e6-4f77-8622-14d7469c381a"

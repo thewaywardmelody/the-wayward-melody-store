@@ -3,7 +3,7 @@ type: "product"
 title: "Zeparazoo"
 id: "zeparazoo"
 date: 2025-09-26
-price: 9.95
+price: 10
 image: ["zeparazoo-header.webp", "zeparazoo-1.webp", "zeparazoo-2.webp", "zeparazoo-3.webp", "zeparazoo-4.webp", "zeparazoo-5.webp"]
 file: "2d3645d2-69fe-4fca-b5c7-b03bc37c63ab"
 spell: "my-first-comparisons"

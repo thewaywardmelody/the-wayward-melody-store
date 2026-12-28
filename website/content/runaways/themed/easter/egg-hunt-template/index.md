@@ -2,7 +2,7 @@
 type: "product"
 title: "Easter Egg Hunt"
 id: "easter-egg-hunt"
-price: 9.95
+price: 10
 date: 2025-03-01
 image: ["egg-hunt-template-header.webp", "egg-hunt-template-1.webp", "egg-hunt-template-2.webp", "egg-hunt-template-3.webp"]
 file: "dace2362-281b-440c-b950-a2d9201c5ce7"

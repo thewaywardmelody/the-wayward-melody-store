@@ -38,7 +38,7 @@
         {{ $curriculum_data := partial "func/get-curriculum-navigation-data.html" . }}
         <nav class="flex flex-wrap flex-center" style="justify-content: space-evenly;">
             {{ if $curriculum_data.current }}
-                {{ $spell_data := index .Site.Data.spells $curriculum_data.previous }}
+                {{ $spell_data := index hugo.Data.spells $curriculum_data.previous }}
                 {{ if $spell_data }}
                     <a href="{{ $curriculum_data.previous_url }}" class="hover_underline">« {{ $spell_data.label }}</a>
                 {{ else }}
@@ -54,7 +54,7 @@
                 <li><a href="#" class="snipcart-checkout hover_underline">Shopping Cart</a></li>
             </ul>
             {{ if $curriculum_data.current }}
-                {{ $spell_data := index .Site.Data.spells $curriculum_data.next }}
+                {{ $spell_data := index hugo.Data.spells $curriculum_data.next }}
                 {{ if $spell_data }}
                     <a href="{{ $curriculum_data.next_url }}" class="hover_underline">{{ $spell_data.label }} »</a>
                 {{ else }}

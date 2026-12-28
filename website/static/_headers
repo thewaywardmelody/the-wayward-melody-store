@@ -1,6 +1,6 @@
 # Cloudflare Pages response headers.
 # Baseline only: a Content-Security-Policy needs an allowlist audit for
-# Snipcart, Mollie and Pagefind, so it is tracked separately in
+# Snipcart and Mollie, so it is tracked separately in
 # docs/qa/launch-signoff.md.
 /*
   X-Content-Type-Options: nosniff

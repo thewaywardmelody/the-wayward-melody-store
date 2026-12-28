@@ -2,7 +2,7 @@
 type: "product"
 title: "Pentomino Games"
 id: "pentomino-games"
-price: 8.95
+price: 10
 date: 2025-02-18
 image: ["pentomino-games-header.webp", "pentomino-games-1.webp", "pentomino-games-2.webp", "pentomino-games-3.webp"]
 file: "@TODO"
