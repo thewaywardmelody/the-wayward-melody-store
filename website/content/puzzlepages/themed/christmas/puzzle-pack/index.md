@@ -2,6 +2,7 @@
 type: "product"
 title: "Christmas Puzzle Pack"
 id: "christmas-puzzle-pack"
+draft: true
 date: 2025-10-05
 price: 14.95
 image: ["christmas-puzzle-pack-header.webp", "christmas-puzzle-pack-1.webp", "christmas-puzzle-pack-2.webp", "christmas-puzzle-pack-3.webp", "christmas-puzzle-pack-4.webp", "christmas-puzzle-pack-5.webp"]
