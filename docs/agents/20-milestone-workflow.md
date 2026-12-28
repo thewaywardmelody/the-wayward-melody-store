@@ -38,7 +38,7 @@ If the plan requires a new dependency, a public URL change, a taxonomy change, o
 - The owner's repository uses a simple sentence-case commit style. Match it.
 - Use a branch per milestone if you are working with others or want a clean review. The owner decides; do not force a branching model.
 - Do not rewrite history, force-push, or commit generated output.
-- Do not commit `products/`, `private/`, `vault/`, `public/`, `resources/` or `_gen/`.
+- Do not commit `../products/`, `private/`, `vault/`, `public/`, `resources/` or `_gen/`.
 - Commit messages explain *why*, not just *what*. Example: "Port product summaries to the V2 theme without changing product data."
 - Keep commit messages about the change; do not add unrelated trailers or generated metadata.
 

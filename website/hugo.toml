@@ -7,6 +7,9 @@ summaryLength = 8
 defaultContentLanguage = "en"
 defaultContentLanguageInSubdir = false
 
+[build]
+  noJSConfigInAssets = true
+
 [search]
   enable = true
 

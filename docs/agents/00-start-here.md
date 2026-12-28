@@ -36,7 +36,7 @@ If the conflict is not obvious, stop and ask. Do not resolve it by choosing the 
 - [ ] Read the milestone you are assigned.
 - [ ] Check `git status`; do not mix unrelated changes.
 - [ ] Confirm the toolchain: `hugo version`, `bun --version`.
-- [ ] Confirm the forbidden paths: `/private/` (never access), `/products/` (read-only).
+- [ ] Confirm the forbidden paths: `/private/` (never access), `../products/` (read-only).
 - [ ] Confirm the theme state: `thewaywardmelody-v2` is the default in `website/hugo.toml`; `thewaywardmelody` is the rollback theme.
 - [ ] Confirm the owner decisions for your milestone are recorded. If not, stop.
 - [ ] Read the files you will change before editing.
@@ -51,7 +51,7 @@ If the conflict is not obvious, stop and ask. Do not resolve it by choosing the 
 - **Keep the rollback path working.** V2 is the default theme; the old theme stays in the repository for rollback until sign-off.
 - **No new dependencies.** If it needs one, stop and ask.
 - **No invented prose, reviews, numbers or claims.** Use placeholders and the prose log.
-- **No forbidden paths.** `/private/` is unreadable; `/products/` is read-only.
+- **No forbidden paths.** `/private/` is unreadable; `../products/` is read-only.
 - **Report honestly.** "Not checked" is acceptable; a false pass is not.
 - **Clean up after yourself.** Remove debug logs, dead code, temp files and generated output.
 - **Document decisions.** A future developer should know why, not just what.
@@ -61,7 +61,7 @@ If the conflict is not obvious, stop and ask. Do not resolve it by choosing the 
 Stop before proceeding if any of these is true:
 
 - The task requires reading or changing `/private/`.
-- The task requires modifying `/products/`.
+- The task requires modifying `../products/`.
 - The task requires a new dependency, framework, build tool, font service, analytics service or third-party script.
 - The task requires rewriting, shortening or "improving" the owner's visible prose.
 - The task requires inventing a testimonial, rating, statistic, award, date or product claim.

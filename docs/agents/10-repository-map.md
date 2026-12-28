@@ -18,7 +18,7 @@ Where everything lives, what you may touch, and how to run the site.
 | `docs/audit/` | Baseline/performance reports | Create during M01/M11 |
 | `website/` | The Hugo site | The main workspace |
 | `design/` | Reference art, fonts, characters, sketches | **Read-only** source; copy into the theme |
-| `products/` | Product source | **Read-only. Never modify.** |
+| `../products/` | Product source | **Read-only. Never modify.** |
 | `private/` | Private data | **Do not access at all.** |
 | `vault/` | Ignored archive/backup notes | Read-only reference; never production source |
 | `docs/articles/` | Articles to add when done (not live) | Reference; do not publish without owner |
@@ -253,7 +253,7 @@ Do not rename `id`, `spell`, `charm`, `level`, `subject` or `image`. Do not bulk
 ## 8. Forbidden paths
 
 - `/private/` — no listing, reading, searching, copying or inferring. Stop if a task needs it.
-- `/products/` — read-only. Do not create, edit, delete, move, format or run generators. Do not commit it.
+- `../products/` — read-only. Do not create, edit, delete, move, format or run generators. Do not commit it.
 - `website/public/`, `website/resources/`, `_gen/` — generated; do not edit or commit.
 - `vault/` — archive; do not treat as source of truth.
 - `design/` originals — copy, do not modify.
