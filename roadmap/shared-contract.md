@@ -17,7 +17,7 @@ The V2 goal is a new public theme, a rebuilt home page, a generated music-staff 
 **Out of scope for V2**, even where the original notes mention them:
 
 - creating products, demos, puzzles, lesson material or curriculum content;
-- product templates for puzzle pieces, Tarsia or timeline tasks (`/products/`);
+- product templates for puzzle pieces, Tarsia or timeline tasks (`../products/`);
 - the merchandise/print-provider API, order webhooks and any private backend;
 - EPUB chapter decorations and ebook styling;
 - Snipcart email-template signatures and email deliverability settings;
@@ -37,14 +37,14 @@ Do **not** list, open, search, read, copy, diff, grep, hash or otherwise inspect
 
 If a task appears to require something from `/private/`, stop and ask the owner.
 
-### 2.2 `/products/` is read-only
+### 2.2 `../products/` is read-only
 
-`/products/` is the owner's product source. Reading it is allowed. Modifying it is not.
+`../products/` is the owner's product source. Reading it is allowed. Modifying it is not.
 
 Allowed: read files to understand curriculum topics, naming, educational structure or product status.
-Forbidden: create, edit, delete, move, rename, format or run a generator inside `/products/`. Never copy private product data into public content. Never stage or commit `products/`.
+Forbidden: create, edit, delete, move, rename, format or run a generator inside `../products/`. Never copy private product data into public content. Never stage or commit `../products/`.
 
-In the current working tree `products/` appears untracked. Treat it as an external read-only submodule regardless of what Git reports.
+`../products/` is a separate private repository in the root, next to this one. Treat it as external and read-only.
 
 ### 2.3 Dependencies and frameworks require written permission
 
@@ -147,7 +147,7 @@ Do not copy the old theme wholesale and then mutate it in place. Create the V2 t
 | `_gen/` | Any benchmark or temporary build output | Never commit. |
 | `design/` | Reference art, fonts, sketches, characters | Read-only source; copy into the theme, never modify originals. |
 | `vault/` | Ignored archive/backup notes | Read-only reference; never production source. |
-| `products/` | Product source | **Read-only. Never modify.** |
+| `../products/` | Product source | **Read-only. Never modify.** |
 | `private/` | Private data | **Do not access at all.** |
 | `.freebuff/` | Agent/tool configuration | Do not edit unless the task is explicitly about tooling. |
 
@@ -362,7 +362,7 @@ Target: **WCAG 2.2 AA**.
 
 ## 11. Git and hygiene
 
-- Never commit `website/public/`, `website/resources/`, `_gen/`, `private/`, `products/` or `vault/`.
+- Never commit `website/public/`, `website/resources/`, `_gen/`, `private/`, `../products/` or `vault/`.
 - Do not modify `.gitignore` to make a forbidden path visible.
 - Keep commits small and sentence-case, matching the repository's existing style. One logical change per commit.
 - Do not rewrite history, force-push, or delete branches you do not own.
@@ -451,7 +451,7 @@ If an answer is not recorded, the default is **no**: no new dependency, no new p
 
 **Don't**
 
-- Touch `/private/` or modify `/products/`.
+- Touch `/private/` or modify `../products/`.
 - Add a dependency, framework or third-party script.
 - Rewrite product descriptions or the owner's articles.
 - Invent testimonials, ratings, urgency or statistics.
