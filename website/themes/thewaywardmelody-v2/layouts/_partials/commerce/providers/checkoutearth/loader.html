@@ -1,9 +1,7 @@
 {{ $settings := or (or hugo.Data.commerce dict).checkoutearth dict }}
-{{ $load_css := true }}
-{{ if isset $settings "load_css" }}{{ $load_css = $settings.load_css }}{{ end }}
 <!--- @TODO: generate + store public key, decide if I want to keep data-theme --->
 <script type="module"
-        src="https://cdn.checkoutearth.com/v1.0.2/kk.js"
+        src="https://cdn.checkoutearth.com/v{{ $settings.version }}/ce.js"
         data-store="{{ $settings.public_api_key }}"
-        data-theme="klimatekart"
+        data-theme="checkoutearth"
         data-locale="{{ site.Language.Name }}"></script>

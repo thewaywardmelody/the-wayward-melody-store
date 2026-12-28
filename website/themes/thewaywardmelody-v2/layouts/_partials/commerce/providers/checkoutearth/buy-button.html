@@ -1,9 +1,3 @@
-{{/* Snipcart add-to-cart button (M13).
-
-    Snipcart reads the declarative data-item-* attributes itself; the
-    data-commerce-* hooks are the neutral interface the page scripts use.
-    See ../README.md.
-*/}}
 {{ $item := .item }}
 {{ $categories := delimit $item.categories "|" }}
 {{ $images := delimit $item.images "|" }}

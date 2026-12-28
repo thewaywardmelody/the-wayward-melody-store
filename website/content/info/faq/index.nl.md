@@ -46,13 +46,13 @@ Als je in ons systeem een manier vindt om zo te betalen, laat het ons weten en w
 
 {{% section-foldable header="Wat is de minimumprijs voor bestellingen?" %}}
 
-Voor bestellingen met _fysieke producten_ geldt een **minimum** totaalbedrag van **€35**. Zit je daaronder, dan vullen "verzendkosten" precies het verschil aan. _Digitale producten_ hebben uiteraard **geen** minimumbedrag.
+Er geldt een **minimum** totaalbedrag van **€10** per bestelling. Een mandje met alleen gratis producten mag altijd. [Waarom er een minimumbedrag is (in het Engels)](https://checkoutearth.com/principles/why-a-minimum-order/).
 
 {{% /section-foldable %}}
 
 {{% section-foldable header="Zijn er verzendkosten?" %}}
 
-**Nee!** Zoals hierboven gezegd zijn de "verzendkosten" voor bestellingen onder €35 slechts de eenvoudigste manier om een minimumprijs af te dwingen. Waar je ook woont en wat je ook koopt, er zijn **nooit** verrassende verzendkosten aan het einde van het afrekenen.
+**Nee!** Waar je ook woont en wat je ook koopt, er zijn **nooit** verrassende verzendkosten aan het einde van het afrekenen.
 
 {{% /section-foldable %}}
 

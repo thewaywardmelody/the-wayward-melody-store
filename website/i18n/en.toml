@@ -1040,9 +1040,6 @@ other = "Ages 12 and up"
 [catalogue_price_free]
 other = "Free"
 
-[catalogue_price_under_10]
-other = "€1–€9.99"
-
 [catalogue_price_10_20]
 other = "€10–€19.99"
 

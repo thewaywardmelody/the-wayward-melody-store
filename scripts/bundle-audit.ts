@@ -1,7 +1,7 @@
 // Bundle page audit with Playwright. Bun only, no browser-server setup.
 //
 //   cd website
-//   hugo --buildDrafts --gc --minify --destination ../_gen/bundle-audit
+//   hugo -e development --buildDrafts --gc --minify --destination ../_gen/bundle-audit
 //   cd ..
 //   bun scripts/bundle-audit.ts _gen/bundle-audit
 //
@@ -121,21 +121,17 @@ const stubCommerce = async (context: BrowserContext): Promise<void> => {
     const state = { added: [] as { id: string }[] };
     (window as unknown as { __bundleAuditAdded: typeof state.added }).__bundleAuditAdded =
       state.added;
-    Object.defineProperty(window, "Snipcart", {
+    Object.defineProperty(window, "CheckoutEarth", {
       configurable: true,
       writable: true,
       value: {
-        store: { getState: () => ({ cart: { items: { items: [] } } }) },
-        api: {
-          cart: {
-            items: {
-              add: (...items: { id: string }[]) => {
-                state.added.push(...items);
-                return Promise.resolve();
-              },
-              remove: () => Promise.resolve(),
-            },
+        cart: {
+          add: (item: { id: string }) => {
+            state.added.push(item);
+            return Promise.resolve();
           },
+          remove: () => Promise.resolve(),
+          get: () => Promise.resolve({ lines: [] }),
         },
       },
     });
@@ -263,7 +259,7 @@ const auditPage = async (browser: Browser, url: string): Promise<boolean> => {
 };
 
 const pageRoute = async (context: BrowserContext): Promise<void> => {
-  await context.route("**/*snipcart*", (route) => route.abort());
+  await context.route("https://cdn.checkoutearth.com/**", (route) => route.abort());
 };
 
 const run = async (): Promise<void> => {

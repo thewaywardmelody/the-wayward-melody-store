@@ -39,7 +39,7 @@ The finished Version 2 roadmap is under the git tag `before-the-new-plan`. Versi
 We keep it simple, lean, and fast. Even a broken old laptop can build this massive website.
 
 * **Hugo** for the static website generation. (Using their basic golang templating + raw HTML/CSS/JS.)
-* **Snipcart** for the ecommerce solution (products, carts, payment, taxes, etc).
+* **CheckoutEarth** for the ecommerce solution (products, carts, payment, taxes, etc).
 * **Cloudflare** for the domain name and hosting.
 
 The site uses the `thewaywardmelody-v2` theme. The older `thewaywardmelody` theme stays in the repository for rollback until the owner signs off.
@@ -62,7 +62,7 @@ The script renders only the pages you name while keeping Hugo's fast incremental
 bash scripts/build.sh
 ```
 
-This builds the site with the V2 theme and then indexes `website/public` with Pagefind 1.6.0, so `/info/search/` works. The generated `pagefind/` directory is build output and is not committed. The Snipcart webhook workers are moved out of `website/public/js/` into `website/functions/js/<name>/index.js` and `website/functions/js/<name>.js/index.js`, so Cloudflare Pages compiles them as Functions at both `/js/<name>` and `/js/<name>.js` instead of serving them; `website/functions/` is build output too.
+This builds the site with the V2 theme and then indexes `website/public` with Pagefind 1.6.0, so `/info/search/` works. The generated `pagefind/` directory is build output and is not committed.
 
 ## Why Open Source This?
 

@@ -7,7 +7,7 @@
     "audit:style": "bun scripts/style-audit.ts _gen/stylecheck",
     "audit:visual": "bun scripts/visual-audit.ts _gen/stylecheck",
     "audit:catalogue": "bun scripts/catalogue-audit.ts _gen/stylecheck",
-    "audit:bundle": "hugo --source website --buildDrafts --gc --minify --destination ../_gen/bundle-audit && bun scripts/bundle-audit.ts _gen/bundle-audit"
+    "audit:bundle": "hugo -e development --source website --buildDrafts --gc --minify --destination ../_gen/bundle-audit && bun scripts/bundle-audit.ts _gen/bundle-audit"
   },
   "devDependencies": {
     "playwright": "1.65.1"

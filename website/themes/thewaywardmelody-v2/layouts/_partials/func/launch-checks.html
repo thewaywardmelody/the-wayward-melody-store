@@ -1,0 +1,30 @@
+{{ $provider := partial "func/get-commerce-provider.html" . }}
+{{ $settings := index hugo.Data.commerce $provider }}
+{{ $minimum := $settings.minimum_order_cost }}
+
+{{ range $key := slice "public_api_key" "version" }}
+    {{ if and hugo.IsProduction (eq (index $settings $key) "@TODO") }}
+        {{ errorf "data/commerce.toml: [%s] %s is still @TODO, so this shop cannot take orders. Fill it in, or use `hugo server` for local work." $provider $key }}
+    {{ end }}
+{{ end }}
+
+{{ range where (where site.RegularPages "Type" "product") "Draft" false }}
+    {{ $page := . }}
+    {{ $prices := slice (printf "%v" (or .Params.price 0)) }}
+    {{ range .Params.products }}
+        {{ $prices = $prices | append (printf "%v" (or .price 0)) }}
+    {{ end }}
+    {{ range $prices }}
+        {{ if and (gt (float .) 0) (lt (float .) $minimum) }}
+            {{ errorf "%s: price %s is between 0 and %v. A product is free or costs at least the smallest order. Raise the price, bundle it or make it free." $page.RelPermalink . $minimum }}
+        {{ end }}
+    {{ end }}
+{{ end }}
+
+{{ $text := "" }}
+{{ with site.GetPage "/info/faq" }}{{ $text = .RawContent }}{{ end }}
+{{ $amounts := findRE `€ ?[0-9]+([.,][0-9]+)?` $text | uniq }}
+{{ $wanted := printf "€%v" $minimum }}
+{{ if ne (delimit (or $amounts slice) " ") $wanted }}
+    {{ errorf "The %s FAQ (/info/faq) names '%s', but minimum_order_cost in data/commerce.toml is %s. Buyers must read the real smallest order: make both the same." site.Language.Lang (delimit (or $amounts slice) " ") $wanted }}
+{{ end }}

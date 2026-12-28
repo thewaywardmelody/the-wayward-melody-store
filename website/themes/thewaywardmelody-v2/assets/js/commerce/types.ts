@@ -34,7 +34,7 @@ export interface CommerceAdapter {
   /** Resolves true once the provider's client API can be called. */
   ready(): Promise<boolean>;
   /** Item ids currently in the cart; empty when it cannot be read. */
-  cartItemIds(): Set<string>;
+  cartItemIds(): Promise<Set<string>>;
   /** Adds the items; resolves false when the provider refuses or is absent. */
   addItems(items: CommerceItemInput[]): Promise<boolean>;
   /** Removes every cart entry whose item id is listed. */

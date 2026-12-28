@@ -38,8 +38,6 @@
 {{ if $has_price }}
     {{ if le $price 0 }}
         {{ $price_bucket = "free" }}
-    {{ else if lt $price 10 }}
-        {{ $price_bucket = "under-10" }}
     {{ else if lt $price 20 }}
         {{ $price_bucket = "10-20" }}
     {{ else }}

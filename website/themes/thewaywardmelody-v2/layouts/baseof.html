@@ -1,4 +1,5 @@
 <!DOCTYPE html>
+{{ partialCached "func/launch-checks.html" . site.Language.Lang }}
 {{ $commerce_provider := partial "func/get-commerce-provider.html" . }}
 {{/* The curly heading ornaments are on by default; hugo.toml
      params.headingDecorations = false turns them off site-wide. */}}

@@ -7,9 +7,8 @@
         buy-button   the add-to-cart control for one neutral item (dict .item)
         cart-button  the cart trigger (dict .class, .show_total)
         account-button  the customer account trigger
-        webhooks     the provider's build-time webhook bundles (required; may render nothing)
 
-    A new provider only has to implement these five views.
+    A new provider only has to implement these views.
 */}}
 {{ $provider := partial "func/get-commerce-provider.html" . }}
 {{ $view := .view }}

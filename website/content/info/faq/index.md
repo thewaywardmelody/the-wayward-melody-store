@@ -46,13 +46,13 @@ If you stumble upon a method to pay this way in our system, inform us and we'll 
 
 {{% section-foldable header="What's the minimum price for orders?" %}}
 
-For orders with _Physical Goods_, there's a **minimum** total order cost of **€35**. If below that, "shipping fees" will simply make up the exact difference. _Digital goods_, of course, have **no** such minimum cost.
+There's a **minimum** total order cost of **€10**. A basket with only free products is always allowed. [Why there's a minimum order](https://checkoutearth.com/principles/why-a-minimum-order/).
 
 {{% /section-foldable %}}
 
 {{% section-foldable header="Do you have shipping fees?" %}}
 
-**Nope!** As stated above, the "shipping fees" for orders below €35 are merely the simplest way to enforce a minimum checkout price. No matter where you live, or what you buy, there are **never** any surprise shipping fees at the end of the checkout process.
+**Nope!** No matter where you live, or what you buy, there are **never** any surprise shipping fees at the end of the checkout process.
 
 {{% /section-foldable %}}
 

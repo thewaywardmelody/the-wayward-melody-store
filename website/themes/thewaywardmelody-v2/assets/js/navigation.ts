@@ -89,7 +89,7 @@ const activateNavigation = (): void => {
   // or a modal is taking over, and a locked background would strand the reader.
   menu.addEventListener("click", (event) => {
     if (!(event.target instanceof Element)) return;
-    if (event.target.closest("a[href], .snipcart-checkout")) closeMenu(false);
+    if (event.target.closest("a[href], .checkoutearth-checkout")) closeMenu(false);
   });
 
   document.addEventListener("keydown", (event) => {

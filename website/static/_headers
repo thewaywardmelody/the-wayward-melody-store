@@ -1,10 +1,8 @@
 # Cloudflare Pages response headers.
-# Baseline only: a Content-Security-Policy needs an allowlist audit for
-# Snipcart and Mollie, so it is tracked separately in
-# docs/qa/launch-signoff.md.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
   X-Frame-Options: SAMEORIGIN
   Permissions-Policy: camera=(), microphone=(), geolocation=()
   Strict-Transport-Security: max-age=31536000
+  Content-Security-Policy-Report-Only: default-src 'self'; script-src 'self' 'unsafe-inline' https://cdn.checkoutearth.com; connect-src 'self' https://api.checkoutearth.com https://cdn.checkoutearth.com; img-src 'self' data: https://cdn.checkoutearth.com; font-src 'self' https://cdn.checkoutearth.com; style-src 'self' 'unsafe-inline'; frame-src https:

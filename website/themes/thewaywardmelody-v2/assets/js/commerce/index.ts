@@ -1,9 +1,9 @@
 import type { CommerceAdapter, CommerceItemInput } from "./types";
-import snipcart from "./providers/snipcart";
+import checkoutearth from "./providers/checkoutearth";
 
 // Provider registry (M13, ADR 0020). Adding a provider is one import and one
 // entry, plus its template folder; no page script or product template changes.
-const ADAPTERS: Record<string, CommerceAdapter> = { snipcart };
+const ADAPTERS: Record<string, CommerceAdapter> = { checkoutearth };
 
 const activeAdapter = (): CommerceAdapter | null => {
   const name = document.documentElement.dataset.commerceProvider ?? "";
@@ -12,7 +12,8 @@ const activeAdapter = (): CommerceAdapter | null => {
 
 export const getCommerceAdapter = activeAdapter;
 
-export const getCartItemIds = (): Set<string> => activeAdapter()?.cartItemIds() ?? new Set();
+export const getCartItemIds = async (): Promise<Set<string>> =>
+  (await activeAdapter()?.cartItemIds()) ?? new Set();
 
 export const addItemsToCart = async (items: CommerceItemInput[]): Promise<boolean> => {
   const adapter = activeAdapter();

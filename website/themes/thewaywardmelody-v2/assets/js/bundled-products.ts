@@ -43,8 +43,8 @@ const bundleItems = (): CommerceItemInput[] =>
     .filter((item): item is CommerceItemInput => item !== null);
 
 // Adding a bundle twice must not duplicate what is already in the cart.
-const missingBundleItems = (): CommerceItemInput[] => {
-  const inCart = getCartItemIds();
+const missingBundleItems = async (): Promise<CommerceItemInput[]> => {
+  const inCart = await getCartItemIds();
   return bundleItems().filter((item) => !inCart.has(item.id));
 };
 
@@ -64,7 +64,7 @@ const init = (): void => {
   )) {
     button.addEventListener("click", () => {
       void withDisabledButton(button, async () => {
-        await addItemsToCart(missingBundleItems());
+        await addItemsToCart(await missingBundleItems());
       });
     });
   }

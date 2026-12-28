@@ -12,27 +12,7 @@
 #   4. Set provider below to <name> and add a [<name>] settings table.
 provider = "checkoutearth"
 
-[snipcart]
-# Intentionally public client key; it is shipped in the HTML by design and is
-# never a secret. Snipcart decides test vs live mode from the key itself, so
-# confirm the mode in the Snipcart dashboard before taking real orders.
-public_api_key = "MDdmNDg0YmEtODRjZi00MGEzLTkzZmMtNGNlODViZGMwY2JiNjM4NzExOTU4MTEzMDcwMTY1"
-# Alternate key kept from the old template comment, in case the owner switches
-# between test and live: MTNhNGEyZWQtYTU4MS00MWIzLWJhYTQtYjU0MjFkNGI1Y2U0NjM4NzExOTU4MTEzMDcwMTY1
-# Site and webhook share this one number. The shipping-rate worker enforces the
-# same minimum at checkout; the site copy (FAQ/Terms) must match it.
-minimum_order_cost = 35
-currency = "eur"
-version = "3.7.1"
-load_strategy = "on-user-interaction"
-modal_style = "side"
-load_css = true
-
 [checkoutearth]
 public_api_key = "@TODO"
-minimum_order_cost = 35
-currency = "eur"
-version = "@TODO"
-load_strategy = "on-user-interaction"
-modal_style = "side"
-load_css = true
+minimum_order_cost = 10
+version = "1.0.2"
