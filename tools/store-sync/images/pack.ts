@@ -28,9 +28,9 @@ const TITLE = {
 	size: 170,
 	smallest: 64,
 	step: 2,
-	leading: 0.74,
-	white: 0.052,
-	edge: 0.022,
+	leading: 0.9,
+	white: 0.062,
+	edge: 0.014,
 	taken: [
 		[0, 0, 325, 282],
 		[735, 0, 1080, 282],
@@ -110,9 +110,9 @@ text{font-family:"Astral Flourish";text-anchor:middle;stroke-linejoin:round}
 .shine{fill:url(#light)}
 </style></head><body><img class="back" src="${await dataUri(BACKGROUND)}" alt=""><img class="sheet" src="${screenshot}" alt="">
 <svg width="${PACK_SIZE.width}" height="${PACK_SIZE.height}">
-<linearGradient id="leaf" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#9bdd12"/><stop offset=".48" stop-color="#1fb53a"/><stop offset="1" stop-color="#0784c4"/></linearGradient>
-<linearGradient id="rim" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#3f7d06"/><stop offset=".48" stop-color="#08642a"/><stop offset="1" stop-color="#04476f"/></linearGradient>
-<linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop offset=".15" stop-color="#fff" stop-opacity=".5"/><stop offset=".55" stop-color="#fff" stop-opacity=".08"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
+<linearGradient id="leaf" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#5bb50f"/><stop offset=".5" stop-color="#1fa138"/><stop offset="1" stop-color="#0a8c6a"/></linearGradient>
+<linearGradient id="rim" gradientUnits="userSpaceOnUse"><stop offset="0" stop-color="#2f6d08"/><stop offset=".5" stop-color="#0b5f28"/><stop offset="1" stop-color="#075346"/></linearGradient>
+<linearGradient id="light" x1="0" y1="0" x2="0" y2="1"><stop offset=".1" stop-color="#fff" stop-opacity=".22"/><stop offset=".6" stop-color="#fff" stop-opacity="0"/></linearGradient>
 <g class="shadow"><g class="outline"></g><g class="edge"></g><g class="name"></g><g class="shine"></g></g>
 </svg></body></html>`;
 
@@ -150,7 +150,7 @@ export const placeName = async ({ names, title }: { names: string[]; title: type
 			most = Math.min(most, right - half);
 			return { baseline, half, top, bottom };
 		});
-		const ceiling = lines.length > 3 ? title.highest : title.ceiling;
+		const ceiling = lines.length > 2 ? title.highest : title.ceiling;
 		if (least > most || rows[0]!.top < ceiling || rows.at(-1)!.bottom > title.floor) return null;
 		const x = Math.min(Math.max(title.centre, least), most);
 		return { lines, size, x, rows };
@@ -192,7 +192,7 @@ export const placeName = async ({ names, title }: { names: string[]; title: type
 					const text = document.createElementNS("http://www.w3.org/2000/svg", "text");
 					for (const [key, value] of Object.entries({ x, y: rows[at]!.baseline, "font-size": size, "stroke-width": stroke }))
 						text.setAttribute(key, String(value));
-					text.textContent = line;
+					text.textContent = line.replace(/:$/, "");
 					return text;
 				}),
 			);
@@ -201,7 +201,7 @@ export const placeName = async ({ names, title }: { names: string[]; title: type
 			for (const [key, value] of Object.entries({ x1: ink.left, y1: ink.top, x2: ink.right, y2: ink.bottom })) colours.setAttribute(key, String(value));
 		const leaf = document.querySelector("#leaf")!;
 		const [left, top, right, bottom] = ["x1", "y1", "x2", "y2"].map((key) => Number(leaf.getAttribute(key)));
-		const boxes = rows.map((row) => ({ left: x - row.half, top: row.top, right: x + row.half, bottom: row.bottom }));
+		const boxes = rows.map((row) => ({ baseline: row.baseline, left: x - row.half, top: row.top, right: x + row.half, bottom: row.bottom }));
 		const box = {
 			left: Math.min(...boxes.map((one) => one.left)),
 			top: boxes[0]!.top,

@@ -114,6 +114,13 @@ describe("the picture of a worksheet pack", () => {
 		expect(found!.size).toBeGreaterThanOrEqual(110);
 	}, 60_000);
 
+	test.each(["Complex Number Plane", "Organic Chemistry: Structure and Naming"])("the lines of %s have air between them", async (topic) => {
+		const [found] = await maker.layout([topic]);
+		const steps = found!.rows.slice(1).map((row, at) => (row.baseline - found!.rows[at]!.baseline) / found!.size);
+		expect(steps.length).toBeGreaterThan(0);
+		for (const step of steps) expect(step).toBeGreaterThanOrEqual(0.88);
+	}, 60_000);
+
 	test.each([
 		["A4", [595, 842] as [number, number]],
 		["Letter", [612, 792] as [number, number]],
