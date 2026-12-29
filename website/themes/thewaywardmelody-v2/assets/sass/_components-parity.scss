@@ -1886,23 +1886,6 @@
   // Footer icons are visible again (owner request, 2026-11-26). Their inline
   // margin is reset in _utilities.scss, where .icon's margins are declared.
 
-  .site-footer .faction-list {
-    display: grid;
-    gap: var(--space-s);
-    justify-content: stretch;
-    padding: 0;
-  }
-
-  .site-footer .faction-list a.footer-link {
-    padding-inline: 0;
-    border-radius: 0;
-  }
-
-  .site-footer .faction-list a.footer-link:hover,
-  .site-footer .faction-list a.footer-link:focus-visible {
-    background-color: transparent;
-  }
-
   .footer-meta-link {
     text-decoration: underline;
     text-underline-offset: 0.2em;

@@ -316,6 +316,7 @@
   // lets a page-level scene lean into the gutter; in-flow asides keep the
   // figure beside the copy and never clip it.
   .character-bubble {
+    overflow-x: clip;
     --character-bubble-gap: clamp(0.5rem, 1.6vw, 1.25rem);
     container-type: inline-size;
     display: grid;

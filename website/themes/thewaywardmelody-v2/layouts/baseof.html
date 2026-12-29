@@ -35,12 +35,12 @@
     {{ partial "commerce/provider.html" (dict "view" "loader") }}
     {{ partial "views/spark-transition.html" (dict "context" . "variant" "top") }}
     {{ partial "skip-link.html" . }}
-    {{ partial "navigation/header.html" . }}
+    {{ partial "design/header.html" . }}
     <main id="main" class="page" tabindex="-1">
         {{ block "main" . }}{{ end }}
         {{ partial "views/spark-transition.html" (dict "context" . "variant" "footer") }}
     </main>
-    {{ partialCached "navigation/footer.html" . site.Language.Name }}
+    {{ partialCached "design/footer.html" . site.Language.Name }}
     {{/* The calendar is the same for every page in a language, so build it once. */}}
     {{ partialCached "views/seasonal-theme.html" . site.Language.Name }}
     {{ partialCached "foot.html" . }}

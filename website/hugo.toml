@@ -23,6 +23,8 @@ defaultContentLanguageInSubdir = false
   home = ['html', 'csv'] # this builds data for Google Merchant Center at `/index.csv`
 
 [params]
+  surface = "store"
+  searchPath = "/info/search/"
   brandName = "The Wayward Melody" # short name for <title>, Open Graph and schema; the long store title stays in `title`
   showTax = true
   headingDecorations = true # the two curly ornaments beside in-page h1/h2; false turns them off site-wide
@@ -34,6 +36,27 @@ defaultContentLanguageInSubdir = false
 [pagination]
   disableAliases = true
   pagerSize = 10
+
+[[menus.main]]
+  name = "Curriculum"
+  url = "/info/curriculum/"
+  weight = 1
+  [menus.main.params]
+    i18n = "nav_curriculum"
+
+[[menus.main]]
+  name = "Library"
+  url = "/info/library/"
+  weight = 2
+  [menus.main.params]
+    i18n = "nav_library"
+
+[[menus.main]]
+  name = "Catalogue"
+  url = "/catalogue/"
+  weight = 3
+  [menus.main.params]
+    i18n = "nav_catalogue"
 
 [languages]
 

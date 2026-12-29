@@ -8,16 +8,13 @@ import activateDynamicSections from "./dynamic-sections";
 import activateSparkTransitions from "./spark-transition";
 import { loadDynamicPromotions } from "./promo-loader";
 import { loadSeasonalTheme } from "./seasonal-theme";
-import { loadLightDarkMode } from "./light-dark-mode";
-import activateNavigation from "./navigation";
+import "../design-kit/js/page/chrome";
 import activateProductPreviews from "./product-preview";
 import applySectionFilter from "./section-filters";
 import activateStaffBanners from "./staff-banner";
 import activateHeadingStaff from "./heading-staff";
 import activateHeadingOrnaments from "./heading-ornaments";
 
-loadLightDarkMode();
-activateNavigation();
 activateProductPreviews();
 activateStaffBanners();
 activateHeadingStaff();

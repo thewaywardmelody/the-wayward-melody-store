@@ -3,16 +3,19 @@
   {{- $current = .Params.theme | default $current -}}
 {{- end -}}
 {{- $hasSites := gt (len (where (hugo.Data.ecosystem.sites | default slice) "status" "live")) 0 -}}
+{{- $brand := site.Params.brandName | default site.Title -}}
+{{- $search := partial "design/localized-url.html" (dict "page" . "path" (site.Params.searchPath | default "/search/")) -}}
 <header class="site-header">
+  {{- if templates.Exists "_partials/site/header-notice.html" }}{{ partial "site/header-notice.html" . }}{{ end }}
   {{- $centred := in (slice "store" "portal") $current }}
   <div class="site-header-inner container"{{ if $centred }} data-layout="centred"{{ end }}>
     {{- if $centred }}
     {{ partial "design/nav.html" (dict "page" . "class" "site-nav site-nav-inline" "label" (i18n "primaryNav")) }}
-    <a class="dreamcatcher" href="{{ site.Home.RelPermalink }}"><img src="{{ "art/twwm_favicon_minimal.png" | relURL }}" alt="">{{ site.Title }}</a>
+    <a class="dreamcatcher" href="{{ site.Home.RelPermalink }}"><img src="{{ "art/twwm_favicon_minimal.png" | relURL }}" alt="">{{ $brand }}</a>
     {{- else }}
     <a class="wordmark" href="{{ site.Home.RelPermalink }}">
       <span class="sigil" aria-hidden="true"></span>
-      <span class="wordmark-name">{{ site.Title }}</span>
+      <span class="wordmark-name">{{ $brand }}</span>
       <span class="wordmark-note">{{ i18n "partOf" }}</span>
     </a>
 
@@ -22,11 +25,16 @@
     {{ partial "design/nav.html" (dict "page" . "class" "site-nav site-nav-inline" "label" (i18n "primaryNav")) }}
     {{- end }}
 
+    <div class="header-end">
     <div class="header-actions">
-      <a class="header-action header-action-icon" href="{{ partial "design/localized-url.html" (dict "page" . "path" "/search/") }}" title="{{ i18n "search" }}">
+      {{- if templates.Exists "_partials/site/header-search.html" }}
+      {{ partial "site/header-search.html" . }}
+      {{- else }}
+      <a class="header-action header-action-icon" href="{{ $search }}" title="{{ i18n "search" }}">
         {{ partial "design/ui-icon.html" "search" }}
         <span class="visually-hidden">{{ i18n "search" }}</span>
       </a>
+      {{- end }}
 
       {{- if $hasSites }}
       <details class="surface-picker">
@@ -76,10 +84,11 @@
           <span class="surface-caret" aria-hidden="true">▾</span>
         </summary>
         <div class="site-menu-panel">
-          {{ partial "design/nav.html" (dict "page" . "label" (i18n "menu") "class" "site-nav site-nav-menu") }}
+          {{ partial "design/nav.html" (dict "page" . "label" (i18n "menu") "class" "site-nav site-nav-menu" "open" true) }}
         </div>
       </details>
     </div>
+    {{- if templates.Exists "_partials/site/header-cart.html" }}{{ partial "site/header-cart.html" . }}{{ end }}
 
     <button class="header-action header-action-icon menu-toggle" type="button"
       data-menu-open aria-controls="site-menu-dialog" aria-expanded="false"
@@ -87,7 +96,9 @@
       {{ partial "design/ui-icon.html" "menu" }}
       <span class="visually-hidden">{{ i18n "menu" }}</span>
     </button>
+    </div>
   </div>
+  {{- if templates.Exists "_partials/site/header-after.html" }}{{ partial "site/header-after.html" . }}{{ end }}
 
 </header>
 
@@ -96,16 +107,16 @@
 <dialog class="site-menu-dialog" id="site-menu-dialog" data-menu-dialog aria-labelledby="site-menu-title">
   <div class="site-menu-inner">
     <div class="site-menu-top">
-      <p class="site-menu-title" id="site-menu-title">{{ site.Title }}</p>
+      <p class="site-menu-title" id="site-menu-title">{{ $brand }}</p>
       <button class="header-action" type="button" data-menu-close>
         {{ partial "design/ui-icon.html" "close" }}
         <span>{{ i18n "close" }}</span>
       </button>
     </div>
 
-    {{ partial "design/nav.html" (dict "page" . "class" "site-nav site-nav-menu" "label" (i18n "primaryNav")) }}
+    {{ partial "design/nav.html" (dict "page" . "class" "site-nav site-nav-menu" "label" (i18n "primaryNav") "open" true) }}
 
-    <a class="menu-search" href="{{ partial "design/localized-url.html" (dict "page" . "path" "/search/") }}">
+    <a class="menu-search" href="{{ $search }}">
       {{ partial "design/ui-icon.html" "search" }}
       <span>{{ i18n "search" }}</span>
     </a>

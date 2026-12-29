@@ -4,34 +4,6 @@
 # Dutch translation when one exists and falls back to the English page
 # otherwise. `view` rows render a commerce provider control instead of a link.
 
-[[primary]]
-  key = "nav_curriculum"
-  path = "/info/curriculum/"
-  # `menu` turns the entry into a disclosure built by navigation/menu.html.
-  menu = "curriculum"
-
-# The Factions entry is a disclosure, not a single destination.
-[[primary]]
-  key = "nav_factions"
-  type = "factions"
-
-[[primary]]
-  key = "nav_free_resources"
-  path = "/info/free-resources/"
-
-[[primary]]
-  key = "nav_library"
-  path = "/info/library/"
-  menu = "library"
-
-[[primary]]
-  key = "nav_catalogue"
-  path = "/catalogue/"
-
-[[primary]]
-  key = "nav_search"
-  path = "/info/search/"
-
 # Every sitemap entry names an icon from the existing sprite. The footer uses
 # the same icon slot in all four columns so headings and text share one left
 # edge; a link without an icon would indent differently from its neighbours.

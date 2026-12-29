@@ -1,37 +1,4 @@
 @layer components {
-  /* ------------------------------------------------------------- responsive */
-
-  /* Below 48rem the header nav collapses into a native <details> disclosure,
-     which works without JavaScript. Above it the full row is shown; the
-     summary stays in the DOM but is not displayed. */
-
-  @media (max-width: 64rem) {
-    /* The ecosystem note is the first thing to go when the single row gets
-       tight; the wordmark keeps its own name at full size. */
-    .wordmark-note {
-      display: none;
-    }
-  }
-
-  @media (max-width: 56rem) {
-    /* The phone header is the wordmark and one button. Everything else lives in
-       the full-screen menu, so nothing wraps onto a second line. */
-    .site-nav-inline,
-    .header-actions {
-      display: none;
-    }
-
-    .menu-toggle {
-      display: inline-flex;
-    }
-  }
-
-  /* -------------------------------------------------------------- page shapes */
-  :where(.container) {
-    width: min(100% - 2 * var(--space-m), var(--content-width));
-    margin-inline: auto;
-  }
-
   :where(.visually-hidden) {
     position: absolute;
     width: 1px;

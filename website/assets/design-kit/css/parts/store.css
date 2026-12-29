@@ -170,8 +170,14 @@
   }
 
   @media (max-width: 56rem) {
-    [data-layout="centred"] .header-actions {
+    [data-layout="centred"] .header-actions,
+    [data-layout="centred"] .site-nav-inline {
       display: none;
+    }
+
+    .site-header-inner[data-layout="centred"] {
+      display: flex;
+      justify-content: space-between;
     }
   }
 

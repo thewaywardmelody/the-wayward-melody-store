@@ -1,0 +1,75 @@
+import { afterAll, describe, expect, test } from "bun:test";
+import { existsSync, readFileSync } from "node:fs";
+import { join } from "node:path";
+import { chromium } from "playwright";
+import { buildFixture, serve, SHOTS } from "./fixture/look";
+
+const THEME = join(import.meta.dir, "..", "website", "themes/thewaywardmelody-v2");
+const site = buildFixture();
+const server = serve(site.public);
+const browser = await chromium.launch();
+
+afterAll(async () => {
+  await browser.close();
+  server.stop(true);
+  site.remove();
+});
+
+const read = (address: string) => readFileSync(join(site.public, address, "index.html"), "utf8");
+const between = (html: string, from: string, to: string) => html.slice(html.indexOf(from), html.indexOf(to, html.indexOf(from)));
+
+const visit = async <T>(path: string, width: number, look: () => T) => {
+  const page = await browser.newPage({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
+  try {
+    await page.goto(`http://localhost:${server.port}${path}`, { waitUntil: "load" });
+    return await page.evaluate(look);
+  } finally {
+    await page.close();
+  }
+};
+
+describe("the header and footer are the kit's", () => {
+  test("the store has no header, footer or menu script of its own", () => {
+    const gone = ["layouts/_partials/navigation/header.html", "assets/js/navigation.ts", "assets/js/light-dark-mode.ts"];
+    expect(gone.filter((file) => existsSync(join(THEME, file)))).toEqual([]);
+    const footer = join(THEME, "layouts/_partials/navigation/footer.html");
+    expect(existsSync(footer)).toBe(false);
+  });
+
+  test("one row with the mark, at most four words, the search field, the cart and one look drawer", () => {
+    const header = between(read("/"), "<header class=", "</header>");
+    const inline = between(header, "site-nav-inline", "</nav>").replace(/<details[\s\S]*?<\/details>/g, "");
+    expect(header).toContain("dreamcatcher");
+    expect(header).toContain("site-search-form");
+    expect(header).toContain("checkoutearth-checkout");
+    expect(header).toContain("look-drawer");
+    expect(header).toContain("nav-factions");
+    expect(inline.match(/<li[\s>]/g)!.length).toBeLessThanOrEqual(4);
+  });
+
+  test("the notice is one line you can open, in both languages", () => {
+    for (const address of ["/", "/nl/"]) expect(read(address)).toMatch(/<details class="?site-notice"?>\s*<summary/);
+  });
+
+  test("the footer keeps the shop's promise, its sitemap and the owner's line", () => {
+    const footer = read("/").slice(read("/").indexOf('<footer class='));
+    for (const part of ["We're magic!", "What started as the dream of one person", "footer-taxonomy-list", "site-footer-grid"]) expect(footer).toContain(part);
+  });
+});
+
+describe("what was wrong is gone", () => {
+  const measure = () => ({
+    wide: document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    header: document.querySelector(".site-header-inner")!.getBoundingClientRect().height,
+  });
+
+  for (const width of [360, 960, 1440]) {
+    test(`at ${width} px the header is one row and nothing scrolls sideways`, async () => {
+      for (const { path } of [...SHOTS, { path: "/nl/" }]) {
+        const { wide, header } = await visit(path, width, measure);
+        expect({ path, wide }).toEqual({ path, wide: 0 });
+        expect(header).toBeLessThan(130);
+      }
+    }, 60_000);
+  }
+});

@@ -1,355 +1,6 @@
 @use "tokens" as *;
 
 @layer layout {
-  // The header sits directly on the page. The top spark fallout and the paper
-  // texture show through it; the staff banner below is the only band.
-  .site-header {
-    position: relative;
-    // Above main: `body > *` gives every top-level block z-index 1 and main
-    // comes later in the document, so the header's panels were being painted
-    // underneath the page. The panel itself cannot escape this context.
-    z-index: 40;
-    background: none;
-    border: 0;
-  }
-
-  // One written-out row from $viewport-2xl up: Factions and the utilities either
-  // side of the centred mark, the menu on the right. The band is wider than the
-  // page container — it needs ~1,420px of content for the longest labels (a
-  // Dutch cart reads "Winkelwagen (2) € 49,90"), more than 1,280px gives it —
-  // and stops growing at $viewport-2xl so the ends never sit in the gutters of
-  // a very wide screen. Below $viewport-2xl the header uses two lines instead.
-  //
-  // The children arrive in reading order (Factions, utilities, nav), so the
-  // header needs no `order` overrides: the only rule here is the dissolve.
-  .site-header-inner {
-    position: relative;
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-s) var(--space-l);
-    max-width: $viewport-2xl;
-    margin-inline: auto;
-    padding: var(--space-m) var(--space-l);
-  }
-
-  .site-nav {
-    margin-left: auto;
-    min-width: 0;
-  }
-
-  .site-menu {
-    display: contents;
-  }
-
-  .site-brand {
-    position: absolute;
-    top: 50%;
-    left: 50%;
-    display: inline-flex;
-    flex-direction: column;
-    align-items: center;
-    gap: var(--space-xxs);
-    min-height: 3rem;
-    text-align: center;
-    transform: translate(-50%, -50%);
-  }
-
-  .site-brand img {
-    width: clamp(2.75rem, 2.1rem + 1.5vw, 3.5rem);
-    height: auto;
-    filter: invert(1);
-  }
-
-  html[data-theme="light"] .site-brand img {
-    filter: none;
-  }
-
-  // Small letters under the mark, not a title. The link carries the full name
-  // for assistive technology, so the caption can stay quiet.
-  .site-brand-name {
-    font-family: var(--font-accent);
-    font-size: var(--text-s);
-    font-weight: 400;
-    line-height: 1;
-    letter-spacing: 0.12em;
-    text-transform: lowercase;
-    color: var(--text-muted);
-  }
-
-  .site-menu-head {
-    display: none;
-  }
-
-  // The narrow panel's own cart and search rows. Above $viewport-l the header
-  // writes those controls out, so the block stays out of the layout.
-  .site-panel-tools {
-    display: none;
-  }
-
-  // Only the header's own list: the panels below carry lists too, and those
-  // must not inherit the header row.
-  .site-nav > ul {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: center;
-    gap: var(--space-s) var(--space-l);
-    list-style: none;
-    margin: 0;
-    padding: 0;
-  }
-
-  // No rules, bands or boxes in the header: it sits on the paper above the
-  // staff banner, and a hairline here would cut across the texture. State is
-  // carried by colour and a typographic underline only.
-  .site-nav a,
-  .nav-factions-summary,
-  .nav-menu-summary {
-    display: inline-flex;
-    align-items: center;
-    gap: var(--space-xs);
-    min-height: 2.75rem;
-    padding-block: 0.25rem;
-    font-family: var(--font-accent);
-    font-size: var(--text-s);
-    font-weight: 700;
-    color: var(--text-muted);
-    cursor: pointer;
-    transition: color var(--duration-s) var(--ease-out);
-  }
-
-  .site-nav a:hover,
-  .nav-factions-summary:hover,
-  .nav-menu-summary:hover {
-    color: var(--text);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.35em;
-  }
-
-  // The underline is a shape, so the current page is not marked by colour alone.
-  .site-nav a[aria-current="page"],
-  .nav-factions-summary[aria-current="true"],
-  .nav-menu-summary[aria-current="true"] {
-    color: var(--text);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.35em;
-  }
-
-  .nav-factions,
-  .nav-languages,
-  .nav-menu,
-  .nav-theme {
-    position: relative;
-  }
-
-  .nav-factions-summary,
-  .nav-languages-summary,
-  .nav-menu-summary,
-  .nav-theme-summary {
-    list-style: none;
-  }
-
-  .nav-factions-summary::-webkit-details-marker,
-  .nav-languages-summary::-webkit-details-marker,
-  .nav-menu-summary::-webkit-details-marker,
-  .nav-theme-summary::-webkit-details-marker {
-    display: none;
-  }
-
-  .nav-factions-summary::after,
-  .nav-languages-summary::after,
-  .nav-menu-summary::after,
-  .nav-theme-summary::after,
-  .menu-toggle::after {
-    content: "";
-    width: 0.4rem;
-    height: 0.4rem;
-    margin-left: var(--space-xxs);
-    border-right: 2px solid currentColor;
-    border-bottom: 2px solid currentColor;
-    transform: rotate(45deg) translateY(-0.15rem);
-  }
-
-  .nav-factions[open] .nav-factions-summary::after,
-  .nav-languages[open] .nav-languages-summary::after,
-  .nav-menu[open] .nav-menu-summary::after,
-  .nav-theme[open] .nav-theme-summary::after,
-  .menu-toggle[aria-expanded="true"]::after {
-    transform: rotate(-135deg) translateY(-0.15rem);
-  }
-
-  // A floating sheet, not a bordered box: the soft radius and the page shadow
-  // do the separating, so the header gains no straight edge.
-  .nav-factions-panel,
-  .nav-languages-panel,
-  .nav-menu-panel,
-  .nav-theme-panel {
-    position: absolute;
-    top: calc(100% + var(--space-xs));
-    left: 0;
-    z-index: 30;
-    min-width: 15rem;
-    max-width: calc(100vw - var(--space-l) * 2);
-    max-height: min(70vh, 32rem);
-    overflow-y: auto;
-    overscroll-behavior: contain;
-    padding: var(--space-s);
-    border: 0;
-    border-radius: var(--radius-m);
-    background-color: var(--surface-raised);
-    box-shadow: var(--shadow);
-  }
-
-  .nav-factions-panel .faction-list {
-    flex-direction: column;
-    align-items: stretch;
-    justify-content: flex-start;
-    padding: 0;
-  }
-
-  .nav-factions-panel .faction-list a {
-    width: 100%;
-  }
-
-  // The Curriculum and Library sheets: the entry's own pages across the top,
-  // then the two long groups side by side so the list stays short enough to
-  // read without scrolling.
-  .nav-theme-panel {
-    left: auto;
-    right: 0;
-  }
-
-  .nav-menu-panel {
-    left: auto;
-    right: 0;
-    width: max-content;
-    max-width: min(32rem, calc(100vw - var(--space-l) * 2));
-    display: grid;
-    grid-template-columns: repeat(2, minmax(11rem, 1fr));
-    gap: var(--space-s) var(--space-l);
-    align-items: start;
-  }
-
-  .nav-menu-group:first-child {
-    grid-column: 1 / -1;
-  }
-
-  .nav-menu-group:first-child .nav-menu-list {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 0 var(--space-m);
-  }
-
-  .nav-menu-group-label {
-    margin: 0 0 var(--space-xxs);
-    padding: 0 var(--space-s);
-    font-family: var(--font-accent);
-    font-size: var(--text-xs);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  // A closed sheet must take no room at all: Chrome keeps a layout box for
-  // <details> content it is not painting, and an absolute panel parked at the
-  // right edge would otherwise widen the page.
-  .nav-factions:not([open]) > .nav-factions-panel,
-  .nav-languages:not([open]) > .nav-languages-panel,
-  .nav-menu:not([open]) > .nav-menu-panel,
-  .nav-theme:not([open]) > .nav-theme-panel {
-    display: none;
-  }
-
-  .nav-menu-list,
-  .nav-theme-panel ul {
-    display: grid;
-    gap: var(--space-xxs);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .nav-menu-list a,
-  .nav-theme-panel button {
-    display: flex;
-    align-items: center;
-    width: 100%;
-    min-height: 2.75rem;
-    padding: 0 var(--space-s);
-    border: 0;
-    border-radius: var(--radius-s);
-    background: none;
-    font-family: var(--font-accent);
-    font-size: var(--text-s);
-    font-weight: 700;
-    text-align: left;
-    color: var(--text-muted);
-    cursor: pointer;
-  }
-
-  .nav-menu-list a:hover,
-  .nav-theme-panel button:hover {
-    color: var(--text);
-    background-color: var(--surface-sunken);
-    text-decoration: none;
-  }
-
-  .nav-menu-list a[aria-current="page"],
-  .nav-theme-panel button[aria-pressed="true"] {
-    color: var(--text);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.35em;
-  }
-
-  .nav-factions-current {
-    margin: var(--space-s) 0 0;
-    padding: 0 var(--space-xs);
-    font-family: var(--font-accent);
-    font-size: var(--text-s);
-    color: var(--text-muted);
-  }
-
-  .nav-languages-panel ul {
-    display: grid;
-    gap: var(--space-xxs);
-    margin: 0;
-    padding: 0;
-    list-style: none;
-  }
-
-  .nav-languages-panel a {
-    display: flex;
-    align-items: center;
-    min-height: 2.75rem;
-    padding: 0 var(--space-s);
-    border-radius: var(--radius-s);
-    font-family: var(--font-accent);
-    font-size: var(--text-s);
-    font-weight: 700;
-    color: var(--text-muted);
-  }
-
-  .nav-languages-panel a:hover {
-    color: var(--text);
-    background-color: var(--surface-sunken);
-  }
-
-  .nav-languages-panel a[aria-current="true"] {
-    color: var(--text);
-    text-decoration: underline;
-    text-decoration-thickness: 2px;
-    text-underline-offset: 0.35em;
-  }
-
-  .site-actions {
-    display: flex;
-    align-items: center;
-    gap: var(--space-s);
-  }
 
   // Header search (owner request, 2026-11-26): a small field with the
   // magnifier as its submit button. It keeps the header's pill language and
@@ -430,83 +81,10 @@
     }
   }
 
-  .nav-theme-summary,
-  .footer-theme-toggle,
-  .nav-languages-summary,
-  .menu-toggle,
-  .site-menu-close {
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    gap: var(--space-xs);
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    padding: var(--space-xs) var(--space-s);
-    border: var(--border-width) solid transparent;
-    border-radius: var(--radius-pill);
-    background: none;
-    color: var(--text);
-    font-family: var(--font-accent);
-    font-size: var(--text-s);
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .nav-theme-summary:hover,
-  .footer-theme-toggle:hover,
-  .nav-languages-summary:hover,
-  .menu-toggle:hover,
-  .site-menu-close:hover {
-    color: var(--accent);
-    background-color: var(--surface-raised);
-  }
-
-  // The menu button exists only for the JS panel; without JS the links wrap.
-  .menu-toggle {
-    display: none;
-  }
-
-  // The button stacks the label over the cart total, which keeps the two pills
-  // clear of the centred mark at 360px.
-  .menu-toggle-label {
-    display: flex;
-    flex-direction: column;
-    align-items: flex-start;
-    gap: 0.05rem;
-    line-height: 1.1;
-  }
-
-  .menu-toggle-cart {
-    display: inline-flex;
-    align-items: center;
-    gap: 0.2rem;
-    font-size: var(--text-xs);
-    font-weight: 400;
-    letter-spacing: 0;
-    color: var(--text-muted);
-    font-variant-numeric: tabular-nums;
-  }
-
-  .menu-toggle-cart .icon {
-    width: 0.9em;
-    height: 0.9em;
-    margin: 0;
-  }
-
-  .menu-toggle:hover .menu-toggle-cart {
-    color: inherit;
-  }
-
   // Without JavaScript the mode controls cannot act. The default dark palette is
   // complete on its own, so hiding the dead controls loses nothing.
-  html:not(.js) [data-theme-toggle],
-  html:not(.js) .nav-theme {
+  html:not(.js) [data-theme-toggle] {
     display: none;
-  }
-
-  html.menu-open,
-  html.menu-open body {
-    overflow: hidden;
   }
 
   .site-cart {
@@ -592,14 +170,6 @@
 
   .block-align-center {
     margin: auto;
-  }
-
-  // No border: the last row of sparks has its middle on this seam, so a line
-  // here would cut the field in two and break the transition.
-  .site-footer {
-    padding: var(--space-xxl) var(--space-l);
-    background-color: var(--surface-sunken);
-    border-top: 0;
   }
 
   .spark-transition {
@@ -704,60 +274,12 @@
     margin-bottom: calc(var(--space-xxl) * -1);
   }
 
-  .site-footer-inner {
-    max-width: 1280px;
-    margin-inline: auto;
-  }
-
-  // Explicit steps, not auto-fit: four groups at desktop, two even rows on a
-  // tablet, one column on a phone. auto-fit produced 3 + 1 at 768px, leaving
-  // About alone under the first column.
-  .footer-grid {
-    display: grid;
-    grid-template-columns: repeat(4, minmax(0, 1fr));
-    gap: var(--space-xl);
-  }
-
-  @media all and (max-width: $viewport-l) {
-    .footer-grid {
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-    }
-  }
-
-  @media all and (max-width: $viewport-m) {
-    .footer-grid {
-      grid-template-columns: 1fr;
-      gap: var(--space-l);
-    }
-  }
-
   .footer-sitemap {
     margin-top: 0;
   }
 
   .footer-quick-grid {
     align-items: start;
-  }
-
-  .footer-heading {
-    margin: 0 0 var(--space-s);
-    font-family: var(--font-accent);
-    font-size: var(--text-s);
-    font-weight: 700;
-    letter-spacing: 0.08em;
-    text-transform: uppercase;
-    color: var(--text-muted);
-  }
-
-  // The list shells only; the link recipe is owned by _components-parity.scss
-  // so the footer's faction links and its plain links cannot drift apart.
-  .footer-list {
-    display: grid;
-    justify-items: start;
-    gap: var(--space-s);
-    list-style: none;
-    margin: 0;
-    padding: 0;
   }
 
   // Restored V1 footer sections. Favorites is a two-column reading list; the
@@ -834,10 +356,6 @@
     margin-bottom: 0;
   }
 
-  .footer-group {
-    min-width: 0;
-  }
-
   // "We're magic!" is a footer section in its own right, not a disclosure: it
   // follows the brand intro and keeps the owner's list in the page flow.
   .footer-promise {
@@ -869,351 +387,30 @@
   // Two written-out lines until the row can hold both sides around the mark.
   // The equal 1fr columns keep the mark on the page centre whatever the labels
   // do, and the header goes back inside the 1,280px page container.
-  @media all and (max-width: #{$viewport-2xl - 1px}) {
-    .site-header-inner {
-      display: grid;
-      grid-template-columns: 1fr auto 1fr;
-      align-items: center;
-      column-gap: var(--space-l);
-      row-gap: var(--space-s);
-      max-width: 1280px;
-      margin-inline: auto;
-    }
-
-    .nav-factions {
-      grid-row: 1;
-      grid-column: 1;
-      justify-self: start;
-    }
-
-    .site-brand {
-      position: static;
-      grid-row: 1;
-      grid-column: 2;
-      justify-self: center;
-      transform: none;
-    }
-
-    .site-actions {
-      grid-row: 1;
-      grid-column: 3;
-      justify-self: end;
-    }
-
-    .site-nav {
-      grid-row: 2;
-      grid-column: 1 / -1;
-      justify-self: end;
-      margin-left: 0;
-    }
-  }
 
   // Below $viewport-xl the utilities take more than their half of the row, so
   // the caption under the mark goes; the mark itself stays on the centre.
-  @media all and (max-width: $viewport-xl) {
-    .site-brand-name {
-      display: none;
-    }
-
-    // The panels hang from the right edge of their item, so a wide one cannot
-    // run off the page.
-    .nav-factions-panel {
-      min-width: min(15rem, calc(100vw - var(--space-m) * 2));
-      max-width: calc(100vw - var(--space-m) * 2);
-    }
-  }
-
-  @media all and (max-width: $viewport-l) {
-    .site-header-inner {
-      display: flex;
-      gap: var(--space-s) var(--space-m);
-    }
-
-    .site-brand {
-      position: absolute;
-      top: 50%;
-      left: 50%;
-      transform: translate(-50%, -50%);
-    }
-
-    .site-brand-name {
-      display: block;
-    }
-
-    // Without JS the Curriculum and Library sheets float from a summary that
-    // now sits anywhere in the wrapped list, so they open to the right of it in
-    // one column instead of hugging the right edge of the page.
-    .nav-menu-panel {
-      left: 0;
-      right: auto;
-      grid-template-columns: 1fr;
-    }
-
-    // The menu button is the last item in the row and holds the right edge.
-    html.js .menu-toggle {
-      display: inline-flex;
-      margin-left: auto;
-    }
-
-    // Without JS the menu cannot be a panel, so the mark goes back into the
-    // flow and the utilities and links wrap below it.
-    html:not(.js) .site-brand {
-      position: static;
-      flex-basis: 100%;
-      transform: none;
-    }
-
-    // The mark is after the menu in source order, so without JavaScript the
-    // list is lifted below it; this fallback block is the only place in the
-    // header with an order override.
-    html:not(.js) .site-menu {
-      display: flex;
-      order: 1;
-      flex-basis: 100%;
-      flex-wrap: wrap;
-    }
-
-    // The Factions disclosure wears the menu button's control here, so the two
-    // ends of the header read as a pair around the centred mark.
-    .nav-factions-summary {
-      justify-content: center;
-      padding: var(--space-xs) var(--space-s);
-      border: var(--border-width) solid transparent;
-      border-radius: var(--radius-pill);
-      color: var(--text);
-    }
-
-    .nav-factions-summary:hover {
-      color: var(--accent);
-      background-color: var(--surface-raised);
-      text-decoration: none;
-    }
-
-    .nav-factions-panel {
-      min-width: min(15rem, calc(100vw - var(--space-m) * 2));
-      max-width: calc(100vw - var(--space-m) * 2);
-    }
-
-    html:not(.js) .site-nav {
-      width: 100%;
-      margin-left: 0;
-    }
-
-    html.js .site-menu {
-      position: fixed;
-      inset: 0;
-      z-index: 50;
-      display: none;
-      flex: none;
-      flex-direction: column;
-      align-items: stretch;
-      gap: var(--space-l);
-      padding: var(--space-m);
-      background-color: var(--surface);
-      overflow-y: auto;
-      overscroll-behavior: contain;
-    }
-
-    html.js .site-header[data-menu-open="true"] .site-menu {
-      display: flex;
-    }
-
-    html.js .site-menu-head {
-      display: flex;
-      align-items: center;
-      justify-content: space-between;
-      gap: var(--space-m);
-      padding-bottom: var(--space-s);
-    }
-
-    // The Factions pill opens its own full-screen overlay, not the Menu panel.
-    // It is the native <details> panel promoted to the viewport, so opening it
-    // needs no script; the close control and scroll lock are enhancements.
-    html.js .nav-factions[open] .nav-factions-panel {
-      position: fixed;
-      inset: 0;
-      z-index: 55;
-      display: flex;
-      flex-direction: column;
-      gap: var(--space-l);
-      width: 100%;
-      min-width: 0;
-      max-width: none;
-      max-height: none;
-      overflow-y: auto;
-      overscroll-behavior: contain;
-      padding: var(--space-m);
-      border: 0;
-      border-radius: 0;
-      background-color: var(--surface);
-      box-shadow: none;
-    }
-
-    html.js .nav-factions-panel .faction-list {
-      flex-direction: column;
-      align-items: stretch;
-      justify-content: flex-start;
-      padding: 0;
-    }
-
-    html.js .nav-factions-panel .faction-list a {
-      min-height: 3rem;
-    }
-
-    // The panel's top rows: cart, then search. The header's own cart and field
-    // are hidden below so neither appears twice in the open panel.
-    html.js .site-menu .site-panel-tools {
-      display: grid;
-      gap: var(--space-s);
-    }
-
-    html.js .site-menu .site-panel-tools .site-cart {
-      width: 100%;
-      justify-content: center;
-      background-color: var(--surface-raised);
-    }
-
-    html.js .site-menu .site-actions .site-cart,
-    html.js .site-menu .site-nav .site-search {
-      display: none;
-    }
-
-    .site-menu-title {
-      font-family: var(--font-accent);
-      font-size: var(--text-s);
-      font-weight: 700;
-      letter-spacing: 0.08em;
-      text-transform: uppercase;
-      color: var(--text-muted);
-    }
-
-    html.js .site-menu .site-nav {
-      width: 100%;
-      margin-left: 0;
-    }
-
-    html.js .site-menu .site-nav ul {
-      flex-direction: column;
-      flex-wrap: nowrap;
-      align-items: stretch;
-      gap: var(--space-s);
-    }
-
-    html.js .site-menu .site-nav a,
-    html.js .site-menu .site-nav .nav-menu-summary {
-      width: 100%;
-      min-height: 3rem;
-      justify-content: space-between;
-    }
-
-    html.js .site-menu .site-search,
-    html.js .site-menu .site-search-form {
-      width: 100%;
-    }
-
-    html.js .site-menu .site-search-input {
-      flex: 1 1 auto;
-      width: auto;
-    }
-
-    // The pickers and menus expand in place inside the panel instead of
-    // floating over it, one column wide.
-    html.js .site-menu .nav-languages-panel,
-    html.js .site-menu .nav-menu-panel,
-    html.js .site-menu .nav-theme-panel {
-      position: static;
-      width: 100%;
-      min-width: 0;
-      max-width: none;
-      max-height: none;
-      overflow: visible;
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: var(--space-s);
-      margin-top: var(--space-s);
-      padding: 0;
-      background: none;
-      box-shadow: none;
-    }
-
-    html.js .site-menu .nav-menu-group:first-child {
-      grid-column: auto;
-    }
-
-    html.js .site-menu .nav-menu-group:first-child .nav-menu-list {
-      display: grid;
-    }
-
-    // The panel's rows are links in a list, not the drawer's main links.
-    html.js .site-menu .nav-menu-list a {
-      min-height: 2.75rem;
-      justify-content: flex-start;
-    }
-
-    html.js .site-menu .site-actions {
-      flex-direction: column;
-      align-items: stretch;
-      gap: var(--space-s);
-    }
-
-    html.js .site-menu .site-actions .nav-languages,
-    html.js .site-menu .site-actions .nav-theme {
-      width: 100%;
-    }
-
-    html.js .site-menu .site-actions .nav-languages-summary,
-    html.js .site-menu .site-actions .nav-theme-summary {
-      display: flex;
-      width: 100%;
-      justify-content: center;
-      background-color: var(--surface-raised);
-    }
-  }
 
   @media all and (max-width: $viewport-m) {
     .page {
       padding: var(--space-m) var(--space-s) var(--space-xxl);
     }
 
-    .site-notice {
-      padding: var(--space-s) var(--space-m);
-    }
-
-    .site-notice p {
-      line-height: 1.45;
-    }
-
-    .site-header-inner {
-      gap: var(--space-s) var(--space-m);
-      padding: var(--space-m) var(--space-s);
-    }
-
-    .site-brand-name {
-      display: none;
-    }
-
-    .footer-grid {
-      gap: var(--space-l);
-    }
-
-    .site-footer {
-      padding: var(--space-xl) var(--space-s);
-    }
   }
 
-  @media all and (max-width: $viewport-s) {
-    .site-header-inner {
-      gap: var(--space-xs) var(--space-s);
-    }
-  }
 }
 
 @layer layout {
   .site-notice {
-    padding: var(--space-m) var(--space-l);
-    background: none;
+    padding: var(--space-xxs) var(--space-m);
     color: var(--text);
-    border: 0;
+    text-align: center;
+
+    summary {
+      min-height: var(--target);
+      align-content: center;
+      cursor: pointer;
+    }
   }
 
   .site-notice p {
@@ -1343,12 +540,6 @@
     text-align: center;
   }
 
-  // The footer search copy and its field are two blocks, not one line of
-  // text; the form needs its own breathing room below the paragraph.
-  .site-footer .search-block .search-form {
-    margin-top: var(--space-l);
-  }
-
   .search-form {
     display: flex;
     flex-wrap: wrap;
@@ -1368,6 +559,22 @@
     // link and the curriculum section keep the navigation available.
     .product-header .site-spell-nav {
       display: none;
+    }
+  }
+
+  .nav-factions ul,
+  .site-nav-lead ul {
+    display: grid;
+    gap: var(--space-xxs);
+  }
+
+  @media (max-width: 30rem) {
+    .site-header .site-cart-count {
+      position: absolute;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip-path: inset(50%);
     }
   }
 }

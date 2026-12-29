@@ -15,7 +15,7 @@
 {{/* The footer supplies its own footer-link recipe; the header and menus keep
      the navigation-link treatment. One class owns the link in each region. */}}
 {{- $link_class := or .link_class "navigation-link" -}}
-<nav aria-label="{{ i18n "nav_factions" }}">
+{{- if not .bare }}<nav aria-label="{{ i18n "nav_factions" }}">{{ end }}
     <ul class="faction-list remove-list-styling {{ $class_extra }}">
         {{ if and $show_home (not .context.IsHome) }}
         <li>
@@ -39,4 +39,4 @@
             {{- end -}}
         {{ end }}
     </ul>
-</nav>
+{{- if not .bare }}</nav>{{ end }}

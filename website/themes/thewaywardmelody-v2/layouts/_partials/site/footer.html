@@ -1,16 +1,4 @@
-{{/* Footer (M07, localized in M15).
-
-    Four groups: Explore, Learn, Store, About. Destinations come from
-    data/navigation.toml, labels from i18n/; the Faction list appears here once
-    and in the header dropdown. The owner's "We're magic!" promises are kept
-    verbatim as a normal footer section, after the brand intro, so the list
-    reads in the flow instead of hiding inside a disclosure. The brand verse and
-    the promise list are owner copy and stay in English on every language; they
-    are marked lang="en" so a Dutch page does not claim they are Dutch.
-*/}}
 {{ $labels := dict "spell" (i18n "footer_topics") "charm" (i18n "footer_product_types") }}
-<footer class="site-footer">
-    <div class="site-footer-inner">
         {{ partial "navigation/search-block.html" . }}
 
         <div class="footer-intro" lang="en">
@@ -36,15 +24,15 @@
             </div>
         </section>
 
-        <div class="footer-grid footer-sitemap">
-            <div class="footer-group">
-                <h2 class="footer-heading" id="footer-explore">{{ i18n "footer_explore" }}</h2>
+        <div class="site-footer-grid footer-sitemap">
+            <div class="footer-nav">
+                <h2 class="footer-title" id="footer-explore">{{ i18n "footer_explore" }}</h2>
                 {{ partial "navigation/faction-list.html" (dict "context" . "show_all" false "show_special" true "responsive" false "show_home" false "class" "faction-list-vertical" "link_class" "footer-link") }}
             </div>
 
-            <nav aria-labelledby="footer-learn">
-                <h2 class="footer-heading" id="footer-learn">{{ i18n "footer_learn" }}</h2>
-                <ul class="footer-list">
+            <nav class="footer-nav" aria-labelledby="footer-learn">
+                <h2 class="footer-title" id="footer-learn">{{ i18n "footer_learn" }}</h2>
+                <ul class="footer-links">
                     {{ range hugo.Data.navigation.footer.learn }}
                     {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" .path) }}
                     <li><a class="footer-link" href="{{ $url }}">
@@ -55,9 +43,9 @@
                 </ul>
             </nav>
 
-            <nav aria-labelledby="footer-store">
-                <h2 class="footer-heading" id="footer-store">{{ i18n "footer_store" }}</h2>
-                <ul class="footer-list">
+            <nav class="footer-nav" aria-labelledby="footer-store">
+                <h2 class="footer-title" id="footer-store">{{ i18n "footer_store" }}</h2>
+                <ul class="footer-links">
                     {{ range hugo.Data.navigation.footer.store }}
                     {{ if eq .view "cart" }}
                     <li>{{ partial "commerce/provider.html" (dict "view" "cart-button" "show_total" false "class" "footer-link") }}</li>
@@ -74,9 +62,9 @@
                 </ul>
             </nav>
 
-            <nav aria-labelledby="footer-about">
-                <h2 class="footer-heading" id="footer-about">{{ i18n "footer_about" }}</h2>
-                <ul class="footer-list">
+            <nav class="footer-nav" aria-labelledby="footer-about">
+                <h2 class="footer-title" id="footer-about">{{ i18n "footer_about" }}</h2>
+                <ul class="footer-links">
                     {{ range hugo.Data.navigation.footer.about }}
                     {{ $url := partial "func/get-localized-url.html" (dict "context" $ "path" .path) }}
                     <li><a class="footer-link" href="{{ $url }}">
@@ -84,15 +72,6 @@
                         {{ i18n .key }}
                     </a></li>
                     {{ end }}
-                    <li>
-                        <button class="footer-theme-toggle footer-link" type="button" data-theme-toggle
-                            data-label-light="{{ i18n "theme_switch_to_light" }}"
-                            data-label-dark="{{ i18n "theme_switch_to_dark" }}"
-                            aria-pressed="false">
-                            <span class="icon metadata-icon-dark-light-mode" aria-hidden="true"></span>
-                            <span data-theme-toggle-label>{{ i18n "theme_switch_to_light" }}</span>
-                        </button>
-                    </li>
                 </ul>
             </nav>
         </div>
@@ -101,7 +80,7 @@
         {{ $favorites := hugo.Data.navigation.footer.favorites }}
         {{ with $favorites }}
         <section class="footer-favorites" aria-labelledby="footer-favorites-title">
-            <h2 class="footer-heading" id="footer-favorites-title">{{ i18n "footer_favorites" }}</h2>
+            <h2 class="footer-title" id="footer-favorites-title">{{ i18n "footer_favorites" }}</h2>
             {{ $library := partial "func/get-localized-url.html" (dict "context" $ "path" "/info/library/") }}
             <p class="footer-favorites-intro">{{ i18n "footer_favorites_body_before" }}<a class="footer-link footer-link-inline" href="{{ $library }}">{{ i18n "footer_favorites_body_link" }}</a>{{ i18n "footer_favorites_body_after" }}</p>
             <ul class="footer-favorites-list">
@@ -122,7 +101,7 @@
         {{ partial "navigation/quick-links-block.html" . }}
 
         <nav class="footer-browse" aria-labelledby="footer-browse">
-            <h2 class="footer-heading" id="footer-browse">{{ i18n "footer_browse_by" }}</h2>
+            <h2 class="footer-title" id="footer-browse">{{ i18n "footer_browse_by" }}</h2>
             <ul class="footer-taxonomy-list">
                 {{ $taxonomies := site.Taxonomies }}
                 {{ if not $taxonomies }}{{ $taxonomies = hugo.Sites.Default.Taxonomies }}{{ end }}
@@ -148,8 +127,6 @@
                 <a class="footer-meta-link" href="https://music.tiamopastoor.com">Actual Wayward Melodies</a>
             </p>
         </div>
-    </div>
     <div class="footer-finale">
         {{ partial "views/staff-banner.html" (dict "context" . "decorative" true "size" "s" "density" 1.05 "seed" "footer-finale") }}
     </div>
-</footer>

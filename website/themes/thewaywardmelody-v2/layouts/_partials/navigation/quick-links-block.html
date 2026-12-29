@@ -16,17 +16,17 @@
 {{ if eq (len $subject_taxonomy) 0 }}{{ $subject_taxonomy = hugo.Sites.Default.Taxonomies.subject }}{{ end }}
 {{ $curriculum := partial "func/get-localized-url.html" (dict "context" $ctx "path" "/info/curriculum/") }}
 <section class="footer-quick-links" aria-labelledby="footer-quick-links-title">
-    <h2 class="footer-heading" id="footer-quick-links-title">{{ i18n "nav_curriculum" }}</h2>
+    <h2 class="footer-title" id="footer-quick-links-title">{{ i18n "nav_curriculum" }}</h2>
     <p class="footer-quick-links-intro">{{ i18n "footer_quick_links_body_before" }}<a class="footer-link footer-link-inline" href="{{ $curriculum }}">{{ i18n "footer_quick_links_body_link" }}</a>{{ i18n "footer_quick_links_body_after" }}</p>
     <div class="footer-grid footer-quick-grid">
         <div class="footer-group">
-            <h3 class="footer-heading" id="quick-factions">{{ i18n "nav_factions" }}</h3>
+            <h3 class="footer-title" id="quick-factions">{{ i18n "nav_factions" }}</h3>
             {{ partial "navigation/faction-list.html" (dict "context" $ctx "show_all" true "show_special" true "responsive" false "show_home" false "class" "faction-list-vertical" "link_class" "footer-link") }}
         </div>
 
         <nav aria-labelledby="quick-charms">
-            <h3 class="footer-heading" id="quick-charms">{{ i18n "footer_charms" }}</h3>
-            <ul class="footer-list">
+            <h3 class="footer-title" id="quick-charms">{{ i18n "footer_charms" }}</h3>
+            <ul class="footer-links">
                 {{ range $key, $pages := $charm_taxonomy }}
                 {{ $path := printf "/charm/%s/" $key }}
                 {{ $page := $ctx.Site.GetPage $path }}
@@ -43,8 +43,8 @@
         </nav>
 
         <nav aria-labelledby="quick-subjects">
-            <h3 class="footer-heading" id="quick-subjects">{{ i18n "nav_subjects" }}</h3>
-            <ul class="footer-list">
+            <h3 class="footer-title" id="quick-subjects">{{ i18n "nav_subjects" }}</h3>
+            <ul class="footer-links">
                 {{ range $key, $pages := $subject_taxonomy }}
                 {{ $path := printf "/subject/%s/" $key }}
                 {{ $page := $ctx.Site.GetPage $path }}
@@ -61,8 +61,8 @@
         </nav>
 
         <nav aria-labelledby="quick-topics">
-            <h3 class="footer-heading" id="quick-topics">{{ i18n "footer_popular_topics" }}</h3>
-            <ul class="footer-list">
+            <h3 class="footer-title" id="quick-topics">{{ i18n "footer_popular_topics" }}</h3>
+            <ul class="footer-links">
                 {{ range hugo.Data.navigation.footer.popular }}
                 {{ $spell := .spell }}
                 {{ with index hugo.Data.spells $spell }}

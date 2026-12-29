@@ -1,0 +1,14 @@
+{{- $free := partial "func/get-localized-url.html" (dict "context" .page "path" "/info/free-resources/") -}}
+{{- if .open }}
+<p class="menu-group-title">{{ i18n "nav_factions" }}</p>
+{{ partial "navigation/faction-list.html" (dict "context" .page "show_special" true "class" "faction-list-vertical" "bare" true) }}
+<a href="{{ $free }}">{{ i18n "nav_free_resources" }}</a>
+{{- else }}
+<details class="surface-picker nav-factions">
+    <summary class="header-action">{{ i18n "nav_factions" }}<span class="surface-caret" aria-hidden="true">▾</span></summary>
+    <div class="surface-menu nav-factions-panel">
+        {{ partial "navigation/faction-list.html" (dict "context" .page "show_special" true "class" "faction-list-vertical" "bare" true) }}
+        <a href="{{ $free }}">{{ i18n "nav_free_resources" }}</a>
+    </div>
+</details>
+{{- end }}

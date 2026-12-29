@@ -5,12 +5,16 @@
 {{- $label := .label | default (i18n "primaryNav") -}}
 <nav class="{{ $class }}" aria-label="{{ $label }}">
   <ul>
+    {{- if templates.Exists "_partials/site/nav-lead.html" }}
+    <li class="site-nav-lead">{{ partial "site/nav-lead.html" (dict "page" $page "open" .open) }}</li>
+    {{- end }}
     {{- range site.Menus.main }}
     {{- $url := partial "design/localized-url.html" (dict "page" $page "path" .URL) }}
     {{- $name := .Name }}
     {{- $target := $page.Site.GetPage .URL }}
     {{- if not $target }}{{ $target = hugo.Sites.Default.GetPage .URL }}{{ end }}
     {{- with $target }}{{ $name = .Title }}{{ end }}
+    {{- with .Params.i18n }}{{ $name = i18n . }}{{ end }}
     <li>
       <a href="{{ $url }}"{{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ $name }}</a>
     </li>

@@ -9,12 +9,15 @@
     {{ $home := .IsHome }}
     {{ with resources.Get "sass/main.scss" }}
         {{ $order := resources.FromString "css/order.css" "@layer reset, tokens, base, layout, components, theme, utilities, motion, overrides;" }}
-        {{ $shared := slice (resources.Get "design-kit/css/tokens.css") (resources.Get "design-kit/css/surfaces.css") | resources.Concat "css/shared.css" }}
+        {{ $parts := slice }}
+        {{ range slice "tokens" "surfaces" "components/header" "components/menu" "components/pickers" "components/footer" "parts/store" }}{{ $parts = $parts | append (resources.Get (printf "design-kit/css/%s.css" .)) }}{{ end }}
+        {{ $kit := $parts | resources.Concat "css/shared-source.css" }}
+        {{ $shared := replace $kit.Content "../../art/" "../art/" | resources.FromString "css/shared.css" }}
         {{ $store := . | css.Sass (dict "transpiler" "dartsass" "targetPath" "css/store.css" "outputStyle" "compressed") }}
         {{ $sheets := slice $order $shared }}
         {{ if $home }}
             {{ $parts := slice }}
-            {{ range slice "ornament" "crest" "art" "store" }}{{ $parts = $parts | append (resources.Get (printf "design-kit/css/parts/%s.css" .)) }}{{ end }}
+            {{ range slice "ornament" "crest" "art" }}{{ $parts = $parts | append (resources.Get (printf "design-kit/css/parts/%s.css" .)) }}{{ end }}
             {{ $path := $parts | resources.Concat "css/path-source.css" }}
             {{ $sheets = $sheets | append (replace $path.Content "../../art/" "../art/" | resources.FromString "css/path.css") }}
         {{ end }}

@@ -1,0 +1,5 @@
+{{/* A product page hangs the spell pager under its banner and level ribbon;
+     every other page keeps the header placement. */}}
+{{ if ne .Type "product" }}
+    {{ partial "navigation/spell-nav.html" . }}
+{{ end }}
