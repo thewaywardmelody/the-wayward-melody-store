@@ -1,0 +1,20 @@
+{{- $page := . -}}
+{{- if eq $page.Language.Lang "en" -}}
+    {{- $names := or $page.Params.image slice -}}
+    {{- if not (reflect.IsSlice $names) }}{{ $names = slice $names }}{{ end -}}
+    {{- $types := slice ".webp" ".png" ".jpg" ".jpeg" ".gif" ".avif" ".jxl" -}}
+    {{- $cover := false -}}
+    {{- range $names -}}
+        {{- if and (not $cover) (in $types (lower (path.Ext (string .)))) -}}
+            {{- with $page.Resources.Get (string .) }}{{ $cover = . }}{{ end -}}
+        {{- end -}}
+    {{- end -}}
+    {{- with $cover -}}
+        {{- range $name, $width := dict "cover" 800 "card" 400 -}}
+            {{- $fitting := math.Min $width $cover.Width | int -}}
+            {{- $sized := $cover.Process (printf "resize %dx webp" $fitting) -}}
+            {{- $published := resources.Copy (printf "media/%s/%s.webp" $page.Params.id $name) $sized -}}
+            {{- $address := $published.RelPermalink -}}
+        {{- end -}}
+    {{- end -}}
+{{- end -}}

@@ -3,6 +3,7 @@
 {{ $is_product := eq .Type "product" }}
 
 {{ if $is_product }}
+{{ partial "media/publish.html" . }}
 {{/* M11: each helper is pure for a given page, so it is cached per page and
      shared with the buy box, schema, metadata and related cards. */}}
 {{ $data := partialCached "func/get-product-data.html" . .RelPermalink }}
