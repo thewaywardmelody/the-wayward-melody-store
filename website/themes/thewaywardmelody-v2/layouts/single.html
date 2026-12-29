@@ -164,6 +164,8 @@
             <p class="product-shipping">{{ i18n "product_ships_to" }} {{ delimit $data.zone_names ", " }}</p>
             {{ end }}
 
+            {{ partial "commerce/sources-note.html" . }}
+
             {{ partial "products/product-tagline.html" . }}
             <p class="product-verse">{{ .Params.description | markdownify }}</p>
 

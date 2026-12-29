@@ -1087,3 +1087,9 @@ other = "Hulp"
 
 [product_help]
 other = "Gaat er iets mis? Hulp"
+
+[sources_title]
+other = "Pas het zelf aan"
+
+[sources_note]
+other = "Je krijgt ook de bewerkbare bronbestanden."

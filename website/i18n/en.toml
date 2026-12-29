@@ -1084,3 +1084,9 @@ other = "Help"
 
 [product_help]
 other = "Something wrong? Get help"
+
+[sources_title]
+other = "Yours to change"
+
+[sources_note]
+other = "You also get the editable source files."

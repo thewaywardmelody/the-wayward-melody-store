@@ -1,0 +1,7 @@
+{{- $listed := false -}}
+{{- range .Params.contents -}}
+    {{- if findRE `(?i)source file|editable|original (source|files|assets)|bronbestand|bewerkbaar|originele bestanden|\.af(design)?\b` (printf "%v" .) -}}{{- $listed = true -}}{{- end -}}
+{{- end -}}
+{{- if $listed -}}
+<p class="product-sources">{{ i18n "sources_note" }}</p>
+{{- end -}}
