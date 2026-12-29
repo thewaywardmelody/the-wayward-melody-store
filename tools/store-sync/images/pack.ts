@@ -40,7 +40,7 @@ const TITLE = {
 		[0, 583, 240, 825],
 	],
 };
-export const PACK_SOURCES = [join(import.meta.dir, "pack.ts"), PAINTER, BACKGROUND];
+export const PACK_SOURCES = [join(import.meta.dir, "pack.ts"), PAINTER, BACKGROUND, ...["list", "make", "frame", "tool"].map((part) => join(import.meta.dir, "inside", `${part}.ts`))];
 
 export const titleCased = (name: string) =>
 	name
@@ -55,9 +55,9 @@ export const pdfPainter = () => {
 	};
 	let running: ReturnType<typeof start> | undefined;
 
-	const paint = async (pdf: Uint8Array) => {
+	const ask = async (kind: string, pdf: Uint8Array) => {
 		const python = (running ??= start());
-		python.child.stdin.write(`${Buffer.from(pdf).toString("base64")}\n`);
+		python.child.stdin.write(`${kind} ${Buffer.from(pdf).toString("base64")}\n`);
 		await python.child.stdin.flush();
 		while (!python.rest.includes("\n")) {
 			const { value, done } = await python.out.read();
@@ -78,7 +78,18 @@ export const pdfPainter = () => {
 		await python?.child.exited;
 	};
 
-	return { paint, close };
+	const sheets = async (kind: string, pdf: Uint8Array) =>
+		(await ask(kind, pdf)).split(" ").map((one) => {
+			const [number, wide, high, png] = one.split(":");
+			return { number: Number(number), width: Number(wide), height: Number(high), png: png! };
+		});
+
+	return {
+		paint: (pdf: Uint8Array) => ask("banner", pdf),
+		later: (pdf: Uint8Array) => sheets("later", pdf),
+		key: async (pdf: Uint8Array) => (await sheets("key", pdf))[0]!,
+		close,
+	};
 };
 
 const firstOf = (names: string[], pattern: RegExp) =>
