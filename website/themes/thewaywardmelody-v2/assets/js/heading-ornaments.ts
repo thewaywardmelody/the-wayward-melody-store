@@ -41,7 +41,7 @@ function setMode(heading: HTMLHeadingElement, mode: Mode): void {
 
 function apply(heading: HTMLHeadingElement): void {
   // A staff band owns its heading; the staff is the ornament there.
-  if (heading.closest(".staff-banner")) {
+  if (heading.closest(".staff-banner, .sheet-heading")) {
     setMode(heading, "");
     return;
   }

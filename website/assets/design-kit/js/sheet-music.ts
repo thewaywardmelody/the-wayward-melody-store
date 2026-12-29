@@ -916,30 +916,43 @@ function bleedSheet(layer: HTMLElement): void {
   layer.style.width = `${document.documentElement.getBoundingClientRect().width}px`;
 }
 
-/* The brief is every block-level H1/H2, not only page headers. Decorate the
-   large section headings that are not already inside a staff host. */
+/* The brief is every block-level H1/H2, not only page headers. A site names the
+   places where a heading stays plain in data-plain-headings on <body>. */
+function decorateHeading(heading: HTMLElement, index: number): HTMLElement | null {
+  const plain = [HEADING_SKIP, document.body.dataset.plainHeadings].filter(Boolean).join(", ");
+  if (heading.closest(plain)) return null;
+  if (heading.querySelector(":scope > .sheet-music")) return null;
+  const style = getComputedStyle(heading);
+  if (style.display === "inline" || style.display === "inline-block") return null;
+  if (heading.tagName === "H2" && parseFloat(style.fontSize) < 24) return null;
+  const text = heading.textContent?.trim() ?? "";
+  if (!text) return null;
+
+  heading.classList.add("sheet-heading");
+  const layer = document.createElement("div");
+  layer.className = "sheet-music sheet-heading-music";
+  layer.dataset.sheetMusic = "";
+  layer.dataset.seed = `${window.location.pathname}#${index}-${text.slice(0, 48)}`;
+  layer.dataset.density = "1";
+  layer.setAttribute("aria-hidden", "true");
+  layer.innerHTML = STATIC_STAFF;
+  heading.prepend(layer);
+  return layer;
+}
+
 function decorateHeadings(): void {
   let index = 0;
   for (const heading of document.querySelectorAll<HTMLElement>("main h1, main h2")) {
-    if (heading.closest(HEADING_SKIP)) continue;
-    if (heading.querySelector(":scope > .sheet-music")) continue;
-    const style = getComputedStyle(heading);
-    if (style.display === "inline" || style.display === "inline-block") continue;
-    if (heading.tagName === "H2" && parseFloat(style.fontSize) < 24) continue;
-    const text = heading.textContent?.trim() ?? "";
-    if (!text) continue;
-
-    heading.classList.add("sheet-heading");
-    const layer = document.createElement("div");
-    layer.className = "sheet-music sheet-heading-music";
-    layer.dataset.sheetMusic = "";
-    layer.dataset.seed = `${window.location.pathname}#${index}-${text.slice(0, 48)}`;
-    layer.dataset.density = "1";
-    layer.setAttribute("aria-hidden", "true");
-    layer.innerHTML = STATIC_STAFF;
-    heading.prepend(layer);
-    index += 1;
+    if (decorateHeading(heading, index)) index += 1;
   }
+}
+
+/* A heading that arrives after the page, such as a loaded promotion. */
+export function staffHeading(heading: HTMLElement): void {
+  const layer = decorateHeading(heading, document.querySelectorAll(".sheet-heading").length);
+  if (!layer) return;
+  bleedSheet(layer);
+  activateStaffBanner(layer);
 }
 
 export default function initSheetMusic(): void {

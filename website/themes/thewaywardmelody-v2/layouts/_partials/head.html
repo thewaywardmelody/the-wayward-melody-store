@@ -10,7 +10,7 @@
     {{ with resources.Get "sass/main.scss" }}
         {{ $order := resources.FromString "css/order.css" "@layer reset, tokens, base, layout, components, theme, utilities, motion, overrides;" }}
         {{ $parts := slice }}
-        {{ range slice "tokens" "surfaces" "components/header" "components/menu" "components/pickers" "components/footer" "parts/store" }}{{ $parts = $parts | append (resources.Get (printf "design-kit/css/%s.css" .)) }}{{ end }}
+        {{ range slice "tokens" "surfaces" "components/header" "components/menu" "components/pickers" "components/footer" "sheet-music" "parts/store" }}{{ $parts = $parts | append (resources.Get (printf "design-kit/css/%s.css" .)) }}{{ end }}
         {{ $kit := $parts | resources.Concat "css/shared-source.css" }}
         {{ $shared := replace $kit.Content "../../art/" "../art/" | resources.FromString "css/shared.css" }}
         {{ $store := . | css.Sass (dict "transpiler" "dartsass" "targetPath" "css/store.css" "outputStyle" "compressed") }}

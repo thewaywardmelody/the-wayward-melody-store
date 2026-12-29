@@ -755,63 +755,12 @@
     margin-top: calc(var(--space-xl) * -1);
   }
 
-  .staff-banner-svg {
-    position: absolute;
-    top: 50%;
-    left: 0;
-    z-index: 0;
-    width: 100%;
-    height: var(--height-m);
-    transform: translateY(-50%);
-    pointer-events: none;
-  }
-
-  .staff-banner[data-enhanced] .staff-banner-svg {
-    top: 0;
-    height: 100%;
-    transform: none;
-  }
-
   .staff-banner-content {
     position: relative;
     z-index: 1;
     min-width: 0;
     max-width: min(56rem, 100%);
     padding-inline: var(--space-m);
-  }
-
-  // The only keyboard path to the optional hero audio. Notes stay decorative;
-  // this control is a real button with a visible action label.
-  .staff-banner-sound {
-    position: absolute;
-    right: var(--space-s);
-    bottom: var(--space-s);
-    z-index: 2;
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    min-width: 2.75rem;
-    min-height: 2.75rem;
-    padding: var(--space-xs) var(--space-s);
-    border: var(--border-width) solid var(--border-strong);
-    border-radius: var(--radius-pill);
-    background-color: var(--surface-raised);
-    color: var(--text);
-    font-family: var(--font-accent);
-    font-size: var(--text-s);
-    font-weight: 700;
-    cursor: pointer;
-  }
-
-  .staff-banner-sound:hover {
-    border-color: var(--accent);
-    color: var(--accent);
-  }
-
-  // Without JavaScript the notes cannot play, so the toggle would be a dead
-  // control. Hide it rather than leaving a button that does nothing.
-  html:not(.js) .staff-banner-sound {
-    display: none;
   }
 
   // A tight ring of surface-coloured shadows gives the title a drawn outline
@@ -847,33 +796,6 @@
 
   .staff-banner-size-hero .staff-banner-title {
     font-size: var(--text-xxl);
-  }
-
-  // In-page staff bands (owner request, 2026-11-25). heading-staff.ts wraps a
-  // band around an h1/h2 that really is a band across the page. The band owns
-  // the stage, the z-order and the bleed; the heading keeps its tag, id and
-  // component typography inside .staff-banner-content.
-  //
-  // The bleed runs to both viewport edges from whatever container the heading
-  // lives in (a 65ch prose column, a grid column, a centred section), so the
-  // margins are measured by the module and set as custom properties. A plain
-  // calc(50% - 50vw) bleed only works when the wrapper is centred in the
-  // viewport, which most of these containers are not.
-  // An in-page staff heading opens a section, so it needs a full gap below its
-  // title before the copy starts (owner request, 2026-11-26).
-  .staff-banner.staff-heading {
-    margin-block: var(--space-xxl) var(--space-l);
-    margin-inline: var(--staff-bleed-start, 0) var(--staff-bleed-end, 0);
-  }
-
-  .staff-banner.staff-heading.staff-banner-size-s {
-    margin-block: var(--space-xl) var(--space-l);
-  }
-
-  // A wider reading column than a page banner: an in-page title is often a
-  // whole question, and it now has the whole page width of staff behind it.
-  .staff-banner.staff-heading .staff-banner-content {
-    max-width: min(64rem, 100%);
   }
 
   // Long Dutch compounds ("thuisonderwijzers", "lesmateriaal") are wider
@@ -918,30 +840,6 @@
       -2px -2px 0 var(--surface),
       0 0 10px var(--surface);
 }
-
-  .staff-banner-note {
-    color: var(--staff-note);
-  }
-
-  .staff-banner-note-shape {
-    transform-box: fill-box;
-    transform-origin: center;
-    transition: transform var(--duration-m) var(--ease-spring), filter var(--duration-m) var(--ease-out);
-  }
-
-  @media (hover: hover) and (pointer: fine) {
-    .staff-banner-note:hover .staff-banner-note-shape {
-      transform: translateY(-2px) scale(1.06);
-    }
-
-    .staff-banner[data-interactive="true"] .staff-banner-note:hover .staff-banner-note-shape {
-      filter: drop-shadow(0 0 0.45rem var(--staff-glow));
-    }
-  }
-
-  .staff-banner[data-interactive="true"] .staff-banner-note {
-    cursor: pointer;
-  }
 
   .input {
     width: 100%;
@@ -994,8 +892,8 @@
   // State and skip conditions sit in :where() on purpose: the pair is
   // near-zero specificity, so the light-mode filter below can override it
   // without !important.
-  :where(html[data-heading-decorations="true"]) main :where(h1, h2):not(:where(.staff-banner, .staff-banner *)):not(:where([data-heading-ornaments="off"], [data-heading-ornaments="off"] *))::before,
-  :where(html[data-heading-decorations="true"]) main :where(h1, h2):not(:where(.staff-banner, .staff-banner *)):not(:where([data-heading-ornaments="off"], [data-heading-ornaments="off"] *))::after {
+  :where(html[data-heading-decorations="true"]) main :where(h1, h2):not(:where(.staff-banner, .staff-banner *, .sheet-heading)):not(:where([data-heading-ornaments="off"], [data-heading-ornaments="off"] *))::before,
+  :where(html[data-heading-decorations="true"]) main :where(h1, h2):not(:where(.staff-banner, .staff-banner *, .sheet-heading)):not(:where([data-heading-ornaments="off"], [data-heading-ornaments="off"] *))::after {
     content: "";
     display: inline-block;
     width: 1.25em;
@@ -1009,12 +907,12 @@
     opacity: 0.85;
   }
 
-  :where(html[data-heading-decorations="true"]) main :where(h1, h2):not(:where(.staff-banner, .staff-banner *))::before {
+  :where(html[data-heading-decorations="true"]) main :where(h1, h2):not(:where(.staff-banner, .staff-banner *, .sheet-heading))::before {
     transform: scaleX(-1);
     margin-inline-end: 0.3em;
   }
 
-  :where(html[data-heading-decorations="true"]) main :where(h1, h2):not(:where(.staff-banner, .staff-banner *))::after {
+  :where(html[data-heading-decorations="true"]) main :where(h1, h2):not(:where(.staff-banner, .staff-banner *, .sheet-heading))::after {
     margin-inline-start: 0.3em;
   }
 

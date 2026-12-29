@@ -11,13 +11,13 @@ import { loadSeasonalTheme } from "./seasonal-theme";
 import "../design-kit/js/page/chrome";
 import activateProductPreviews from "./product-preview";
 import applySectionFilter from "./section-filters";
-import activateStaffBanners from "./staff-banner";
-import activateHeadingStaff from "./heading-staff";
+import initSheetMusic from "../design-kit/js/sheet-music";
+import initNotes from "../design-kit/js/notes";
 import activateHeadingOrnaments from "./heading-ornaments";
 
 activateProductPreviews();
-activateStaffBanners();
-activateHeadingStaff();
+initSheetMusic();
+initNotes();
 activateHeadingOrnaments();
 activateCharacterBubbles();
 activateSparkTransitions();

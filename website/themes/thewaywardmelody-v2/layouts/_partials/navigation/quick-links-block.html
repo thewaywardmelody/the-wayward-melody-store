@@ -18,8 +18,8 @@
 <section class="footer-quick-links" aria-labelledby="footer-quick-links-title">
     <h2 class="footer-title" id="footer-quick-links-title">{{ i18n "nav_curriculum" }}</h2>
     <p class="footer-quick-links-intro">{{ i18n "footer_quick_links_body_before" }}<a class="footer-link footer-link-inline" href="{{ $curriculum }}">{{ i18n "footer_quick_links_body_link" }}</a>{{ i18n "footer_quick_links_body_after" }}</p>
-    <div class="footer-grid footer-quick-grid">
-        <div class="footer-group">
+    <div class="site-footer-grid footer-quick-grid">
+        <div class="footer-nav">
             <h3 class="footer-title" id="quick-factions">{{ i18n "nav_factions" }}</h3>
             {{ partial "navigation/faction-list.html" (dict "context" $ctx "show_all" true "show_special" true "responsive" false "show_home" false "class" "faction-list-vertical" "link_class" "footer-link") }}
         </div>

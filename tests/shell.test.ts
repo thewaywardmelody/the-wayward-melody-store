@@ -22,6 +22,7 @@ const visit = async <T>(path: string, width: number, look: () => T) => {
   const page = await browser.newPage({ viewport: { width, height: 800 }, reducedMotion: "reduce" });
   try {
     await page.goto(`http://localhost:${server.port}${path}`, { waitUntil: "load" });
+    await page.waitForTimeout(600);
     return await page.evaluate(look);
   } finally {
     await page.close();
@@ -72,4 +73,33 @@ describe("what was wrong is gone", () => {
       }
     }, 60_000);
   }
+});
+
+describe("the staff is the kit's", () => {
+  test("the store draws no staff of its own", () => {
+    const gone = ["assets/js/staff-banner.ts", "assets/js/heading-staff.ts"];
+    expect(gone.filter((file) => existsSync(join(THEME, file)))).toEqual([]);
+  });
+
+  test("banners carry the kit's sheet music and no button floats for its sound", () => {
+    for (const address of ["/", "/quizmasters/"]) {
+      expect(read(address)).toContain("data-sheet-music");
+      expect(read(address)).not.toContain("data-staff");
+    }
+  });
+
+  test("the big headings get a staff in the browser, without errors", async () => {
+    const page = await browser.newPage({ viewport: { width: 1440, height: 800 }, reducedMotion: "reduce" });
+    const errors: string[] = [];
+    page.on("pageerror", (error) => errors.push(error.message));
+    await page.goto(`http://localhost:${server.port}/`, { waitUntil: "load" });
+    const found = await page.evaluate(() => ({
+      drawn: document.querySelectorAll(".staff-banner .sheet-music[data-enhanced]").length,
+      headings: document.querySelectorAll("main h2.sheet-heading").length,
+    }));
+    await page.close();
+    expect(found.drawn).toBeGreaterThan(0);
+    expect(found.headings).toBeGreaterThan(2);
+    expect(errors).toEqual([]);
+  }, 30_000);
 });

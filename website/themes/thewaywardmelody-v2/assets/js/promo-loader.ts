@@ -1,4 +1,4 @@
-import { enhanceStaffHeading } from "./heading-staff";
+import { staffHeading } from "../design-kit/js/sheet-music";
 
 interface PromoData {
   title: string;
@@ -189,6 +189,6 @@ export const loadDynamicPromotions = (): void => {
     // The promo is built after the page-wide scan, so its heading asks for the
     // staff band itself. A promo in a narrow column keeps the plain heading.
     const heading = copy.querySelector<HTMLHeadingElement>("h2");
-    if (heading) enhanceStaffHeading(heading);
+    if (heading) staffHeading(heading);
   }
 };

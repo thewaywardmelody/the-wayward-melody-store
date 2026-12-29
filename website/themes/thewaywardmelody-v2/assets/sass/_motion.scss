@@ -63,10 +63,5 @@
     }
 
     // The staff still draws its final state, but notes never move on hover.
-    .staff-banner-note-shape,
-    .staff-banner-note:hover .staff-banner-note-shape {
-      transition: none;
-      transform: none;
-    }
   }
 }
