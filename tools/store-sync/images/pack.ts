@@ -20,7 +20,7 @@ const TITLE = {
 	drift: 100,
 	side: 70,
 	farSide: 1010,
-	baselines: [625, 600, 575, 560, 545],
+	baselines: Array.from({ length: 17 }, (_, at) => 625 - at * 5),
 	fewerLines: 0.9,
 	floor: 668,
 	ceiling: 325,
@@ -29,6 +29,7 @@ const TITLE = {
 	smallest: 64,
 	step: 2,
 	leading: 1.06,
+	foot: 3,
 	white: 0.062,
 	edge: 0.014,
 	taken: [
@@ -36,7 +37,7 @@ const TITLE = {
 		[735, 0, 1080, 282],
 		[0, 290, 273, 401],
 		[831, 290, 1080, 413],
-		[0, 578, 242, 825],
+		[0, 583, 240, 825],
 	],
 };
 export const PACK_SOURCES = [join(import.meta.dir, "pack.ts"), PAINTER, BACKGROUND];
@@ -141,14 +142,16 @@ export const placeName = async ({ names, title }: { names: string[]; title: type
 			const top = baseline - (found.actualBoundingBoxAscent * size) / 100 - around;
 			const bottom = baseline + (found.actualBoundingBoxDescent * size) / 100 + around;
 			let [left, right] = [title.side, title.farSide];
+			const foot = baseline + (metrics(line.slice(0, title.foot)).actualBoundingBoxDescent * size) / 100 + around;
 			for (const [x0, y0, x1, y1] of title.taken) {
-				if (bottom <= y0! || top >= y1!) continue;
+				const low = x0! + x1! < 2 * title.centre ? foot : bottom;
+				if (low <= y0! || top >= y1!) continue;
 				if (x0! + x1! < 2 * title.centre) left = Math.max(left, x1!);
 				else right = Math.min(right, x0!);
 			}
 			least = Math.max(least, left + half);
 			most = Math.min(most, right - half);
-			return { baseline, half, top, bottom };
+			return { baseline, half, top, bottom, foot };
 		});
 		const ceiling = lines.length > 2 ? title.highest : title.ceiling;
 		if (least > most || rows[0]!.top < ceiling || rows.at(-1)!.bottom > title.floor) return null;
@@ -201,7 +204,7 @@ export const placeName = async ({ names, title }: { names: string[]; title: type
 			for (const [key, value] of Object.entries({ x1: ink.left, y1: ink.top, x2: ink.right, y2: ink.bottom })) colours.setAttribute(key, String(value));
 		const leaf = document.querySelector("#leaf")!;
 		const [left, top, right, bottom] = ["x1", "y1", "x2", "y2"].map((key) => Number(leaf.getAttribute(key)));
-		const boxes = rows.map((row) => ({ baseline: row.baseline, left: x - row.half, top: row.top, right: x + row.half, bottom: row.bottom }));
+		const boxes = rows.map((row) => ({ baseline: row.baseline, foot: row.foot, left: x - row.half, top: row.top, right: x + row.half, bottom: row.bottom }));
 		const box = {
 			left: Math.min(...boxes.map((one) => one.left)),
 			top: boxes[0]!.top,

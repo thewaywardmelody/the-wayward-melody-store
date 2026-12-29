@@ -121,6 +121,11 @@ describe("the picture of a worksheet pack", () => {
 		for (const step of steps) expect(step).toBeGreaterThanOrEqual(1.04);
 	}, 60_000);
 
+	test.each(["Complex Number Plane", "Organic Chemistry: Structure and Naming"])("%s stands low, over the flags and not over the sheet", async (topic) => {
+		const [found] = await maker.layout([topic]);
+		expect(found!.rows.at(-1)!.baseline).toBeGreaterThanOrEqual(565);
+	}, 60_000);
+
 	test("a colon always ends its line", async () => {
 		const [found] = await maker.layout(["Organic Chemistry: Structure and Naming"]);
 		expect(found!.lines.filter((line) => line.includes(": "))).toEqual([]);
@@ -149,7 +154,7 @@ describe("the picture of a worksheet pack", () => {
 		const found = await maker.layout(names);
 		const wrong = names.filter((_, at) => {
 			const one = found[at];
-			return !one || one.rows.some((row) => !inside(row) || TAKEN.some((taken) => overlaps(row, taken)));
+			return !one || one.rows.some((row) => !inside(row) || TAKEN.some((taken) => overlaps(taken.right < 540 ? { ...row, bottom: row.foot } : row, taken)));
 		});
 		expect(wrong).toEqual([]);
 	}, 120_000);
