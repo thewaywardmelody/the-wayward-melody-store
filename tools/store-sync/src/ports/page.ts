@@ -40,6 +40,7 @@ export const renderPage = (item: Item, images: string[], old: string | null, tod
 		["charm", JSON.stringify(item.charm ?? "")],
 		["file", JSON.stringify(`${item.id}.zip`)],
 		["metaTitle", JSON.stringify(item.searchTitle)],
+		["ai", lineOf(head, "ai") ?? "null"],
 		["draft", lineOf(head, "draft") ?? "true"],
 		["generated", "true"],
 	];

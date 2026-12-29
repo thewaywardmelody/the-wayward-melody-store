@@ -196,6 +196,18 @@ describe("pages", () => {
 		expect(await page("p1")).toBe(owned.replace("price: 10", "price: 20"));
 	});
 
+	test("a new page leaves the AI question open and a rewrite keeps the answer", async () => {
+		items = items.slice(0, 1);
+		await go();
+		expect(await page("p1")).toContain("ai: null");
+		const answered = (await page("p1")).replace("ai: null", 'ai: [{ part: "cover", amount: "most" }]');
+		await writeFile(join(dir, "content", "teachers", "maths", "p1", "index.md"), answered);
+		items[0] = { ...items[0]!, text: "Changed by the source." };
+		expect((await go()).failed).toEqual([]);
+		expect(await page("p1")).toContain("Changed by the source.");
+		expect(await page("p1")).toContain('ai: [{ part: "cover", amount: "most" }]');
+	});
+
 	test("a page store-sync did not make is never written", async () => {
 		items = items.slice(0, 1);
 		await mkdir(join(dir, "content", "teachers", "maths", "p1"), { recursive: true });
