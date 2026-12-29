@@ -58,57 +58,58 @@
     <p class="home-lede home-lede-tight">Not sure? <a href="/info/search/">Search for a topic</a>.</p>
 </section>
 
-{{/* Section 3: the Faction path. The six steps are ordered explicitly because
-     the section weights also contain the two side paths. */}}
-{{ $faction_ids := slice "explorers" "teachers" "quizmasters" "puzzlepages" "runaways" "gamiverses" }}
-{{ $aside_ids := slice "sneakpeeks" "magimerchants" }}
-{{ $purposes := dict
-    "explorers" "Stories, music and art to spark an interest."
-    "teachers" "Worksheets, lesson material and practice."
-    "quizmasters" "Quizzes and trivia to test what you know."
-    "puzzlepages" "Puzzles and logic challenges."
-    "runaways" "Escape rooms that combine it all."
-    "gamiverses" "Board games and video games."
-    "sneakpeeks" "The source files behind the work."
-    "magimerchants" "Physical goods and merchandise."
+{{/* The Factions as one path, in the order we teach them: the crests are the
+     kit's, each in its place's cloth and icon. */}}
+{{ $stops := slice
+    (dict "id" "explorers" "place" "stories" "crest" "triangle" "purpose" "Stories, music and art to spark an interest.")
+    (dict "id" "teachers" "place" "teaching" "crest" "square" "purpose" "Worksheets, lesson material and practice.")
+    (dict "id" "quizmasters" "place" "quizzes" "crest" "diamond" "purpose" "Quizzes and trivia to test what you know.")
+    (dict "id" "puzzlepages" "place" "puzzles" "crest" "hexagon" "purpose" "Puzzles and logic challenges.")
+    (dict "id" "runaways" "place" "escape" "crest" "star" "purpose" "Escape rooms that combine it all.")
+    (dict "id" "gamiverses" "place" "games" "crest" "circle" "purpose" "Board games and video games.")
 }}
-{{ $factions := slice }}
-{{ range $faction_ids }}
-    {{ $factions = $factions | append (dict "id" . "page" (site.GetPage (printf "/%s" .)) "purpose" (index $purposes .)) }}
-{{ end }}
-{{ $asides := slice }}
-{{ range $aside_ids }}
-    {{ $asides = $asides | append (dict "id" . "page" (site.GetPage (printf "/%s" .)) "purpose" (index $purposes .)) }}
-{{ end }}
+{{ $asides := dict "sneakpeeks" "The source files behind the work." "magimerchants" "Physical goods and merchandise." }}
 
 <section class="section home-path-section">
-    <h2 class="heading-decorations">A path, not a pile</h2>
+    <h2 class="heading-decorations">Follow the path</h2>
     <p class="home-lede">Every Faction is a step on the same path: spark an interest, practise it, test it, puzzle over it, escape into it, and finally play a game that uses it. Start wherever you are comfortable.</p>
-    <ol class="home-path remove-list-styling">
-        {{ range $factions }}
-        {{ $faction := . }}
-        {{ with $faction.page }}
-        <li>
-            <a class="home-path-card" href="{{ .RelPermalink }}">
-                <img class="home-path-icon" src="/media/factions/faction_{{ $faction.id }}.webp" width="128" height="128" alt="" loading="lazy" decoding="async">
-                <h3 class="home-path-title">{{ .Title }}</h3>
-                <p class="home-path-purpose">{{ $faction.purpose }}</p>
+    {{ $found := slice }}
+    {{ range $stops }}
+        {{ $stop := . }}
+        {{ with site.GetPage (printf "/%s" $stop.id) }}{{ $found = $found | append (merge $stop (dict "page" .)) }}{{ end }}
+    {{ end }}
+    {{/* One swing of the line per stop, from crest to crest, left and right. */}}
+    {{ $row := div 1000.0 (len $found | default 1) }}
+    {{ $line := "" }}
+    {{ range $index, $stop := $found }}
+        {{ $x := cond (eq (mod $index 2) 0) 92 868 }}
+        {{ $y := mul (add $index 0.5) $row }}
+        {{ if eq $index 0 }}
+            {{ $line = printf "M%d %.0f" $x $y }}
+        {{ else }}
+            {{ $from := cond (eq (mod $index 2) 0) 868 92 }}
+            {{ $bend := add (sub $y $row) (mul $row 0.66) }}
+            {{ $line = printf "%sC%d %.0f %d %.0f %d %.0f" $line $from $bend $x (sub $bend (mul $row 0.32)) $x $y }}
+        {{ end }}
+    {{ end }}
+    <ol class="faction-path">
+        {{ range $found }}
+        <li class="path-stop theme-{{ .place }}">
+            <a href="{{ .page.RelPermalink }}">
+                {{ partial "design/look/crest.html" (dict "shape" .crest) }}
+                <span>
+                    <h3>{{ .page.Title }}</h3>
+                    <p>{{ .purpose }}</p>
+                </span>
             </a>
         </li>
         {{ end }}
-        {{ end }}
+        <svg viewBox="0 0 960 1000" preserveAspectRatio="none" aria-hidden="true"><path vector-effect="non-scaling-stroke" d="{{ $line }}"/></svg>
     </ol>
     <ul class="home-path-asides remove-list-styling">
-        {{ range $asides }}
-        {{ $aside := . }}
-        {{ with $aside.page }}
-        <li>
-            <a class="home-path-card" href="{{ .RelPermalink }}">
-                <img class="home-path-icon" src="/media/factions/faction_{{ $aside.id }}.webp" width="128" height="128" alt="" loading="lazy" decoding="async">
-                <h3 class="home-path-title">{{ .Title }}</h3>
-                <p class="home-path-purpose">{{ $aside.purpose }}</p>
-            </a>
-        </li>
+        {{ range $id, $purpose := $asides }}
+        {{ with site.GetPage (printf "/%s" $id) }}
+        <li><a href="{{ .RelPermalink }}">{{ .Title }}</a>: {{ $purpose }}</li>
         {{ end }}
         {{ end }}
     </ul>
@@ -160,8 +161,8 @@
             <p>No subscription, no ads, no tracking, and no account needed to browse.</p>
         </li>
         <li class="home-promise">
-            <h3>Made by one person</h3>
-            <p>One independent maker designs the stories, games and worksheets. Nothing here is mass-produced.</p>
+            <h3>{{ i18n "sources_title" }}</h3>
+            <p>{{ i18n "sources_note" }}</p>
         </li>
     </ul>
 </section>

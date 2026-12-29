@@ -188,6 +188,10 @@
       text-align: left;
     }
 
+    .path-stop h3 {
+      font-size: 1.6rem;
+    }
+
     .path-stop .crest {
       --size: 7rem;
     }

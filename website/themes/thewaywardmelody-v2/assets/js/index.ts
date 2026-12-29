@@ -2,6 +2,7 @@
 //   product.ts           gallery, variant picker (single.html, products)
 //   bundled-products.ts  bundle buttons (section.html, bundle pages)
 //   search.ts, helpful-hat.ts keep their own layouts' bundles.
+import initCrests from "../design-kit/js/crest";
 import activateCharacterBubbles from "./character-bubble";
 import activateDynamicSections from "./dynamic-sections";
 import activateSparkTransitions from "./spark-transition";
@@ -27,3 +28,4 @@ activateDynamicSections();
 loadDynamicPromotions();
 loadSeasonalTheme();
 applySectionFilter();
+if (document.querySelector("[data-crest]")) initCrests();

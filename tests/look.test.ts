@@ -32,3 +32,17 @@ describe("the store keeps its addresses and prices", () => {
     expect(shop()).toEqual(before);
   });
 });
+
+describe("the home page", () => {
+  const stops = () => [...read("/").matchAll(/<li class="?path-stop[\s\S]*?href="?\/([a-z]+)\//g)].map((match) => match[1]);
+
+  test("is a path through the Factions, in order", () => {
+    expect(stops()).toEqual(["quizmasters", "puzzlepages"]);
+  });
+
+  test("says that the source files come along, and not who made it", () => {
+    expect(read("/")).toContain("You also get the editable source files.");
+    expect(read("/nl/")).toContain("Je krijgt ook de bewerkbare bronbestanden.");
+    expect(read("/")).not.toContain("Made by one person");
+  });
+});
