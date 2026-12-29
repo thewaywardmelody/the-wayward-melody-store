@@ -18,9 +18,9 @@ const SHARPNESS = 2;
 const TITLE = {
 	centre: 540,
 	drift: 100,
-	side: 130,
-	farSide: 950,
-	baselines: [600, 560, 545],
+	side: 70,
+	farSide: 1010,
+	baselines: [625, 600, 575, 560, 545],
 	fewerLines: 0.9,
 	floor: 668,
 	ceiling: 325,
@@ -28,7 +28,7 @@ const TITLE = {
 	size: 170,
 	smallest: 64,
 	step: 2,
-	leading: 0.9,
+	leading: 1.06,
 	white: 0.062,
 	edge: 0.014,
 	taken: [
@@ -159,7 +159,7 @@ export const placeName = async ({ names, title }: { names: string[]; title: type
 	const sizes = Array.from({ length: (title.size - title.smallest) / title.step + 1 }, (_, at) => title.size - at * title.step);
 
 	const largest = (words: string[], count: number) => {
-		const options = splits(words, count);
+		const options = splits(words, count).filter((lines) => !lines.some((line) => line.includes(": ")));
 		for (const size of sizes) {
 			const fitting = options.flatMap((lines) => title.baselines.flatMap((lowest) => placed(lines, size, lowest) ?? []).slice(0, 1));
 			const narrowness = (one: (typeof fitting)[number]) => Math.max(...one.rows.map((row) => row.half));
@@ -208,7 +208,7 @@ export const placeName = async ({ names, title }: { names: string[]; title: type
 			right: Math.max(...boxes.map((one) => one.right)),
 			bottom: boxes.at(-1)!.bottom,
 		};
-		return { box, rows: boxes, ink, gradient: { left: left!, top: top!, right: right!, bottom: bottom! }, size };
+		return { box, rows: boxes, ink, lines, gradient: { left: left!, top: top!, right: right!, bottom: bottom! }, size };
 	});
 };
 

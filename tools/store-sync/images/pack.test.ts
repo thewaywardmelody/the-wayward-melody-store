@@ -118,7 +118,13 @@ describe("the picture of a worksheet pack", () => {
 		const [found] = await maker.layout([topic]);
 		const steps = found!.rows.slice(1).map((row, at) => (row.baseline - found!.rows[at]!.baseline) / found!.size);
 		expect(steps.length).toBeGreaterThan(0);
-		for (const step of steps) expect(step).toBeGreaterThanOrEqual(0.88);
+		for (const step of steps) expect(step).toBeGreaterThanOrEqual(1.04);
+	}, 60_000);
+
+	test("a colon always ends its line", async () => {
+		const [found] = await maker.layout(["Organic Chemistry: Structure and Naming"]);
+		expect(found!.lines.filter((line) => line.includes(": "))).toEqual([]);
+		expect(found!.lines.some((line) => line.endsWith("Chemistry:"))).toBe(true);
 	}, 60_000);
 
 	test.each([
