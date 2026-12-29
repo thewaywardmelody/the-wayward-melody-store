@@ -1,13 +1,13 @@
 import { writeFile } from "node:fs/promises";
 import { crc32 } from "node:zlib";
 
-export const zipOf = async (path: string, files: Record<string, string>) => {
+export const zipOf = async (path: string, files: Record<string, string | Uint8Array>) => {
 	const local: Buffer[] = [];
 	const central: Buffer[] = [];
 	let offset = 0;
 	for (const [name, text] of Object.entries(files)) {
 		const nameBytes = Buffer.from(name);
-		const data = Buffer.from(text);
+		const data = Buffer.from(text as Uint8Array);
 		const head = Buffer.alloc(30);
 		head.writeUInt32LE(0x04034b50, 0);
 		head.writeUInt32LE(crc32(data), 14);

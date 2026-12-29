@@ -5,10 +5,12 @@ import { run } from "../src/core/run.ts";
 import type { Item } from "../src/core/types.ts";
 import { hugoPages } from "../src/ports/page.ts";
 import { fakeStore, sourceOf, tempDir } from "../test/helpers.ts";
+import { packZip } from "./pack-fixtures.ts";
 import { pictureMaker } from "./pictures.ts";
 import { wordsOf } from "./words.ts";
 
 const LIMIT = 40_000;
+const PACK_LIMIT = 150_000;
 const PAGE = join(import.meta.dir, "..", "..", "..", "website/content/puzzlepages/level-1/language/crossyllabi-pre-reader/crossyllabi-pre-reader-screenshot-1.webp");
 
 const item = async (more: Partial<Item> = {}): Promise<Item> => ({
@@ -25,7 +27,7 @@ const item = async (more: Partial<Item> = {}): Promise<Item> => ({
 	ai: [],
 	languages: ["en"],
 	charm: "lesson-material",
-	file: join(await tempDir(), "p.zip"),
+	file: await packZip(),
 	...more,
 });
 
@@ -46,9 +48,10 @@ const sizeOf = async (path: string) => {
 };
 
 const fits = async (path: string) => {
+	const pack = path.endsWith("-header.webp");
 	const [width, height, length] = await sizeOf(path);
-	expect([width, height]).toEqual([720, 550]);
-	expect(length).toBeLessThanOrEqual(LIMIT);
+	expect([width, height]).toEqual(pack ? [1080, 825] : [720, 550]);
+	expect(length).toBeLessThanOrEqual(pack ? PACK_LIMIT : LIMIT);
 };
 
 const failureOf = (work: Promise<unknown>) =>
@@ -99,10 +102,8 @@ describe("pictures", () => {
 
 	test("a sync puts both pictures on the page", async () => {
 		const dir = await tempDir();
-		const file = join(dir, "p.pdf");
-		await Bun.write(file, "content");
 		const result = await run({
-			source: sourceOf([await item({ file })]),
+			source: sourceOf([await item()]),
 			api: fakeStore().api,
 			pages: hugoPages(join(dir, "content")),
 			images: maker,

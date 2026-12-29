@@ -2,6 +2,7 @@ import { mkdtemp, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import type { Item } from "../src/core/types.ts";
+import { packZip } from "./pack-fixtures.ts";
 import { pictureMaker } from "./pictures.ts";
 
 const CONTENT = join(import.meta.dir, "..", "..", "..", "website", "content");
@@ -44,6 +45,8 @@ const SAMPLES: Array<[Item, string]> = [
 		join(PUZZLES, "cows-and-effox", "cows-and-effox-1.webp"),
 	],
 ];
+
+SAMPLES[0]![0].file = await packZip(SAMPLES[0]![1]);
 
 const TIMED = 20;
 

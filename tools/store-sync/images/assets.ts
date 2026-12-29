@@ -26,9 +26,11 @@ const art = (name: string) => dataUri(join(KIT, "art", name));
 
 const tokensOf = async (file: string) => (await readFile(join(KIT, "css", file), "utf8")).replace(/@font-face\s*\{[^}]*\}/g, "");
 
+export const displayFace = () => face("Astral Flourish", "AstralFlourish.woff2", 400);
+
 const load = async () => {
 	const faces = await Promise.all([
-		face("Astral Flourish", "AstralFlourish.woff2", 400),
+		displayFace(),
 		face("Lora", "Lora-Medium.woff2", 400),
 		face("Signika Negative", "SignikaNegative-Bold.woff2", 700),
 	]);
