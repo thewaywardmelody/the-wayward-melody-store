@@ -5,7 +5,7 @@
 import initCrests from "../design-kit/js/crest";
 import activateCharacterBubbles from "./character-bubble";
 import activateDynamicSections from "./dynamic-sections";
-import activateSparkTransitions from "./spark-transition";
+import sparkTransition from "../design-kit/js/spark-transition";
 import { loadDynamicPromotions } from "./promo-loader";
 import { loadSeasonalTheme } from "./seasonal-theme";
 import "../design-kit/js/page/chrome";
@@ -20,7 +20,7 @@ initSheetMusic();
 initNotes();
 activateHeadingOrnaments();
 activateCharacterBubbles();
-activateSparkTransitions();
+document.querySelectorAll<HTMLElement>("[data-spark-transition]").forEach(sparkTransition);
 activateDynamicSections();
 loadDynamicPromotions();
 loadSeasonalTheme();

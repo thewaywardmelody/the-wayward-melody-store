@@ -103,3 +103,27 @@ describe("the staff is the kit's", () => {
     expect(errors).toEqual([]);
   }, 30_000);
 });
+
+describe("the sparks are the kit's", () => {
+  test("the store draws no sparks of its own", () => {
+    const gone = ["assets/js/spark-transition.ts", "layouts/_partials/views/spark-transition.html"];
+    expect(gone.filter((file) => existsSync(join(THEME, file)))).toEqual([]);
+    expect(read("/")).toContain("edge-star");
+  });
+
+  for (const width of [360, 1440]) {
+    test(`at ${width} px no line of text stands among the stars above the footer`, async () => {
+      for (const { path } of SHOTS) {
+        const found = await visit(path, width, () => {
+          const band = document.querySelector(".spark-transition--footer")!.getBoundingClientRect();
+          const low = [...document.querySelectorAll("main :is(h1, h2, h3, p, li, a, button, input, summary)")]
+            .map((part) => part.getBoundingClientRect())
+            .filter((box) => box.height > 1 && box.width > 1)
+            .reduce((most, box) => Math.max(most, box.bottom), 0);
+          return { over: Math.max(0, Math.round(low - band.top)), across: Math.round(band.width) >= document.documentElement.clientWidth };
+        });
+        expect({ path, ...found }).toEqual({ path, over: 0, across: true });
+      }
+    }, 60_000);
+  }
+});

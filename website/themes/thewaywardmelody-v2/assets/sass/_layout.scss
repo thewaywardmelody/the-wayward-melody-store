@@ -172,101 +172,10 @@
     margin: auto;
   }
 
-  .spark-transition {
+  // The kit's star edges hang at both ends of the page, across its whole width.
+  .page-edge {
     position: relative;
-    overflow: hidden;
-    pointer-events: none;
-  }
-
-  // A background layer, not an empty strip: the field is full-bleed and sits
-  // behind the page copy, so the last sections run over the sparse top of the
-  // drift and only the foot of the page is pure starfield.
-  .spark-transition--footer {
-    position: absolute;
-    z-index: -1;
-    bottom: 0;
-    left: 50%;
-    width: 100vw;
-    height: clamp(26rem, 60vh, 48rem);
-    margin: 0;
-    transform: translateX(-50%);
-  }
-
-  // A short fallout, not a second footer. It sits behind the transparent header
-  // so the page opens with a few sparks and then gets out of the way.
-  .spark-transition--top {
-    position: absolute;
-    top: 0;
-    left: 0;
-    z-index: 0;
-    width: 100%;
-    height: clamp(6rem, 13vh, 9rem);
-    opacity: 0.72;
-  }
-
-  // The optional dark line has to carry the footer colour at full strength, so
-  // the whole band stops being dimmed when the fade is turned on.
-  .spark-transition--top[data-fade="true"] {
-    opacity: 1;
-  }
-
-  .spark-transition-svg {
-    display: block;
-    width: 100%;
-    height: 100%;
-  }
-
-  // One flat colour for the whole field: the sparks are the footer's own
-  // surface, so they blend into it wherever they cross the hard edge.
-  .spark-transition-bed,
-  .spark-transition-spark {
-    fill: var(--surface-sunken);
-  }
-
-  // A few sparks keep a colour in the upper half; the rest are the footer
-  // colour and carry the drift by size alone.
-  .spark-transition-spark--star {
-    fill: var(--star);
-    opacity: 0.9;
-  }
-
-  .spark-transition-spark--accent {
-    fill: var(--accent);
-    opacity: 0.65;
-  }
-
-  .spark-transition-spark--muted {
-    fill: var(--text-muted);
-    opacity: 0.5;
-  }
-
-  // A slow, tiny drift and sheen on the coloured accents only. It is paused
-  // until the field is on screen and off entirely when motion is reduced.
-  @media (prefers-reduced-motion: no-preference) {
-    .spark-transition-spark--float {
-      transform-box: fill-box;
-      transform-origin: 50% 50%;
-      animation: spark-drift 9s ease-in-out infinite;
-      animation-delay: calc(var(--spark-delay, 0) * -1s);
-      animation-play-state: paused;
-    }
-
-    .spark-transition[data-inview] .spark-transition-spark--float {
-      animation-play-state: running;
-    }
-  }
-
-  @keyframes spark-drift {
-    0%,
-    100% {
-      transform: translateY(0) rotate(0deg);
-      opacity: 0.55;
-    }
-
-    50% {
-      transform: translateY(-3px) rotate(4deg);
-      opacity: 1;
-    }
+    isolation: isolate;
   }
 
   .footer-finale {
@@ -393,7 +302,7 @@
 
   @media all and (max-width: $viewport-m) {
     .page {
-      padding: var(--space-m) var(--space-s) var(--space-xxl);
+      padding: var(--space-m) var(--space-s) var(--space-xxxl);
     }
 
   }
