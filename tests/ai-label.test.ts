@@ -1,5 +1,5 @@
 import { afterAll, describe, expect, test } from "bun:test";
-import { cpSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { dirname, join } from "node:path";
 
@@ -79,7 +79,7 @@ const page = (id: string, ai: string) =>
 const build = () => {
   for (const folder of ["data", "i18n"]) cpSync(join(WEBSITE, folder), join(site, folder), { recursive: true });
   cpSync(join(WEBSITE, "hugo.toml"), join(site, "hugo.toml"));
-  for (const file of ["info/faq/index.md", "info/faq/index.nl.md"]) put(`content/${file}`, readFileSync(join(CONTENT, file), "utf8"));
+  for (const file of ["info/faq/index.md", "info/faq/index.nl.md", "info/ai-levels/index.md", "info/ai-levels/index.nl.md"]) put(`content/${file}`, existsSync(join(CONTENT, file)) ? readFileSync(join(CONTENT, file), "utf8") : "");
   for (const suffix of ["md", "nl.md"]) {
     put(`content/shop/unanswered/index.${suffix}`, page("unanswered", "null"));
     for (const entry of CASES) put(`content/shop/${entry.id}/index.${suffix}`, page(entry.id, `[${entry.ai.join(", ")}]`));
@@ -90,7 +90,7 @@ const build = () => {
 };
 
 const built = (path: string) => readFileSync(join(site, "public", path, "index.html"), "utf8");
-const label = (path: string) => built(path).match(/<p class="?product-ai"? data-ai-level="?(\w+)"?>([^<]*)<\/p>/);
+const label = (path: string) => built(path).match(/<p class="?product-ai"? data-ai-level="?(\w+)"?><a [^>]*>([^<]*)<\/a><\/p>/);
 
 const headOf = (file: string) => {
   const head = readFileSync(join(CONTENT, file), "utf8").match(/^---\r?\n([\s\S]*?)\r?\n---/)?.[1];
@@ -118,6 +118,16 @@ describe("AI label on a product page", () => {
       expect(label(`nl/shop/${id}`)?.slice(1)).toEqual([level, nl]);
     });
   }
+
+  test("the label links to the page about the levels, in its own language", () => {
+    expect(built("shop/none")).toMatch(/product-ai"?[^>]*><a href="?[^" >]*\/info\/ai-levels\/"?>/);
+    expect(built("nl/shop/none")).toMatch(/product-ai"?[^>]*><a href="?[^" >]*\/nl\/info\/ai-levels\/"?>/);
+  });
+
+  test("that page explains every level", () => {
+    for (const word of ["Made without AI", "Light", "Medium", "Heavy"]) expect(built("info/ai-levels")).toContain(word);
+    for (const word of ["Gemaakt zonder AI", "Licht", "Gemiddeld", "Veel"]) expect(built("nl/info/ai-levels")).toContain(word);
+  });
 
   test("an unanswered page shows nothing", () => {
     expect(built("shop/unanswered")).not.toContain("product-ai");

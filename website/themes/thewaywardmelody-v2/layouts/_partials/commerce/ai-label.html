@@ -37,5 +37,5 @@
             {{- $line = printf "%s, %s" $line (i18n "product_ai_edited") -}}
         {{- end -}}
     {{- end -}}
-    <p class="product-ai" data-ai-level="{{ $level }}">{{ $line }}</p>
+    <p class="product-ai" data-ai-level="{{ $level }}"><a href="{{ "info/ai-levels/" | relLangURL }}">{{ $line }}</a></p>
 {{- end -}}
