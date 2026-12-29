@@ -397,13 +397,46 @@ other = "Versie {{ . }}"
 other = "Bijgewerkt op {{ . }}"
 
 [product_ai_none]
-other = "Er is geen AI gebruikt bij het maken van dit product."
+other = "Gemaakt zonder AI"
 
-[product_ai_assisted]
-other = "AI is als hulpmiddel gebruikt bij delen van het maakproces."
+[product_ai_light]
+other = "Licht AI-gebruik"
 
-[product_ai_some_assets]
-other = "Sommige onderdelen zijn met hulp van AI gemaakt."
+[product_ai_medium]
+other = "Gemiddeld AI-gebruik"
+
+[product_ai_heavy]
+other = "Veel AI-gebruik"
+
+[product_ai_edited]
+other = "met de hand bewerkt"
+
+[product_ai_and]
+other = "en"
+
+[product_ai_part_text]
+other = "de tekst"
+
+[product_ai_part_illustrations]
+other = "de illustraties"
+
+[product_ai_part_music]
+other = "de muziek"
+
+[product_ai_part_voice]
+other = "de stemmen"
+
+[product_ai_part_code]
+other = "de code"
+
+[product_ai_part_cover]
+other = "de omslag"
+
+[product_ai_part_textures]
+other = "de texturen"
+
+[product_ai_part_sounds]
+other = "de geluiden"
 
 [product_promise_pay]
 other = "✔️ Eén keer betalen, voor altijd gebruiken, op elke manier."

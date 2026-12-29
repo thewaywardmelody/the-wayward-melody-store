@@ -396,13 +396,46 @@ other = "Version {{ . }}"
 other = "Updated {{ . }}"
 
 [product_ai_none]
-other = "No AI was used in the creation of this product."
+other = "Made without AI"
 
-[product_ai_assisted]
-other = "AI was used as a tool in parts of the creation process."
+[product_ai_light]
+other = "Light AI use"
 
-[product_ai_some_assets]
-other = "Some assets were created with AI assistance."
+[product_ai_medium]
+other = "Medium AI use"
+
+[product_ai_heavy]
+other = "Heavy AI use"
+
+[product_ai_edited]
+other = "reworked by hand"
+
+[product_ai_and]
+other = "and"
+
+[product_ai_part_text]
+other = "the text"
+
+[product_ai_part_illustrations]
+other = "the illustrations"
+
+[product_ai_part_music]
+other = "the music"
+
+[product_ai_part_voice]
+other = "the voices"
+
+[product_ai_part_code]
+other = "the code"
+
+[product_ai_part_cover]
+other = "the cover"
+
+[product_ai_part_textures]
+other = "the textures"
+
+[product_ai_part_sounds]
+other = "the sounds"
 
 [product_promise_pay]
 other = "✔️ Pay once, use forever, however."

@@ -1,0 +1,41 @@
+{{- $uses := .Params.ai -}}
+{{- if reflect.IsSlice $uses -}}
+    {{- $mostParts := slice -}}
+    {{- $mostText := false -}}
+    {{- $allEdited := true -}}
+    {{- range $uses -}}
+        {{- $allEdited = and $allEdited (eq .edited true) -}}
+        {{- $isMost := eq .amount "most" -}}
+        {{- $mostText = or $mostText (and $isMost (eq .part "text")) -}}
+        {{- if and $isMost (in (slice "illustrations" "music" "voice" "code") .part) -}}
+            {{- $mostParts = $mostParts | append .part | uniq -}}
+        {{- end -}}
+    {{- end -}}
+
+    {{- $level := "light" -}}
+    {{- if not $uses -}}
+        {{- $level = "none" -}}
+    {{- else if or $mostText (ge (len $mostParts) 2) -}}
+        {{- $level = "heavy" -}}
+    {{- else if $mostParts -}}
+        {{- $level = "medium" -}}
+    {{- end -}}
+
+    {{- $names := slice -}}
+    {{- range $uses -}}
+        {{- $name := i18n (printf "product_ai_part_%s" .part) -}}
+        {{- if and (not $allEdited) (eq .edited true) -}}
+            {{- $name = printf "%s (%s)" $name (i18n "product_ai_edited") -}}
+        {{- end -}}
+        {{- $names = $names | append $name -}}
+    {{- end -}}
+
+    {{- $line := i18n (printf "product_ai_%s" $level) -}}
+    {{- if $names -}}
+        {{- $line = printf "%s: %s" $line (delimit $names ", " (printf " %s " (i18n "product_ai_and"))) -}}
+        {{- if $allEdited -}}
+            {{- $line = printf "%s, %s" $line (i18n "product_ai_edited") -}}
+        {{- end -}}
+    {{- end -}}
+    <p class="product-ai" data-ai-level="{{ $level }}">{{ $line }}</p>
+{{- end -}}

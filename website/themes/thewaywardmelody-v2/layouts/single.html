@@ -176,14 +176,7 @@
             </p>
             {{ end }}
 
-            {{ $ai_labels := dict
-                "none" (i18n "product_ai_none")
-                "assisted" (i18n "product_ai_assisted")
-                "some-assets" (i18n "product_ai_some_assets")
-            }}
-            {{ with index .Params "ai-usage" }}
-                {{ with index $ai_labels . }}<p class="product-ai">{{ . }}</p>{{ end }}
-            {{ end }}
+            {{ partial "commerce/ai-label.html" . }}
         </div>
 
         <div class="product-info-buy">
