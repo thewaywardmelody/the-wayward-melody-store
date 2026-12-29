@@ -1,0 +1,8 @@
+{{- $label := .Title -}}
+{{- if eq .Kind "taxonomy" }}{{ $label = i18n (printf "taxonomy%s" (title .Data.Plural)) | default .Title }}{{ end -}}
+{{- if eq .Kind "term" -}}
+  {{- if eq .Data.Plural "grades" }}{{ $label = printf "%s %s" (i18n "gradeShort") .Title }}
+  {{- else if eq .Data.Plural "languages" }}{{ $label = index hugo.Data.languages (lower .Title) | default (humanize .Title) }}
+  {{- else }}{{ $label = humanize .Title }}{{ end -}}
+{{- end -}}
+{{- return $label -}}

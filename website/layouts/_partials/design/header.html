@@ -1,0 +1,145 @@
+{{- $current := site.Params.surface | default "store" -}}
+{{- if site.Params.surfaceFromTheme -}}
+  {{- $current = .Params.theme | default $current -}}
+{{- end -}}
+{{- $hasSites := gt (len (where (hugo.Data.ecosystem.sites | default slice) "status" "live")) 0 -}}
+<header class="site-header">
+  {{- $centred := in (slice "store" "portal") $current }}
+  <div class="site-header-inner container"{{ if $centred }} data-layout="centred"{{ end }}>
+    {{- if $centred }}
+    {{ partial "design/nav.html" (dict "page" . "class" "site-nav site-nav-inline" "label" (i18n "primaryNav")) }}
+    <a class="dreamcatcher" href="{{ site.Home.RelPermalink }}"><img src="{{ "art/twwm_favicon_minimal.png" | relURL }}" alt="">{{ site.Title }}</a>
+    {{- else }}
+    <a class="wordmark" href="{{ site.Home.RelPermalink }}">
+      <span class="sigil" aria-hidden="true"></span>
+      <span class="wordmark-name">{{ site.Title }}</span>
+      <span class="wordmark-note">{{ i18n "partOf" }}</span>
+    </a>
+
+    {{- /* The links are inline only where there is certainly room. Below that
+           they live in the Menu dropdown, and on a phone in the full-screen
+           menu, so the row never wraps and the actions keep their words. */ -}}
+    {{ partial "design/nav.html" (dict "page" . "class" "site-nav site-nav-inline" "label" (i18n "primaryNav")) }}
+    {{- end }}
+
+    <div class="header-actions">
+      <a class="header-action header-action-icon" href="{{ partial "design/localized-url.html" (dict "page" . "path" "/search/") }}" title="{{ i18n "search" }}">
+        {{ partial "design/ui-icon.html" "search" }}
+        <span class="visually-hidden">{{ i18n "search" }}</span>
+      </a>
+
+      {{- if $hasSites }}
+      <details class="surface-picker">
+        <summary class="header-action" title="{{ i18n "surfaces" }}">
+          {{ partial "design/ui-icon.html" "surfaces" }}
+          <span>{{ i18n "surfaces" }}</span>
+          <span class="surface-caret" aria-hidden="true">▾</span>
+        </summary>
+        {{ partial "design/surface-menu.html" (dict "current" $current) }}
+      </details>
+      {{- end }}
+
+      {{- /* Language and look, in one small drawer. */}}
+      <details class="look-drawer">
+        <summary class="header-action" data-theme-toggle data-theme-current="dark" title="{{ i18n "lookAndLanguage" }}" aria-label="{{ i18n "lookAndLanguage" }}">
+          <span class="theme-toggle-icon theme-toggle-icon-dark">{{ partial "design/ui-icon.html" "moon" }}</span>
+          <span class="theme-toggle-icon theme-toggle-icon-light">{{ partial "design/ui-icon.html" "sun" }}</span>
+          <span class="theme-toggle-icon theme-toggle-icon-contrast">{{ partial "design/ui-icon.html" "contrast" }}</span>
+          {{- if gt (len hugo.Sites) 1 }}<span class="language-code" aria-hidden="true">{{ upper site.Language.Name }}</span>{{ end }}
+          <span class="surface-caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="look-panel">
+          {{- if gt (len hugo.Sites) 1 }}
+          {{ partial "design/language-menu.html" (dict "page" . "class" "menu-list language-menu") }}
+          {{- end }}
+      <div class="menu-themes">
+        <button type="button" data-theme-choice="light" aria-pressed="false">
+          {{ partial "design/ui-icon.html" "sun" }}<span>{{ i18n "themeLight" }}</span>
+        </button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">
+          {{ partial "design/ui-icon.html" "moon" }}<span>{{ i18n "themeDark" }}</span>
+        </button>
+        <button type="button" data-theme-choice="high-contrast" aria-pressed="false">
+          {{ partial "design/ui-icon.html" "contrast" }}<span>{{ i18n "themeHighContrast" }}</span>
+        </button>
+      </div>
+      <button class="still-toggle" type="button" data-still-toggle aria-pressed="false">
+        {{ partial "design/ui-icon.html" "still" }}<span>{{ i18n "standStill" }}</span>
+      </button>
+        </div>
+      </details>
+
+      <details class="site-menu">
+        <summary class="header-action">
+          {{ partial "design/ui-icon.html" "menu" }}
+          <span>{{ i18n "menu" }}</span>
+          <span class="surface-caret" aria-hidden="true">▾</span>
+        </summary>
+        <div class="site-menu-panel">
+          {{ partial "design/nav.html" (dict "page" . "label" (i18n "menu") "class" "site-nav site-nav-menu") }}
+        </div>
+      </details>
+    </div>
+
+    <button class="header-action header-action-icon menu-toggle" type="button"
+      data-menu-open aria-controls="site-menu-dialog" aria-expanded="false"
+      title="{{ i18n "menu" }}">
+      {{ partial "design/ui-icon.html" "menu" }}
+      <span class="visually-hidden">{{ i18n "menu" }}</span>
+    </button>
+  </div>
+
+</header>
+
+{{- /* The phone header collapses to one button that opens this full-screen
+       menu. A native <dialog> gives the focus trap, Escape and the backdrop. */ -}}
+<dialog class="site-menu-dialog" id="site-menu-dialog" data-menu-dialog aria-labelledby="site-menu-title">
+  <div class="site-menu-inner">
+    <div class="site-menu-top">
+      <p class="site-menu-title" id="site-menu-title">{{ site.Title }}</p>
+      <button class="header-action" type="button" data-menu-close>
+        {{ partial "design/ui-icon.html" "close" }}
+        <span>{{ i18n "close" }}</span>
+      </button>
+    </div>
+
+    {{ partial "design/nav.html" (dict "page" . "class" "site-nav site-nav-menu" "label" (i18n "primaryNav")) }}
+
+    <a class="menu-search" href="{{ partial "design/localized-url.html" (dict "page" . "path" "/search/") }}">
+      {{ partial "design/ui-icon.html" "search" }}
+      <span>{{ i18n "search" }}</span>
+    </a>
+
+    {{- if gt (len hugo.Sites) 1 }}
+    <div class="menu-group">
+      <h2 class="menu-group-title">{{ i18n "language" }}</h2>
+      {{ partial "design/language-menu.html" (dict "page" . "class" "menu-list language-menu") }}
+    </div>
+    {{- end }}
+
+    {{- if $hasSites }}
+    <div class="menu-group">
+      <h2 class="menu-group-title">{{ i18n "surfaces" }}</h2>
+      {{ partial "design/surface-menu.html" (dict "current" $current "class" "menu-list surface-menu") }}
+    </div>
+    {{- end }}
+
+    <div class="menu-group">
+      <h2 class="menu-group-title">{{ i18n "theme" }}</h2>
+      <div class="menu-themes">
+        <button type="button" data-theme-choice="light" aria-pressed="false">
+          {{ partial "design/ui-icon.html" "sun" }}<span>{{ i18n "themeLight" }}</span>
+        </button>
+        <button type="button" data-theme-choice="dark" aria-pressed="false">
+          {{ partial "design/ui-icon.html" "moon" }}<span>{{ i18n "themeDark" }}</span>
+        </button>
+        <button type="button" data-theme-choice="high-contrast" aria-pressed="false">
+          {{ partial "design/ui-icon.html" "contrast" }}<span>{{ i18n "themeHighContrast" }}</span>
+        </button>
+      </div>
+      <button class="still-toggle" type="button" data-still-toggle aria-pressed="false">
+        {{ partial "design/ui-icon.html" "still" }}<span>{{ i18n "standStill" }}</span>
+      </button>
+    </div>
+  </div>
+</dialog>

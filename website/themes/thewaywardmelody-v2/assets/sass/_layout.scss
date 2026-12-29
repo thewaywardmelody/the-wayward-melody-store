@@ -61,7 +61,7 @@
     filter: invert(1);
   }
 
-  html.light-mode .site-brand img {
+  html[data-theme="light"] .site-brand img {
     filter: none;
   }
 

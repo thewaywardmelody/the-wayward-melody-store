@@ -1,0 +1,66 @@
+@use "tokens" as *;
+
+@layer tokens {
+  .theme-general,
+  .theme-info,
+  .theme-dev {
+    --hue: 300;
+    --cloth-hue: 292;
+  }
+
+  .theme-explorers {
+    --hue: 240;
+    --cloth-hue: 240;
+  }
+
+  .theme-sneakpeeks {
+    --hue: 160;
+    --cloth-hue: 160;
+  }
+
+  .theme-teachers {
+    --hue: 80;
+    --cloth-hue: 80;
+  }
+
+  .theme-quizmasters {
+    --hue: 40;
+    --cloth-hue: 40;
+  }
+
+  .theme-puzzlepages {
+    --hue: 320;
+    --cloth-hue: 320;
+  }
+
+  .theme-runaways {
+    --hue: 0;
+    --cloth-hue: 0;
+  }
+
+  .theme-gamiverses {
+    --hue: 200;
+    --cloth-hue: 200;
+  }
+
+  .theme-magimerchants {
+    --hue: 120;
+    --cloth-hue: 120;
+  }
+
+  @each $level, $hue in $level-hue {
+    .block-level-#{$level} {
+      background-color: oklch(72% 0.14 $hue);
+      background-image: linear-gradient(160deg, oklch(88% 0.1 $hue), transparent 55%);
+      color: oklch(28% 0.085 $hue);
+    }
+
+    .badge-level-#{$level} {
+      --level-bg: oklch(72% 0.14 #{$hue});
+      --level-text: oklch(28% 0.085 #{$hue});
+      --level-border: oklch(58% 0.11 #{$hue});
+      --level-sheen: oklch(90% 0.09 #{$hue});
+      --level-highlight: oklch(97% 0.06 #{$hue});
+    }
+  }
+}

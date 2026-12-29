@@ -1,0 +1,470 @@
+pq-trivia {
+  --pq-font-heading: var(--font-display);
+  --pq-font-body: var(--font-body);
+}
+
+pq-trivia .pq-quiz {
+  background: none;
+}
+
+.quiz-stage:not(:fullscreen) {
+  padding: 1.9rem 2.2rem 1.2rem;
+}
+
+.quiz-stage {
+  border-radius: 4px;
+  background: var(--surface-raised);
+  --surface: var(--surface-raised);
+}
+
+.quiz-stage pq-trivia {
+  position: relative;
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-screen > .pq-meta-strip {
+  background: none;
+  color: var(--text-muted);
+  border: 0;
+}
+
+pq-trivia .pq-meta-icon {
+  display: none;
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-count {
+  color: var(--text);
+}
+
+pq-trivia .pq-settings-toggle {
+  color: inherit;
+  border-color: transparent;
+  background: none;
+}
+
+pq-trivia .pq-type-hint {
+  margin-block: var(--space-xs) var(--space-m);
+}
+
+pq-trivia .pq-answers {
+  gap: var(--space-s);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-answer {
+  min-height: 4rem;
+  border: 1px solid var(--border-strong);
+  border-radius: 12px;
+  background: var(--ground);
+  transition: transform var(--duration-m) var(--ease-out), border-color var(--duration-m);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-answer:hover {
+  transform: translateX(6px);
+  border-color: var(--line);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-answer:is([data-pq-selected="true"], [aria-pressed="true"]),
+pq-trivia .pq-quiz:not([data-themed]) .pq-answer[data-pq-correct="true"] {
+  border-color: var(--line);
+  box-shadow: inset 0 0 0 2px var(--line);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-answer-number {
+  width: 2.9rem;
+  height: 2.9rem;
+  border: 0;
+  border-radius: 0;
+  clip-path: var(--shape);
+  background: var(--star-1);
+  color: var(--ink);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-answers > :nth-child(4n + 2) .pq-answer-number {
+  background: var(--star-3);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-answers > :nth-child(4n + 3) .pq-answer-number {
+  background: var(--star-2);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-answers > :nth-child(4n + 4) .pq-answer-number {
+  background: var(--star-4);
+}
+
+/* The player's high contrast is black on white. This page's is dark, and native
+ * controls have to know. */
+pq-trivia [data-pq-display="high-contrast"] {
+  color-scheme: dark;
+}
+
+pq-trivia .pq-quiz:not([data-themed]) button.pq-sound {
+  border: 1px solid var(--border-strong);
+  background: var(--ground);
+  color: var(--text);
+  transition: border-color var(--duration-m);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) button.pq-sound:is(:hover, [data-pq-playing="true"]) {
+  border-color: var(--line);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-sound-mark {
+  background: var(--star-1);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-sound-mark::before {
+  background: var(--ink);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-answer[data-pq-correct="true"] .pq-answer-number,
+pq-trivia .pq-quiz:not([data-themed]) .pq-answer-score {
+  background: var(--star-1);
+  color: var(--ink);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-toolbar button:not(.pq-primary) {
+  border-color: transparent;
+  background: none;
+  color: var(--text-muted);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-toolbar button:not(.pq-primary):hover {
+  color: var(--accent);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-toolbar button.pq-primary,
+pq-trivia .pq-quiz:not([data-themed]) .pq-screen button.pq-primary {
+  background: var(--action);
+  color: var(--action-text);
+  border-color: transparent;
+  box-shadow: inset 0 0 0 3px var(--action), inset 0 0 0 4px color-mix(in oklab, var(--action-text) 42%, transparent);
+}
+
+.quiz-journey {
+  position: absolute;
+  z-index: 2;
+  inset-inline: 3rem;
+  height: 2.6rem;
+  pointer-events: none;
+}
+
+.quiz-journey[hidden] {
+  display: none;
+}
+
+.quiz-journey svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: none;
+  stroke: var(--staff-line);
+}
+
+.quiz-journey svg path {
+  stroke-width: 1.5;
+  vector-effect: non-scaling-stroke;
+}
+
+.quiz-journey i {
+  position: absolute;
+  left: 0;
+  top: 50%;
+  width: 22px;
+  height: 32px;
+  margin-top: -26px;
+  color: var(--line);
+  transform: translate(var(--x, 0), var(--lift, 0));
+  transition: transform 1.3s var(--ease-out);
+}
+
+.quiz-journey i::before {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: 0;
+  width: 15px;
+  height: 11px;
+  border-radius: 50%;
+  background: currentColor;
+  rotate: -18deg;
+}
+
+.quiz-journey i::after {
+  content: "";
+  position: absolute;
+  left: 12px;
+  bottom: 6px;
+  width: 2.5px;
+  height: 25px;
+  border-radius: 2px;
+  background: currentColor;
+}
+
+@media (max-width: 48rem) {
+  .quiz-stage {
+    --corner: 40px;
+  }
+
+  .quiz-stage:not(:fullscreen) {
+    padding: 1.4rem 1rem 1rem;
+  }
+
+  .quiz-journey {
+    inset-inline: 1.4rem;
+  }
+}
+
+/* The player's theme is unlayered. Anything that has to beat it must be too:
+   a rule inside @layer components loses however specific it is. */
+pq-trivia .pq-quiz:not([data-themed]) {
+  --pq-paper: var(--surface);
+  --pq-paper-deep: var(--surface-sunken);
+  --pq-slide: var(--surface-raised);
+  --pq-line: var(--border);
+  --pq-line-strong: var(--border-strong);
+  --pq-ink: var(--text);
+  --pq-muted: var(--text-muted);
+  --pq-accent: var(--accent);
+  --pq-accent-ink: var(--text-on-accent);
+  --pq-honey: var(--action);
+  --pq-honey-soft: color-mix(in oklab, var(--action) 22%, var(--surface-raised));
+  --pq-fern: var(--accent);
+  --pq-fern-soft: color-mix(in oklab, var(--accent) 20%, var(--surface-raised));
+  --pq-berry: var(--accent-contrast);
+  --pq-strip: var(--text-heading);
+  --pq-strip-ink: var(--surface);
+  --pq-pop: var(--surface-raised);
+  --pq-veil: color-mix(in oklab, var(--surface) 72%, transparent);
+  --pq-shadow-1: none;
+  --pq-shadow-2: var(--shadow);
+}
+
+pq-trivia .pq-quiz:not([data-themed]) .pq-screen {
+  background: transparent;
+}
+
+/* The clock says "3s", not "3S". */
+pq-trivia .pq-meta-clock {
+  text-transform: none;
+}
+
+/* On a phone the gear keeps its own corner, so the strip never drops it. */
+@media (max-width: 48rem) {
+  pq-trivia .pq-screen > .pq-meta-strip {
+    position: relative;
+    padding-inline-end: 3.25rem;
+  }
+
+  pq-trivia .pq-meta-strip .pq-settings-toggle {
+    position: absolute;
+    inset-block-start: 0;
+    inset-inline-end: 0;
+  }
+}
+
+/* A finished quiz needs no bar that is full. */
+pq-trivia .pq-screen-end .pq-progress {
+  display: none;
+}
+
+/* The page already sets the cover: title, description and facts. The start
+   screen keeps only the ways to play; the dev-only file loader, the seed line
+   and the duplicated key list go. */
+/* The player's start screen introduces the quiz: title, facts and keys. Keep
+   them; only the author-facing file loader is hidden on a public page. */
+pq-trivia .pq-screen-start .pq-insert {
+  display: none;
+}
+
+/* Each round ships its own inline hue (green, blue, …). This surface has one
+   faction colour, so the round variables follow the page's accent. They are
+   inline styles, hence !important. */
+pq-trivia .pq-quiz:not([data-themed]) .pq-screen {
+  --pq-accent: var(--accent) !important;
+  --pq-accent-ink: var(--text-on-accent) !important;
+  --pq-round-accent: var(--accent) !important;
+  --pq-round-shade: var(--accent) !important;
+}
+
+/* Viewport mode locks the player to the window, which fights a page that has
+   a header, a store strip and a help section under it. Let it grow here; the
+   fullscreen stage still gets the player's viewport layout. */
+.quiz-stage:not(:fullscreen) pq-trivia .pq-quiz[data-fit="window"],
+.quiz-stage:not(:fullscreen) pq-trivia .pq-quiz[data-fit="window"] .pq-screen {
+  height: auto;
+  min-height: 0;
+}
+
+/* Settings are a window over everything: above the header bar, and without the
+ * wandering note in front of them. */
+.site-main:has(.pq-settings-backdrop) {
+  z-index: 4;
+}
+
+body:has(.pq-settings-backdrop) .wayward-note {
+  visibility: hidden;
+}
+
+/* On a phone the five toolbar buttons share one row: going back is an arrow. */
+@media (max-width: 30rem) {
+  pq-trivia .pq-toolbar-row {
+    flex-wrap: nowrap;
+    gap: 0.2rem;
+    white-space: nowrap;
+  }
+
+  /* A phone zooms with two fingers: the three buttons of the game get the row. */
+  pq-trivia .pq-toolbar-row [data-pq-action^="font-"] {
+    display: none;
+  }
+
+  pq-trivia .pq-toolbar-row button {
+    min-width: var(--target);
+    padding-inline: 0.55rem;
+  }
+
+  pq-trivia .pq-toolbar-row [data-pq-action="prev"] .pq-action-label {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+  }
+}
+
+.quiz-top {
+  z-index: 2;
+  margin-block-start: -3rem;
+}
+
+.quiz-stage:has([data-pq-progress-bar="off"]) .quiz-journey {
+  display: none;
+}
+
+.quiz-stage:has([data-pq-seamless]) {
+  padding-inline: 0;
+  border-radius: 0;
+  background: none;
+  box-shadow: none;
+  --surface: inherit;
+}
+
+.quiz-stage:has([data-pq-seamless])::after {
+  content: none;
+}
+
+.quiz-stage pq-trivia .pq-quiz[data-pq-seamless] .pq-screen {
+  border: 0;
+  background: none;
+  box-shadow: none;
+}
+
+.quiz-stage:fullscreen {
+  overflow: hidden;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: var(--ground);
+  --surface: var(--ground);
+}
+
+.quiz-stage:fullscreen::after {
+  content: none;
+}
+
+.quiz-stage:fullscreen pq-trivia .pq-host,
+.quiz-stage:fullscreen pq-trivia {
+  height: 100%;
+  min-height: 0;
+}
+
+.quiz-stage:fullscreen pq-trivia .pq-quiz {
+  height: 100%;
+  min-height: 0;
+  padding: 0;
+}
+
+.quiz-stage:fullscreen pq-trivia .pq-quiz .pq-screen {
+  width: 100%;
+  height: 100%;
+  min-height: 0;
+  overflow: auto;
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+/* The gold frame is the page the quiz is written on: no second box in it. */
+.quiz-stage:not(:fullscreen) pq-trivia .pq-quiz:not([data-themed]) .pq-screen {
+  border: 0;
+  box-shadow: none;
+}
+
+/* Picture answers stand in a row, so every choice is on screen at once. */
+pq-trivia .pq-answers:has(img) {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+}
+
+pq-trivia .pq-quiz .pq-answers:has(img) .pq-answer {
+  flex-direction: column;
+  justify-content: center;
+}
+
+pq-trivia .pq-quiz .pq-answers:has(img) .pq-answer {
+  padding-inline: var(--space-xs);
+}
+
+/* The box around a picture needs a width of its own, or the picture has none. */
+pq-trivia .pq-quiz .pq-answers:has(img) .pq-answer :is(.pq-answer-text, .pq-media) {
+  width: 100%;
+}
+
+pq-trivia .pq-quiz .pq-answers:has(img) .pq-answer img {
+  width: 100%;
+  height: min(9rem, 18vh);
+  object-fit: contain;
+}
+
+/* The staff of the site does not run across a quiz that dresses itself. */
+.quiz-stage:has(.pq-quiz[data-themed]) .quiz-journey {
+  display: none;
+}
+
+/* A finished quiz leaves no empty room between its last words and the ending. */
+.quiz-stage:has(.ending:not([hidden])) pq-trivia,
+.quiz-stage:has(.ending:not([hidden])) pq-trivia .pq-quiz,
+.quiz-stage:has(.ending:not([hidden])) pq-trivia .pq-quiz .pq-screen {
+  min-height: 0;
+}
+
+.quiz-stage .ending {
+  margin-block: var(--space-s) 0;
+  text-align: center;
+}
+
+.ending-next {
+  margin-block: var(--space-m) var(--space-s);
+}
+
+/* In fullscreen the finish has to be reachable too. */
+.quiz-stage:fullscreen:has(.ending:not([hidden])) {
+  overflow: auto;
+}
+
+.quiz-stage:fullscreen:has(.ending:not([hidden])) pq-trivia,
+.quiz-stage:fullscreen:has(.ending:not([hidden])) pq-trivia .pq-host,
+.quiz-stage:fullscreen:has(.ending:not([hidden])) pq-trivia .pq-quiz,
+.quiz-stage:fullscreen:has(.ending:not([hidden])) pq-trivia .pq-quiz .pq-screen {
+  height: auto;
+}
+
+@media (max-width: 48rem) {
+  pq-trivia .pq-answers:has(img):has(> :nth-child(4)) {
+    grid-auto-flow: row;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+  }
+}

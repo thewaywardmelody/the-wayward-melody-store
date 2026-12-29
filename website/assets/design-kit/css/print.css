@@ -1,0 +1,145 @@
+/*
+ * shared-kit 1.1.0 — print
+ *
+ * Loaded with media="print" by the template, but written inside @layer print so
+ * a site that bundles it with the screen CSS keeps the layer order. `size: auto`
+ * lets the reader choose A4 or Letter in the dialog; the proof is checked at
+ * both. Paged.js is not part of the template; a running head is provided for a
+ * site that adds it.
+ */
+
+@layer print {
+  @page {
+    size: auto;
+    margin: 18mm 16mm;
+  }
+
+  /* Screen hiding lives in base.css: this sheet is fetched with
+     media="print" and never applies to the screen. The block inside
+     @media print below switches the same class back on for paper. */
+  .print-only {
+    display: none;
+  }
+
+  @media print {
+    html,
+    body {
+      background: var(--print-paper);
+      color: var(--print-ink);
+      font-size: 11pt;
+      line-height: 1.5;
+    }
+
+    body {
+      padding: 0;
+    }
+
+    .site-header,
+    .site-footer,
+    .sheet-music,
+    .spark-transition,
+    .skip-link,
+    .outlined::before,
+    .search-dialog,
+    .site-menu,
+    .look-drawer,
+    .header-actions,
+    .hero-actions,
+    .store-cta,
+    .copy-code {
+      display: none;
+    }
+
+    .site-main {
+      padding: 0;
+    }
+
+    .container {
+      width: auto;
+      max-width: none;
+      margin: 0;
+    }
+
+    a {
+      color: var(--print-ink);
+      text-decoration: underline;
+    }
+
+    a[href^="http"]::after {
+      content: " (" attr(href) ")";
+      font-family: var(--font-accent);
+      font-size: 0.8em;
+      color: var(--print-rule);
+      overflow-wrap: anywhere;
+    }
+
+    h1,
+    h2,
+    h3,
+    h4 {
+      break-after: avoid;
+      color: var(--print-ink);
+      text-shadow: none;
+    }
+
+    /* The screen divider is a spark on a hairline; on paper it is a rule. */
+    hr {
+      height: 0;
+      margin-block: 12pt;
+      background: none;
+      opacity: 1;
+      border-top: 1px solid var(--print-rule);
+      -webkit-mask-image: none;
+      mask-image: none;
+    }
+
+    p,
+    li,
+    blockquote {
+      orphans: 3;
+      widows: 3;
+    }
+
+    img,
+    figure,
+    table,
+    pre,
+    .callout,
+    .card {
+      break-inside: avoid;
+    }
+
+    img {
+      box-shadow: none;
+      filter: none;
+    }
+
+    .prose {
+      max-width: none;
+    }
+
+    .prose a {
+      text-decoration: underline;
+    }
+
+    .card {
+      border: 1px solid var(--print-rule);
+      background: transparent;
+    }
+
+    .print-running-head {
+      display: block;
+      position: fixed;
+      inset: 0 0 auto;
+      font-family: var(--font-accent);
+      font-size: 9pt;
+      color: var(--print-rule);
+      border-bottom: 1px solid var(--print-rule);
+      padding-bottom: 2mm;
+    }
+
+    .print-only {
+      display: block;
+    }
+  }
+}

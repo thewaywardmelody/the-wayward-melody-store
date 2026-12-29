@@ -1,0 +1,15 @@
+{{- $urls := dict -}}
+{{- range append (resources.Match "js/islands/*.ts") (resources.Match "design-kit/js/islands/*.ts") -}}
+  {{- $name := path.BaseName .Name -}}
+  {{- if ne $name "index" -}}
+    {{- $built := . | js.Build (dict "format" "esm" "target" "es2022" "minify" hugo.IsProduction) | fingerprint -}}
+    {{- $urls = merge $urls (dict $name $built.RelPermalink) -}}
+  {{- end -}}
+{{- end -}}
+{{- range slice "staff" "crest" "sky" "notes" "journey" }}
+<span hidden data-island="{{ . }}"></span>
+{{- end }}
+{{- if ge (partial "design/wildness.html" .).step 2 }}
+<span hidden data-island="wild"></span>
+{{- end }}
+<script type="application/json" data-islands>{{ $urls | jsonify | safeJS }}</script>

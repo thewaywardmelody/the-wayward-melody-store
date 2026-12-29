@@ -1,0 +1,45 @@
+{{- /*
+  shared-kit — boot.
+
+  Runs inline in the head, before the first stylesheet paints and before any
+  script loads, and resolves the page's display mode — a stored choice, the
+  operating system's preference, or the dark default — into `data-theme` on
+  <html>, so nothing flashes in the wrong mode. Tools get it from there:
+  js/page/host.ts, and design/tool.html for the very first draw.
+
+  The file is vendored by design:sync, so every wrapper boots the same way and
+  none of them has to remember the order. A site calls it once, in the head,
+  before design/head.html. `design:check` fails a site whose baseof has dropped
+  it, so it cannot be lost quietly.
+*/ -}}
+<script>
+  (function () {
+    var theme = "dark";
+    try {
+      var stored = localStorage.getItem("pq-theme");
+      if (stored === "light" || stored === "dark" || stored === "high-contrast") {
+        theme = stored;
+      } else if (window.matchMedia("(prefers-color-scheme: light)").matches) {
+        theme = "light";
+      }
+    } catch (error) {
+      /* Storage can be unavailable; the dark default stands. */
+    }
+    document.documentElement.dataset.theme = theme;
+    try {
+      if (localStorage.getItem("tww-still") === "on") document.documentElement.dataset.motion = "still";
+    } catch (error) {
+      /* Without storage the system setting decides. */
+    }
+    /* A page transition that gets cut off is no error worth reporting. */
+    var quiet = function (event) {
+      var transition = event.viewTransition;
+      if (!transition) return;
+      [transition.ready, transition.finished].forEach(function (promise) {
+        if (promise) promise.catch(function () {});
+      });
+    };
+    addEventListener("pagereveal", quiet);
+    addEventListener("pageswap", quiet);
+  })();
+</script>

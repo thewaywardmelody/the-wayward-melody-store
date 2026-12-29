@@ -30,7 +30,7 @@ const put = (path: string, content: string) => {
 };
 
 const build = () => {
-  for (const folder of ["data", "i18n"]) cpSync(join(WEBSITE, folder), join(site, folder), { recursive: true });
+  for (const folder of ["assets", "data", "i18n", "layouts"]) cpSync(join(WEBSITE, folder), join(site, folder), { recursive: true });
   cpSync(join(WEBSITE, "hugo.toml"), join(site, "hugo.toml"));
   for (const page of ["help", "faq", "contact"]) {
     for (const { suffix } of LANGUAGES) {

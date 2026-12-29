@@ -1,0 +1,5 @@
+{{- $surface := .surface | default (site.Params.surface | default "store") -}}
+<div class="card-band{{ with .level }} level-{{ . }}{{ end }}">
+  <span><span class="sigil" data-charm="{{ $surface }}" aria-hidden="true"></span>{{ .kind }}</span>
+  <span>{{ .topic }}{{ if and .topic .level }} · {{ end }}{{ with .level }}{{ i18n "levelLabel" }} {{ . }}{{ end }}</span>
+</div>

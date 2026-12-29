@@ -1,0 +1,9 @@
+{{- $current := .Data.Plural -}}
+<nav class="browse-ways" aria-label="{{ i18n "browseBy" }}">
+  <p>{{ i18n "browseBy" }}</p>
+  {{- range $plural, $_ := site.Taxonomies }}
+    {{- if ne $plural $current }}
+  <a class="button button-secondary" href="{{ printf "%s/" $plural | relLangURL }}">{{ i18n (printf "by%s" (title $plural)) | default (humanize $plural) }}</a>
+    {{- end }}
+  {{- end }}
+</nav>

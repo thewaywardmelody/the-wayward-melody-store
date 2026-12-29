@@ -1,0 +1,64 @@
+{{ partial "design/bar.html" . }}
+{{ partial "design/page-end.html" . }}
+<footer class="site-footer">
+  <div class="container">
+    <div class="site-footer-grid">
+      <div class="footer-brand">
+        <p class="footer-title">{{ site.Title }}</p>
+        <p class="footer-blurb">{{ site.Params.description }}</p>
+        <a class="footer-top" href="#main"><span aria-hidden="true">↑</span>{{ i18n "backToTop" }}</a>
+      </div>
+
+      <nav class="footer-nav" aria-labelledby="footer-explore">
+        <h2 class="footer-title" id="footer-explore">{{ i18n "footerExplore" }}</h2>
+        <ul class="footer-links">
+          {{- range site.Menus.main }}
+          {{- $url := partial "design/localized-url.html" (dict "page" $ "path" .URL) }}
+          {{- $name := .Name }}
+          {{- $target := $.Site.GetPage .URL }}
+          {{- if not $target }}{{ $target = hugo.Sites.Default.GetPage .URL }}{{ end }}
+          {{- with $target }}{{ $name = .Title }}{{ end }}
+          <li><a href="{{ $url }}">{{ $name }}</a></li>
+          {{- end }}
+          {{- with site.GetPage "/search/" }}
+          <li><a href="{{ .RelPermalink }}">{{ i18n "search" }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+
+      {{- with site.Taxonomies }}
+      <nav class="footer-nav" aria-labelledby="footer-browse">
+        <h2 class="footer-title" id="footer-browse">{{ i18n "footerBrowse" }}</h2>
+        <ul class="footer-links">
+          {{- range $plural, $_ := . }}
+          {{- with site.GetPage (printf "/%s" $plural) }}
+          <li><a href="{{ .RelPermalink }}">{{ .Title | humanize }}</a></li>
+          {{- end }}
+          {{- end }}
+        </ul>
+      </nav>
+      {{- end }}
+
+      <nav class="footer-nav" aria-labelledby="footer-site">
+        <h2 class="footer-title" id="footer-site">{{ i18n "footerSite" }}</h2>
+        <ul class="footer-links">
+          {{- if and site.Params.storeUrl (partial "design/is-live.html" "store") }}
+          <li><a href="{{ site.Params.storeUrl }}">{{ i18n "store" }}</a></li>
+          {{- end }}
+          <li><a href="{{ partial "design/localized-url.html" (dict "page" $ "path" "/licence/code/") }}">{{ i18n "codeLicence" }}</a></li>
+          <li><a href="{{ partial "design/localized-url.html" (dict "page" $ "path" "/licence/content/") }}">{{ i18n "contentLicence" }}</a></li>
+          {{- with site.Params.contactEmail }}
+          <li><a href="mailto:{{ . }}">{{ i18n "footerContact" }}</a></li>
+          {{- end }}
+        </ul>
+      </nav>
+    </div>
+
+    <div class="site-footer-bottom">
+      <p>{{ i18n "footerLicenceLine" }}</p>
+      <p>{{ i18n "footerEcosystem" }}</p>
+    </div>
+
+    {{ partial "design/gauge.html" . }}
+  </div>
+</footer>

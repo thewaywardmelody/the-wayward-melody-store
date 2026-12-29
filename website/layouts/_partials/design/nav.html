@@ -1,0 +1,19 @@
+{{- $page := .page -}}
+{{- $class := .class | default "site-nav" -}}
+{{- /* Desktop and mobile render two <nav> landmarks; distinct labels keep them
+       tellable apart in a screen reader's landmark list. */ -}}
+{{- $label := .label | default (i18n "primaryNav") -}}
+<nav class="{{ $class }}" aria-label="{{ $label }}">
+  <ul>
+    {{- range site.Menus.main }}
+    {{- $url := partial "design/localized-url.html" (dict "page" $page "path" .URL) }}
+    {{- $name := .Name }}
+    {{- $target := $page.Site.GetPage .URL }}
+    {{- if not $target }}{{ $target = hugo.Sites.Default.GetPage .URL }}{{ end }}
+    {{- with $target }}{{ $name = .Title }}{{ end }}
+    <li>
+      <a href="{{ $url }}"{{ if or ($page.IsMenuCurrent "main" .) ($page.HasMenuCurrent "main" .) }} aria-current="page"{{ end }}>{{ $name }}</a>
+    </li>
+    {{- end }}
+  </ul>
+</nav>

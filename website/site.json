@@ -1,0 +1,14 @@
+{
+  "id": "store",
+  "without": [
+    "layouts/_default",
+    "layouts/_shortcodes",
+    "layouts/quiz",
+    "layouts/search",
+    "layouts/404.html",
+    "layouts/robots.txt",
+    "layouts/taxonomy.html",
+    "layouts/term.html",
+    "data/characters.json"
+  ]
+}

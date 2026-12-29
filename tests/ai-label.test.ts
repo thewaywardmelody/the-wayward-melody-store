@@ -77,7 +77,7 @@ const page = (id: string, ai: string) =>
   `---\ntype: "product"\ntitle: "${id}"\nid: "${id}"\nprice: 0\nlanguage: "en"\nai: ${ai}\n---\n\nText.\n`;
 
 const build = () => {
-  for (const folder of ["data", "i18n"]) cpSync(join(WEBSITE, folder), join(site, folder), { recursive: true });
+  for (const folder of ["assets", "data", "i18n", "layouts"]) cpSync(join(WEBSITE, folder), join(site, folder), { recursive: true });
   cpSync(join(WEBSITE, "hugo.toml"), join(site, "hugo.toml"));
   for (const file of ["info/faq/index.md", "info/faq/index.nl.md", "info/ai-levels/index.md", "info/ai-levels/index.nl.md"]) put(`content/${file}`, existsSync(join(CONTENT, file)) ? readFileSync(join(CONTENT, file), "utf8") : "");
   for (const suffix of ["md", "nl.md"]) {

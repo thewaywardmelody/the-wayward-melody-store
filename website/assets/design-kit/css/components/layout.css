@@ -1,0 +1,220 @@
+@layer components {
+  /* ------------------------------------------------------------- responsive */
+
+  /* Below 48rem the header nav collapses into a native <details> disclosure,
+     which works without JavaScript. Above it the full row is shown; the
+     summary stays in the DOM but is not displayed. */
+
+  @media (max-width: 64rem) {
+    /* The ecosystem note is the first thing to go when the single row gets
+       tight; the wordmark keeps its own name at full size. */
+    .wordmark-note {
+      display: none;
+    }
+  }
+
+  @media (max-width: 56rem) {
+    /* The phone header is the wordmark and one button. Everything else lives in
+       the full-screen menu, so nothing wraps onto a second line. */
+    .site-nav-inline,
+    .header-actions {
+      display: none;
+    }
+
+    .menu-toggle {
+      display: inline-flex;
+    }
+  }
+
+  /* -------------------------------------------------------------- page shapes */
+  :where(.container) {
+    width: min(100% - 2 * var(--space-m), var(--content-width));
+    margin-inline: auto;
+  }
+
+  :where(.visually-hidden) {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    padding: 0;
+    margin: -1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+    white-space: nowrap;
+    border: 0;
+  }
+
+  /* The one place for the air between sections and around a heading. */
+  .sections > * + * {
+    margin-block-start: var(--space-section);
+  }
+
+  .sections > .breadcrumbs + * {
+    margin-block-start: 0;
+  }
+
+  .quiz-page-header + .sections {
+    padding-block-start: var(--space-section);
+  }
+
+  .sections > section > h2:first-child {
+    margin-block-end: var(--space-under-heading);
+  }
+
+  .page-header:has(> .flourish) {
+    margin-block-end: var(--space-heading);
+  }
+
+  :where(h1, h2) + .flourish,
+  :where(.page-header > .flourish + *) {
+    margin-block-start: var(--space-heading);
+  }
+
+  .sections > section > .card-grid + p {
+    margin-block-start: var(--space-heading);
+    text-align: center;
+  }
+
+  .page-header:has(> .flourish) {
+    max-width: none;
+    padding-block-end: 0;
+    text-align: center;
+  }
+
+  .page-header:has(> .flourish) h1 {
+    max-width: none;
+    margin-inline: auto;
+  }
+
+  .page-header:has(> .flourish) p {
+    margin-inline: auto;
+  }
+
+  :where(.card-grid) {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(min(100%, 19rem), 22rem));
+    justify-content: center;
+    align-items: start;
+    gap: 2rem;
+  }
+
+  :where(.prose-width) {
+    max-width: var(--measure);
+  }
+
+  /* A row of page-level actions. It always starts with air above it, so a
+     button never butts against the copy or the grid it follows. */
+  :where(.actions) {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-s);
+    margin-block-start: var(--space-xl);
+  }
+
+  :where(.actions .button) {
+    width: auto;
+  }
+}
+
+/* ------------------------------------------------------------------ search */
+
+.search-page {
+  max-width: 52rem;
+}
+
+.search-form {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--space-s);
+}
+
+.search-input {
+  flex: 1 1 18rem;
+  min-width: 0;
+  padding: var(--space-xs) var(--space-s);
+  border: var(--border-width) solid var(--border-strong);
+  border-radius: var(--radius-pill);
+  background: var(--surface-raised);
+  color: var(--text);
+  font-family: var(--font-accent);
+  font-size: var(--text-base);
+}
+
+.search-input::placeholder {
+  color: var(--text-muted);
+  opacity: 1;
+}
+
+.search-input:focus-visible {
+  border-color: var(--accent);
+  outline: var(--border-width) solid var(--accent);
+  outline-offset: 2px;
+}
+
+.search-status {
+  min-height: 1.5em;
+  margin-block: var(--space-l) 0;
+  color: var(--text-muted);
+  font-family: var(--font-accent);
+  font-size: var(--text-s);
+  font-style: italic;
+}
+
+.search-results {
+  display: grid;
+  gap: var(--space-l);
+  margin-block: var(--space-l) 0;
+  padding: 0;
+  list-style: none;
+}
+
+.search-result-title {
+  margin: 0 0 var(--space-xs);
+  font-size: var(--text-l);
+}
+
+.search-result-title a {
+  color: var(--text-heading);
+  text-decoration: none;
+}
+
+.search-result-title a:hover,
+.search-result-title a:focus-visible {
+  color: var(--accent);
+  text-decoration: underline;
+}
+
+.search-result-card {
+  padding: var(--space-m) var(--space-l);
+  border: var(--border-width) solid var(--border);
+  border-radius: var(--radius-m);
+  background: var(--surface-raised);
+}
+
+.search-result-meta {
+  margin: 0 0 var(--space-xs);
+  color: var(--text-muted);
+  font-family: var(--font-accent);
+  font-size: var(--text-xs);
+  font-style: italic;
+}
+
+.search-result-excerpt {
+  margin: 0;
+}
+
+.search-result mark {
+  padding: 0 0.12em;
+  border-radius: var(--radius-xs);
+  background: var(--accent);
+  color: var(--text-on-accent);
+}
+
+.search-more {
+  margin-block-start: var(--space-l);
+}
+
+.search-more[hidden] {
+  display: none;
+}

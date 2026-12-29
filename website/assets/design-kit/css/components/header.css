@@ -1,0 +1,287 @@
+@layer components {
+  /* ------------------------------------------------------------- skip link */
+
+  .skip-link {
+    position: absolute;
+    inset-inline-start: var(--space-s);
+    inset-block-start: calc(var(--space-s) * -8);
+    z-index: 100;
+    padding: var(--space-xs) var(--space-s);
+    border: var(--border-width) solid var(--action-border);
+    border-radius: var(--radius-xs);
+    background: var(--action);
+    color: var(--action-text);
+    font-family: var(--font-accent);
+    font-weight: 700;
+    text-decoration: none;
+    transition: inset-block-start var(--duration-m) var(--ease-out);
+  }
+
+  .skip-link:focus-visible {
+    inset-block-start: var(--space-s);
+  }
+
+  /* ----------------------------------------------------------------- shell */
+
+  .site-shell {
+    display: flex;
+    flex-direction: column;
+    min-height: 100vh;
+    min-height: 100dvh;
+  }
+
+  .site-main {
+    position: relative;
+    /* The spark field is a negative-z child of main. Main has to be a stacking
+       context of its own, or the body's background paints over the field. */
+    isolation: isolate;
+    overflow-x: clip;
+    flex: 1;
+    /* The top pad clears the header crest. The bottom pad is deliberate empty
+       runway: it pushes the footer down and keeps the last line of copy out of
+       the densest part of the field, on short pages most of all. */
+    padding-block: var(--space-xxl) var(--space-xxxl);
+    outline: none;
+  }
+
+  /* Full-bleed first sections meet the header; ordinary pages keep the
+     site-main breathing space above their title. */
+  .site-main > .hero:first-child,
+  .site-main > .quiz-page-header:first-child {
+    margin-block-start: calc(var(--space-xxl) * -1);
+  }
+
+  /* The first section after a full-bleed hero is not preceded by .stack's
+     sibling margin, so it needs the section rhythm on the container itself. */
+  .site-main > .hero + .container {
+    padding-block-start: var(--space-section);
+  }
+
+  /* ---------------------------------------------------------------- header */
+
+  /* The bar is the footer's colour, and the crest below it is the same field
+     upside down: the header sheds sparks into the page instead of ending at a
+     rule. No border: the dither is the seam. */
+  .site-header {
+    position: relative;
+    z-index: 3;
+    isolation: isolate;
+    background: var(--bar);
+    --text-muted: var(--bar-muted);
+    --accent: var(--bar-accent);
+    --initial: var(--bar-initial);
+    color: var(--text);
+  }
+
+  /* One row, always. Actions shrink to icons instead of dropping to a second
+     line; the phone breakpoint below turns the whole row into one menu button. */
+  .site-header-inner {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-s);
+    padding-block: var(--space-s);
+  }
+
+  .wordmark {
+    display: flex;
+    flex-direction: column;
+    gap: var(--space-xxxs);
+    position: relative;
+    margin-inline-end: auto;
+    padding-inline-start: 3.5rem;
+    color: var(--text-heading);
+    text-decoration: none;
+  }
+
+  .wordmark > .sigil {
+    position: absolute;
+    left: 0;
+    top: 50%;
+    translate: 0 -50%;
+    font-size: 2.7rem;
+    background: var(--accent);
+  }
+
+  .wordmark-name {
+    font-family: var(--font-display);
+    font-size: var(--text-m);
+    line-height: 1.1;
+  }
+
+  .wordmark-note {
+    font-family: var(--font-accent);
+    font-size: var(--text-xs);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .wordmark:hover .wordmark-name {
+    color: var(--accent);
+  }
+
+  .header-actions {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-xxs);
+    flex: none;
+  }
+
+  .header-action {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    gap: var(--space-xxs);
+    min-height: var(--target);
+    padding: var(--space-xxs) var(--space-s);
+    border: var(--border-width) solid transparent;
+    border-radius: var(--radius-pill);
+    background: none;
+    color: var(--text);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    line-height: 1.2;
+    text-decoration: none;
+    cursor: pointer;
+    transition:
+      border-color var(--duration-s) var(--ease-out),
+      color var(--duration-s) var(--ease-out),
+      background-color var(--duration-s) var(--ease-out),
+      transform var(--duration-m) var(--ease-spring);
+  }
+
+  .header-action:hover {
+    border-color: var(--line);
+    background: color-mix(in oklab, var(--accent) 10%, transparent);
+    color: var(--accent);
+  }
+
+  [open] > .header-action {
+    border-color: var(--line);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .header-action:hover {
+      transform: translateY(-1px);
+    }
+  }
+
+  .header-action .ui-icon {
+    transition: transform var(--duration-m) var(--ease-spring);
+  }
+
+  @media (hover: hover) and (pointer: fine) {
+    .header-action:hover .ui-icon {
+      transform: rotate(-8deg) scale(1.08);
+    }
+  }
+
+  .header-action-icon {
+    width: var(--target);
+    padding: 0;
+    border: 0;
+  }
+
+  .ui-icon {
+    width: 1.1rem;
+    height: 1.1rem;
+    flex: none;
+    fill: currentColor;
+  }
+
+
+  /* The visible icon is a fresh element every time the theme changes, so the
+     animation replays on each switch: a small pop, nothing more. */
+  @keyframes icon-pop {
+    from {
+      opacity: 0;
+      transform: scale(0.6) rotate(-25deg);
+    }
+
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+
+  .theme-toggle-icon {
+    display: none;
+    animation: icon-pop var(--duration-m) var(--ease-spring);
+  }
+
+  [data-theme-current="dark"] .theme-toggle-icon-dark,
+  [data-theme-current="light"] .theme-toggle-icon-light,
+  [data-theme-current="high-contrast"] .theme-toggle-icon-contrast {
+    display: inline-flex;
+  }
+
+  .header-action:active {
+    border-color: var(--action);
+    color: var(--text-heading);
+  }
+
+  .site-nav ul {
+    display: flex;
+    flex-wrap: nowrap;
+    align-items: center;
+    gap: var(--space-s) var(--space-m);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .site-nav li + li {
+    margin-top: 0;
+  }
+
+  .site-nav a {
+    position: relative;
+    display: inline-flex;
+    align-items: center;
+    min-height: var(--target);
+    padding: var(--space-xxs) var(--space-xxs);
+    color: var(--text);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    white-space: nowrap;
+    text-decoration: none;
+  }
+
+  /* A rule that draws itself under the link, from the left. The current page
+     keeps it drawn. */
+  .site-nav a::after {
+    content: "";
+    position: absolute;
+    inset-inline: var(--space-xxs);
+    inset-block-end: 0.35rem;
+    height: var(--border-width);
+    background: currentColor;
+    transform: scaleX(0);
+    transform-origin: left;
+    transition: transform var(--duration-m) var(--ease-out);
+  }
+
+  .site-nav a:hover,
+  .site-nav a:focus-visible {
+    color: var(--accent);
+  }
+
+  .site-nav-inline a:hover,
+  .site-nav-inline a[aria-current="page"] {
+    color: var(--initial);
+  }
+
+  .site-nav a:hover::after,
+  .site-nav a:focus-visible::after,
+  .site-nav a[aria-current="page"]::after {
+    transform: scaleX(1);
+  }
+
+  .site-nav a[aria-current="page"] {
+    color: var(--accent);
+  }
+}

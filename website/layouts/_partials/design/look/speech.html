@@ -1,0 +1,5 @@
+{{- $character := index hugo.Data.characters .character -}}
+<div class="speech">
+  <img src="{{ printf "art/%s" $character.image | relURL }}" width="{{ $character.width }}" height="{{ $character.height }}" alt="{{ $character.alt }}" loading="lazy" decoding="async">
+  <div class="speech-bubble">{{ .text }}</div>
+</div>

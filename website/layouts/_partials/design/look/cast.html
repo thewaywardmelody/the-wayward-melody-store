@@ -1,0 +1,5 @@
+{{- /* dict "character" (a key of data/characters.json) */ -}}
+{{- $character := index hugo.Data.characters .character -}}
+<div class="cast" data-island="cast" data-load="visible">
+  <img src="{{ printf "art/%s" $character.image | relURL }}" width="{{ $character.width }}" height="{{ $character.height }}" alt="{{ $character.alt }}" loading="lazy" decoding="async">
+</div>

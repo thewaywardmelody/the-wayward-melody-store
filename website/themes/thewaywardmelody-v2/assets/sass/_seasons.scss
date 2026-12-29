@@ -89,68 +89,68 @@
   // Parchment is 94.5% L, so a 72–82% accent nearly disappears on it. The
   // light-mode values drop into the 45–56% band: the particles and the chip
   // edge stay clearly visible without becoming heavy marks on the paper.
-  html.light-mode[data-season="new-year"],
-  html.light-mode[data-season="new-year"] body {
+  html[data-theme="light"][data-season="new-year"],
+  html[data-theme="light"][data-season="new-year"] body {
     --season-accent: oklch(52% 0.14 85);
   }
 
-  html.light-mode[data-season="winter"],
-  html.light-mode[data-season="winter"] body {
+  html[data-theme="light"][data-season="winter"],
+  html[data-theme="light"][data-season="winter"] body {
     --season-accent: oklch(48% 0.10 235);
   }
 
-  html.light-mode[data-season="valentine"],
-  html.light-mode[data-season="valentine"] body {
+  html[data-theme="light"][data-season="valentine"],
+  html[data-theme="light"][data-season="valentine"] body {
     --season-accent: oklch(52% 0.18 10);
   }
 
-  html.light-mode[data-season="easter"],
-  html.light-mode[data-season="easter"] body {
+  html[data-theme="light"][data-season="easter"],
+  html[data-theme="light"][data-season="easter"] body {
     --season-accent: oklch(52% 0.12 95);
   }
 
-  html.light-mode[data-season="mothers-day"],
-  html.light-mode[data-season="mothers-day"] body {
+  html[data-theme="light"][data-season="mothers-day"],
+  html[data-theme="light"][data-season="mothers-day"] body {
     --season-accent: oklch(52% 0.15 340);
   }
 
-  html.light-mode[data-season="spring"],
-  html.light-mode[data-season="spring"] body {
+  html[data-theme="light"][data-season="spring"],
+  html[data-theme="light"][data-season="spring"] body {
     --season-accent: oklch(52% 0.16 340);
   }
 
-  html.light-mode[data-season="fathers-day"],
-  html.light-mode[data-season="fathers-day"] body {
+  html[data-theme="light"][data-season="fathers-day"],
+  html[data-theme="light"][data-season="fathers-day"] body {
     --season-accent: oklch(46% 0.09 220);
   }
 
-  html.light-mode[data-season="summer"],
-  html.light-mode[data-season="summer"] body {
+  html[data-theme="light"][data-season="summer"],
+  html[data-theme="light"][data-season="summer"] body {
     --season-accent: oklch(52% 0.13 80);
   }
 
-  html.light-mode[data-season="back-to-school"],
-  html.light-mode[data-season="back-to-school"] body {
+  html[data-theme="light"][data-season="back-to-school"],
+  html[data-theme="light"][data-season="back-to-school"] body {
     --season-accent: oklch(50% 0.14 55);
   }
 
-  html.light-mode[data-season="animal-day"],
-  html.light-mode[data-season="animal-day"] body {
+  html[data-theme="light"][data-season="animal-day"],
+  html[data-theme="light"][data-season="animal-day"] body {
     --season-accent: oklch(46% 0.11 115);
   }
 
-  html.light-mode[data-season="halloween"],
-  html.light-mode[data-season="halloween"] body {
+  html[data-theme="light"][data-season="halloween"],
+  html[data-theme="light"][data-season="halloween"] body {
     --season-accent: oklch(52% 0.16 45);
   }
 
-  html.light-mode[data-season="sinterklaas"],
-  html.light-mode[data-season="sinterklaas"] body {
+  html[data-theme="light"][data-season="sinterklaas"],
+  html[data-theme="light"][data-season="sinterklaas"] body {
     --season-accent: oklch(50% 0.16 25);
   }
 
-  html.light-mode[data-season="christmas"],
-  html.light-mode[data-season="christmas"] body {
+  html[data-theme="light"][data-season="christmas"],
+  html[data-theme="light"][data-season="christmas"] body {
     --season-accent: oklch(45% 0.10 150);
   }
 }
@@ -276,7 +276,7 @@
 
   // On parchment the same accent at 0.68 reads as dust rather than weather;
   // dark paper needs no help.
-  html.light-mode .seasonal-effects .seasonal-particle {
+  html[data-theme="light"] .seasonal-effects .seasonal-particle {
     --season-opacity: 0.82;
   }
 

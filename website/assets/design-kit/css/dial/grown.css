@@ -1,0 +1,260 @@
+/* What grows on the wild half of the dial. Only pages that want it load this. */
+@layer components {
+  .wild-behind {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    overflow: hidden;
+    pointer-events: none;
+    color: var(--tint);
+  }
+
+  .wild-behind .rings-far {
+    position: absolute;
+    width: 1800px;
+    height: 1800px;
+    opacity: 0.75;
+  }
+
+  .wild-behind .ring {
+    fill: none;
+    stroke: var(--tint);
+    stroke-width: 1.2;
+    opacity: 0.3;
+  }
+
+  .wild-behind .mark {
+    position: absolute;
+    width: calc(2 * var(--reach));
+    height: calc(2 * var(--reach));
+    opacity: 0.8;
+  }
+
+  .wild-behind .mark svg {
+    display: block;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
+  .wild-behind .sign-fill {
+    fill: currentColor;
+  }
+
+  .wild-behind .boat .hull {
+    fill: var(--surface-raised);
+  }
+
+  .wild-behind .boat .sail {
+    fill: var(--star-1);
+  }
+
+  .crest > .grove {
+    z-index: -1;
+  }
+
+  .grove .gold {
+    fill: var(--line);
+  }
+
+  .grove .leaf {
+    fill: var(--gauge-leaf);
+  }
+
+  .grove .vine {
+    fill: none;
+    stroke: var(--gauge-leaf);
+    stroke-linecap: round;
+  }
+
+  .grove .gold-line {
+    fill: none;
+    stroke: var(--line);
+  }
+
+  .grove .hole {
+    fill: var(--surface);
+  }
+
+  .horizon {
+    display: block;
+    width: 100%;
+    height: clamp(18rem, 33vw, 32rem);
+    margin-bottom: -1px;
+  }
+
+  .horizon .dusk-1 { stop-color: var(--dusk-1); }
+  .horizon .dusk-2 { stop-color: var(--dusk-2); }
+  .horizon .dusk-3 { stop-color: var(--dusk-3); }
+  .horizon .sun { fill: url(#dusk); }
+  .horizon .sun-line { fill: none; stroke: var(--dusk-line); stroke-width: 1.4; opacity: 0.45; }
+  .horizon .ray { fill: none; stroke: var(--line); stroke-width: 2.6; stroke-linecap: round; }
+  .horizon .ridge.far { fill: var(--ridge-far); }
+  .horizon .ridge.near { fill: var(--bar); }
+
+  .cipher {
+    display: block;
+    width: min(34rem, 100%);
+    margin: var(--space-m) auto 0;
+  }
+
+  .cipher .sign-line {
+    fill: none;
+    stroke: var(--bar-initial, var(--line));
+    stroke-width: 1.5;
+    stroke-linecap: round;
+  }
+
+  .cipher .sign-fill {
+    fill: var(--bar-initial, var(--line));
+  }
+
+  html[data-theme="high-contrast"] :is(.horizon, .cipher),
+html[data-theme="high-contrast"] :is(.wild-behind, .grove) {
+    display: none;
+  }
+
+  .wild-behind .dive {
+    height: calc(var(--reach) * 1.45);
+    overflow: hidden;
+    border-bottom: 1.7px solid currentColor;
+    border-image: linear-gradient(90deg, transparent 20%, currentColor 35% 65%, transparent 80%) 1;
+  }
+
+  .wild-behind .dive svg {
+    height: calc(2 * var(--reach));
+  }
+
+  .firefly {
+    position: absolute;
+    width: 5px;
+    height: 5px;
+    border-radius: 50%;
+    background: var(--star-1);
+    box-shadow: 0 0 9px 3px var(--lit-gold);
+    opacity: 0;
+  }
+
+  .sprouts {
+    fill: var(--gauge-leaf);
+    opacity: 0.7;
+  }
+
+  .perched {
+    position: absolute;
+    width: 58px;
+    height: 58px;
+    margin: -43px 0 0 -29px;
+    overflow: visible;
+    fill: var(--line);
+  }
+
+  .perched .turner {
+    transform: scaleX(var(--in));
+  }
+
+  .perched .hole {
+    fill: var(--surface);
+  }
+
+  .perched .wing {
+    opacity: 0;
+    transform-origin: -4px -6px;
+  }
+
+  .perched .legs {
+    stroke: var(--line);
+    stroke-width: 2;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    html:not([data-motion="still"]) .alive.drift svg {
+      animation: grown-drift 9s ease-in-out var(--wait) infinite alternate;
+    }
+
+    html:not([data-motion="still"]) .alive.glide svg {
+      animation: grown-glide 21s ease-in-out var(--wait) infinite alternate;
+    }
+
+    html:not([data-motion="still"]) .alive.glimmer svg {
+      animation: grown-glimmer 11s ease-in-out var(--wait) infinite;
+    }
+
+    html:not([data-motion="still"]) .alive.rock svg {
+      animation: grown-rock 6s ease-in-out var(--wait) infinite alternate;
+      transform-origin: 50% 70%;
+    }
+
+    html:not([data-motion="still"]) .alive.dive svg {
+      animation: grown-dive 26s ease-in-out var(--wait) infinite;
+    }
+
+    html:not([data-motion="still"]) .firefly {
+      animation: grown-firefly 19s ease-in-out var(--wait) infinite;
+    }
+
+    html:not([data-motion="still"]) .perched {
+      animation:
+        grown-arrive 2.2s cubic-bezier(0.2, 0.7, 0.3, 1) calc(1.4s + var(--wait)) backwards,
+        grown-visit 34s ease-in-out calc(4s + var(--wait)) infinite;
+    }
+
+    html:not([data-motion="still"]) .perched .turner {
+      animation: grown-face 34s steps(1) calc(4s + var(--wait)) infinite;
+    }
+
+    html:not([data-motion="still"]) .perched .wing {
+      animation:
+        grown-flap 0.34s linear infinite,
+        grown-wing 34s steps(1) calc(4s + var(--wait)) infinite;
+    }
+
+    html:not([data-motion="still"]) :is(.alive svg, .firefly, .perched, .perched *) {
+      animation-play-state: paused;
+    }
+
+    html:not([data-motion="still"]) :is(.alive.seen svg, .firefly.seen, .perched.seen, .perched.seen *) {
+      animation-play-state: running;
+    }
+  }
+
+  @keyframes grown-drift { to { transform: translateX(11px); } }
+  @keyframes grown-glide { to { transform: translate(34px, -14px); } }
+  @keyframes grown-glimmer { 50% { opacity: 0.25; } }
+  @keyframes grown-rock { from { transform: rotate(-4deg); } to { transform: rotate(4deg) translateX(8px); } }
+  @keyframes grown-dive { 0%, 46% { transform: none; } 58%, 82% { transform: translateY(100%); } 96%, 100% { transform: none; } }
+  @keyframes grown-firefly {
+    10% { opacity: 0.9; }
+    24% { opacity: 0.1; transform: translate(26px, -34px); }
+    38% { opacity: 0.9; }
+    54% { opacity: 0; transform: translate(70px, -12px); }
+    100% { transform: translate(70px, -12px); }
+  }
+  @keyframes grown-arrive { from { opacity: 0; transform: translate(calc(var(--out) * 240px), -110px); } }
+  @keyframes grown-visit {
+    0%, 20% { transform: none; }
+    21% { transform: translate(calc(var(--out) * 9px), -20px); }
+    22%, 62% { opacity: 1; transform: translate(calc(var(--out) * 18px), 0); }
+    69% { opacity: 0; transform: translate(calc(var(--out) * 260px), -130px); }
+    73% { opacity: 0; transform: translate(calc(var(--out) * 240px), -110px); }
+    82%, 100% { opacity: 1; transform: none; }
+  }
+  @keyframes grown-face {
+    0% { transform: scaleX(var(--in)); }
+    20% { transform: scaleX(var(--out)); }
+    73%, 100% { transform: scaleX(var(--in)); }
+  }
+  @keyframes grown-wing {
+    0%, 19.9% { opacity: 0; }
+    20%, 21.9% { opacity: 1; }
+    22%, 61.9% { opacity: 0; }
+    62%, 81.4% { opacity: 1; }
+    81.5%, 100% { opacity: 0; }
+  }
+  @keyframes grown-flap { 50% { transform: scaleY(-0.35); } }
+}

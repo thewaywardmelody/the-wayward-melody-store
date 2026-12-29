@@ -1,0 +1,105 @@
+/*
+ * shared-kit — surfaces
+ *
+ * Values only. A surface class sets the two hues every semantic token reads:
+ * --hue is the place's own accent, --cloth-hue its cloth. The shape and the
+ * icon of each place are in parts/art.css.
+ */
+
+@layer tokens {
+  .theme-store {
+    --hue: 300;
+    --cloth-hue: 292;
+    --shape: circle(50%);
+  }
+
+  .theme-games {
+    --hue: 195;
+    --cloth-hue: 205;
+    --shape: circle(50%);
+  }
+
+  .theme-puzzles {
+    --hue: 325;
+    --cloth-hue: 325;
+    --shape: polygon(25% 6%, 75% 6%, 100% 50%, 75% 94%, 25% 94%, 0 50%);
+  }
+
+  .theme-quizzes {
+    --hue: 45;
+    --cloth-hue: 24;
+    --shape: polygon(50% 0, 100% 50%, 50% 100%, 0 50%);
+  }
+
+  .theme-escape {
+    --hue: 10;
+    --cloth-hue: 355;
+    --shape: polygon(50% 0, 65% 31%, 100% 38%, 76% 63%, 81% 98%, 50% 82%, 19% 98%, 24% 63%, 0 38%, 35% 31%);
+  }
+
+  .theme-stories {
+    --hue: 240;
+    --cloth-hue: 255;
+    --shape: polygon(50% 0, 100% 94%, 0 94%);
+  }
+
+  .theme-teaching {
+    --hue: 130;
+    --cloth-hue: 160;
+    --shape: inset(6% round 22%);
+  }
+
+  .theme-portal {
+    --hue: 285;
+    --cloth-hue: 292;
+    --shape: circle(50%);
+  }
+
+  .theme-music {
+    --hue: 170;
+    --cloth-hue: 185;
+    --shape: circle(50%);
+  }
+
+  .theme-curriculum {
+    --hue: 90;
+    --cloth-hue: 120;
+    --shape: inset(6% round 22%);
+  }
+
+  .theme-universe {
+    --hue: 265;
+    --cloth-hue: 280;
+    --shape: polygon(50% 0, 65% 31%, 100% 38%, 76% 63%, 81% 98%, 50% 82%, 19% 98%, 24% 63%, 0 38%, 35% 31%);
+  }
+
+  .level-1 {
+    --level-bg: oklch(80% 0.13 80);
+    --level-text: oklch(24% 0.08 80);
+  }
+
+  .level-2 {
+    --level-bg: oklch(80% 0.13 40);
+    --level-text: oklch(24% 0.08 40);
+  }
+
+  .level-3 {
+    --level-bg: oklch(80% 0.13 0);
+    --level-text: oklch(24% 0.08 0);
+  }
+
+  .level-4 {
+    --level-bg: oklch(80% 0.13 320);
+    --level-text: oklch(24% 0.08 320);
+  }
+
+  .level-5 {
+    --level-bg: oklch(80% 0.13 280);
+    --level-text: oklch(24% 0.08 280);
+  }
+
+  .level-6 {
+    --level-bg: oklch(80% 0.13 240);
+    --level-text: oklch(24% 0.08 240);
+  }
+}

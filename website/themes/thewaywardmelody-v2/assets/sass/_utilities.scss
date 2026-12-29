@@ -111,7 +111,7 @@ $heights: (
     text-shadow: calc(var(--space-xxxs) * -1) var(--space-xxxs) var(--surface);
   }
 
-  html.light-mode .text-shadow {
+  html[data-theme="light"] .text-shadow {
     text-shadow: calc(var(--space-xxxs) * -1) var(--space-xxxs) var(--border);
   }
 
@@ -704,8 +704,8 @@ $heights: (
     font-size: var(--space-l);
   }
 
-  html.light-mode .icon,
-  html.light-mode .icon-big,
+  html[data-theme="light"] .icon,
+  html[data-theme="light"] .icon-big,
   .mode-light .icon,
   .mode-light .icon-big {
     filter: none;

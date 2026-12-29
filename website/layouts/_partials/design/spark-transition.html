@@ -1,0 +1,26 @@
+{{- /*
+  The star edge: hearts of the first row on the edge, each row a little looser.
+
+  footer — the last child of <main class="site-main">. top — the first child, under the bar.
+  Params, passed as a dict: variant footer (default) | top, context the page.
+  The shape and the stars that pulse are made at build time by design/edge.html.
+*/ -}}
+{{- $page := . -}}
+{{- $variant := "footer" -}}
+{{- if reflect.IsMap . -}}
+  {{- $variant = .variant | default "footer" -}}
+  {{- with .context }}{{ $page = . }}{{ end -}}
+{{- end -}}
+{{- if not (in (slice "footer" "top") $variant) }}{{ $variant = "footer" }}{{ end -}}
+{{- $seed := cond (eq $variant "top") 4 23 -}}
+{{- $wild := partial "design/wildness.html" $page -}}
+{{- $edge := partialCached "design/edge.html" (dict "value" $wild.value "seed" $seed "gap" 24 "depth" 128 "width" 1440) $seed $wild.value -}}
+<div class="spark-transition spark-transition--{{ $variant }}"
+     data-spark-transition
+     data-island="sparks"
+     style="{{ printf "--edge:url(%s)" $edge.url | safeCSS }}"
+     aria-hidden="true">
+  {{- range $edge.lit }}
+  <svg class="edge-star tone-{{ .tone }}" viewBox="-15 -15 30 30" style="{{ printf "--x:%spx;--y:%spx;--size:%spx;--lean:%sdeg;--wait:-%ss" .x .y .size .lean .wait | safeCSS }}"><path d="{{ $edge.star }}"/></svg>
+  {{- end }}
+</div>

@@ -1,0 +1,158 @@
+@layer components {
+  .crest {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: var(--size, 11rem);
+    aspect-ratio: 1;
+  }
+
+  .crest > svg {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    overflow: visible;
+  }
+
+  .crest .ring {
+    fill: none;
+    stroke: var(--tint);
+    stroke-width: 1.2;
+    opacity: 0.35;
+  }
+
+  .crest .cloth {
+    fill: var(--cloth);
+  }
+
+  .crest .rule {
+    fill: none;
+    stroke: var(--line);
+    stroke-linejoin: round;
+  }
+
+  .crest .tip {
+    fill: var(--star-1);
+  }
+
+  .crest > .sigil {
+    font-size: calc(var(--size, 11rem) * 0.47);
+    background: var(--foil);
+  }
+
+  .crest .shine {
+    position: absolute;
+    width: calc(var(--size, 11rem) * 0.47);
+    height: calc(var(--size, 11rem) * 0.47);
+    mask: var(--place-icon);
+    overflow: hidden;
+  }
+
+  .crest .shine::after {
+    content: "";
+    position: absolute;
+    inset: -20% 105% -20% -65%;
+    background: linear-gradient(100deg, transparent, var(--glint), transparent);
+    animation: shine 11s ease-in-out infinite;
+  }
+
+  .crest .light {
+    position: absolute;
+    z-index: -1;
+    inset: -42%;
+    background: radial-gradient(closest-side, var(--glow), transparent);
+    animation: breathe 9s ease-in-out infinite;
+  }
+
+  .star-1 {
+    --tone: var(--star-1);
+  }
+
+  .star-2 {
+    --tone: var(--star-2);
+  }
+
+  .star-3 {
+    --tone: var(--star-3);
+  }
+
+  .star-4 {
+    --tone: var(--star-4);
+  }
+
+  .blink {
+    fill: var(--tone);
+    transform-box: fill-box;
+    transform-origin: center;
+    animation: twinkle var(--time, 6s) ease-in-out infinite;
+    animation-delay: calc(var(--wait, 0) * -1s);
+  }
+
+  [data-sky] {
+    position: relative;
+    isolation: isolate;
+  }
+
+  .sky {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    pointer-events: none;
+  }
+
+  .sky .spark {
+    position: absolute;
+    font-size: var(--size);
+    background: var(--tone);
+    animation: twinkle var(--time) ease-in-out infinite;
+    animation-delay: calc(var(--wait) * -1s);
+  }
+
+  .floating-note {
+    position: fixed;
+    z-index: 9;
+    width: 1.5rem;
+    height: 2rem;
+    margin: -2rem 0 0 -0.7rem;
+    fill: var(--tone);
+    pointer-events: none;
+    animation: rise 1.5s ease-out forwards;
+  }
+
+  html[data-theme="high-contrast"] .crest .light,
+  html[data-theme="high-contrast"] .sky,
+  html[data-theme="high-contrast"] .crest .ring {
+    display: none;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .crest .shine::after,
+    .crest .light,
+    .blink,
+    .sky .spark {
+      animation: none;
+    }
+  }
+
+  @keyframes twinkle {
+    0%, 100% { opacity: 1; transform: scale(1); }
+    50% { opacity: 0.15; transform: scale(0.7); }
+  }
+
+  @keyframes breathe {
+    0%, 100% { opacity: 0.75; transform: scale(1); }
+    50% { opacity: 1; transform: scale(1.05); }
+  }
+
+  @keyframes shine {
+    0%, 72% { transform: translateX(0); }
+    90%, 100% { transform: translateX(420%); }
+  }
+
+  @keyframes rise {
+    0% { opacity: 0; transform: translate(0, 0) rotate(-8deg) scale(0.6); }
+    20% { opacity: 1; }
+    100% { opacity: 0; transform: translate(var(--drift), -5rem) rotate(14deg) scale(1.1); }
+  }
+}

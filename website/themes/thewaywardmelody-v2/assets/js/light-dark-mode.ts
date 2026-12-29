@@ -1,21 +1,13 @@
-const STORAGE_KEY = "theme-mode";
-const LEGACY_KEY = "light-mode";
+const STORAGE_KEY = "pq-theme";
 
-type Mode = "light" | "dark" | "contrast";
+type Mode = "light" | "dark" | "high-contrast";
 
-const isMode = (value: string | null): value is Mode =>
-  value === "light" || value === "dark" || value === "contrast";
+const isMode = (value: string | null | undefined): value is Mode =>
+  value === "light" || value === "dark" || value === "high-contrast";
 
 const readMode = (): Mode => {
-  try {
-    const stored = localStorage.getItem(STORAGE_KEY);
-    if (isMode(stored)) return stored;
-    // Visitors from the two-mode header stored a boolean; keep their choice.
-    if (localStorage.getItem(LEGACY_KEY) === "true") return "light";
-  } catch (error) {
-    // Storage can be unavailable in private mode; the dark default still works.
-  }
-  return "dark";
+  const current = document.documentElement.dataset.theme;
+  return isMode(current) ? current : "dark";
 };
 
 const writeMode = (mode: Mode): void => {
@@ -27,10 +19,7 @@ const writeMode = (mode: Mode): void => {
 };
 
 const applyMode = (mode: Mode): void => {
-  const root = document.documentElement;
-  root.classList.toggle("light-mode", mode === "light");
-  root.classList.toggle("dark-mode", mode === "dark");
-  root.classList.toggle("high-contrast", mode === "contrast");
+  document.documentElement.dataset.theme = mode;
 
   // Each option carries the localised name of its mode, so the summary reads
   // in the page language without a second set of data attributes.

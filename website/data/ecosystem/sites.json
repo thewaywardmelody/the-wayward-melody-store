@@ -1,0 +1,123 @@
+[
+  {
+    "id": "portal",
+    "folder": "portal",
+    "repo": "thewaywardmelody/the-wayward-melody-portal",
+    "url": "https://thewaywardmelody.com/",
+    "label": "Home",
+    "blurb": "Find your way through The Wayward Melody.",
+    "hue": 285,
+    "icon": "compass",
+    "status": "building"
+  },
+  {
+    "id": "store",
+    "folder": "store",
+    "repo": "thewaywardmelody/the-wayward-melody-store",
+    "url": "https://store.thewaywardmelody.com/",
+    "label": "Store",
+    "blurb": "The Wayward Melody: books, games and printable resources.",
+    "hue": 300,
+    "icon": "star",
+    "status": "building"
+  },
+  {
+    "id": "quizzes",
+    "folder": "quizzes",
+    "repo": "thewaywardmelody/the-wayward-melody-quizzes",
+    "url": "https://quizzes.thewaywardmelody.com/",
+    "label": "Quizzes",
+    "blurb": "Quizzes for the classroom and quiz night.",
+    "hue": 45,
+    "icon": "quiz",
+    "status": "building"
+  },
+  {
+    "id": "escape",
+    "folder": "escape",
+    "repo": "thewaywardmelody/the-wayward-melody-escapes",
+    "url": "https://escape.thewaywardmelody.com/",
+    "label": "Escape",
+    "blurb": "Digital escape rooms to solve together.",
+    "hue": 10,
+    "icon": "key",
+    "status": "building"
+  },
+  {
+    "id": "puzzles",
+    "folder": "puzzles",
+    "repo": "thewaywardmelody/the-wayward-melody-puzzles",
+    "url": "https://puzzles.thewaywardmelody.com/",
+    "label": "Puzzles",
+    "blurb": "Logic puzzles to play and print.",
+    "hue": 325,
+    "icon": "puzzle",
+    "status": "building"
+  },
+  {
+    "id": "games",
+    "folder": "games",
+    "repo": "thewaywardmelody/the-wayward-melody-games",
+    "url": "https://games.thewaywardmelody.com/",
+    "label": "Games",
+    "blurb": "Web games and print-and-play board games.",
+    "hue": 195,
+    "icon": "play",
+    "status": "building"
+  },
+  {
+    "id": "stories",
+    "folder": "stories",
+    "repo": "thewaywardmelody/the-wayward-melody-stories",
+    "url": "https://stories.thewaywardmelody.com/",
+    "label": "Stories",
+    "blurb": "Stories to read online or print.",
+    "hue": 240,
+    "icon": "book",
+    "status": "building"
+  },
+  {
+    "id": "music",
+    "folder": "music",
+    "repo": "thewaywardmelody/the-wayward-melody-music",
+    "url": "https://music.thewaywardmelody.com/",
+    "label": "Music",
+    "blurb": "Songs and albums to listen to.",
+    "hue": 170,
+    "icon": "note",
+    "status": "building"
+  },
+  {
+    "id": "teaching",
+    "folder": "teaching",
+    "repo": "thewaywardmelody/the-wayward-melody-teachers",
+    "url": "https://teaching.thewaywardmelody.com/",
+    "label": "Teaching",
+    "blurb": "Classroom material by grade and topic.",
+    "hue": 130,
+    "icon": "board",
+    "status": "building"
+  },
+  {
+    "id": "curriculum",
+    "folder": "curriculum",
+    "repo": "thewaywardmelody/the-wayward-melody-curriculum",
+    "url": "https://curriculum.thewaywardmelody.com/",
+    "label": "Curriculum",
+    "blurb": "The free, open curriculum.",
+    "hue": 90,
+    "icon": "map",
+    "status": "building"
+  },
+  {
+    "id": "universe",
+    "folder": "universe",
+    "repo": "thewaywardmelody/the-wayward-melody-universe",
+    "url": "https://universe.thewaywardmelody.com/",
+    "label": "Universe",
+    "blurb": "Explore the shared story universe.",
+    "hue": 265,
+    "icon": "planet",
+    "status": "building"
+  }
+]

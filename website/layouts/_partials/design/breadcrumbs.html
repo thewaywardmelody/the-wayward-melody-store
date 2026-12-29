@@ -1,0 +1,13 @@
+{{- if not .IsHome -}}
+<nav class="breadcrumbs" aria-label="{{ i18n "breadcrumbs" }}">
+  <ol>
+    <li><a href="{{ site.Home.RelPermalink }}">{{ i18n "home" }}</a></li>
+    {{- range .Ancestors.Reverse }}
+      {{- if not .IsHome }}
+    <li><a href="{{ .RelPermalink }}">{{ partial "design/page-label.html" . }}</a></li>
+      {{- end }}
+    {{- end }}
+    <li><span aria-current="page">{{ partial "design/page-label.html" . }}</span></li>
+  </ol>
+</nav>
+{{- end -}}

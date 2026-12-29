@@ -1,0 +1,36 @@
+{{ with site.SearchClient }}
+  {{ $client := . }}
+  {{ if not hugo.IsDevelopment }}{{ $client = $client | minify | fingerprint }}{{ end }}
+  <div class="search-page" data-search-page
+    data-search-client="{{ $client.RelPermalink }}"
+    data-page-size="10"
+    data-label-loading="{{ i18n "searchLoading" }}"
+    data-label-result="{{ i18n "searchResult" }}"
+    data-label-results="{{ i18n "searchResults" }}"
+    data-label-none="{{ i18n "searchNone" }}"
+    data-label-unavailable="{{ i18n "searchUnavailable" }}">
+    <form class="search-form" role="search" data-search-form>
+      <label class="visually-hidden" for="search-input">{{ i18n "search" }}</label>
+      <input class="search-input" id="search-input" name="q" type="search"
+        placeholder="{{ i18n "searchPlaceholder" }}" autocomplete="off" spellcheck="false"
+        data-search-input>
+      <button class="button button-primary" type="submit">{{ i18n "searchSubmit" }}</button>
+    </form>
+
+    <p class="search-status" role="status" aria-live="polite" data-search-status></p>
+    <ol class="search-results" data-search-results></ol>
+    <button class="button button-secondary search-more" type="button" data-search-more hidden>{{ i18n "searchLoadMore" }}</button>
+  </div>
+{{ end }}
+
+<noscript>
+  <div class="empty">
+    <h2>{{ i18n "searchNoJsTitle" }}</h2>
+    <p>{{ i18n "searchNoJsCopy" }}</p>
+  </div>
+</noscript>
+
+{{ with resources.Get "design-kit/js/search.js" }}
+  {{ $js := . | js.Build (dict "minify" true "target" "es2020") | fingerprint }}
+  <script src="{{ $js.RelPermalink }}" defer></script>
+{{ end }}

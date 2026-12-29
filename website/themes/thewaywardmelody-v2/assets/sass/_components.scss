@@ -1021,8 +1021,8 @@
     text-align: center;
   }
 
-  :where(html.light-mode[data-heading-decorations="true"]) main :where(h1, h2)::before,
-  :where(html.light-mode[data-heading-decorations="true"]) main :where(h1, h2)::after,
+  :where(html[data-theme="light"][data-heading-decorations="true"]) main :where(h1, h2)::before,
+  :where(html[data-theme="light"][data-heading-decorations="true"]) main :where(h1, h2)::after,
   .mode-light main :where(h1, h2)::before,
   .mode-light main :where(h1, h2)::after {
     filter: none;

@@ -1,0 +1,229 @@
+@layer components {
+  /* ---------------------------------------------------------- menu button */
+
+  .menu-toggle {
+    display: none;
+    margin-inline-start: auto;
+  }
+
+  /* ------------------------------------------------ inline nav vs. menu */
+
+  /* The links are inline only where there is certainly room for them. Between
+     the phone breakpoint and that width they live in this dropdown, so the
+     actions keep their words instead of being squeezed out. */
+  .site-nav-inline {
+    display: none;
+  }
+
+  .site-menu {
+    display: none;
+    position: relative;
+  }
+
+  .site-menu > summary {
+    list-style: none;
+  }
+
+  .site-menu > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  .site-menu[open] .surface-caret {
+    transform: rotate(180deg);
+  }
+
+  .site-menu-panel {
+    position: absolute;
+    inset-inline: auto 0;
+    inset-block-start: calc(100% + var(--space-xs));
+    z-index: 30;
+    min-width: 13rem;
+    padding: var(--space-xxs);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-s);
+    background: var(--surface-raised);
+    box-shadow: var(--shadow);
+  }
+
+  .site-menu-panel .site-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .site-menu-panel .site-nav a {
+    width: 100%;
+    min-height: var(--target);
+    padding-inline: var(--space-s);
+  }
+
+  @media (min-width: 56rem) {
+    .site-menu {
+      display: block;
+    }
+  }
+
+  @media (min-width: 78rem) {
+    .site-nav-inline {
+      display: block;
+    }
+
+    .site-menu {
+      display: none;
+    }
+  }
+
+  /* ------------------------------------------------------ full-screen menu */
+
+  /* A native modal: focus trap, Escape, inert background and a backdrop for
+     free. The page behind it never scrolls while it is open. */
+  .site-menu-dialog {
+    position: fixed;
+    inset: 0;
+    width: 100%;
+    max-width: none;
+    height: 100%;
+    max-height: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: var(--surface);
+    color: var(--text);
+  }
+
+  .site-menu-dialog::backdrop {
+    background: var(--overlay);
+  }
+
+  .site-menu-inner {
+    display: grid;
+    align-content: start;
+    gap: var(--space-xl);
+    max-height: 100%;
+    padding: var(--space-m);
+    overflow-y: auto;
+  }
+
+  .site-menu-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+  }
+
+  .site-menu-title {
+    margin: 0;
+    overflow: hidden;
+    font-family: var(--font-display);
+    font-size: var(--text-m);
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .site-menu-inner .site-nav ul {
+    flex-direction: column;
+    align-items: stretch;
+    gap: 0;
+  }
+
+  .site-menu-inner .site-nav a {
+    width: 100%;
+    min-height: calc(var(--target) + var(--space-xs));
+    font-size: var(--text-m);
+  }
+
+  .menu-search {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: var(--target);
+    color: var(--text);
+    font-family: var(--font-accent);
+    font-size: var(--text-m);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .menu-group {
+    display: grid;
+    gap: var(--space-xs);
+  }
+
+  .menu-group-title {
+    margin: 0;
+    color: var(--text-muted);
+    font-family: var(--font-accent);
+    font-size: var(--text-xs);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  /* The picker lists become plain grids inside the dialog instead of floating
+     panels over the page. */
+  .site-menu-inner .menu-list {
+    position: static;
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(9rem, 1fr));
+    gap: var(--space-xxs);
+    width: auto;
+    max-width: none;
+    margin: 0;
+    padding: 0;
+    border: 0;
+    background: none;
+    box-shadow: none;
+    list-style: none;
+  }
+
+  .site-menu-inner .menu-list a {
+    display: flex;
+    align-items: center;
+    gap: var(--space-xs);
+    min-height: var(--target);
+    padding: var(--space-xxs) var(--space-s);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-pill);
+    color: var(--text);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    text-decoration: none;
+  }
+
+  .site-menu-inner .menu-list a[aria-current="page"] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .menu-themes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+  }
+
+  .menu-themes button {
+    display: inline-flex;
+    align-items: center;
+    gap: var(--space-xxs);
+    min-height: var(--target);
+    padding: var(--space-xxs) var(--space-s);
+    border: var(--border-width) solid var(--border);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .menu-themes button[aria-pressed="true"] {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  html:has(.site-menu-dialog[open]) {
+    overflow: hidden;
+  }
+}

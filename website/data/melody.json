@@ -1,0 +1,16 @@
+{
+  "notes": [67, 72, 74, 76, 79, 76, 74, 72],
+  "voices": {
+    "portal": { "wave": "sine", "over": "sine", "ring": 4, "level": 0.2, "decay": 0.9 },
+    "store": { "wave": "sine", "over": "sine", "ring": 3, "level": 0.3, "decay": 0.8 },
+    "quizzes": { "wave": "sine", "over": "sine", "ring": 2, "level": 0.4, "decay": 1.1 },
+    "escape": { "wave": "sawtooth", "over": "sine", "ring": 0.5, "level": 0.5, "decay": 1.2 },
+    "puzzles": { "wave": "triangle", "over": "sine", "ring": 2, "level": 0.25, "decay": 0.5 },
+    "games": { "wave": "sine", "over": "sine", "ring": 4, "level": 0.15, "decay": 0.45 },
+    "stories": { "wave": "triangle", "over": "sine", "ring": 2, "level": 0.3, "decay": 1 },
+    "music": { "wave": "sine", "over": "triangle", "ring": 1, "level": 0.35, "decay": 0.8 },
+    "teaching": { "wave": "triangle", "over": "sine", "ring": 1, "level": 0.2, "decay": 0.6 },
+    "curriculum": { "wave": "triangle", "over": "triangle", "ring": 2, "level": 0.2, "decay": 0.7 },
+    "universe": { "wave": "sine", "over": "triangle", "ring": 0.5, "level": 0.45, "decay": 1.4 }
+  }
+}

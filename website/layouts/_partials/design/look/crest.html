@@ -1,0 +1,7 @@
+{{- $surface := .surface | default (site.Params.surface | default "store") -}}
+{{- $place := index hugo.Data.places $surface -}}
+<div class="crest{{ with .surface }} theme-{{ . }}{{ end }}" data-crest="{{ .shape | default ($place.shape | default "circle") }}"{{ if .halo }} data-halo{{ end }} aria-hidden="true">
+  {{- if .halo }}<span class="light"></span>{{ end -}}
+  <span class="sigil"></span>
+  {{- if .halo }}<span class="shine"></span>{{ end -}}
+</div>

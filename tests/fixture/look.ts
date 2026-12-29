@@ -67,7 +67,7 @@ const shoot = async (out: string, suffix: string) => {
   const browser = await chromium.launch();
   try {
     for (const width of WIDTHS) {
-      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce" });
+      const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce", colorScheme: "dark" });
       const problems: string[] = [];
       page.on("pageerror", (error) => problems.push(error.message));
       for (const { name, path } of SHOTS) {

@@ -1,0 +1,72 @@
+@layer components {
+  .cloth-band,
+  .quiz-page-header {
+    --surface: var(--band);
+    --text: var(--cream);
+    --text-heading: var(--cream);
+    --text-muted: var(--cream);
+    --border-strong: var(--cloth-border);
+    --staff-line: color-mix(in oklab, var(--text-heading) 34%, var(--surface));
+    --staff-note: var(--staff-line);
+    --line: var(--line-on-cloth);
+    --initial: var(--star-1);
+    color: var(--cream);
+    background: var(--band);
+  }
+
+  .cloth-band {
+    position: relative;
+    margin-inline: calc(50% - 50vw);
+    padding: calc(12rem * var(--room)) max(1rem, calc(50vw - 36rem));
+    border: 0;
+    border-radius: 0;
+    text-align: center;
+  }
+
+  .cloth-band::before,
+  .cloth-band::after,
+  .quiz-page-header::before,
+  .quiz-page-header::after {
+    content: "";
+    position: absolute;
+    inset-inline: 0;
+    height: 8rem;
+    background: var(--ground);
+    mask: var(--edge-band, url("../../art/dither.svg")) 50% 0 / 1440px 100% repeat-x;
+    pointer-events: none;
+  }
+
+  .cloth-band::before,
+  .quiz-page-header::before {
+    top: -1px;
+  }
+
+  .cloth-band::after,
+  .quiz-page-header::after {
+    bottom: -1px;
+    transform: scaleY(-1);
+  }
+
+  .cloth-band p {
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  .cloth-band .button {
+    --edge: var(--star-1);
+    margin-top: var(--space-s);
+    border: 0;
+    background: var(--star-1);
+    color: var(--ink);
+  }
+
+  .quiz-page-header {
+    position: relative;
+    padding-block: 8rem 7rem;
+    border: 0;
+  }
+
+  .quiz-page-header.has-banner {
+    background: linear-gradient(90deg, var(--band) max(46rem, 58%), color-mix(in oklab, var(--band) 90%, transparent) max(56rem, 80%)), var(--quiz-banner) center / cover no-repeat;
+  }
+}

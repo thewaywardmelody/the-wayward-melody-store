@@ -1,0 +1,5 @@
+{{- /* A large heading: the words, and a copy in data-words that draws the outline under all letters. Takes the words, or dict words + class. */ -}}
+{{- $words := . -}}
+{{- $class := "" -}}
+{{- if reflect.IsMap . }}{{ $words = .words }}{{ $class = .class }}{{ end -}}
+<span class="outlined{{ with $class }} {{ . }}{{ end }}" data-words="{{ $words }}">{{ $words }}</span>

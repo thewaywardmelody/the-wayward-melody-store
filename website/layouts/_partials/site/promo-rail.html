@@ -1,0 +1,23 @@
+{{- /* One quiz in the article's empty column. A page can name the quiz to show
+       with `promote`; otherwise the page's own path picks one from the library,
+       so different articles promote different quizzes without anyone
+       maintaining a list. */ -}}
+{{- $quizzes := where site.RegularPages "Section" "quizzes" -}}
+{{- $promote := .Params.promote | default slice -}}
+{{- $cards := slice -}}
+{{- range $promote -}}
+  {{- with site.GetPage . -}}{{- $cards = $cards | append . -}}{{- end -}}
+{{- end -}}
+{{- if not $cards -}}
+  {{- if $quizzes -}}
+    {{- $index := mod (len .RelPermalink) (len $quizzes) -}}
+    {{- $cards = slice (index $quizzes $index) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $cards -}}
+<aside class="promo-rail" aria-label="{{ i18n "promoTitle" }}">
+  <h2 class="promo-rail-title">{{ i18n "promoTitle" }}</h2>
+  {{- range . }}{{ partial "quiz/card.html" (dict "page" .) }}{{ end }}
+  <a class="promo-rail-link" href="{{ "/quizzes/" | relLangURL }}">{{ i18n "promoMore" }} →</a>
+</aside>
+{{- end -}}

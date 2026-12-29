@@ -1,0 +1,29 @@
+{{- /* A work without a picture gets its own drawing, made from its id: the staff,
+       a few notes and stars where that id puts them, and the place's emblem.
+       The same id always gives the same picture. */ -}}
+{{- $hash := md5 (.id | default "cover") -}}
+{{- $notes := slice -}}
+{{- range $i, $x := slice 34 82 130 190 238 286 -}}
+  {{- $byte := int (printf "0x%s" (substr $hash (mul $i 2) 2)) -}}
+  {{- $notes = $notes | append (dict "x" (add $x (sub (mod $byte 17) 8)) "y" (add 80 (mul (mod $byte 9) 10))) -}}
+{{- end -}}
+<div class="card-media cover-drawn" aria-hidden="true">
+<svg class="cover-art" viewBox="0 0 320 240" preserveAspectRatio="xMidYMid slice" focusable="false">
+  <g class="cover-staff">
+    {{- $lift := sub (mod (int (printf "0x%s" (substr $hash 12 2))) 49) 24 -}}
+    {{- range slice 96 108 120 132 144 }}<path d="M0 {{ . }}C80 {{ sub . $lift }} 240 {{ add . $lift }} 320 {{ . }}"/>{{ end -}}
+  </g>
+  <g class="cover-notes">
+    {{- range $notes }}<path d="M{{ add .x 6 }} {{ .y }}v-34h2.4v34z"/><ellipse cx="{{ .x }}" cy="{{ .y }}" rx="8.5" ry="6.2" transform="rotate(-18 {{ .x }} {{ .y }})"/>{{ end -}}
+  </g>
+  <g class="cover-stars">
+    {{- range $i := seq 0 6 -}}
+      {{- $at := int (printf "0x%s" (substr $hash (add 14 (mul $i 2)) 2)) -}}
+      {{- $x := add 22 (mul $i 46) -}}
+      {{- $y := add 24 (mod $at 46) -}}
+      {{- if eq (mod $at 2) 1 }}{{ $y = sub 222 (mod $at 46) }}{{ end -}}
+      {{- $r := add 3 (mod $at 5) }}<path d="M{{ $x }} {{ sub $y (add $r 3) }}Q{{ $x }} {{ $y }} {{ add $x $r }} {{ $y }}Q{{ $x }} {{ $y }} {{ $x }} {{ add $y (add $r 3) }}Q{{ $x }} {{ $y }} {{ sub $x $r }} {{ $y }}Q{{ $x }} {{ $y }} {{ $x }} {{ sub $y (add $r 3) }}z"/>
+    {{- end -}}
+  </g>
+</svg>
+<span class="sigil"></span></div>

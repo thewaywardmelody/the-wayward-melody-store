@@ -1,0 +1,13 @@
+{{- /* The live sites, as a list. `current` is the place id on <html>. */ -}}
+{{- $current := .current -}}
+{{- $class := .class | default "surface-menu" -}}
+<ul class="{{ $class }}" aria-label="{{ i18n "surfaces" }}">
+  {{- range where hugo.Data.ecosystem.sites "status" "live" }}
+  <li>
+    <a href="{{ .url }}"{{ if eq .id $current }} aria-current="page"{{ end }}>
+      {{ partial "design/ui-icon.html" .icon }}
+      <span>{{ .label }}</span>
+    </a>
+  </li>
+  {{- end }}
+</ul>

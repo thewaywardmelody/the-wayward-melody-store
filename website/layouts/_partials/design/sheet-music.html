@@ -1,0 +1,31 @@
+{{- /*
+  Decorative sheet music.
+
+  Params (all optional):
+    seed      string; hashed for deterministic notes (default "sheet-music")
+    density   0.6 quiet, 1.0 default, 1.4 busy
+    class     extra class on the layer
+
+  The host needs the `has-sheet-music` class so the layer can sit absolutely
+  behind the header content. The static SVG is the no-JS fallback; the module
+  replaces it with the animated staff when it runs.
+*/ -}}
+{{- $seed := .seed | default "sheet-music" -}}
+{{- $density := .density | default 1.0 -}}
+{{- $class := .class | default "" -}}
+<div class="sheet-music {{ $class }}" data-sheet-music data-seed="{{ $seed }}" data-density="{{ $density }}" aria-hidden="true">
+  <svg class="sheet-music-svg" viewBox="0 0 1600 160" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+    <g fill="none" stroke="var(--staff-line)" style="stroke-width: var(--staff-stroke)" stroke-linecap="round" opacity="0.62">
+      <path transform="translate(0 -26)" d="M0 80 C 220 58, 420 104, 620 80 S 980 54, 1180 80 S 1440 108, 1600 80"></path>
+      <path transform="translate(0 -13)" d="M0 80 C 220 58, 420 104, 620 80 S 980 54, 1180 80 S 1440 108, 1600 80"></path>
+      <path d="M0 80 C 220 58, 420 104, 620 80 S 980 54, 1180 80 S 1440 108, 1600 80"></path>
+      <path transform="translate(0 13)" d="M0 80 C 220 58, 420 104, 620 80 S 980 54, 1180 80 S 1440 108, 1600 80"></path>
+      <path transform="translate(0 26)" d="M0 80 C 220 58, 420 104, 620 80 S 980 54, 1180 80 S 1440 108, 1600 80"></path>
+    </g>
+    <g stroke="var(--staff-line)" style="stroke-width: var(--staff-stroke)" opacity="0.26">
+      <line x1="400" y1="54" x2="400" y2="106"></line>
+      <line x1="800" y1="54" x2="800" y2="106"></line>
+      <line x1="1200" y1="54" x2="1200" y2="106"></line>
+    </g>
+  </svg>
+</div>

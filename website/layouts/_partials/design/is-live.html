@@ -1,0 +1,1 @@
+{{- return gt (len (where (where (hugo.Data.ecosystem.sites | default slice) "id" .) "status" "live")) 0 -}}

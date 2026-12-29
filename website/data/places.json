@@ -1,0 +1,35 @@
+{
+  "store": {
+    "shape": "circle"
+  },
+  "games": {
+    "shape": "circle"
+  },
+  "puzzles": {
+    "shape": "hexagon"
+  },
+  "quizzes": {
+    "shape": "diamond"
+  },
+  "escape": {
+    "shape": "star"
+  },
+  "stories": {
+    "shape": "triangle"
+  },
+  "teaching": {
+    "shape": "square"
+  },
+  "portal": {
+    "shape": "circle"
+  },
+  "music": {
+    "shape": "circle"
+  },
+  "curriculum": {
+    "shape": "square"
+  },
+  "universe": {
+    "shape": "star"
+  }
+}

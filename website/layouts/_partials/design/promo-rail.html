@@ -1,0 +1,26 @@
+{{- /* The reference implementation of the article rail.
+       A page names what to promote with `promote`; without it the page picks a
+       sibling, so the rail always holds something real and nobody maintains a
+       list. `more` adds the link to the whole collection. */ -}}
+{{- $page := .page -}}
+{{- $cards := slice -}}
+{{- range ($page.Params.promote | default slice) -}}
+  {{- with site.GetPage . -}}{{- $cards = $cards | append . -}}{{- end -}}
+{{- end -}}
+{{- if not $cards -}}
+  {{- $pool := where site.RegularPages "RelPermalink" "!=" $page.RelPermalink -}}
+  {{- with where $pool "Section" $page.Section -}}{{- $pool = . -}}{{- end -}}
+  {{- with $pool -}}
+    {{- $index := mod (len $page.RelPermalink) (len .) -}}
+    {{- $cards = slice (index . $index) -}}
+  {{- end -}}
+{{- end -}}
+{{- with $cards -}}
+<aside class="promo-rail" aria-label="{{ i18n "promoTitle" }}">
+  <h2 class="promo-rail-title">{{ i18n "promoTitle" }}</h2>
+  {{- range . }}{{ partial "design/card.html" (dict "page" .) }}{{ end }}
+  {{- with $.more }}
+  <a class="promo-rail-link" href="{{ . | relLangURL }}">{{ $.moreLabel | default (i18n "promoMore") }} →</a>
+  {{- end }}
+</aside>
+{{- end -}}

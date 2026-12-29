@@ -1,0 +1,110 @@
+@layer components {
+  /* ------------------------------------------------------------- code copy */
+
+  .code-block {
+    position: relative;
+  }
+
+  .code-block pre {
+    margin: 0;
+  }
+
+  .copy-code {
+    position: absolute;
+    inset-block-start: var(--space-xs);
+    inset-inline-end: var(--space-xs);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: 0;
+    border: 0;
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text-muted);
+    cursor: pointer;
+  }
+
+  .copy-code:hover,
+  .copy-code:focus-visible {
+    color: var(--accent);
+    background: var(--surface-raised);
+  }
+
+  .copy-code-icon {
+    width: 1.05rem;
+    height: 1.05rem;
+    fill: currentColor;
+  }
+
+  .copy-code .copy-code-icon:nth-of-type(2) {
+    display: none;
+  }
+
+  .copy-code[data-copied="true"] .copy-code-icon:nth-of-type(1) {
+    display: none;
+  }
+
+  .copy-code[data-copied="true"] .copy-code-icon:nth-of-type(2) {
+    display: block;
+  }
+
+  /* ---------------------------------------------------------- search dialog */
+
+  .search-dialog {
+    width: min(48rem, calc(100vw - 2 * var(--space-m)));
+    max-height: calc(100vh - 2 * var(--space-m));
+    padding: var(--space-m);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-m);
+    background: var(--surface-raised);
+    color: var(--text);
+    box-shadow: var(--shadow);
+  }
+
+  .search-dialog::backdrop {
+    background: var(--overlay);
+  }
+
+  .search-dialog-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    margin-bottom: var(--space-s);
+  }
+
+  .search-dialog-header h2 {
+    margin: 0;
+    font-family: var(--font-accent);
+    font-size: var(--text-m);
+  }
+
+  .search-dialog-close {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    min-width: var(--target);
+    min-height: var(--target);
+    padding: var(--space-xxs);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: transparent;
+    color: var(--text);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  .search-dialog-close:hover {
+    border-color: var(--accent);
+    color: var(--accent);
+  }
+
+  .search-dialog-close .ui-icon {
+    width: 1rem;
+    height: 1rem;
+  }
+}

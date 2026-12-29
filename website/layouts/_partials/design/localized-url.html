@@ -1,0 +1,13 @@
+{{- /* The current language's page when it exists, otherwise the default
+       language's page. A partial edition therefore never links to a 404. */ -}}
+{{- $page := .page -}}
+{{- $path := .path | default "/" -}}
+{{- $target := $page.Site.GetPage $path -}}
+{{- if not $target -}}
+  {{- $target = hugo.Sites.Default.GetPage $path -}}
+{{- end -}}
+{{- if $target -}}
+  {{- $target.RelPermalink -}}
+{{- else -}}
+  {{- $path | relLangURL -}}
+{{- end -}}

@@ -1,28 +1,16 @@
 <head>
     <meta charset="utf-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <script>
-    // Pre-paint boot: the colour mode and the js flag are set before anything
-    // is styled, so the mobile menu never flashes as an open panel.
-    document.documentElement.classList.add("js");
-    try {
-        var storedMode = localStorage.getItem("theme-mode");
-        if (storedMode !== "light" && storedMode !== "dark" && storedMode !== "contrast") {
-            // Visitors from the two-mode header stored a boolean.
-            storedMode = localStorage.getItem("light-mode") === "true" ? "light" : "dark";
-        }
-        document.documentElement.classList.add(
-            storedMode === "light" ? "light-mode" : storedMode === "contrast" ? "high-contrast" : "dark-mode"
-        );
-    } catch (error) {
-        document.documentElement.classList.add("dark-mode");
-    }
-    </script>
+    <script>document.documentElement.classList.add("js");</script>
+    {{ partial "design/theme-init.html" . }}
     {{ partial "seo/meta.html" . }}
     <link rel="shortcut icon" type="image/x-icon" href="/css/logos/twwm_favicon_minimal_colored.ico">
-    <link rel="preload" href="/css/fonts/AstralFlourish.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="{{ "fonts/astral-flourish.woff2" | relURL }}" as="font" type="font/woff2" crossorigin>
     {{ with resources.Get "sass/main.scss" }}
-        {{ $style := . | css.Sass (dict "transpiler" "dartsass" "targetPath" "css/main.css" "outputStyle" "compressed") | fingerprint }}
+        {{ $order := resources.FromString "css/order.css" "@layer reset, tokens, base, layout, components, theme, utilities, motion, overrides;" }}
+        {{ $shared := slice (resources.Get "design-kit/css/tokens.css") (resources.Get "design-kit/css/surfaces.css") | resources.Concat "css/shared.css" }}
+        {{ $store := . | css.Sass (dict "transpiler" "dartsass" "targetPath" "css/store.css" "outputStyle" "compressed") }}
+        {{ $style := slice $order $shared $store | resources.Concat "css/main.css" | minify | fingerprint }}
         <link rel="stylesheet" href="{{ $style.RelPermalink }}">
     {{ end }}
     {{ partial "commerce/provider.html" (dict "view" "preconnect") }}

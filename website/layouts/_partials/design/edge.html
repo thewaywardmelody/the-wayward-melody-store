@@ -1,0 +1,93 @@
+{{- /* dict: value, seed, gap, depth, width. With full, a denser edge in one piece. Returns the url of the edge shape and the stars that pulse. */ -}}
+{{- $width := .width -}}
+{{- $depth := .depth -}}
+{{- $gap := float .gap -}}
+{{- $loose := float .value -}}
+{{- $organic := and (ge $loose 0.875) (gt $gap 20.0) -}}
+{{- if $organic }}{{ $depth = add $depth 34 }}{{ end -}}
+{{- $state := add (mul .seed 7919) 13 -}}
+{{- $drift := slice -}}
+{{- range seq 2 -}}
+  {{- $state = mod (mul $state 16807) 2147483647 -}}
+  {{- $drift = $drift | append (mul (div (float $state) 2147483647.0) (mul 2 math.Pi)) -}}
+{{- end -}}
+{{- $step := mul $gap 0.8 -}}
+{{- $rows := int (math.Max 3 (math.Floor (div (float (sub $depth (cond $organic 40 0))) $step))) -}}
+{{- $columns := int (math.Ceil (div (float $width) $gap)) -}}
+{{- $land := printf "L0 0H%d" $width -}}
+{{- $waveA := div (mul 4 math.Pi) (float $width) -}}
+{{- $waveB := div (mul 12 math.Pi) (float $width) -}}
+{{- if $organic -}}
+  {{- $points := slice -}}
+  {{- range $index := seq 0 (div $width 12) -}}
+    {{- $x := mul $index 12 -}}
+    {{- $points = $points | append (printf "L%d %.1f" $x (add 24.0 (mul 14 (math.Sin (add (mul (float $x) $waveA) $.seed))) (mul 6 (math.Sin (add (mul (float $x) $waveB) (mul $.seed 2)))))) -}}
+  {{- end -}}
+  {{- $land = delimit $points "" -}}
+{{- end -}}
+{{- $stars := slice -}}
+{{- range $row := seq 0 (sub $rows 1) -}}
+  {{- $away := div (float $row) (float (sub $rows 1)) -}}
+  {{- $wild := 0.0 -}}
+  {{- if gt $row 0 }}{{ $wild = mul $loose (math.Pow $away 1.25) }}{{ end -}}
+  {{- $thin := mul (math.Pow $away 1.2) (add 0.35 (mul $loose 0.5)) -}}
+  {{- if $.full }}{{ $thin = mul $thin 0.75 }}{{ end -}}
+  {{- range $index := seq 0 $columns -}}
+    {{- $next := slice -}}
+    {{- range seq 6 -}}
+      {{- $state = mod (mul $state 16807) 2147483647 -}}
+      {{- $next = $next | append (div (float $state) 2147483647.0) -}}
+    {{- end -}}
+    {{- $spot := mul (add (float $index) (div (float (mod $row 2)) 2.0)) $gap -}}
+    {{- $weather := add 1.0 (mul 0.35 (math.Sin (add (div $spot 150.0) (index $drift 0)))) (mul 0.25 (math.Sin (add (div $spot 61.0) (index $drift 1)))) -}}
+    {{- if ge (index $next 0) (math.Min 0.94 (mul $thin $weather)) -}}
+      {{- $size := mul $gap (sub 0.44 (mul $away 0.27)) (add 1.0 (mul (sub (index $next 3) 0.5) $wild 0.7)) -}}
+      {{- $x := add $spot (mul (sub (index $next 1) 0.5) $gap $wild 1.1) -}}
+      {{- $shore := 0.0 -}}
+      {{- if $organic }}{{ $shore = add 24.0 (mul 14 (math.Sin (add (mul $x $waveA) $.seed))) (mul 6 (math.Sin (add (mul $x $waveB) (mul $.seed 2)))) }}{{ end -}}
+      {{- $y := add $shore (mul (float $row) $step) (mul (sub (index $next 2) 0.5) $gap $wild 0.9) -}}
+      {{- if or (eq $row 0) (le (add $y (mul $size 1.5)) (float $depth)) -}}
+        {{- $lean := 0.0 -}}
+        {{- if gt $wild 0.0 }}{{ $lean = mul (sub (index $next 4) 0.5) $wild 110 }}{{ end -}}
+        {{- $leaf := and (ge $loose 0.8) (gt $away 0.35) (lt (index $next 5) 0.2) -}}
+        {{- $stars = $stars | append (dict "row" $row "spot" $spot "x" $x "y" $y "size" $size "lean" $lean "order" (index $next 5) "leaf" $leaf) -}}
+      {{- end -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $candidates := slice -}}
+{{- range cond (eq .full true) slice $stars -}}
+  {{- if and (gt .row 1) (not .leaf) }}{{ $candidates = $candidates | append . }}{{ end -}}
+{{- end -}}
+{{- $lit := first (int (math.Min 12 (math.Ceil (div (float $width) 130.0)))) (sort $candidates "order" "asc") -}}
+{{- $orders := slice -}}
+{{- $live := slice -}}
+{{- range $index, $star := $lit -}}
+  {{- $orders = $orders | append $star.order -}}
+  {{- if lt $star.spot (float $width) -}}
+    {{- $live = $live | append (dict "x" (printf "%.1f" (sub $star.x (div (float $width) 2.0))) "y" (printf "%.1f" $star.y) "size" (printf "%.1f" (mul $star.size 3.4)) "lean" (printf "%.1f" $star.lean) "wait" (printf "%.1f" (mul $star.order 90)) "tone" (add (mod $index 4) 1)) -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $shapes := slice -}}
+{{- range $star := $stars -}}
+  {{- if and (lt $star.spot (float $width)) (not (in $orders $star.order)) -}}
+    {{- $shape := "s" -}}
+    {{- $scale := div $star.size 10.0 -}}
+    {{- $lean := $star.lean -}}
+    {{- if $star.leaf }}{{ $shape = "l" }}{{ $scale = div $star.size 9.0 }}{{ $lean = mul $lean 3 }}{{ end -}}
+    {{- $places := slice $star.x -}}
+    {{- if lt (sub $star.x $star.size) 0.0 }}{{ $places = $places | append (add $star.x (float $width)) }}{{ end -}}
+    {{- if gt (add $star.x $star.size) (float $width) }}{{ $places = $places | append (sub $star.x (float $width)) }}{{ end -}}
+    {{- range $places -}}
+      {{- $shapes = $shapes | append (printf `<use href="#%s" transform="translate(%.1f %.1f)rotate(%.1f)scale(%.3f)"/>` $shape . $star.y $lean $scale) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+
+{{- $star := "M0 -15C2 -4.8 3.2 -3 10 0C3.2 3 2 4.8 0 15C-2 4.8 -3.2 3 -10 0C-3.2 -3 -2 -4.8 0 -15Z" -}}
+{{- $leafShape := "M0 0C4 -9 13 -11 22 -4C16 5 7 6 0 0Z" -}}
+{{- $svg := printf `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 %d %d" width="%d" height="%d" preserveAspectRatio="none"><defs><path id="s" d="%s"/><path id="l" d="%s"/></defs><path d="M0 -3%sV-3Z"/>%s</svg>` $width $depth $width $depth $star $leafShape $land (delimit $shapes "") -}}
+{{- $file := resources.FromString (printf "art/edge-%d-%d.svg" .seed (int (math.Round (mul $loose 100)))) $svg -}}
+{{- return (dict "url" $file.RelPermalink "lit" $live "star" $star) -}}

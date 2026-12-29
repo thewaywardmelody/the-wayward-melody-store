@@ -1,0 +1,10 @@
+<article class="card term-card">
+  {{ partial "design/look/cover.html" (dict "id" .RelPermalink) }}
+  <div class="card-body">
+    <h2 class="card-title"><a href="{{ .RelPermalink }}">{{ partial "design/page-label.html" . }}</a></h2>
+    <p class="term-count">{{ i18n "quizCount" (len .Pages) }}</p>
+    <ul class="term-works">
+      {{- range first 3 .Pages.ByWeight }}<li>{{ .Title }}</li>{{ end -}}
+    </ul>
+  </div>
+</article>

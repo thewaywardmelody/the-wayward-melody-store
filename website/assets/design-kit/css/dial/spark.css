@@ -1,0 +1,66 @@
+@layer components {
+  .spark-transition {
+    position: absolute;
+    inset-inline: 0;
+    inset-block-end: 0;
+    z-index: -1;
+    height: 8rem;
+    overflow: hidden;
+    pointer-events: none;
+  }
+
+  .spark-transition::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: var(--bar, var(--night));
+    mask: var(--edge) 50% 0 / 1440px 100% repeat-x;
+  }
+
+  .spark-transition--top {
+    inset-block-start: 0;
+    inset-block-end: auto;
+  }
+
+  .spark-transition--footer {
+    transform: scaleY(-1);
+  }
+
+  .edge-star {
+    position: absolute;
+    left: calc(50% + var(--x));
+    top: var(--y);
+    width: var(--size);
+    height: var(--size);
+    translate: -50% -50%;
+    rotate: var(--lean);
+    overflow: visible;
+  }
+
+  .edge-star.tone-1 { fill: var(--star-1); }
+  .edge-star.tone-2 { fill: var(--star-2); }
+  .edge-star.tone-3 { fill: var(--star-3); }
+  .edge-star.tone-4 { fill: var(--star-4); }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .edge-star {
+      animation: spark-pulse 8s ease-in-out var(--wait) infinite;
+      animation-play-state: paused;
+    }
+
+    .spark-transition[data-inview] .edge-star {
+      animation-play-state: running;
+    }
+  }
+
+  @keyframes spark-pulse {
+    50% { opacity: 0.25; }
+  }
+
+  /* The wild end: the shore under the edge needs more room. */
+  html[data-wild="4"] .spark-transition,
+  html[data-wild="4"] :is(.cloth-band, .quiz-page-header)::before,
+  html[data-wild="4"] :is(.cloth-band, .quiz-page-header)::after {
+    height: 162px;
+  }
+}

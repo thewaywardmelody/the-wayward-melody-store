@@ -1,0 +1,5 @@
+{{- with i18n "soundSwitch" }}
+<div class="sound-row">
+  <button class="button button-secondary sound-switch" type="button" data-island="sound" data-melody="{{ jsonify hugo.Data.melody }}" aria-pressed="false" hidden><span class="spark" aria-hidden="true"></span>{{ . }}</button>
+</div>
+{{- end }}

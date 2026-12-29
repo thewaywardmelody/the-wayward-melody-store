@@ -2,7 +2,7 @@
 // place before any module emits a @layer block.
 @use "layers";
 @use "tokens" as *;
-@use "themes";
+@use "places";
 @use "seasons";
 @use "reset";
 @use "base";

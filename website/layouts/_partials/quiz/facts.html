@@ -1,0 +1,22 @@
+{{- $slug := path.Base .File.Dir -}}
+{{- $meta := index hugo.Data.quizzes.quizzes $slug -}}
+{{- $languages := slice .Params.language -}}
+{{- with $meta }}{{ with .languages }}{{ $languages = . }}{{ end }}{{ end -}}
+<ul class="quiz-facts">
+  {{- range .Params.grades }}
+  <li><a class="quiz-fact quiz-fact-grade" href="{{ printf "grades/%v/" . | relURL }}">{{ partial "design/ui-icon.html" "grade" }}<span>{{ i18n "gradeShort" }} {{ . }}</span></a></li>
+  {{- end }}
+  {{- range .Params.subjects }}
+  <li><a class="quiz-fact quiz-fact-subject" href="{{ printf "subjects/%s/" . | relURL }}">{{ partial "design/ui-icon.html" "subject" }}<span>{{ . | humanize }}</span></a></li>
+  {{- end }}
+  {{- range $languages }}
+  {{- $code := . }}
+  {{- $label := index hugo.Data.languages $code | default (humanize $code) }}
+  <li><a class="quiz-fact quiz-fact-language" href="{{ printf "languages/%s/" $code | relURL }}">{{ partial "design/ui-icon.html" "language" }}<span>{{ $label }}</span></a></li>
+  {{- end }}
+  {{- with $meta }}
+  <li><span class="quiz-fact quiz-fact-count">{{ partial "design/ui-icon.html" "questions" }}<span>{{ i18n "questionCount" (int .questions) }}</span></span></li>
+  {{- if gt .duration 0 }}<li><span class="quiz-fact quiz-fact-time">{{ partial "design/ui-icon.html" "minutes" }}<span>{{ i18n "minuteCount" (int .duration) }}</span></span></li>{{ end }}
+  {{- end }}
+  {{- with .Params.players }}<li><span class="quiz-fact quiz-fact-players">{{ partial "design/ui-icon.html" "players" }}<span>{{ i18n "playersLabel" }}: {{ . }}</span></span></li>{{ end }}
+</ul>

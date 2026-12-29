@@ -1,0 +1,89 @@
+@layer components {
+  .theme-store {
+    --place-icon: url("../../art/icons.svg") 0 0 / 800% 600%;
+  }
+
+  .theme-games {
+    --place-icon: url("../../art/icons_factions.svg") 100% 0 / 800% 200%;
+  }
+
+  .theme-puzzles {
+    --place-icon: url("../../art/icons_factions.svg") 71.43% 0 / 800% 200%;
+  }
+
+  .theme-quizzes {
+    --place-icon: url("../../art/icons_factions.svg") 57.14% 0 / 800% 200%;
+  }
+
+  .theme-escape {
+    --place-icon: url("../../art/icons_factions.svg") 85.71% 0 / 800% 200%;
+  }
+
+  .theme-stories {
+    --place-icon: url("../../art/icons_factions.svg") 14.29% 0 / 800% 200%;
+  }
+
+  .theme-teaching {
+    --place-icon: url("../../art/icons_factions.svg") 42.86% 0 / 800% 200%;
+  }
+
+  .theme-portal {
+    --place-icon: url("../../art/icons.svg") 0 0 / 800% 600%;
+  }
+
+  .theme-music {
+    --place-icon: url("../../art/icons_factions.svg") 14.29% 0 / 800% 200%;
+  }
+
+  .theme-curriculum {
+    --place-icon: url("../../art/icons_factions.svg") 42.86% 0 / 800% 200%;
+  }
+
+  .theme-universe {
+    --place-icon: url("../../art/icons.svg") 0 0 / 800% 600%;
+  }
+
+  .sigil[data-charm="store"] {
+    mask: url("../../art/icons-charms.svg") 14.29% 0% / 800% 400%;
+  }
+
+  .sigil[data-charm="games"] {
+    mask: url("../../art/icons-charms.svg") 14.29% 0% / 800% 400%;
+  }
+
+  .sigil[data-charm="puzzles"] {
+    mask: url("../../art/icons-charms.svg") 57.14% 0% / 800% 400%;
+  }
+
+  .sigil[data-charm="quizzes"] {
+    mask: url("../../art/icons-charms.svg") 42.86% 66.67% / 800% 400%;
+  }
+
+  .sigil[data-charm="escape"] {
+    mask: url("../../art/icons-charms.svg") 100% 33.33% / 800% 400%;
+  }
+
+  .quiz-fact-grade {
+    --icon: url("../../art/icons.svg") 28.57% 60% / 800% 600%;
+  }
+
+  .quiz-fact-subject {
+    --icon: url("../../art/icons.svg") 57.14% 60% / 800% 600%;
+  }
+
+  .quiz-fact-language {
+    --icon: url("../../art/icons.svg") 100% 40% / 800% 600%;
+  }
+
+  .quiz-fact-count {
+    --icon: url("../../art/icons.svg") 57.14% 40% / 800% 600%;
+  }
+
+  .quiz-fact-time {
+    --icon: url("../../art/icons.svg") 57.14% 0 / 800% 600%;
+  }
+
+  .quiz-fact-players {
+    --icon: url("../../art/icons.svg") 0 60% / 800% 600%;
+  }
+}

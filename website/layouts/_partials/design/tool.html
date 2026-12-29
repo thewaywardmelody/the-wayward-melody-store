@@ -1,0 +1,26 @@
+{{- /*
+  shared-kit — a tool on a page, of any kind.
+
+    {{ partial "design/tool.html" (dict "tool" "pq-trivia" "src" $url "attributes" (dict "seed" $slug) "noscript" (i18n "noJsQuiz")) }}
+    {{ partial "design/tool.html" (dict "tool" "godot" "src" $url "frame" true "title" .Title) }}
+
+  "tool" is the element's name (with "frame": the name of the framed tool).
+  It writes src, data-tool, the first values and a text for visitors without
+  script. js/page/host.ts keeps language, display, motion and sound up to date; a
+  site passes none of them.
+*/ -}}
+{{- $lang := site.Language.Locale | default site.Language.Name -}}
+{{- $attributes := printf `data-tool="%s"` (htmlEscape .tool) -}}
+{{- with .src }}{{ $attributes = printf `%s src="%s"` $attributes (htmlEscape .) }}{{ end -}}
+{{- range $name, $value := .attributes -}}
+  {{- $attributes = printf `%s %s="%s"` $attributes $name (htmlEscape (printf "%v" $value)) -}}
+{{- end -}}
+{{- if .frame -}}
+<iframe {{ $attributes | safeHTMLAttr }} title="{{ .title }}" allow="autoplay; fullscreen" allowfullscreen></iframe>
+{{- else -}}
+{{- printf `<%s %s lang="%s"></%s>` .tool $attributes $lang .tool | safeHTML -}}
+{{- /* The mode is the visitor's, so only the browser knows it: copy what
+       theme-init found, before the tool can draw in the wrong colours. */ -}}
+<script>document.currentScript.previousElementSibling.setAttribute("display", document.documentElement.dataset.theme)</script>
+{{- end -}}
+{{- with .noscript }}<noscript><p class="quiz-noscript">{{ . }}</p></noscript>{{ end -}}

@@ -1,24 +1,8 @@
 @use "tokens" as *;
 
 @font-face {
-  font-family: "Astral Flourish";
-  src: url("/css/fonts/AstralFlourish.woff2") format("woff2");
-  font-weight: normal;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
   font-family: "Lora";
-  src: url("/css/fonts/Lora-Medium.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Lora";
-  src: url("/css/fonts/Lora-MediumItalic.woff2") format("woff2");
+  src: url("../fonts/lora-medium-italic.woff2") format("woff2");
   font-weight: 400;
   font-style: italic;
   font-display: swap;
@@ -26,40 +10,8 @@
 
 @font-face {
   font-family: "Lora";
-  src: url("/css/fonts/Lora-Bold.woff2") format("woff2");
+  src: url("../fonts/lora-bold-italic.woff2") format("woff2");
   font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Lora";
-  src: url("/css/fonts/Lora-BoldItalic.woff2") format("woff2");
-  font-weight: 700;
-  font-style: italic;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Signika Negative";
-  src: url("/css/fonts/SignikaNegative-Regular.woff2") format("woff2");
-  font-weight: 400;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "Signika Negative";
-  src: url("/css/fonts/SignikaNegative-Bold.woff2") format("woff2");
-  font-weight: 700;
-  font-style: normal;
-  font-display: swap;
-}
-
-@font-face {
-  font-family: "IBM Plex Mono";
-  src: url("/css/fonts/IBMPlexMono-MediumItalic.woff2") format("woff2");
-  font-weight: 500;
   font-style: italic;
   font-display: swap;
 }

@@ -1,0 +1,20 @@
+{{- /* One entry per configured language. A language links to this page's
+       translation when there is one and to that language's home otherwise,
+       so the picker never leads to a 404 in a partial edition. */ -}}
+{{- $page := .page -}}
+{{- $class := .class | default "language-menu" -}}
+<ul class="{{ $class }}" aria-label="{{ i18n "language" }}">
+  {{- range hugo.Sites }}
+  {{- $languageSite := . }}
+  {{- $target := .Home }}
+  {{- range $page.AllTranslations }}
+    {{- if eq .Language.Name $languageSite.Language.Name }}{{ $target = . }}{{ end }}
+  {{- end }}
+  <li>
+    <a href="{{ $target.RelPermalink }}" hreflang="{{ .Language.Locale }}" lang="{{ .Language.Name }}"{{ if eq .Language.Name site.Language.Name }} aria-current="page"{{ end }}>
+      <span class="language-code" aria-hidden="true">{{ upper .Language.Name }}</span>
+      <span>{{ .Language.Label }}</span>
+    </a>
+  </li>
+  {{- end }}
+</ul>

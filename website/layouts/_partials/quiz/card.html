@@ -1,0 +1,35 @@
+{{- $page := .page -}}
+{{- $slug := path.Base $page.File.Dir -}}
+{{- $meta := index hugo.Data.quizzes.quizzes $slug -}}
+{{- $thumb := $page.Resources.GetMatch ($page.Params.thumbnail | default "thumbnail*") -}}
+{{- if not $thumb }}{{ $thumb = $page.Resources.GetMatch ($page.Params.banner | default "banner*") }}{{ end -}}
+{{- with $thumb }}{{ $unused := .Publish }}{{ end -}}
+<article
+  class="card quiz-card"
+  data-quiz-card
+  data-search="{{ printf "%s %s %s" $page.Title ($page.Description | default "") (delimit $page.Params.subjects " ") | lower }}"
+  data-subjects="{{ delimit $page.Params.subjects " " }}"
+  data-grades="{{ delimit $page.Params.grades " " }}"
+  data-languages="{{ delimit ($page.Params.languages | default (slice $page.Params.language)) " " }}">
+  {{- $topics := slice }}{{ range first 1 $page.Params.subjects }}{{ $topics = $topics | append (. | humanize) }}{{ end }}
+  {{ partial "design/look/band.html" (dict "level" $page.Params.level "kind" (i18n "cardKind") "topic" (delimit $topics "")) }}
+  {{- with $thumb }}
+  <div class="card-media">
+    <img src="{{ .RelPermalink }}" alt="" aria-hidden="true" width="640" height="360" loading="lazy" decoding="async">
+  </div>
+  {{- else }}
+  {{ partial "design/look/cover.html" (dict "id" $slug) }}
+  {{- end }}
+  <div class="card-body">
+    {{- partial "design/look/seal.html" . }}
+    <h3 class="card-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
+    <p class="card-meta">
+      {{- range $page.Params.grades }}<span class="quiz-fact quiz-fact-grade">{{ partial "design/ui-icon.html" "grade" }}<span>{{ i18n "gradeShort" }} {{ . }}</span></span>{{ end -}}
+      {{- range $page.Params.subjects }}<span class="quiz-fact quiz-fact-subject">{{ partial "design/ui-icon.html" "subject" }}<span>{{ . | humanize }}</span></span>{{ end -}}
+      {{- range ($page.Params.languages | default (slice $page.Params.language)) }}<span class="quiz-fact quiz-fact-language">{{ partial "design/ui-icon.html" "language" }}<span>{{ index hugo.Data.languages . | default (humanize .) }}</span></span>{{ end -}}
+      {{- with $meta }}<span class="quiz-fact quiz-fact-count">{{ partial "design/ui-icon.html" "questions" }}<span>{{ i18n "questionCount" (int .questions) }}</span></span>{{ end -}}
+      {{- with $meta }}{{ if gt .duration 0 }}<span class="quiz-fact quiz-fact-time">{{ partial "design/ui-icon.html" "minutes" }}<span>{{ i18n "minuteCount" (int .duration) }}</span></span>{{ end }}{{ end -}}
+    </p>
+    <p class="card-summary">{{ $page.Description }}</p>
+  </div>
+</article>

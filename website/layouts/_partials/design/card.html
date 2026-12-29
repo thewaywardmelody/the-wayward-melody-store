@@ -1,0 +1,35 @@
+{{- $page := .page -}}
+{{- $level := .level | default 3 -}}
+<article class="card">
+  {{- with $page.Params.level }}
+  {{ partial "design/look/band.html" (dict "level" . "kind" (i18n "cardKind") "topic" $page.Params.topic) }}
+  {{- end }}
+  {{- with $page.Params.image }}
+  <div class="card-media">
+    <img
+      src="{{ . | relURL }}"
+      alt="{{ $page.Params.image_alt | default $page.Title }}"
+      width="{{ $page.Params.image_width | default 1200 }}"
+      height="{{ $page.Params.image_height | default 675 }}"
+      loading="lazy"
+      decoding="async">
+  </div>
+  {{- else }}
+  {{ partial "design/look/cover.html" (dict "id" $page.RelPermalink) }}
+  {{- end }}
+  <div class="card-body">
+    {{- partial "design/look/seal.html" . }}
+    {{- with $page.Params.meta }}
+    <p class="card-meta">
+      {{- range . }}<span class="chip">{{ . }}</span>{{ end -}}
+    </p>
+    {{- end }}
+    {{- if eq $level 2 }}
+    <h2 class="card-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h2>
+    {{- else }}
+    <h3 class="card-title"><a href="{{ $page.RelPermalink }}">{{ $page.Title }}</a></h3>
+    {{- end }}
+    <p class="card-summary">{{ $page.Description | default ($page.Summary | plainify | truncate 150) }}</p>
+    <span class="card-action" aria-hidden="true">{{ i18n "open" }} →</span>
+  </div>
+</article>

@@ -1,0 +1,55 @@
+@layer components {
+  .card-meta .quiz-fact {
+    gap: 0.3em;
+    padding: 0;
+    border: 0;
+    background: none;
+    color: var(--text-muted);
+    font-size: var(--text-s);
+  }
+
+  .quiz-fact .ui-icon {
+    width: 1.35em;
+    height: 1.35em;
+    background: var(--tone, var(--accent));
+    mask: var(--icon) no-repeat;
+  }
+
+  .quiz-fact .ui-icon path {
+    opacity: 0;
+  }
+
+  .quiz-fact-grade,
+  .quiz-fact-time {
+    --tone: var(--star-1);
+  }
+
+  .quiz-fact-subject,
+  .quiz-fact-players {
+    --tone: var(--star-3);
+  }
+
+  .quiz-fact-language {
+    --tone: var(--star-4);
+  }
+
+  .quiz-fact-count {
+    --tone: var(--star-2);
+  }
+
+  html[data-theme="light"] .quiz-fact {
+    --tone: var(--accent);
+  }
+
+  html[data-theme] .quiz-page-header.has-banner .quiz-fact,
+  html[data-theme] .quiz-page-header .quiz-fact {
+    --tone: var(--star-1);
+    border: 1px solid var(--line);
+    background: var(--cloth-deep);
+    color: var(--cream);
+  }
+
+  .quiz-page-header .quiz-summary {
+    color: var(--text);
+  }
+}

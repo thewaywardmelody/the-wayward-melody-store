@@ -1,0 +1,9 @@
+{{- with where (hugo.Data.ecosystem.sites | default slice) "status" "live" -}}
+<nav class="bar" aria-label="{{ i18n "ecosystem" }}">
+  <ul>
+    {{- range . }}
+    <li class="theme-{{ .id }}"><a href="{{ .url }}"{{ if eq .id site.Params.surface }} aria-current="true"{{ end }}>{{ .label }}</a></li>
+    {{- end }}
+  </ul>
+</nav>
+{{- end -}}

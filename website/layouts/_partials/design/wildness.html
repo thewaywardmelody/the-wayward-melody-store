@@ -1,0 +1,14 @@
+{{- $value := 0.5 -}}
+{{- if isset site.Params "wildness" }}{{ $value = site.Params.wildness }}{{ end -}}
+{{- if isset .Params "wildness" }}{{ $value = .Params.wildness }}{{ end -}}
+{{- $step := 2 -}}
+{{- $valid := false -}}
+{{- if in (slice "int" "int64" "uint64" "float64") (printf "%T" $value) -}}
+  {{- $valid = and (ge (float $value) 0.0) (le (float $value) 1.0) -}}
+{{- end -}}
+{{- if $valid -}}
+  {{- $step = int (math.Round (mul (float $value) 4)) -}}
+{{- else -}}
+  {{- errorf "wildness is %v on %s: it must be a number from 0 to 1. It says how wild a page looks. Set it in [params] of hugo.toml or in the front matter of the page." $value .RelPermalink -}}
+{{- end -}}
+{{- return (dict "value" $value "step" $step) -}}

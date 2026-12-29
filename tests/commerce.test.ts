@@ -31,7 +31,7 @@ interface Options {
 const build = ({ key = KEY, environment = "production", pages = {}, drafts = false }: Options = {}) => {
   const site = mkdtempSync(join(tmpdir(), "store-commerce-"));
   made.push(site);
-  for (const folder of ["data", "i18n"]) cpSync(join(WEBSITE, folder), join(site, folder), { recursive: true });
+  for (const folder of ["assets", "data", "i18n", "layouts"]) cpSync(join(WEBSITE, folder), join(site, folder), { recursive: true });
   cpSync(join(WEBSITE, "hugo.toml"), join(site, "hugo.toml"));
   for (const file of ["info/faq/index.md", "info/faq/index.nl.md", "catalogue/index.md"]) {
     put(site, `content/${file}`, read(WEBSITE, "content", file));

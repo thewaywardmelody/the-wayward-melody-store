@@ -1,0 +1,131 @@
+@layer components {
+  .hero {
+    position: relative;
+    overflow: visible;
+    display: grid;
+    align-items: center;
+    min-height: min(44rem, 84vh);
+  }
+
+  .hero-inner {
+    padding-block: calc(8rem * var(--room)) calc(6rem * var(--room));
+  }
+
+  .hero h1 {
+    max-width: none;
+    margin: 0;
+    font-size: clamp(2.9rem, 1.9rem + 3.7vw, 5.6rem);
+    line-height: 1.12;
+    text-wrap: balance;
+  }
+
+  .hero h1 .phrase {
+    max-width: 17ch;
+  }
+
+  .hero-lede {
+    max-width: 33rem;
+    margin-block: var(--space-m) 0;
+    color: var(--text-muted);
+    font-size: var(--text-m);
+    text-wrap: pretty;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 2.6rem;
+    margin-block-start: var(--space-l);
+    padding-inline-start: 0.8rem;
+  }
+
+  .hero-actions .button {
+    width: auto;
+    min-height: 3.4rem;
+    padding-inline: 1.9rem;
+  }
+
+  .hero > .crest {
+    --size: 27rem;
+    position: absolute;
+    z-index: 1;
+    right: max(1rem, calc(50% - 38rem));
+    top: 50%;
+    translate: 0 -50%;
+  }
+
+  .store-hero {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr);
+    align-content: center;
+    justify-items: center;
+    min-height: min(40rem, 78vh);
+    padding: 3rem max(1rem, calc(50vw - 36rem));
+    text-align: center;
+  }
+
+  .store-hero h1 {
+    width: 100%;
+    max-width: none;
+    margin: 0.2rem 0;
+    font-size: clamp(2.9rem, 1.4rem + 5.4vw, 6.4rem);
+  }
+
+  .store-hero .phrase {
+    --near: 58%;
+  }
+
+  .store-hero .kicker {
+    margin: 0;
+    color: var(--accent);
+    font-weight: 700;
+    letter-spacing: 0.12em;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+  }
+
+  .store-hero .kicker::before {
+    content: none;
+  }
+
+  .store-hero .hero-lede {
+    max-width: 38rem;
+  }
+
+  .store-hero .hero-actions {
+    justify-content: center;
+    padding: 0;
+  }
+
+  @media (max-width: 68rem) {
+    .hero {
+      display: block;
+      min-height: 0;
+    }
+
+    .hero > .crest {
+      --size: 11rem;
+      position: relative;
+      right: auto;
+      top: auto;
+      translate: none;
+      margin: 2.5rem auto 0;
+    }
+
+    .hero-inner {
+      padding-block: calc(4rem * var(--room)) 3rem;
+    }
+  }
+
+  @media (max-width: 48rem) {
+    .hero-actions {
+      justify-content: center;
+      gap: 1.1rem;
+      padding-inline: 0.8rem;
+    }
+
+    .store-hero .hero-actions {
+      width: 100%;
+    }
+  }
+}

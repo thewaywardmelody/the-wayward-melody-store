@@ -48,7 +48,7 @@ const page = (id: string, image: string, extra = "") =>
   `---\ntype: "product"\ntitle: "${id}"\nid: "${id}"\nprice: 0\nlanguage: "en"\nimage: ${image}\n${extra}ai: []\n---\n\nText.\n`;
 
 const build = () => {
-  for (const folder of ["data", "i18n"]) cpSync(join(WEBSITE, folder), join(site, folder), { recursive: true });
+  for (const folder of ["assets", "data", "i18n", "layouts"]) cpSync(join(WEBSITE, folder), join(site, folder), { recursive: true });
   cpSync(join(WEBSITE, "hugo.toml"), join(site, "hugo.toml"));
   for (const file of ["info/faq/index.md", "info/faq/index.nl.md"]) put(`content/${file}`, readFileSync(join(CONTENT, file), "utf8"));
   for (const suffix of ["md", "nl.md"]) put(`content/shop/big/index.${suffix}`, page("big-one", "[clip.webm, gone.png, wide.png, other.png]"));

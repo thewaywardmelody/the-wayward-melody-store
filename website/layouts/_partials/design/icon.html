@@ -1,0 +1,18 @@
+{{- $icon := . -}}
+<svg class="ecosystem-icon" viewBox="0 0 16 16" aria-hidden="true" focusable="false">
+  {{- if eq $icon "play" -}}
+  <path d="M4 2.2 13 8l-9 5.8z"/>
+  {{- else if eq $icon "puzzle" -}}
+  <path d="M2 2h4.2v2.4a1.3 1.3 0 1 0 2.6 0V2H14v4.2h-2.4a1.3 1.3 0 1 0 0 2.6H14V14H9.8v-2.4a1.3 1.3 0 1 0-2.6 0V14H2V9.8h2.4a1.3 1.3 0 1 0 0-2.6H2z"/>
+  {{- else if eq $icon "quiz" -}}
+  <path d="M8 1a7 7 0 1 0 0 14A7 7 0 0 0 8 1zm0 11.6a1 1 0 1 1 0 2 1 1 0 0 1 0-2zM8 3a2.9 2.9 0 0 0-2.9 2.9h1.9A1 1 0 0 1 8 5a1 1 0 0 1 0 2c-.9 0-1.6.7-1.6 1.6v1.3h1.9V8.8c.9-.3 1.6-1.1 1.6-2A2.9 2.9 0 0 0 8 3z"/>
+  {{- else if eq $icon "key" -}}
+  <path d="M9.4 1.5a4.5 4.5 0 0 0-4.2 5.9L1.5 11v3.5H5l.8-.8v-1.4h1.4V11h1.4v-1.4l.4-.5A4.5 4.5 0 1 0 9.4 1.5zm1.2 3.9a1.2 1.2 0 1 1 0-2.4 1.2 1.2 0 0 1 0 2.4z"/>
+  {{- else if eq $icon "book" -}}
+  <path d="M1.5 2.5h5L8 4l1.5-1.5h5v11h-5L8 15l-1.5-1.5h-5zm2 2v7h3V4.5zm6 0v7h3v-7z"/>
+  {{- else if eq $icon "board" -}}
+  <path d="M1.5 2.5h13v11h-13zm2 2v2.8h2.8V4.5zm5 0v2.8h4V4.5zm-5 4.8v2.5h2.8v-2.5zm5 0v2.5h4v-2.5z"/>
+  {{- else -}}
+  <path d="M8 1l2.1 4.6L15 6.3l-3.6 3.2 1 5L8 11.9 3.6 14.5l1-5L1 6.3l4.9-.7z"/>
+  {{- end -}}
+</svg>

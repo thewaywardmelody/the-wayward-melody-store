@@ -1,0 +1,8 @@
+{{- with .Params.store_url -}}
+<aside class="store-cta">
+  <p class="store-cta-kicker"><span class="store-cta-icon">{{ partial "design/ui-icon.html" "store" }}</span><span>{{ i18n "storeKicker" }}</span></p>
+  <p class="store-cta-copy">{{ i18n "storeQuizCopy" }}</p>
+  <a class="button button-primary" href="{{ . }}">{{ i18n "getPack" }}</a>
+  <p class="store-cta-note">{{ i18n "storeQuizNote" }}</p>
+</aside>
+{{- end -}}

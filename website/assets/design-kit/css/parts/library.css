@@ -1,0 +1,268 @@
+@layer components {
+  /* ---------------------------------------------------------------- filters */
+
+  /* The search is the front door: full width, tall, right under the title.
+     The filters are a disclosure under it that turns into a sidebar on a wide
+     screen, so the grid itself starts as high up the page as possible. */
+  .library-search {
+    display: grid;
+    gap: var(--space-xs);
+    margin-block-end: var(--space-heading);
+  }
+
+  .library-search-field {
+    display: flex;
+    align-items: center;
+    gap: var(--space-s);
+    min-height: calc(var(--target) * 1.35);
+    padding-inline: var(--space-m);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface-sunken);
+    transition:
+      border-color var(--duration-m) var(--ease-out),
+      background-color var(--duration-m) var(--ease-out);
+  }
+
+  .library-search-field:focus-within {
+    border-color: var(--accent);
+    outline: var(--focus-width) solid var(--focus);
+    outline-offset: 2px;
+  }
+
+  .library-search-field .ui-icon {
+    flex: none;
+    width: 1.35rem;
+    height: 1.35rem;
+    color: var(--text-muted);
+    transition: color var(--duration-m) var(--ease-out);
+  }
+
+  .library-search-field:focus-within .ui-icon {
+    color: var(--accent);
+  }
+
+  .library-search-field input {
+    flex: 1;
+    min-width: 0;
+    padding-block: var(--space-s);
+    border: 0;
+    background: none;
+    color: var(--text);
+    font: inherit;
+    font-size: var(--text-m);
+  }
+
+  /* The ring lives on the field, so the input's own ring would double it. */
+  .library-search-field input:focus-visible {
+    outline: none;
+  }
+
+  .library-search .filter-status {
+    padding-inline: var(--space-m);
+  }
+
+  .library-layout {
+    display: grid;
+    gap: var(--space-l);
+  }
+
+  .filter-disclosure > summary {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-s);
+    min-height: var(--target);
+    padding: var(--space-xs) var(--space-m);
+    border: var(--border-width) solid var(--border-strong);
+    border-radius: var(--radius-pill);
+    background: var(--surface-sunken);
+    font-family: var(--font-accent);
+    font-weight: 700;
+    font-size: var(--text-s);
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    cursor: pointer;
+    list-style: none;
+  }
+
+  .filter-disclosure > summary::-webkit-details-marker {
+    display: none;
+  }
+
+  /* An escaped glyph, not the character: non-ASCII in the output makes Sass
+     prepend a BOM, and a BOM mid-file makes the browser drop the whole layer. */
+  .filter-disclosure > summary::after {
+    content: "\25BE";
+    transition: transform var(--duration-m) var(--ease-out);
+  }
+
+  .filter-disclosure[open] > summary::after {
+    transform: rotate(180deg);
+  }
+
+  .filter-body {
+    display: grid;
+    gap: var(--space-l);
+    padding-block-start: var(--space-l);
+  }
+
+  /* Wide screens have room for the grid and the full search control side by
+     side, so the filters stop being a disclosure and become a column. */
+  @media (min-width: 64rem) {
+    .library-layout {
+      grid-template-columns: minmax(13rem, 15rem) minmax(0, 1fr);
+      gap: var(--space-xxl);
+      align-items: start;
+      margin-block-start: var(--space-m);
+    }
+
+    .library-filters {
+      position: sticky;
+      top: var(--space-m);
+    }
+
+    .filter-disclosure > summary {
+      display: none;
+    }
+
+    .filter-body {
+      padding-block-start: 0;
+    }
+
+    /* A column of quiet rows, not a wall of pills. */
+    .library-filters .filter-list {
+      display: grid;
+      gap: var(--space-xxs);
+    }
+
+    .library-filters .filter-list li {
+      display: flex;
+    }
+
+    .library-filters .chip {
+      flex: 1;
+      justify-content: flex-start;
+      min-height: 2.25rem;
+      padding-inline: var(--space-s);
+      font-size: var(--text-xs);
+    }
+  }
+
+  /* No filters, no second column. */
+  .library-layout.library-few {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .library-few .card-media {
+    aspect-ratio: 2 / 1;
+  }
+
+  @media (max-width: 48rem) {
+    .library-few .card-media {
+      aspect-ratio: 5 / 2;
+    }
+  }
+
+  /* Works first: the title and the search stay short. */
+  .library-page .page-header {
+    padding-block-start: var(--space-m);
+  }
+
+  .library-page .breadcrumbs {
+    margin-block-end: 0;
+  }
+
+  /* A filter label belongs to the row under it: close enough to read as a
+     caption, far enough not to touch the chips. */
+  .filter-group h2 {
+    margin-block: 0 var(--space-s);
+    font-size: var(--text-s);
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .filter-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-xs);
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  [data-filter][data-active="true"] {
+    border-color: var(--accent);
+    background: var(--accent);
+    color: var(--text-on-accent);
+  }
+
+  .filter-status {
+    margin: 0;
+    color: var(--text-muted);
+    font-size: var(--text-s);
+  }
+
+  .filter-empty {
+    max-width: 48ch;
+    padding: var(--space-l);
+    border: var(--border-width) dashed var(--border-strong);
+    border-radius: var(--radius-m);
+  }
+
+  .term-grid {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-s);
+    margin-block: var(--space-m);
+    padding: 0;
+    list-style: none;
+  }
+
+  /* -------------------------------------------------------------- store cta */
+
+  /* The kit ships this as an open band. The copy gets the wide column, the
+     action its own fixed one, and the note runs under both. */
+  .store-cta {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 19rem);
+    align-items: center;
+    gap: var(--space-s) var(--space-l);
+  }
+
+  .store-cta-kicker,
+  .store-cta-note {
+    grid-column: 1 / -1;
+    margin: 0;
+  }
+
+  .store-cta-copy {
+    margin: 0;
+  }
+
+  /* Filled to the width of its own column, not a small pill in the corner. */
+  .store-cta .button {
+    width: 100%;
+    margin: 0;
+  }
+
+  @media (max-width: 48rem) {
+    .store-cta {
+      grid-template-columns: minmax(0, 1fr);
+    }
+  }
+
+  /* ---------------------------------------------------------------- content */
+
+  .prose table {
+    display: table;
+    width: 100%;
+  }
+
+  @media (max-width: 40rem) {
+    .prose table {
+      display: block;
+      overflow-x: auto;
+    }
+  }
+}
