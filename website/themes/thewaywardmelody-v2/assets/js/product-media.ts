@@ -293,6 +293,7 @@ const openLightbox = (dialog: HTMLDialogElement, item: GalleryItem, gallery: HTM
 
   if (item.type === "image") {
     const image = document.createElement("img");
+    image.addEventListener("load", () => dialog.style.setProperty("--ratio", String(image.naturalWidth / image.naturalHeight)));
     image.src = item.src;
     image.alt = item.alt;
     content.append(image);

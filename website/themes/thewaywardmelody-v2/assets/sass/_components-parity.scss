@@ -1153,17 +1153,20 @@
   // UA's absolute fallback from laying it out down the document. Without this,
   // showModal() scrolls the page to bring the dialog into view, which read as
   // "closing the enlarged image jumps to the top".
+  // Nearly the whole screen: the picture takes the room, and the close
+  // button lies on it.
   .lightbox {
     position: fixed;
     inset: 0;
     width: fit-content;
     height: fit-content;
     margin: auto;
-    max-width: 92vw;
-    max-height: 92vh;
-    padding: var(--space-m);
+    max-width: 96vw;
+    max-height: 96vh;
+    padding: 0;
+    overflow: hidden;
     border: var(--border-width) solid var(--border-strong);
-    border-radius: var(--radius-m);
+    border-radius: var(--radius-s);
     background-color: var(--surface);
     color: var(--text);
   }
@@ -1173,33 +1176,38 @@
   }
 
   .lightbox img {
-    width: auto;
-    max-height: 78vh;
-    margin-inline: auto;
-    border-radius: var(--radius-s);
+    display: block;
+    width: min(95vw, calc(95vh * var(--ratio, 1.3)));
+    height: auto;
+    max-width: none;
+    max-height: none;
   }
 
   .lightbox-content {
     display: grid;
     justify-items: center;
-    gap: var(--space-s);
   }
 
   .lightbox-content video {
-    max-width: 88vw;
-    max-height: 78vh;
+    width: 95vw;
+    max-height: 95vh;
   }
 
   .lightbox-content audio {
     width: min(36rem, 82vw);
+    margin: var(--space-xxl) var(--space-m) var(--space-m);
   }
 
   .lightbox-close {
-    display: block;
-    margin: 0 0 var(--space-xs) auto;
+    position: absolute;
+    z-index: 1;
+    top: var(--space-xs);
+    right: var(--space-xs);
+    min-height: 2.75rem;
     padding: var(--space-xs) var(--space-s);
     border: var(--border-width) solid var(--border-strong);
     border-radius: var(--radius-pill);
+    background-color: var(--surface);
     color: var(--text);
     font-family: var(--font-accent);
     font-size: var(--text-s);
