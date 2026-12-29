@@ -48,6 +48,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This quiz tests your skill in **grouping**. It starts with the absolute simplest version, such as being able to tell that two things are both animals. With each round, however, the difficulty is increased and the questions become more creative and challenging.

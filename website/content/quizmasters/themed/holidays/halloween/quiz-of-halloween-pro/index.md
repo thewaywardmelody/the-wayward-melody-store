@@ -47,6 +47,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is an **expert quiz** about **Halloween**!

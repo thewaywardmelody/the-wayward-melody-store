@@ -48,6 +48,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a fun **Christmas quiz** for **young kids**! Ideal for use in a classroom or for a family activity at home if your kids are the right age.

@@ -22,6 +22,7 @@ contents:
 - Original ideas, notes and older versions
 - "Attention! Contains both **Slippery Slopes** and **Slippery Slopes: Trippy Touches**!"
 
+ai: []
 ---
 
 Visit [the official page](https://pandaqi.com/slippery-slopes/) for more information and to view/play the game.

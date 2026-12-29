@@ -52,6 +52,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["turn-based"]
 # brand: ""
 
+ai: []
 ---
 
 **Strateshape** is probably the most challenging of all the "shape games" we've made. Not because the rules are complicated, but because it requires a bit of counting skill (though a Guardian can help here) and because finding the best move requires a lot of strategy and spatial awareness.

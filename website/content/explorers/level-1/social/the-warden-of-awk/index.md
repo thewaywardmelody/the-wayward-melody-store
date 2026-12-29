@@ -26,6 +26,7 @@ language: "en"
 subject: "social"
 categories: ["social-situations"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 This is a **bundle of 10 short stories** (or "chapters"). Each story is short and can be read standalone, but when you read them all (in order) you get a bigger connected story.

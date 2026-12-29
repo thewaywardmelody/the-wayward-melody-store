@@ -47,6 +47,7 @@ multiplayer-mode: ["competitive", "cooperative"]
 activity-structure: ["turn-based", "simultaneous"] # simultaneous, real-time, seasonal, other
 # brand: ""
 
+ai: []
 ---
 
 Falling Leaves is a **set of 7 educational games** using **the same material**. Each game ...

@@ -23,6 +23,7 @@ language: "en"
 subject: "mathematics"
 categories: ["holidays"]
 
+ai: []
 ---
 
 Help the Easter Bunny put the right eggs in the right places, before Easter is over!

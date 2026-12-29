@@ -10,6 +10,7 @@ description: "Second item in the permanent bundle audit fixture."
 
 language: "en"
 subject: "language"
+ai: []
 ---
 
 The single-variant half of the bundle audit fixture. Its card takes the plain

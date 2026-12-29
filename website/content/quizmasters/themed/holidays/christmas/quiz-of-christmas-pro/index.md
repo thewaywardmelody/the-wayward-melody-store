@@ -48,6 +48,7 @@ duration: 120
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a fun **Christmas quiz** for **"experts"**! It's a great quiz for when your players are young adults or adults, for the highest grades and university. It contains our hardest questions about Christmas.

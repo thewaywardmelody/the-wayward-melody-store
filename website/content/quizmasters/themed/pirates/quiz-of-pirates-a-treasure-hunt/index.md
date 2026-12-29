@@ -50,6 +50,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This quiz is about **pirates**. What are they? When did they live? Did they really have a patch over their eyes and a parrot on their shoulder? Why were most of them "privateers" first?

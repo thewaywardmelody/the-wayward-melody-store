@@ -47,6 +47,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "voice", amount: "some" }]
 ---
 
 **Colorcross** is a digital puzzle game teaching colors, logical problem solving, and spatial reasoning.

@@ -48,6 +48,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This quiz has only one type of question.

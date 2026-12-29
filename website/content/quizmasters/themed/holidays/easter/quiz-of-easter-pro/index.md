@@ -47,6 +47,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a (pub) quiz themed around **Easter**, most suitable to **experts** or **hardcore quizzers**! Or those who already played our simpler Easter quizzes the previous years. It uses our custom quizzing system, which allows it to be highly interactive and to be played both digitally and physically.

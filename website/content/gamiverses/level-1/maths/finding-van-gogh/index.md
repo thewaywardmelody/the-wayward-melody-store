@@ -54,6 +54,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: "simultaneous"
 # brand: ""
 
+ai: []
 ---
 
 **Finding Van Gogh** is a simple color matching game. The base game is very simple and suitable for exploring / practicing colors with very young kids. Once you include the upgrades, the game becomes a family game that any group can enjoy and play over and over.

@@ -57,6 +57,7 @@ guardian-required: true
 # multiplayer-mode: (cooperative, competitive, team-based, one-against-many, other)
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
+ai: []
 ---
 
 Once children understand that language can be broken into individual words, it's time for the next step. Breaking it down even further: each word has one or more syllables.

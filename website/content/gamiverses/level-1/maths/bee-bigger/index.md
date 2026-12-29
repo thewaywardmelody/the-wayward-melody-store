@@ -48,6 +48,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["simultaneous", "turn-based"]
 # brand: ""
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 **Bee Bigger** is an entry level game that teaches about _comparing_ and _size_, adding some nice physical movement and theming to the mix.

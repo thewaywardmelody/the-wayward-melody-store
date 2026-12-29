@@ -19,6 +19,7 @@ language: "en"
 level: 1
 source: https://github.com/Pandaqi/Ho-Ho-Sombrero
 
+ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/ho-ho-sombrero/).

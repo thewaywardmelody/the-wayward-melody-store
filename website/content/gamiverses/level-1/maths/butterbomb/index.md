@@ -54,6 +54,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["simultaneous", "turn-based"]
 # brand: ""
 
+ai: []
 ---
 
 **Butterbomb** (also known as **Don't Explode!**) is an educational game of tic-tac-toe with an important ... explosive ... twist.

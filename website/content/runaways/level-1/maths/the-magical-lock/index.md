@@ -48,6 +48,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This escape room is meant as "a child's first escape room". It mostly explains and tests the skill of "matching": finding two things that are the same or not. "Escaping" is only based on how well (and how creatively) you can do that.

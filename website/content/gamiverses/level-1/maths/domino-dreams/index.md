@@ -49,6 +49,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: "simultaneous"
 # brand: ""
 
+ai: []
 ---
 
 **Domino Dreams** is a beautiful game about matching icons and placing dominoes. You pick a domino at the same time and discuss (as a group) in what order you want to add them to the map. As expected, dominoes are only allowed next to a matching icon, and failing to do so moves the Moon Pawn forward. Make sure you finish the map before the night ends (and you "wake up")!

@@ -47,6 +47,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a family quiz themed around **The Sims** (the entire video game franchise). It's a perfect gift for someone who loves playing The Sims, perhaps on their birthday. This is the _family_ edition, which means the questions are of easy-to-medium difficulty. People who barely know anything about The Sims can still play along!

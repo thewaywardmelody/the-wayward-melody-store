@@ -48,6 +48,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This quiz tests **basic shape knowledge!** The names of shapes, recognizing them in more complex situations, how to manipulate or combine them, and more.

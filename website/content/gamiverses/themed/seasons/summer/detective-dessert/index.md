@@ -57,6 +57,7 @@ activity-structure: turn-based # simultaneous, real-time, seasonal, other
 # brand: ""
 
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 A true criminal has performed the most heinous of crimes! They have secretly _assigned a number to different types of ice cream!_ Oh no!

@@ -48,6 +48,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a **mini escape room** about **rhyme (and alliteration)**! As usual, the product images can explain this far better than words can. But here's the summary:

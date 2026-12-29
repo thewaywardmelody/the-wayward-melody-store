@@ -22,6 +22,7 @@ contents:
 - Original ideas, notes and older versions
 - Attention! Contains both **Keebble**, **Keebble Domino** and **Keebble Knickknack**!
 
+ai: []
 ---
 
 Visit [the official page](https://pandaqi.com/keebble-games/) for more information and to view/play the game.

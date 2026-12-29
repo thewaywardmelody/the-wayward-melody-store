@@ -47,6 +47,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a quiz about **Summer** (the season). It contains questions about what typically happens in this season, interesting properties about it, and how to stay safe during it.

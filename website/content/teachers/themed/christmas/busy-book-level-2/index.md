@@ -48,6 +48,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a book of exercises and solo/group activities for young children about **Christmas**! 

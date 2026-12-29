@@ -48,6 +48,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: "turn-based"
 # brand: ""
 
+ai: []
 ---
 
 **Knights of the Round Table** is a physical game about, you guessed it, the famous knights around the round table. You'll be moving or grabbing King Arthur, Sir Lancelot, and more as you try to remove all Evil Knights or score the best knights for yourself.

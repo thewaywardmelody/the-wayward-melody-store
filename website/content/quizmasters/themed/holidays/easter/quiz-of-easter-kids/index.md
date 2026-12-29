@@ -48,6 +48,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a short quiz themed around **Easter**, most suitable to **young children**. It uses our custom quizzing system, which allows it to be highly interactive and to be played both digitally and physically.

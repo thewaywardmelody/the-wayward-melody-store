@@ -24,6 +24,7 @@ language: "nl"
 level: 2
 categories: ["picture-book"]
 
+ai: []
 ---
 
 Voor meer informatie over het originele boek (en verkooplinks voor fysieke exemplaren), bezoek [de officiële pagina](https://tiamopastoor.com/books/vierkante-ogre/).

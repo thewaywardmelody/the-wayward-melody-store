@@ -48,6 +48,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **The Noisy Games** is a game that touches all other topics and skills learned _Language Level 1_ (and even a bit of _Level 2_)! It's a very simple game that people of all ages can play and enjoy, which can practice language on several different levels.

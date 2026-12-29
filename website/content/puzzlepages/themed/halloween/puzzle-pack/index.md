@@ -49,6 +49,7 @@ difficulty: [1,2,3]
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This bundle contains **40 pages of puzzles with a Halloween theme**! 

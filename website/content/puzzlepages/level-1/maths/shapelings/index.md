@@ -47,6 +47,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Shapelings** is a unique puzzle developed by us that is a mixture between crosswords and basic shape practice. Instead of having to spell a "word", like with crosswords, you need to draw the _shapes_ that make up an image in the spaces behind it! As expected, every space can only contain a single shape, so you need to also be a little smart with the order in which you draw them.

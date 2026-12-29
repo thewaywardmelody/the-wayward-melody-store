@@ -48,6 +48,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Numnogram** is a puzzle variant inspired by the famous **Nonograms**. Those puzzles give you numeric hints at the edges, and if you follow the rules and fill in the squares, you end up with a recognizable _image_. 

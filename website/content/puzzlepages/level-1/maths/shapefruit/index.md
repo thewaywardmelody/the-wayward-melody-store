@@ -49,6 +49,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Shapefruit** is a spatial grouping and (area) division puzzle. It can be played **physically**, by cutting out all the shapes and placing them on the puzzle. It can also be played by simply **drawing** the shapes around the fruit.

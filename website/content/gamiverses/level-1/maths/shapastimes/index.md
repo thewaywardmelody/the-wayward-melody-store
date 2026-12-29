@@ -47,6 +47,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["turn-based", "simultaneous", "real-time"]
 # brand: ""
 
+ai: []
 ---
 
 This is a **bundle** with 6 games that all use the same core material. Each game is a unique exploration of basic shapes and how to use them, as well as a different _type_ of game (cooperative, competitive, real-time, simultaneous, team-based, and so forth ...). This means there must be at least one game that fits your specific group of players!

@@ -47,6 +47,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 This is a quiz themed around **World Animal Day**. A perfect activity to play on the day itself! Its difficulty and questions were designed to suit classrooms and families. It has a mixture of easy questions and ones that will challenge anyone. There's an educational side to the quiz, but you can surely play it just for fun.

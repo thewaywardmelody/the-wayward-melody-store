@@ -22,6 +22,7 @@ contents:
 - Original ideas, notes and older versions
 - Attention! Contains both **Pirate Riddlebeard** and **Pirate Drawingbeard**!
 
+ai: []
 ---
 
 Visit [the official page](https://pandaqi.com/pirate-drawingbeard/) for more information and to view/play the game.

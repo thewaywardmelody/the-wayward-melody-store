@@ -53,6 +53,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["simultaneous", "turn-based"]
 # brand: ""
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 **Snack Thief** is a "push-your-luck" game playable by the youngest of kids. It means that players need to learn when to stop their turn and be happy with what they have, and when to keep going ("pushing their luck") to try and gain some more snacks. 

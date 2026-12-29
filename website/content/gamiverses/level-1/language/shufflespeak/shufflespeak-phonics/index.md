@@ -49,6 +49,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "illustrations", amount: "some" }]
 ---
 
 **Shufflespeak** is a series of 4 language games designed specifically for pre-readers, though some clever expansions make it interesting for any age, for any period of time.

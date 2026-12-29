@@ -47,6 +47,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a book of exercises and solo/group activities for the youngest children (Level 2; up to age ~8) about **Halloween**! 

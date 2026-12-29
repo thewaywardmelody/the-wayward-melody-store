@@ -50,6 +50,7 @@ color: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 There's a legend about a holiday resort that's more beautiful, and fun, and relaxing than anything you've ever seen. It has the best beach. It has endless free ice cream. It also has ... _no map telling you how to find it_.

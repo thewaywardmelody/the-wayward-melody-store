@@ -72,6 +72,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 Dit puzzelboek bevat een gigantische verzameling **Sinterklaaspuzzels**! Het bevat de welbekende puzzels die je verwacht, zoals woordzoekers, maar ook unieke creatieve puzzels die we zelf hebben ontwikkeld. Wat dacht je van het Mijterweb? Of de Stafsudoku? 

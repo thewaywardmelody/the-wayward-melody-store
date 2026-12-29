@@ -46,6 +46,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "voice", amount: "some" }]
 ---
 
 **Dwarfs & Giants** is a digital puzzle game teaching **comparing**, mostly focused on size (_which is larger?_) and overall look (_dwarf or giant?_).

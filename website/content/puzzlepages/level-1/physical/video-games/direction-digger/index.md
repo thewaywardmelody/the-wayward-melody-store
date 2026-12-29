@@ -46,6 +46,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "illustrations", amount: "some" }, { part: "voice", amount: "some" }]
 ---
 
 **Direction Digger** is a digital puzzle game teaching **directions**, **spatial reasoning**, and **logical problem solving**.

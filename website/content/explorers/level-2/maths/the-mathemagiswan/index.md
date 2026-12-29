@@ -26,6 +26,7 @@ language: "en"
 subject: "mathematics"
 categories: ["numbers"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 This is a **bundle of short stories** about an Apprentice's first numbers. Every specific number (_from 1 up to and including 10_) has its own story devoted to it. More than likely, the Apprentices at this age can't read yet, so the stories are made to be read out loud _to_ them. It also includes Bingo cards (like most of our stories) to test story comprehension and keep them engaged with interactivity, if so desired.

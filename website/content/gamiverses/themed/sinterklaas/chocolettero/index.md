@@ -48,6 +48,7 @@ activity-structure: turn-based # simultaneous, real-time, seasonal, other
 # brand: ""
 
 
+ai: []
 ---
 
 **Chocolettero** is een gezellig familiespel over spelen met taal. Het heeft een duidelijk Sinterklaasthema dankzij de chocoladeletters, maar kan natuurlijk op elk moment en door iedereen worden gespeeld. Je hoeft slechts drie (A4) pagina's met chocoladeletters uit te knippen voordat je kan spelen.

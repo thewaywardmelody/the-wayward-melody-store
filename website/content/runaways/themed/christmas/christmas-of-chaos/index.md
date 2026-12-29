@@ -45,6 +45,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 @TODO

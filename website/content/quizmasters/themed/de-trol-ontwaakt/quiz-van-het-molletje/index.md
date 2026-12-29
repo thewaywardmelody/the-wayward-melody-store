@@ -49,6 +49,7 @@ duration: 45
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Quiz van het Molletje** is een quiz over het populaire programma **Wie is de Mol?**. Deze quiz is ideaal voor (jonge) kinderen of zij die nog niet enorm bekend zijn met het programma.

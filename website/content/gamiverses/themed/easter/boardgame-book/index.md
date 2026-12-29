@@ -56,6 +56,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 Already tried all the usual activities during Easter? Exhausted our Busy Book? Then it's time to try this Boardgame Book!

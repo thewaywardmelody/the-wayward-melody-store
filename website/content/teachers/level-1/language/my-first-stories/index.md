@@ -54,6 +54,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is the final teaching resource for Language in Level 1. There's a reason humans evolved to tell and enjoy stories. Putting information and language into a wider, practical context---one that creates mysteries or stirs up emotion---helps learn that information much faster.

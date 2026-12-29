@@ -21,6 +21,7 @@ products:
 
 language: "en"
 subject: "mathematics"
+ai: []
 ---
 
 A permanent fixture for `scripts/bundle-audit.ts`. It is a draft, so it is

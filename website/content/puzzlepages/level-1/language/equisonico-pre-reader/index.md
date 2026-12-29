@@ -48,6 +48,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 _Equisonico_ is our newest invention for pre-readers. Because the world of puzzles for pre-readers is far too barren, and we want to change that!

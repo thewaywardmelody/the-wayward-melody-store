@@ -53,6 +53,7 @@ activity-structure: turn-based # simultaneous, real-time, seasonal, other
 # brand: ""
 
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 It's a busy day at the beach. You brought ... 8 beach blankets, for some reason. You just hope it will be enough, because the place is already packed and there's a strict rule against overlapping other people's blankets.

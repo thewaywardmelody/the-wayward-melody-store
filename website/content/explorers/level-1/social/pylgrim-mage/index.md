@@ -26,6 +26,7 @@ language: "en"
 subject: "social"
 categories: ["education"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 _Every kid in Educo must walk a "Pylgrimage": a journey from start to finish past Eduzones. Each stop is a building or magical area that teaches a new skill. And you physically CAN'T continue until you've aced their tests and beaten their challenges!_

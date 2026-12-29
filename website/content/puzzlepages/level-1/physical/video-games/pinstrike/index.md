@@ -48,6 +48,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "voice", amount: "some" }]
 ---
 
 **Strike!** Throw bowling balls to scatter the pins. Clear the entire map before you run out of bowling balls. An educational puzzle game about directions and counting.

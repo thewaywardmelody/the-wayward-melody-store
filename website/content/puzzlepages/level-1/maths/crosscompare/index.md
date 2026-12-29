@@ -48,6 +48,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Crosscompare** is probably the simplest and purest puzzle in our _My First Comparisons_ topic. If your Apprentice is not used to puzzles, it's probably best to start here. (This is true for _most_ of our Crosswords-inspired puzzles, which are present in almost all topics.)

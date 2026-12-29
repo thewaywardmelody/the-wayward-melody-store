@@ -19,6 +19,7 @@ language: "en"
 level: 2
 source: https://github.com/Pandaqi/Windowsilk
 
+ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/windowsilk/).

@@ -61,6 +61,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is the final "spell" for Level 1 Mathematics. If your Apprentice can meet these challenges, they're ready to move to Level 2 and learn all about numbers, counting, addition, and more.

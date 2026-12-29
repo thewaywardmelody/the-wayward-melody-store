@@ -48,6 +48,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is the very first **Scribbles** puzzle. All you need to be able to do ... is draw _something_, anything, at either a SMALL or a LARGE size into the squares. We chose circles for the examples and answers, but anything goes.

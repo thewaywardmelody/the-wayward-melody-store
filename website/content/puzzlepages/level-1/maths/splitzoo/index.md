@@ -50,6 +50,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Splitzoo** is a grouping and (area) division puzzle. Each puzzle shows a grid full of animals---a wild zoo, if you like. You must "split" them such that the right animals are separated. For example, animals that don't live in the same biome, or animals that would eat each other.

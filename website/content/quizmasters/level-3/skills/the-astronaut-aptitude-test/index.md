@@ -50,6 +50,7 @@ difficulty: 3
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is an educational "aptitude test" for the career of becoming an **astronaut**! Other names for it are "astronaut job interview", "so you want to be an astronaut!?", or "the astronaut trials".

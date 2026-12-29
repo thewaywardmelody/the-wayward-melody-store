@@ -56,6 +56,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: "simultaneous"
 # brand: ""
 
+ai: []
 ---
 
 **Chaos Cupcakes** is a "real-time" game about matching icons, colors, shapes, and more. It means that there are no turns, or rounds, or anything of the sort. Everyone is allowed to move at the same time, and the only move you're doing is a simple educational one: **if you see another tile with the same icon as one of yours, quickly place your tile on top of it!**

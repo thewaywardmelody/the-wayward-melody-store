@@ -47,6 +47,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This **activity** contains 11 basic colors. Each color page has a jar (or "container") with that unique color, as well as ~10 images of recognizable concepts to cut out.

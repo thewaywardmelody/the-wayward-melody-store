@@ -48,6 +48,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "voice", amount: "some", edited: true }]
 ---
 
 This quiz tests basic **color knowledge!** The names of common colors, what you get when you mix them, recognizing them when used in more complicated illustrations, and so forth.

@@ -48,6 +48,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a simplified "escape room" to challenge your **color knowledge** (and general visual awareness and logical thinking). 

@@ -48,6 +48,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Quiz van de Molloot** is een quiz over het populaire programma **Wie is de Mol?**. Deze quiz is ideaal voor de echte molloten en kenners. Zij die al vele seizoenen zagen, zij die theorieën bedenken en _"follow the money"_ toepassen, zij die dat ene shot herinneren waarin Rik van de Westelaken ineens met ontbloot bovenlijf stond.

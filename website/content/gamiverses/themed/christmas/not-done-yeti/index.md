@@ -47,6 +47,7 @@ multiplayer-mode: ["competitive", "cooperative"]
 activity-structure: turn-based # turn-based, real-time, seasonal, other
 # brand: ""
 
+ai: []
 ---
 
 **Not Done Yeti** (previously called _Snowmen!_) is a fun little game about **creating snowmen**. 

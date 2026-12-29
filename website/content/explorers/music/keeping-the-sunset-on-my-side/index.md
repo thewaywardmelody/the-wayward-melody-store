@@ -17,6 +17,7 @@ contents:
 language: "en"
 level: 3
 
+ai: []
 ---
 
 For more information about this album (and links to streaming platforms), visit [its official page](https://music.tiamopastoor.com/albums/keeping-the-sunset-on-my-side/).

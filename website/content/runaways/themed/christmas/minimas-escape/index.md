@@ -49,6 +49,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a **pocket escape room** with a **Christmas theme**. It's only two pages to print (one if you print double-sided!), with each puzzle fitting in your hand or pocket. Easy to take with you, or to play in a small space, or to play in other non-ideal circumstances (such as by candle light).

@@ -47,6 +47,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a (pub) quiz themed around **Easter**, most suitable to **families** or **casual audiences**. It uses our custom quizzing system, which allows it to be highly interactive and to be played both digitally and physically.

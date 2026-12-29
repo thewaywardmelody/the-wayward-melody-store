@@ -49,6 +49,7 @@ linear: true
 indoors: true
 # outdoors: true
 
+ai: []
 ---
 
 This resource takes knowledge of individual alphabet letters, and perhaps a few syllables already, and advances that to reach recognition of _words_. Children are able to recognize "this is a word" (or, more generally, "this is a standalone chunk of a sentence") surprisingly early. Attaching meaning and reading/writing the actual word are, of course, a much bigger leap. 

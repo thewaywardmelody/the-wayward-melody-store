@@ -46,6 +46,7 @@ multiplayer-mode: ["competitive", "cooperative"]
 activity-structure: turn-based # simultaneous, real-time, seasonal, other
 # brand: ""
 
+ai: []
 ---
 
 **Het Grote Sinterklaasspel** is het ideale spel voor in de klas of met de familie tijdens Sinterklaastijd. Het is een simpel spel waarin spelers hun pionnetje over het bord bewegen en proberen als eerste bij het einde te komen. Het is ook "coöperatief" te spelen: samen tegen het spel, in plaats van tegen elkaar.

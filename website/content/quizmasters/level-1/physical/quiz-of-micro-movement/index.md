@@ -49,6 +49,7 @@ duration: 60
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This quiz is pretty unique. It's not really about the questions and their answers. 

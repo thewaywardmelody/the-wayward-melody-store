@@ -49,6 +49,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a **kids quiz** about **Halloween**! It contains a wide variety of questions about the holiday, its history, movies and stories about it, and more. It's a perfect activity to play on the day itself, especially with very young kids or in the classroom!

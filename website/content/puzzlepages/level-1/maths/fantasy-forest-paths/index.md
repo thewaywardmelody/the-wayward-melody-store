@@ -47,6 +47,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 _Fantasy Forest Paths_ are a unique kind of puzzle we developed. Each path is a simple challenge for young kids (pre-readers) about learning to **compare and contrast**. Our invention takes this fundamental skill away from a basic teaching resource and more towards the realm of puzzles.

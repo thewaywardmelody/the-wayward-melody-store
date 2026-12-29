@@ -49,6 +49,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: "turn-based"
 # brand: ""
 
+ai: []
 ---
 
 This product contains the board game **Fortis**. The best way to explain it is as a simplified, streamlined version of the Tetris video game.

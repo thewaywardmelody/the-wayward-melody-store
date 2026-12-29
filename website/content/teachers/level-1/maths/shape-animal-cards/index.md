@@ -46,6 +46,7 @@ customizable: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 As we worked on our _games_ (and _puzzles_) to teach basic shapes, we thought it would be more fun to have the shapes look like something recognizable. (Instead of a white circle with a black outline, for example.) That's how we started drawing "Shape Animals", and we couldn't stop. We ended up with over 50 unique drawings!

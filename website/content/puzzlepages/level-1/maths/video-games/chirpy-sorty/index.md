@@ -47,6 +47,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Chirpy Sorty** (or _"Surt The Bird!"_) is a game about sorting happy birds on different tree branches. This educational puzzle game explores comparing, sorting, sequencing, and grouping, and all of that with one simple rule and fun visuals.

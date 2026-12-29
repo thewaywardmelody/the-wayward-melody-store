@@ -49,6 +49,7 @@ duration: 120
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a fun **Christmas quiz** for **the whole family**! Ideal for playing with friends or family on Christmas Day. This is our **"big fat Christmas quiz"**, if you will, with lots of creative rounds and special elements. It's supposed to take at least 2 hours, possibly with breaks, and supports large groups!

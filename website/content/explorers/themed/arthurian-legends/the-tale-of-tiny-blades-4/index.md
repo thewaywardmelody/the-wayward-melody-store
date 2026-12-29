@@ -24,6 +24,7 @@ language: "en"
 categories: []
 age: [10,11,12,13,14]
 
+ai: []
 ---
 
 _Arthur, the Promised King, finally sits on Camelot's throne. But all other kings in Britain think he is weak, too young, and now is the time to strike. They attack him from all sides, while Arthur just wants peace and unity. He embarks on dangerous missions to other kingdoms to try and become their friend. Will he succeed, or will that be his end?_

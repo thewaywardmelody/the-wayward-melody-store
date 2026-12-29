@@ -21,6 +21,7 @@ contents:
 - Originele ideeën, notities, en oudere versies.
 - Original ideas, notes and older versions.
 
+ai: []
 ---
 
 Bezoek [de officiële pagina](https://pandaqi.com/chiptales/bet/pietenpoker/) voor meer informatie, en om het spel te zien/spelen.

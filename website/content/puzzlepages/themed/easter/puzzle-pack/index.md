@@ -59,6 +59,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This pack contains a wide variety of different puzzles. Some are common puzzle types but simply themed around Easter (such as a Word Search), some are unique puzzle types we invented just for this pack. 

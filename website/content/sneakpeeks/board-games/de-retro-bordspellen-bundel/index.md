@@ -20,6 +20,7 @@ contents:
 - Bewerkbare bestanden met de originele spelregels en illustraties. (Afhankelijk van het project is dit een `.ai` voor **Adobe Illustrator**, `.clip` voor **Clip Studio Paint**, of `.afdesign` voor **Affinity Designer**, of zelfs `.indd` voor **Adobe InDesign**.)
 - Originele ideeën, notities, en oudere versies.
 
+ai: []
 ---
 
 Deze bundel is enerzijds bedoeld om te laten zien waar elke kunstenaar begint, anderzijds een eventuele inspiratiebron of beginpunt voor een ander. Het bevat 6 zeer vroege spelprojecten van Tiamo, allemaal afgemaakt maar niet perse goed. 

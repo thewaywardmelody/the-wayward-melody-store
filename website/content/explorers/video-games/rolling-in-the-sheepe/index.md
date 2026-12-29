@@ -17,6 +17,7 @@ language: "en"
 level: 1
 source: https://github.com/Pandaqi/rolling-in-the-sheepe
 
+ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/rolling-in-the-sheepe/).

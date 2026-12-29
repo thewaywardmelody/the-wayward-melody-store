@@ -46,6 +46,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 The "physical" category of this online store is understandably scarce. The "exercise" here is to ... go outside and exercise! The best thing for any body, but especially a young body, is to move a lot and challenge their muscles in many different ways. Sitting around a table, or studying some sheet on a table, is the antithesis of that. 

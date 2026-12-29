@@ -22,6 +22,7 @@ contents:
 - Original ideas, notes and older versions
 - Attention! Contains both **That's Amorphe** and its spin-off **That's Amorphe Pictures**!
 
+ai: []
 ---
 
 Visit [the official page](https://pandaqi.com/thats-amorphe/) for more information and to view/play the game.

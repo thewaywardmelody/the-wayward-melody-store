@@ -48,6 +48,7 @@ age: 5
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a bundle of "prompt cards" with a **(Outer) Space theme**. You can use them for your own activities or projects, at home or in the classroom.

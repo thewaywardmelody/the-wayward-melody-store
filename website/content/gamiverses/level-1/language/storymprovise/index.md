@@ -46,6 +46,7 @@ multiplayer-mode: cooperative #, competitive, team-based, one-against-many, othe
 activity-structure: turn-based #, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a game for all ages, even pre-readers, about **telling stories together**! 

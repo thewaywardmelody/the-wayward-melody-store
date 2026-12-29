@@ -47,6 +47,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a fun **Christmas quiz** for **all ages**! And, most of all, for when you don't have the time or energy for a more intense quiz!

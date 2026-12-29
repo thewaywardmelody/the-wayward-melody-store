@@ -46,6 +46,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["simultaneous", "turn-based"]
 # brand: ""
 
+ai: []
 ---
 
 **That's Not A Tree** is a fun and simple game, supporting large player counts, about learning to identify _groups_. Should these things be part of the same group? Are _all_ things in this group the same or not? It's a more involved continuation of our simplest grouping game called [Meadowmaster](/gamiverses/level-1/maths/meadowmaster/).

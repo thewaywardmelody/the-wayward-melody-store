@@ -53,6 +53,7 @@ multiplayer-mode: ["competitive", "cooperative"]
 activity-structure: turn-based # turn-based, real-time, seasonal, other
 # brand: ""
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 **The Santa Express** is a large and beautiful Christmas game for the whole family. You need to carve out some table space and some time, but in return you get a very thematic experience, possibly for large groups, about **making sure the Polar Express reaches the North Pole**.

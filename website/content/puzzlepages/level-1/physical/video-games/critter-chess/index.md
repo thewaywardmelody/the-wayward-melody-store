@@ -46,6 +46,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "illustrations", amount: "some", edited: true }, { part: "voice", amount: "some" }]
 ---
 
 **Critter Chess** is a digital puzzle game teaching **directions**, **spatial reasoning**, and **logical problem solving** ("thinking ahead").

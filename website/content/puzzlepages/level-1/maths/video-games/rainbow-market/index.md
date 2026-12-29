@@ -47,6 +47,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "voice", amount: "some" }]
 ---
 
 The **Rainbow Market** is our most basic, entry-level (digital) puzzle game about **colors**.

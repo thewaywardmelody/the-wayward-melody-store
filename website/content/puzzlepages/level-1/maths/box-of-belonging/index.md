@@ -48,6 +48,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Box of Belonging (Pre-Reader)** is a grouping and association puzzle. Each challenge presents a list of recognizable images, such as _cat, plane, train, and cow_. Then it asks you to sort them into a specific number of groups, like "2 groups of 2".

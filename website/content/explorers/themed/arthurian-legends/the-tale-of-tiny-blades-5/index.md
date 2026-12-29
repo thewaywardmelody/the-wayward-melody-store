@@ -23,6 +23,7 @@ level: 5
 language: "en"
 categories: []
 
+ai: []
 ---
 
 _On the evening that King Arthur becomes an adult, all the mistakes of his youth come to get him. Some of his knights are not acting so honorable, and neither is he. The people, and his own Queen, believe in him less and less. And so he decides to leave Camelot for a dangerous, uncertain, mysterious mission. To find the Holy Grail and prove his honor and innocence---while the knights he leaves at home decide to take advantage of his absence._

@@ -47,6 +47,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 Dit is een **quiz over het Sinterklaasfeest**! Hij is bedoeld voor de jongste kinderen. Daarom bevat de quiz uitsluitend vragen met plaatjes, muziek of filmpjes, en de meeste vragen zijn erg "makkelijk". Speel hem in de klas of thuis, hoe je maar wilt.

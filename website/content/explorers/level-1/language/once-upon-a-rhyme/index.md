@@ -25,6 +25,7 @@ language: "en"
 subject: "language"
 categories: ["rhyme"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 This book is about two magical kingdoms that _rhymed_ with each other. In the _literal_ sense, yes, because the story is written like a poem. But also in the _figurative_ sense: the kingdoms are identical ... until you look more closely and see that, in the end, they differ in important ways.

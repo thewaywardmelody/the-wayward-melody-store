@@ -26,6 +26,7 @@ language: "en"
 subject: "language"
 categories: ["sound-awareness", "words", "syllables", "phonetic-awareness", "phonemes", "language-comprehension"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 This bundle contains **magical fairy tales**. They are meant to be read by the Guardian to the Apprentices (most likely young children).

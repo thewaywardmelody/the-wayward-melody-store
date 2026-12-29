@@ -26,6 +26,7 @@ level: 2
 language: "en"
 categories: ["holidays"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 This is a **bundle of "scary" short stories**, taking place in the fictional Tinglespine Town. 

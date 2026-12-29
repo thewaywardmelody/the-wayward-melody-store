@@ -26,6 +26,7 @@ language: "en"
 subject: "mathematics"
 categories: ["shapes", "colors"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 This bundle contains a **collection of related short stories** (fairy tales the length of book chapters) focused on the topic of **basic shapes**. 

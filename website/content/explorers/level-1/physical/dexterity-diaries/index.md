@@ -25,6 +25,7 @@ language: "en"
 subject: "skills"
 categories: ["fine-motor-skills"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 The **Dexterity Diaries** is a bundle of related short stories about **fine motor skills**. These are activities like cutting, folding, placing beads on a string, picking up small or flimsy objects, etcetera. Children need to train these a lot to get good at them. Additionally, those skills are often required for playing board/video games, puzzles, or escape rooms, all of which are very common products at our educational store.

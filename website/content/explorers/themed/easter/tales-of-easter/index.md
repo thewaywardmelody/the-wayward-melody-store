@@ -23,6 +23,7 @@ level: 2
 language: "en"
 categories: ["holidays"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 This is a bundle of Easter-related stories. The first few stories are an adaptation of the Biblical tale that inspired the feast. The later stories are new fairy tales showing, in a fun and magical way, how modern rituals and customs appeared. Also, a very funny and surprising version of the Easter Bunny might appear.

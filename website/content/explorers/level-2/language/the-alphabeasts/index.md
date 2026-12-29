@@ -25,6 +25,7 @@ language: "en"
 subject: "language"
 categories: ["alphabet", "letters", "spelling"]
 
+ai: []
 ---
 
 This is a simple fairy tale about learning the symbols of the alphabet. It takes the funny perspective of monsters in the woods who fail at being very evil and scary because they can't communicate properly yet.

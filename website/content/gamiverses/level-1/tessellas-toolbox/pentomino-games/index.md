@@ -54,6 +54,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["turn-based", "simultaneous", "real-time"]
 # brand: ""
 
+ai: []
 ---
 
 This **game bundle** contains **7 distinct games using the same material**. All these games use the same set of pentomino pieces, and some of them can use (one of) the extra 30 boards. In fact, you can also play those games one one of the boards from [Potent Pentominoes](/puzzlepages/level-1/tessellas-toolbox/potent-pentominoes/) if you bought that product too!

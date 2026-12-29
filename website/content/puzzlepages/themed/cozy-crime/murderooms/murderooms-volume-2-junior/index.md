@@ -47,6 +47,7 @@ duration: 600
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **A proper puzzle for kids about language and creativity. Part of the famous Murderooms puzzle franchise, simplified for younger ages.**

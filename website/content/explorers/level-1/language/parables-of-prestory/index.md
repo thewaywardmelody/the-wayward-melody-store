@@ -28,6 +28,7 @@ language: "en"
 subject: "language"
 categories: ["storytelling"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 This is a **collection of short stories** (fairy tales the length of typical book chapters) about ... where stories come from and how they work. Hence, pre-story. 

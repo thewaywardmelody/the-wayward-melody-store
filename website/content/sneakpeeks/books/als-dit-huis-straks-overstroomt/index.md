@@ -18,6 +18,7 @@ contents:
 language: "nl"
 level: 3
 
+ai: []
 ---
 
 Voor meer informatie over het originele boek (en verkooplinks voor fysieke exemplaren), bezoek [de officiële pagina](https://tiamopastoor.com/books/als-dit-huis-straks-overstroomt/).

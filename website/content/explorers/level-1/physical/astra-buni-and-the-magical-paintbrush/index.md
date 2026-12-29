@@ -25,6 +25,7 @@ language: "en"
 subject: "skills"
 categories: ["pencil-control", "fine-motor-skills"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 _Astra Buni_ is a recurring character in our story universe and our magical interpretation of the Easter bunny. This book is basically her "origin story", as it finally completely focuses on her and how she ended up with her magical powers.

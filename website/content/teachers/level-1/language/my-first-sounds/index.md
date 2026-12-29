@@ -51,6 +51,7 @@ guardian-required: true
 # brand: ""
 
 
+ai: []
 ---
 
 This teaching resource is basically a physical version of the _Quizzes_ around this topic. Those quizzes are digital and allow playing _sounds_. With this resource, the sounds have to be made by the Guardian and Apprentices themselves.

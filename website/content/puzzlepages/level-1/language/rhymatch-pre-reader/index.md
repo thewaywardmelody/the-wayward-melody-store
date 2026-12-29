@@ -47,6 +47,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 _Rhymatch_ is a unique puzzle that creatively tests your rhyming skills. It has 4 "levels" of increasing difficulty, so you start off as easy as possible and they only get harder once you're ready for it. Later levels also add _alliteration_ as a possibility in the puzzle.

@@ -26,6 +26,7 @@ language: "en"
 categories: ["snacker-trackers"]
 age: 7
 
+ai: []
 ---
 
 **Search for Santa** is a _Snacker Tracker_ adventure themed around Christmas and New Year's Eve celebrations! 

@@ -48,6 +48,7 @@ multiplayer-mode: "competitive"
 activity-structure: "turn-based"
 # brand: ""
 
+ai: []
 ---
 
 Chess is a great game. Simply knowing how to play will be a great benefit the rest of your life, and actively playing practices strategy, logic, thinking ahead, and more.

@@ -26,6 +26,7 @@ language: "en"
 subject: "mathematics"
 categories: ["sorting", "grouping"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 The Sort Stork has an important job. They live in the cloud palace and have to sort all the letters and packages coming in. Important letters for kings, of course. Even more important love letters. And once in a while, an urgent package that contains a baby to be delivered.

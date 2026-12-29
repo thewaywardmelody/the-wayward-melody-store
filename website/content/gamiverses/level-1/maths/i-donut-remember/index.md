@@ -48,6 +48,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: "turn-based"
 # brand: ""
 
+ai: []
 ---
 
 **I Donut Remember** is a fun game that teaches _memory_ and _visual discrimination_ in equal measure.

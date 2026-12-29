@@ -46,6 +46,7 @@ multiplayer-mode: "cooperative"
 activity-structure: seasonal # turn-based, real-time, seasonal, other
 # brand: ""
 
+ai: []
 ---
 
 **Jump on your boat and travel around the ocean to clean it up. Learn about waste, animals, and the climate in a tense Classroom Game about being smart and working together.**

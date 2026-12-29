@@ -49,6 +49,7 @@ linear: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Trick or Treat Escape** is a Halloween escape room with differentiated difficulties. It means you can play the activity with kids young and old, depending on which puzzles you decide to include.

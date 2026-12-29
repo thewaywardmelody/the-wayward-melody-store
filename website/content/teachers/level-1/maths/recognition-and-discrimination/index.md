@@ -53,6 +53,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 All learning begins here. There is no way to teach someone addition if they can't actually recognize numbers or tell them apart. The same is true for letters of the alphabet. And doing exercises or puzzles becomes similarly impossible if the child can't actually distinguish between a right or wrong answer.

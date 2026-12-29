@@ -49,6 +49,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Zeparazoo** is a puzzle about placing fences between animals that really need a fence between them. It's a "precursor" to full-blown area division puzzles, such as [Splitzoo](/puzzlepages/level-1/maths/splitzoo) from the next topic.

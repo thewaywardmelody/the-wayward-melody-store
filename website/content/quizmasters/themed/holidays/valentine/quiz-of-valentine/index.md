@@ -47,6 +47,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a **Valentine's Day quiz** for all ages. You can play it with your partner or at a couples night. You can play parts of it as an educational classroom quiz. Or you can simply play it with loved ones to celebrate a day that is, in fact, all about loved ones.

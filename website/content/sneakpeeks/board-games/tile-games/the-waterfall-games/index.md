@@ -22,6 +22,7 @@ contents:
 - Original ideas, notes and older versions
 - "Attention! Contains both **Waterfall** and **Waterfall: Raging Rapids**!"
 
+ai: []
 ---
 
 Visit [the official page](https://pandaqi.com/waterfall/) for more information and to view/play the game.

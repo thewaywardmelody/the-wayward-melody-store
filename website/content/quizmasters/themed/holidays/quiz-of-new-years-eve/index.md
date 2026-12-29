@@ -47,6 +47,7 @@ duration: 60
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a **quiz about New Year's Eve!** 

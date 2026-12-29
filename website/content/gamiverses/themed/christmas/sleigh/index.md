@@ -48,6 +48,7 @@ multiplayer-mode: "cooperative"
 activity-structure: real-time # turn-based, real-time, seasonal, other
 # brand: ""
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 **Sleigh** is a fun video game for all ages. Play it on Christmas Eve with the whole family and have fun **moving the sleigh together**. 

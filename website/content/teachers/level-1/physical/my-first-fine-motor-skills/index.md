@@ -47,6 +47,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This resource teaches the most common **fine motor skills**. It mostly contains fun exercises and challenges to practice _cutting_ and _folding_, but also dives into many other useful skills for your hands. 

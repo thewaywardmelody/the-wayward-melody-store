@@ -56,6 +56,7 @@ activity-structure: turn-based # simultaneous, real-time, seasonal, other
 # brand: ""
 
 
+ai: [{ part: "illustrations", amount: "some", edited: true }]
 ---
 
 Race around the board buying and upgrading your own holiday resorts. But watch out: landing on someone else's hotel forces you to pay them to stay the night! Who will become the tourism tycoon? And who will go broke?

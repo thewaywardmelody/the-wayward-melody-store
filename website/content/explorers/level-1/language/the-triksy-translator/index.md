@@ -28,6 +28,7 @@ language: "en"
 subject: "language"
 categories: ["phonemes"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 This is a fairy tale about the time when **aliens landed in the fairy tale forest**. They spoke a different language, which made it hard to understand them. Fortunately, there was one animal who claimed to be a "translator". They could translate between the languages and make us understand what the aliens wanted and why they were destroying our things. Until someone figures out that their so-called _translation_ ... might just be a trick with phonemes.

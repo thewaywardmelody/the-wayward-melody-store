@@ -48,6 +48,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: "simultaneous"
 # brand: ""
 
+ai: []
 ---
 
 **Snakepaint** answers the question "what if the classic video game Snake was a board game?" The core idea of snake is really simple and really strong. Kids understand it and can play it, while it gives actual strategy and challenge. That's why we wanted to translate it to an educational board game.

@@ -23,6 +23,7 @@ language: "en"
 subject: "mathematics"
 categories: ["holidays"]
 
+ai: []
 ---
 
 This is one of the "advanced" Easter logic puzzles. It is more traditional, in the sense that you have to put pen to paper and fill in all the empty squares in the right way. (Like a Sudoku or Crosswords.) At the same time, it has very thematic rules and only requires basic knowledge of low numbers.

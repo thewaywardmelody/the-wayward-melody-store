@@ -26,6 +26,7 @@ language: "en"
 subject: "mathematics"
 categories: ["comparing"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 Comm Pear is a cute father pear who is about to have a baby pear. He wants to give his child the _best_ possible home when they're born! And so he starts traveling around. He finds a house near the water, a cradle in the desert, a hut in the jungle, and many more places. 

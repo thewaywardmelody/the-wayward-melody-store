@@ -18,6 +18,7 @@ language: "en"
 level: 1
 source: https://github.com/Pandaqi/A-Recipe-for-Disaster
 
+ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/a-recipe-for-disaster/).

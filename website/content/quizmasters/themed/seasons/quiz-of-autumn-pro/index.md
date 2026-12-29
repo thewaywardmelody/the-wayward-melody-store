@@ -47,6 +47,7 @@ duration: 90
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a quiz about **Autumn / Fall** (the season). It contains questions about what happens during the season, interesting properties of it, any media (movies/songs/stories) related to it, and more. A perfect activity to play on a cold rainy evening in the fall.

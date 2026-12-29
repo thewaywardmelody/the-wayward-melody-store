@@ -24,6 +24,7 @@ language: "en"
 subject: "skills"
 categories: ["sports", "physical-games"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 _The Tumbletail Games_ is a legendary event. It attracts creatures large and small, slow and fast, from all over the world. They compete in a wide array of imaginative sports that no human has ever heard of, but which are certainly exciting. 

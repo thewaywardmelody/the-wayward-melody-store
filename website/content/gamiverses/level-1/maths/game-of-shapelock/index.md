@@ -48,6 +48,7 @@ multiplayer-mode: "competitive"
 activity-structure: "turn-based"
 # brand: ""
 
+ai: []
 ---
 
 This is a bundle of pen-and-paper games based on the (somewhat well-known) **Game of Sim**. 

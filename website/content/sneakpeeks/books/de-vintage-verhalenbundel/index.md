@@ -20,6 +20,7 @@ contents:
 language: "nl"
 level: 3
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 Deze bundel is vooral bedoeld om te laten zien waar elke kunstenaar begint. Het bevat in totaal een stuk of 15 pogingen tot verhalen schrijven, waarbij sommige werden afgeschreven en veelbelovend waren, en andere niet verder kwamen dan een paar hoofdstukken. 

@@ -47,6 +47,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a family quiz themed around **Father's Day**. A perfect activity to play on the day itself! The questions are family-friendly and of medium difficulty.

@@ -49,6 +49,7 @@ multiplayer-mode: other # (cooperative, competitive, team-based, one-against-man
 activity-structure: other # (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **De Heksenketel** is een feest- of activiteitenpakket geïnspireerd door het bekende programma _"Wie is de Mol?"_. Gebruik dit pakket voor een (kinder)feest, groepsuitje, of in de klas, voor een paar spannende en actieve uren.

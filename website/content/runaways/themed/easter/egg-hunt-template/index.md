@@ -48,6 +48,7 @@ customizable: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a "scavenger hunt" or "escape room" themed around Easter. It's suitable for young ages, although those who can't read (well) yet might need some help. 

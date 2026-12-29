@@ -45,6 +45,7 @@ multiplayer-mode: "cooperative"
 activity-structure: real-time # turn-based, real-time, seasonal, other
 # brand: ""
 
+ai: []
 ---
 
 In **Froggy Feast** you learn by playing some happy frogs with specific wishes. 

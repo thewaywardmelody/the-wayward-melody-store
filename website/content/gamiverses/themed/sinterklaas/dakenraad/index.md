@@ -47,6 +47,7 @@ multiplayer-mode: ["competitive", "cooperative"]
 activity-structure: turn-based # simultaneous, real-time, seasonal, other
 # brand: ""
 
+ai: []
 ---
 
 **Dakenraad** is een Sinterklaasspel over samen pakjes bezorgen over verraderlijke daken. De regels zijn erg simpel en passen op één pagina. Spelers hoeven alleen tot 6 te kunnen tellen, en pakjes op daken met dezelfde kleur af te leveren.

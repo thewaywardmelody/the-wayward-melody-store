@@ -60,6 +60,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This resource is intended to be the very first one for the topic of Mathematics (and Logic) in level 2. Because it finally teaches _numbers_ and _counting_!

@@ -25,6 +25,7 @@ language: "en"
 categories: ["snacker-trackers"]
 age: 7
 
+ai: []
 ---
 
 **Day of the Bread** is a _Snacker Tracker_ adventure themed around Halloween and Day of the Dead celebrations! 

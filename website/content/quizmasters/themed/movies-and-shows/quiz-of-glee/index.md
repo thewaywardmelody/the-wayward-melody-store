@@ -25,6 +25,7 @@ level: 2
 language: "en"
 categories: ["movies-and-shows"]
 
+ai: []
 ---
 
 This is a quiz themed around **Glee** (the popular TV show). It's a perfect gift for someone who loves the show, perhaps on their birthday. Even though the questions are of easy to moderate difficulty, it's recommended to play with those familiar with the show. (As several rounds are almost impossible for you to play otherwise.)

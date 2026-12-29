@@ -20,6 +20,7 @@ contents:
 language: "nl"
 level: 4
 
+ai: []
 ---
 
 Voor meer informatie over het originele boek (en verkooplinks voor fysieke exemplaren), bezoek [de officiële pagina](https://tiamopastoor.com/books/de-vijf-eilanden/).

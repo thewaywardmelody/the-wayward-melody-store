@@ -27,6 +27,7 @@ language: "en"
 subject: "mathematics"
 categories: ["colors", "emotions"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 This bundle contains **a collection of related short stories** (fairy tales the length of book chapters) about **basic colors and emotions**. Each story focuses on one specific color, sneakily introducing many situations where it occurs, and telling a tale around the emotions commonly associated with that color. 

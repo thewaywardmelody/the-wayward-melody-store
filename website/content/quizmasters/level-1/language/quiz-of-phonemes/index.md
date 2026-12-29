@@ -52,6 +52,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "voice", amount: "some", edited: true, note: "Each sound was made by hand from a recorded AI voice" }]
 ---
 
 This is a **digital quiz** (with 8 rounds of increasing difficulty) because it needs to play **sound** for almost every question! It does provide a physical version of the quiz to print out, but know that only about half the questions can be done without sound.

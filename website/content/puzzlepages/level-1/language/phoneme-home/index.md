@@ -45,6 +45,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "voice", amount: "some", edited: true, note: "Each sound was made by hand from a recorded AI voice" }]
 ---
 
 Phoneme Home is a **digital puzzle game** about (English) **phonemes**, the individual sounds that make up words. It's a crucial first step towards learning more complicated words and alphabet letters later. 

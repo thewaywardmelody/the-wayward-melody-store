@@ -74,6 +74,7 @@ color: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This bundle contains **loads of puzzles with a summer (holiday) theme**! It has 28 pages, but most pages contain multiple puzzles, bringing the total nearer to 50. (Example: a very simple puzzle to teach the rules, then a harder one, then a harder one, then the hardest one.)

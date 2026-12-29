@@ -49,6 +49,7 @@ multiplayer-mode: "competitive"
 activity-structure: seasonal # turn-based, real-time, seasonal, other
 # brand: ""
 
+ai: []
 ---
 
 **A random ocean to explore, treasures to find, shifting allegiances. Every team starts as a Pirate Ship or Royal Navy ... but it doesn't need to stay that way. Steal the most gold to win the game.**

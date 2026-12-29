@@ -48,6 +48,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **A twist on crosswords that's faster, funnier, more creative, and doesn't rely on remembering obscure words nobody uses.**

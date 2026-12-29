@@ -48,6 +48,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a pub quiz themed around **Holidays & Vacation**. It mostly focuses on the biggest of them all: the **summer holiday** and tourism/travels at that time. (Other holidays, such as Christmas or Halloween, typically get their own dedicated quizzes.) 

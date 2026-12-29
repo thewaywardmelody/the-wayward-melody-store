@@ -50,6 +50,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["turn-based", "simultaneous", "real-time"]
 # brand: ""
 
+ai: []
 ---
 
 This **game bundle** contains **6 distinct games using the same material**. All these games use the same set of Tangram pieces, and some of them can use (one of) the extra 25 boards. In fact, you can also play those games one one of the boards from [Tricksy Tangrams](/puzzlepages/level-1/tessellas-toolbox/tricksy-tangrams/) if you bought that product too!

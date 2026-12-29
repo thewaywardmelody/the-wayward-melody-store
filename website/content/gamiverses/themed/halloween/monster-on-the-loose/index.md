@@ -58,6 +58,7 @@ multiplayer-mode: "one-against-many"
 activity-structure: turn-based # simultaneous, real-time, seasonal, other
 # brand: ""
 
+ai: [{ part: "textures", amount: "some", edited: true }]
 ---
 
 Emergency! Emergency! Reports of monster sightings are rolling in. 

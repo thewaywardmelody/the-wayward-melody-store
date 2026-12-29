@@ -24,6 +24,7 @@ contents:
 - Original ideas, notes and older versions.
 - (Attention! Some of these games have a small digital element too. The code for this is not included, because that code has been open source since the beginning, as part of the Pandaqi website.)
 
+ai: []
 ---
 
 This bundle contains all the source assets, notes and more or the first 5 [One Paper Games](https://pandaqi.com/categories/one-paper-game/). Click the link for the most recent list of OPGs, and to view/play the games (if possible).

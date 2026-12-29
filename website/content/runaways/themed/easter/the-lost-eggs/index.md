@@ -48,6 +48,7 @@ linear: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This escape room could be used as "a child's first escape room", although it's not the simplest one we made. It is themed around Easter, and most of all around _eggs_. All puzzles and clues are put on little "egg booklets" with unique patterns. This requires some 10 minutes of cutting to prepare, but allows very creative and surprising puzzles along the way ...

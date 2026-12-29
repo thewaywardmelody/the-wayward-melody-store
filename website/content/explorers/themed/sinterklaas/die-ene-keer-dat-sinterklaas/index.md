@@ -23,6 +23,7 @@ contents:
 language: "nl"
 level: 2
 
+ai: []
 ---
 
 **Die ene keer dat Sinterklaas ...** is het boek dat je kinderen zal laten **houden van lezen**!

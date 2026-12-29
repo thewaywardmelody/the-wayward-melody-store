@@ -48,6 +48,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Quiz van de Mol** is een quiz over het populaire programma **Wie is de Mol?**. Deze quiz is ideaal voor families of vriendengroepen die enigszins bekend zijn met het programma. Je hoeft geen enorme kenner te zijn, maar het liefst heb je wel een paar seizoenen gezien.

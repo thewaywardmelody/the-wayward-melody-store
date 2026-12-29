@@ -48,6 +48,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "voice", amount: "some" }]
 ---
 
 **Potion Puzzle** is a digital puzzle game teaching colors, shapes, an introduction to counting, plus a bit of logic and spatial awareness. 

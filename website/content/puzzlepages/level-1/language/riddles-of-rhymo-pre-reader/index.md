@@ -49,6 +49,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This puzzle is a bit more experimental than the others in this topic (such as [Rhymatch](/puzzlepages/level-1/language/rhymatch-pre-reader)). It will probably fall flat with some Apprentices, but be an amazing learning experience for others.

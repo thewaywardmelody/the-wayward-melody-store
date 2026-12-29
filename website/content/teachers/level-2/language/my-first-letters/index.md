@@ -49,6 +49,7 @@ linear: true
 indoors: true
 # outdoors: true
 
+ai: []
 ---
 
 We recommend starting with the digital quizzes in this subject instead, which allow **playing sounds**. _Why?_ Firstly, when someone hasn't learned about language yet, they obviously can't do exercises that require reading or writing. Secondly, because our brains have evolved to learn language through _speech_ far more easily than any other way. 

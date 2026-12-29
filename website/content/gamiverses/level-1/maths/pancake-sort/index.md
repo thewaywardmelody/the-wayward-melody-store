@@ -48,6 +48,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["simultaneous", "turn-based"]
 # brand: ""
 
+ai: []
 ---
 
 **Pancake Sort** is a collaborative sorting game. It teaches putting things in the right order (mostly in terms of _size_).

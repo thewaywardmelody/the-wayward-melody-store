@@ -49,6 +49,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["simultaneous", "turn-based"]
 # brand: ""
 
+ai: []
 ---
 
 **Group Soup** is a revolutionary "forbidden word" game ... but for pre-readers. A "forbidden category" game, if you will. It teaches all sorts of common groupings that appear in the real world, as well as being able to reason about them and creatively mix them.

@@ -47,6 +47,7 @@ multiplayer-mode: "cooperative"
 activity-structure: real-time # turn-based, real-time, seasonal, other
 # brand: ""
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 **Santa's Toy Factory** is a very simple, fun video game for all ages. Play it on Christmas Eve with the whole family, for example, all bunched up behind a single screen or device. 

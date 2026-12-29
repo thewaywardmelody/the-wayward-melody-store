@@ -62,6 +62,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 Once someone can differentiate between objects, the next logical step is to differentiate in _more detail_. Yes, thing A is different from thing B, but _how_? The most intuitive way to practice this, especially for someone who can't read/write yet, is to _compare_ objects on some metric. (And later _group_ or _sort_ them, in the next teaching resource.)

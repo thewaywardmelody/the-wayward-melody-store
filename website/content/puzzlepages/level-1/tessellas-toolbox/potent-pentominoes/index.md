@@ -49,6 +49,7 @@ textless: true
 # multiplayer-mode: (cooperative, competitive, team-based, one-against-many, other)
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
+ai: []
 ---
 
 This product contains **70 pentomino puzzles**. You get some recognizable image ("silhouette"), such as one of a bird or a house. You have to _recreate_ that image by combining the "pentomino" pieces given to you!

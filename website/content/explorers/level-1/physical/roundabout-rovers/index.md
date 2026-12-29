@@ -26,6 +26,7 @@ language: "en"
 subject: "skills"
 categories: ["spatial-awareness"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 The _Roundabout Rovers_ are bad pirates. So bad you can barely call them pirates. Their ship _can't move_ and they keep confusing each other with Pirate-speak. Until, one day, someone discovers how to unlock another direction. And another.

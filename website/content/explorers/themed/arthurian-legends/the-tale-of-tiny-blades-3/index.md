@@ -24,6 +24,7 @@ language: "en"
 categories: []
 age: [8,9,10,11]
 
+ai: []
 ---
 
 _Arthur has discovered he is the lost prince and returns to Camelot. He must hide that his Knights have been the ones fighting against King Uther and causing trouble all these years. He learns the ways of castles and kings, while trying to change Uther's ways. Can he change the king and prevent a terrible tragedy? Or have father and son grown apart too much, and must he grab the throne for himself?_

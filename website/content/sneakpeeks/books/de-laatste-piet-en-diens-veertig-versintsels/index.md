@@ -18,6 +18,7 @@ contents:
 language: "nl"
 level: 2
 
+ai: []
 ---
 
 Voor meer informatie over het originele boek (en verkooplinks voor fysieke exemplaren), bezoek [de officiële pagina](https://tiamopastoor.com/books/de-laatste-piet-en-diens-veertig-versintsels/).

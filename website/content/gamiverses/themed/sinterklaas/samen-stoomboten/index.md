@@ -48,6 +48,7 @@ multiplayer-mode: "cooperative"
 activity-structure: real-time # turn-based, real-time, seasonal, other
 # brand: ""
 
+ai: []
 ---
 
 **Samen Stoomboten** is een computerspel voor jong en oud. Ideaal om te spelen met de hele familie tijdens Sinterklaastijd; net zo leuk met elke andere groep elke andere tijd van het jaar.

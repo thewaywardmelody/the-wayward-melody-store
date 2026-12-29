@@ -22,6 +22,7 @@ language: "en"
 subject: "language"
 categories: ["alphabet", "letters", "spelling"]
 
+ai: []
 ---
 
 @TODO

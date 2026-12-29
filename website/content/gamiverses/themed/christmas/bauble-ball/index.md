@@ -46,6 +46,7 @@ multiplayer-mode: ["competitive", "cooperative"]
 activity-structure: "simultaneous" # turn-based, real-time, seasonal, other
 # brand: ""
 
+ai: []
 ---
 
 **Bauble Ball** is a tabletop game about decorating the same Christmas tree together. 

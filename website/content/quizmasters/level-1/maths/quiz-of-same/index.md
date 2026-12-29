@@ -49,6 +49,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a **physical quiz** (not a digital quiz). This means that the child responds by tapping the right answer on the paper, or (roughly) marking it with a pen, or simply shouting the response.

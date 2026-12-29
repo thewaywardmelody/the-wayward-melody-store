@@ -47,6 +47,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Put the timeline back in the right order. Check your answer by connecting the dots in that order and seeing what illustration comes out. Learn history, truly learn it, by solving fun puzzles.**

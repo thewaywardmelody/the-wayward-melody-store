@@ -53,6 +53,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: "simultaneous"
 # brand: ""
 
+ai: []
 ---
 
 **Fruity Finish** is a "racing game" for young kids who can't read or count yet. It explores being able to recognize that two things are the same (or different). That's all you need for the base game. Once familiar with that, you can add many upgrades to increase the challenge and test counting skills too.

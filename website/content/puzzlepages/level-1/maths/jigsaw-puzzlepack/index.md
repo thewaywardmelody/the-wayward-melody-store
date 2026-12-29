@@ -48,6 +48,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This product contains a large set of **jigsaw puzzles**, focusing on **basic shapes**. 

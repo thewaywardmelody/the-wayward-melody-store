@@ -48,6 +48,7 @@ duration: 45
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This quiz tests your skill when it comes to **basic directions**. It starts with the simplest possible questions, asking you to pick the thing standing on the _left_, or maybe the one standing _above_ something else. Later rounds move to more varied questions, such as figuring out the directions of a map and introducing _diagonals_ too.

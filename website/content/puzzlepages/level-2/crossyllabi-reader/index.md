@@ -24,6 +24,7 @@ language: "en"
 subject: "language"
 categories: ["syllables"]
 
+ai: []
 ---
 
 This is one of the earliest "puzzles" a child can do. It doesn't require any writing skills or knowledge of alphabet letters. It's a variation on the famous _Crosswords_ puzzles, but using **syllables**, and keeping it simple by explaining it in multiple stages. This allows very young Apprentices---without reading skills yet---to learn about syllables in a fun and engaging way.

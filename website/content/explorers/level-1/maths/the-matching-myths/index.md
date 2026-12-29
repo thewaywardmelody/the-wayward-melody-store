@@ -25,6 +25,7 @@ language: "en"
 subject: "mathematics"
 categories: ["matching", "recognition", "discrimination"]
 
+ai: [{ part: "cover", amount: "most", edited: true }, { part: "illustrations", amount: "some" }]
 ---
 
 The fairy tales included in this resource are meant to be read to young children. As expected, they are short (at most ~1,000 words) and mixed with pictures. 

@@ -49,6 +49,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 The name (and logo) of this puzzle says it all: _Crossophone_ is a unique mix between the famous _Crosswords_ puzzles and phonics. Instead of writing _letters_ inside the squares, you place _disks_ for every phoneme you hear in the word. 

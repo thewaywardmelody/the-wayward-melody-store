@@ -47,6 +47,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This bundle contains **loads of puzzles with a Christmas theme**! Most pages contain multiple puzzles of the same type, bringing the total number of puzzles much higher than the number of pages. 

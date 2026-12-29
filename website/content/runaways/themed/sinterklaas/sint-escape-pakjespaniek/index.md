@@ -49,6 +49,7 @@ multiplayer-mode: cooperative # (cooperative, competitive, team-based, one-again
 activity-structure: other # (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Pakjespaniek** is een leuke escape room activiteit voor de hele familie of het hele klaslokaal tijdens Sinterklaas!

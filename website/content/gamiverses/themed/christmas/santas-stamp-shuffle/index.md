@@ -46,6 +46,7 @@ textless: true
 multiplayer-mode: ["competitive", "cooperative"]
 activity-structure: turn-based # turn-based, real-time, seasonal, other
 # brand: ""
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 **Santa's Stamp Shuffle** (subtitle: _Merry mail at the North Pole Post_) is a fun, simple Christmas tabletop game for the whole family about **sending Christmas cards!** 

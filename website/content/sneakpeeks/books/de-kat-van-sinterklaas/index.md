@@ -19,6 +19,7 @@ language: "nl"
 level: 1
 categories: ["picture-book"]
 
+ai: []
 ---
 
 Voor meer informatie over het originele boek (en verkooplinks voor fysieke exemplaren), bezoek [de officiële pagina](https://tiamopastoor.com/books/de-kat-van-sinterklaas/).

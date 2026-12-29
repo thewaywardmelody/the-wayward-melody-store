@@ -25,6 +25,7 @@ subject: "mathematics"
 categories: ["matching", "recognition", "discrimination"]
 reusable: true
 
+ai: []
 ---
 
 This is probably the hardest puzzle within this subject category ("Recognition & Discrimination"). Other puzzles (and exercises) mostly test if someone can spot if two things are _identical_ or not. This puzzle takes it a step further by asking if two _edges match/complete each other_.

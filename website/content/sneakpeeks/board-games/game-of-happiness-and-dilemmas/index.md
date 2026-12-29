@@ -23,6 +23,7 @@ contents:
 - Original ideas, notes and older versions
 - Attention! Contains both **Game of Happiness** and **Game of Dilemmas**!
 
+ai: []
 ---
 
 Visit [the official page](https://pandaqi.com/the-game-of-happiness/) for more information and to view/play the game.

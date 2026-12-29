@@ -51,6 +51,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["simultaneous", "turn-based"]
 # brand: ""
 
+ai: []
 ---
 
 **Morsel Code** (also known as **SOS: Send Help!**) is a game about guessing each other's secret codes. 

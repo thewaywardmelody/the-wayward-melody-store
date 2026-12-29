@@ -62,6 +62,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is the quintessential **book of activities** for children (Level 2; ages 5~7) during **Easter**! 

@@ -47,6 +47,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is the **pro** (or "expert") quiz themed around **The Sims** (the entire video game franchise). It's a perfect gift for someone who loves playing The Sims, perhaps on their birthday. It's even better as a shared activity for a group of friends who _all_ love playing the Sims games.

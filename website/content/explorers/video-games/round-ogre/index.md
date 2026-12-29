@@ -18,6 +18,7 @@ language: "en"
 level: 2
 source: https://github.com/Pandaqi/Square-Ogre-Round-Ogre
 
+ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/round-ogre/).

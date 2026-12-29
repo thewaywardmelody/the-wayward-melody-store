@@ -49,6 +49,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["simultaneous", "turn-based"]
 # brand: ""
 
+ai: []
 ---
 
 **Meadowmaster** is a grouping game about placing the right animals into the right pens (or "meadows"). With incredibly simple rules, 3D components, and simultaneous physical turns, it encourages Apprentices to practice _grouping_ and _animal knowledge_ in different ways.

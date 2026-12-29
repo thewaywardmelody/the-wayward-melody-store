@@ -23,6 +23,7 @@ level: 2
 language: "en"
 categories: ["holidays"]
 
+ai: [{ part: "cover", amount: "most", edited: true }]
 ---
 
 Sam, who loves summer more than candy, gets in trouble on holiday and is saved by a stranger. In his shock he forgets to ask her name. When he gets home, and the seasons change again, he realizes just how much she helped him.

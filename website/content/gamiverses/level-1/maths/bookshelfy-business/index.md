@@ -54,6 +54,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["simultaneous", "turn-based"]
 # brand: ""
 
+ai: []
 ---
 
 **Bookshelfy Business** is one of our final board games in this part of the curriculum (that teaches about _grouping_). It has slightly more rules and deeper strategy than the other games, so we recommend trying one of those first if you haven't already.

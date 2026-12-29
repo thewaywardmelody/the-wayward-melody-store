@@ -24,6 +24,7 @@ subject: "mathematics"
 categories: ["matching", "recognition", "discrimination"]
 reusable: true
 
+ai: []
 ---
 
 This puzzle is a classic way to test and improve your abilities to recognize and match symbols. The rules are simple.

@@ -20,6 +20,7 @@ contents:
 - Gebruikte lettertypes.
 - Originele ideeën, notities, en oudere versies.
 
+ai: []
 ---
 
 Bezoek [de officiële pagina](https://pandaqi.com/wie-is-de-trol/) voor meer informatie of om het spel te bekijken/spelen.

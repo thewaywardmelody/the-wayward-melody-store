@@ -53,6 +53,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["simultaneous", "turn-based"]
 # brand: ""
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 **Flipfire Bakery** is a fast and simple card game about _comparing_ all sorts of things. It's ideal for pre-counters and pre-readers, who are still learning how to compare size and color, but also plays nicely with older kids if you enable the expansions.

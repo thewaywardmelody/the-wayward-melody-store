@@ -50,6 +50,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This product contains **55 Tangram puzzles**. You get some recognizable image ("silhouette"), such as one of a bird or a house. You have to _recreate_ that image by combining the "tans" given to you!

@@ -49,6 +49,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a book of exercises and solo/group activities for the youngest children (Level 1; up to age 4/5) about **Christmas**! It's colorful and thematic. It's fun to look at and play around with. It helps your kid explore different challenges, vocabulary and exercises, all covered in a nice Christmassy theme.

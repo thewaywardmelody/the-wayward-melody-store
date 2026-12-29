@@ -49,6 +49,7 @@ activity-structure: turn-based # simultaneous, real-time, seasonal, other
 # brand: ""
 
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 Welcome to Camp Count! A good way to spend the summer, aye. We will teach you discipline, good manners, and, erm, counting tents. The proper way, of course!

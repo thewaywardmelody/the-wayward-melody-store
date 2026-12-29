@@ -49,6 +49,7 @@ linear: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 Gravestones is a unique **escape room** for kids and families that's a perfect activity for **Halloween** (or the fall holidays).

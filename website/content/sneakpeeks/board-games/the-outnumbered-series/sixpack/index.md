@@ -21,6 +21,7 @@ contents:
 - Fonts used.
 - Original ideas, notes and older versions.
 
+ai: []
 ---
 
 Visit [the official page](https://pandaqi.com/the-outnumbered-series/count-to/sixpack/) for more information and to view/play the game.

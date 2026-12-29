@@ -56,6 +56,7 @@ multiplayer-mode: ["competitive", "cooperative"]
 activity-structure: other
 # brand: ""
 
+ai: [{ part: "illustrations", amount: "some", edited: true }]
 ---
 
 It's summer holiday and you decide to go on a wonderful trip around the world. Every place is interesting and gives you something worth points. Even better, you are fully in control over how and how quickly you move!

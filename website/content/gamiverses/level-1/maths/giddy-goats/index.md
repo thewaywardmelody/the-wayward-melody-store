@@ -46,6 +46,7 @@ multiplayer-mode: ["competitive", "cooperative"]
 activity-structure: real-time # turn-based, real-time, seasonal, other
 # brand: ""
 
+ai: []
 ---
 
 Oh no, all the animals are on the loose and running around! Capture animals within your shape ... but you only score points if you create a group with **matching animals**!

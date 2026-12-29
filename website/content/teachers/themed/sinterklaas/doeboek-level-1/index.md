@@ -68,6 +68,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 Dit is een **doeboek** voor **Sinterklaastijd**. Het zit in Level 1 van deze winkel, wat doorgaans betekent dat het voor kinderen tussen 3 en 6 jaar oud is. Het bevat leuke opdrachten en educatieve uitdagingen voor kinderen die nog niet kunnen lezen of rekenen.

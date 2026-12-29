@@ -50,6 +50,7 @@ multiplayer-mode: ["cooperative"]
 activity-structure: ["turn-based"]
 # brand: ""
 
+ai: []
 ---
 
 **Pizza Piles** is a comparing game which also builds up some initial skill with counting and numbers. Like most of our games, it is **cooperative**: you work _together_ to get all the pizzas done (... in the right way).

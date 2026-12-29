@@ -69,6 +69,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a book of exercises and solo/group activities for the youngest children (Level 2; up to age 6/7) about **Summer** and the **Summer Holiday**! It's colorful and thematic, fun to look at and play around with, as you explore the different challenges and exercises connected to summer.

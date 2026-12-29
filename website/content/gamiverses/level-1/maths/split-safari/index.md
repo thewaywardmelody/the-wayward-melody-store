@@ -53,6 +53,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: ["turn-based", "simultaneous"]
 # brand: ""
 
+ai: []
 ---
 
 **Split Safari** is the biggest and most ambitious game from the "Comparisons" topic. Not because it's hard to learn or play, no, because it's so simple to learn that we think any kid will love it!

@@ -60,6 +60,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 The concept of _rhyming_ is often used to play with words, syllables and phonemes (individual sounds in a word). They provide a way to have fun and build an intuition for it, without needing to know what they are or what you're really doing. 

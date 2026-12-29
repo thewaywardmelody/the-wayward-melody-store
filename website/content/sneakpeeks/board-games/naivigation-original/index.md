@@ -21,6 +21,7 @@ contents:
 - The rulebook (both Dutch and English) as a `.indd` file (to be opened in **Adobe InDesign**)
 - The Dutch side contains numerous old versions, notes, expansions, and other ideas.
 
+ai: []
 ---
 
 This project contains the **original** game called _Naivigation_ (or _Naïvigatie_ in Dutch), which precedes the newer games that are known and loved today. That version can't be visited or played anywhere else online anymore; this Sneakpeek is the only way to get it. ([Click here to explore the Naivigation franchise](https://pandaqi.com/naivigation/) as it is today.)

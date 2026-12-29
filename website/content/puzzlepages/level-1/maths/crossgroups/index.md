@@ -48,6 +48,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Crossgroups** is a slight evolution of [Box of Belonging](/puzzlepages/level-1/maths/box-of-belonging). Don't worry, you don't need to have played that puzzle to understand this one.

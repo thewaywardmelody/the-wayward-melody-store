@@ -49,6 +49,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "voice", amount: "some", edited: true }]
 ---
 
 This is a **digital quiz** (with 5 short rounds of increasing difficulty), because it needs to play **sound** for every question!

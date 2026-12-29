@@ -45,6 +45,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a large collection of **rhyming pairs**. Two cards that rhyme with each other, shaped like puzzle pieces that fit together. Some common word sounds have multiple pairs, which even allows activities like finding _all_ the rhymes.

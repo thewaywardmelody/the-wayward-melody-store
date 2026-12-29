@@ -47,6 +47,7 @@ mature: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 A **CoupleQuiz** is a special activity designed to experience as a couple (e.g. on a date night), or when playing with multiple couples. It works best with romantic couples, but can be enjoyed by people with any kind of relationship if needed.

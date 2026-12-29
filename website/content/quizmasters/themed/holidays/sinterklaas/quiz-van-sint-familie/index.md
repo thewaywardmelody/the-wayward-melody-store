@@ -46,6 +46,7 @@ duration: 60
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 Dit is een **quiz over het Sinterklaasfeest**! Hij is bedoeld voor de hele familie, inclusief kinderen die eventueel nog geloven. Je hoeft maar een klein beetje te kunnen lezen en rekenen om alle vragen te volgen.

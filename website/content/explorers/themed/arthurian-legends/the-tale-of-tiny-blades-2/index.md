@@ -24,6 +24,7 @@ language: "en"
 categories: []
 age: [7,8,9,10]
 
+ai: []
 ---
 
 _King Uther rules Britain with iron fist, mean and miserable. He has lost his only son---the promised prince---and needs to find him again. Thus, he holds The Prince Trials, and forces all boys of the right age to compete. The Trials are sometimes funny, sometimes interesting, and always hard. But when the king isn't looking ... Arthur secretly grows his band of Knights to stir up trouble._

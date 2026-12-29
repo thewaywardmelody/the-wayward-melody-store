@@ -61,6 +61,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 The English language has 44 different phonemes, though some are definitely more common than others. Many of them are represented by a single letter, but some are created by combining two or three letters.

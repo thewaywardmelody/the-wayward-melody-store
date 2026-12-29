@@ -51,6 +51,7 @@ multiplayer-mode: ["competitive", "cooperative"]
 activity-structure: ["turn-based"]
 # brand: ""
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 **Candy Island** is an educational game that combines teaching about **directions** (left/right) with teaching about **sequencing** (first/last). It's probably the most advanced game in this topic (_"My First Comparing"_) because of this. We recommend trying some of the other games first before trying this one.

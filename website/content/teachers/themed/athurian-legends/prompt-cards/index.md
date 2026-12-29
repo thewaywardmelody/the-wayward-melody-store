@@ -49,6 +49,7 @@ age: 3
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a bundle of "prompt cards" about the **Arthurian Legends**. You can use them for your own activities or projects, at home or in the classroom.

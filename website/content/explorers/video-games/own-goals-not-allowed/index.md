@@ -19,6 +19,7 @@ language: "en"
 level: 1
 source: https://github.com/Pandaqi/Own-Goals-Not-Allowed
 
+ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/own-goals-not-allowed/).

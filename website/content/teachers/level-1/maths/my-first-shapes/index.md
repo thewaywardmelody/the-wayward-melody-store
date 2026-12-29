@@ -61,6 +61,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 Shapes and colors are some of the first things that children learn to consciously recognize and play with. This resource teaches the very simple basics first, then combines them for maximum effect, and then goes beyond that by presenting them in weird configurations (such as an oblong triangle).

@@ -48,6 +48,7 @@ multiplayer-mode: "competitive"
 activity-structure: "turn-based"
 # brand: ""
 
+ai: []
 ---
 
 In **Spinnershapes**, you're racing across a board to reach the finish line first. How (far) you're allowed to move each turn, however, is decided by the _spinner_. They act like dice: you give it a spin, and the option that ends on top is the one you must choose.

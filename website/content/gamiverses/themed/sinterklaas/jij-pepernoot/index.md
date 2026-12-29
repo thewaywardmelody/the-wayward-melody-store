@@ -48,6 +48,7 @@ multiplayer-mode: "competitive"
 activity-structure: turn-based # simultaneous, real-time, seasonal, other
 # brand: ""
 
+ai: []
 ---
 
 **Jij Pepernoot** is een grappig spelletje met een Sinterklaasthema. Omdat het géén letters of getallen bevat, is het zelfs speelbaar voor de allerkleinsten.

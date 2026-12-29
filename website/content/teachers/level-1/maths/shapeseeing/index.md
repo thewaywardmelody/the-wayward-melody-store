@@ -48,6 +48,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 Everyone knows them, and once in a while this "challenge" will pop up on social media again. You get some simple image and the deceptively simple question of "how many rectangles do you see?" or "how many triangles in this image?"

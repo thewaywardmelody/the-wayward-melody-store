@@ -48,6 +48,7 @@ multiplayer-mode: "cooperative"
 activity-structure: "turn-based"
 # brand: ""
 
+ai: []
 ---
 
 **Shapeways** is a "physical game" that explores shapes and spatial awareness.

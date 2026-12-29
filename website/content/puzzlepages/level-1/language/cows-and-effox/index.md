@@ -46,6 +46,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a bundle of **story puzzles** or pre-readers (or young kids). 

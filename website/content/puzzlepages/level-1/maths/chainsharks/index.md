@@ -49,6 +49,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Chainsharks** is a physical puzzle about learning to compare _size_. And, at later levels, _position_ and _rotation_.

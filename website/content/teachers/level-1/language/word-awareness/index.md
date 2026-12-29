@@ -56,6 +56,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 Children intuitively (or "naturally") learn language through speaking and sound. That doesn't necessarily mean they understand what a word is or how they build their own sentences.

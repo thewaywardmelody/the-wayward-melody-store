@@ -56,6 +56,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **The Colorympic Games** is a bundle of fun and fast games exploring **(basic) colors**. The games all use the same material, which means you waste no ink or endless time cutting. The only requirement, of course, is that you print the material _in color_.

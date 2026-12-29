@@ -23,6 +23,7 @@ contents:
 - "Attention! Contains both **Photomone**, **Photomone: Digital Antists** and **Photomone: Antsassins**!"
 
 
+ai: []
 ---
 
 Visit [the official page](https://pandaqi.com/photomone-games/) for more information and to view/play the game.

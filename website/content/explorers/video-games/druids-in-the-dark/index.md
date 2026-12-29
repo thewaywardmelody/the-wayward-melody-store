@@ -19,6 +19,7 @@ language: "en"
 level: 2
 source: https://github.com/Pandaqi/Druids-in-the-Dark
 
+ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/jam-games/play/druids-in-the-dark/).

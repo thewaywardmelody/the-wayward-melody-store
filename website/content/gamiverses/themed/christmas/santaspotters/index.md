@@ -48,6 +48,7 @@ multiplayer-mode: "team-based"
 activity-structure: turn-based # turn-based, real-time, seasonal, other
 # brand: ""
 
+ai: [{ part: "cover", amount: "most" }]
 ---
 
 **Santaspotters** is a tense, social, funny, Christmas party game about hidden cards and secret identities. 

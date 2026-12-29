@@ -49,6 +49,7 @@ age: 3
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 Dit is een bundel kaartjes met **Sinterklaasillustraties**. Je kan ze gebruiken voor je eigen activiteiten, thuis of in de klas. 

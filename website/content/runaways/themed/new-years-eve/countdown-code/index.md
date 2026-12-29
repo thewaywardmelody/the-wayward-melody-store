@@ -50,6 +50,7 @@ parallel-play: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a **pocket escape room** themed around **New Year's Eve**. 

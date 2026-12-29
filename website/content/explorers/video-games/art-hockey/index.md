@@ -18,6 +18,7 @@ language: "en"
 level: 1
 source: https://github.com/Pandaqi/Art-Hockey
 
+ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/art-hockey/).

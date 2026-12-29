@@ -46,6 +46,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 As we worked on our many _games_ (and _puzzles_) in Level 1, we noticed a recurring need to have "pre-reader prompt cards". That is, cards with recognizable images and concepts, which don't require someone to be able to read yet. With every project, we created _more_ and _more_ of them, until we had drawn an image for basically every first word a child might learn!

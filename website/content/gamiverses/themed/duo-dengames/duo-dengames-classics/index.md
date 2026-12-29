@@ -65,6 +65,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This product contains **25 classic abstract games**. Each page contains both the unique board for playing that game, as well as the (short, illustrated) rules for it at the bottom. The games are sorted from easiest to hardest, and some build on mechanics seen in earlier ones, but you can generally play any of them in any order. 

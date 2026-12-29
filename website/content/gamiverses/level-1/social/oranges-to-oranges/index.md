@@ -52,6 +52,7 @@ multiplayer-mode: competitive, # team-based, one-against-many, other)
 activity-structure: turn-based #, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a game about **creativity and association**, and one of the rare ones that can be played with pre-reader kids.

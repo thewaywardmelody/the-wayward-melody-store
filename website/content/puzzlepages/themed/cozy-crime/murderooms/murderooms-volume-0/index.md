@@ -49,6 +49,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **A letter grid. Hidden themes that connect words into rooms. Only one room contains two people: Killer and Victim.**

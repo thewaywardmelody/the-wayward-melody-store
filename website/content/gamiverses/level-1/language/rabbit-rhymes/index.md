@@ -48,6 +48,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a **physical ("board") game** for pre-readers about recognizing **rhyme and alliteration**. What does that mean? It means there are no pawns---the players themselves are the pawns. And the entire room is the board. 

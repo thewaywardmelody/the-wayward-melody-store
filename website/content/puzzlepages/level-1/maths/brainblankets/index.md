@@ -49,6 +49,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Brainblankets** is a spatial logic and grouping puzzle inspired by **Dominosa**. Each puzzle shows you a simple, small beach filled with a few recognizable shapes. It's your job to "pair" adjacent shapes---turning them into a blanket, shaped like a domino piece. But there's one simple rule: different blankets may _not_ contain the same shapes!

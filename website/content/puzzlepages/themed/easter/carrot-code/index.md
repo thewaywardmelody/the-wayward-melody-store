@@ -24,6 +24,7 @@ subject: "mathematics"
 categories: ["holidays"]
 reusable: true
 
+ai: []
 ---
 
 This is one of the few puzzles that very young children can already play. Instead of drawing letters/numbers (like many logic puzzles), you are drawing simple carrots pointing one way or another. (Like arrows or lines, horizontal or diagonal.)

@@ -48,6 +48,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: "simultaneous"
 # brand: ""
 
+ai: []
 ---
 
 **The Lions Escaped!** is a physical, quick, educational game that explores "matching" (or "visual discrimination"). Are these two things the same? And if not, what is different? It does so in a very physical and intuitive way, giving players plenty movement as they try to physically cage the escaped lions. 

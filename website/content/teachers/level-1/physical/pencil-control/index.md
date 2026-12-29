@@ -47,6 +47,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 When designing these teaching resources, we must admit we almost forgot this essential skill. 

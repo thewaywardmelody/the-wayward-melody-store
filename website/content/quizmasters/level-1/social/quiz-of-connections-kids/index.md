@@ -49,6 +49,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "voice", amount: "some", edited: true }]
 ---
 
 This quiz has only one type of question, though it plays and experiments with it as much as it can. 

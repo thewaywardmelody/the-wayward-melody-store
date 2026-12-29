@@ -47,6 +47,7 @@ multiplayer-mode: ["competitive", "cooperative"]
 activity-structure: seasonal # turn-based, real-time, seasonal, other
 # brand: ""
 
+ai: []
 ---
 
 **Split your students into different "nations" that each try to be the first to land on the moon! Learn about history and space travel by simulating it in this Classroom Game.**

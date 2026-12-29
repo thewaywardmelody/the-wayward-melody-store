@@ -49,6 +49,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This quiz is meant as a **first introduction to (outer) space**. It contains basic questions that introduce the idea of a star or solar system, as well as things like astronauts or the fact the Earth spins around. Almost all the questions have an **image or video** to keep everyone engaged, even those who can't read yet.

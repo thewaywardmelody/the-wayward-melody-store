@@ -20,6 +20,7 @@ level: 2
 language: "en"
 categories: ["holidays"]
 
+ai: []
 ---
 
 @TODO

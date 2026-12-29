@@ -47,6 +47,7 @@ difficulty: 2
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **A timeline. Clues left by a Crime Traveler. Figure out where Suspects were at a given time. Only one person could be in the room with the Victim when they died: the Killer.**

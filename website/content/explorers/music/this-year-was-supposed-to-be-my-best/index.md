@@ -17,6 +17,7 @@ contents:
 language: "en"
 level: 2
 
+ai: []
 ---
 
 For more information about this album (and links to streaming platforms), visit [its official page](https://music.tiamopastoor.com/albums/this-year-was-supposed-to-be-my-best/).

@@ -48,6 +48,7 @@ multiplayer-mode: "one-against-many"
 activity-structure: "turn-based"
 # brand: ""
 
+ai: []
 ---
 
 This product contains the board game **Court of King Triangle**. That name will ring familiar to anyone who has also enjoyed our book [The Shapesquare Stories](/explorers/level-1/maths/the-shapesquare-stories/), as King Triangle is the big villain there! If you haven't, don't worry, you can easily play the game without knowing the story behind it.

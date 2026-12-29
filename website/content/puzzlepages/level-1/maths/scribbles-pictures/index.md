@@ -48,6 +48,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is the second **Scribbles** puzzle we developed. All you need to be able to do ... is _fill in a square_ ("scribble until it's full") or _not_. That's it.

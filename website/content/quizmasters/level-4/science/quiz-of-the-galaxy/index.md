@@ -48,6 +48,7 @@ difficulty: 4
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is our biggest, best, most educational quiz about **(outer) space**. It contains all sorts of questions, fun rounds, and challenges that test if you really know what the galaxy is all about. How hot is the sun? What's this constellation called? Why haven't we found any aliens yet?

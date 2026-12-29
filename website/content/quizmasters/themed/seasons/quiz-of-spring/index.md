@@ -47,6 +47,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is a quiz about **Spring** (the season). It contains questions about what typically happens in this season and interesting properties about it.

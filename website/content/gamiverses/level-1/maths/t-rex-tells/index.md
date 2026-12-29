@@ -49,6 +49,7 @@ multiplayer-mode: ["cooperative", "competitive"]
 activity-structure: "simultaneous"
 # brand: ""
 
+ai: []
 ---
 
 **T-Rex Tells** is basically an educational (board) game version of **Simon Says**. Every round, reveal two cards, one from a "dino deck" and one from an "action deck". All players must immediately execute the action shown ... but only if there's a dino in front of it!

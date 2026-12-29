@@ -46,6 +46,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This is an **escape room** about **figuring out where Hannah's house is**! At the title suggests, it mysteriously disappeared, which is never great when a house does that.

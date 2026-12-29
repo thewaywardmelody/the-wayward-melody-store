@@ -47,6 +47,7 @@ guardian-required: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 Humans are physical beings in a physical world. That's why physical concepts, such as where something is in space, are perhaps the most useful concepts to learn early on---and the most intuitive to kids too. That's why we have a "(Physical) Skills" category at this store in the first place, and that's why we did our best to create a strong selection of products about _directions_.

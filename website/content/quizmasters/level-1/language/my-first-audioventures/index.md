@@ -47,6 +47,7 @@ interactive-media: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: [{ part: "voice", amount: "most", edited: true }]
 ---
 
 This is a **bundle with 3 "audioventures"**. Some of the shortest and simplest ones we made, which are ideal for young pre-reader kids who are just learning about their first stories.

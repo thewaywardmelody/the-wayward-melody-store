@@ -51,6 +51,7 @@ difficulty: 3
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This quiz is about **piracy** in the broadest sense of the word. It contains a bit of history (with the Golden Age of Piracy), legendary pirates, pirate speak and culture, _why_ they came into existence, and many references to pop culture. Every round is different, almost every question has image/video, and people of all ages can enjoy the quiz.

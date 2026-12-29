@@ -44,6 +44,7 @@ categories: ["sound-awareness", "words", "syllables", "phonetic-awareness", "pho
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This escape room could be a child's "first escape room". It's entirely based on _sound_, and tests all the basic language skills that Level 1 has been teaching. (Word awareness, syllable awareness, phonemes, etcetera. No alphabet/reading yet, no counting beyond five, no further knowledge required.)

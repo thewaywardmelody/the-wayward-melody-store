@@ -49,6 +49,7 @@ textless: true
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 **Packabaga!** is a unique puzzle invented by us about ... packing bags! It's themed around the summer holiday---packing your bags for travel---but can obviously be played and enjoyed at any time of the year. 

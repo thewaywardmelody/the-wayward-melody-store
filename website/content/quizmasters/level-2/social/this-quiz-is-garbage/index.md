@@ -49,6 +49,7 @@ duration: 45
 # activity-structure: (turn-based, simultaneous, real-time, seasonal, other)
 # brand: ""
 
+ai: []
 ---
 
 This an educational quiz that teaches (young) kids about **waste and pollution**. It playfully explores waste sorting---what goes where---but also gives a sense of _why_ it's so bad and the terrifying _scale_ of garbage that humanity creates.
