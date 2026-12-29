@@ -7,7 +7,7 @@ import type { Item } from "../src/core/types.ts";
 import { openZip } from "../src/ports/files.ts";
 import topics from "../src/sources/worksheets/topics.json";
 import { tempDir } from "../test/helpers.ts";
-import { packZip, pdfZip } from "./pack-fixtures.ts";
+import { headerOnlyZip, packZip, pdfZip } from "./pack-fixtures.ts";
 import { pictureMaker } from "./pictures.ts";
 import { PACK_SIZE, titleCased } from "./pack.ts";
 
@@ -122,6 +122,12 @@ describe("the picture of a worksheet pack", () => {
 		const [left, right, top, ink] = await brightness(path, [[377, 200], [703, 200], [520, 63], [400, 200]]);
 		for (const margin of [left, right, top]) expect(margin).toBeGreaterThan(240);
 		expect(ink).toBeLessThan(20);
+	}, 60_000);
+
+	test("a first page that holds only its header gives way to the next page", async () => {
+		const { path } = await maker.pack(await item("header-worksheet", "Cells", await headerOnlyZip()));
+		const [middle] = await brightness(path, [[400, 200]]);
+		expect(middle).toBeLessThan(20);
 	}, 60_000);
 
 	test.skipIf(!existsSync(DELIVERABLES))("every real name stays in the picture and off the texts and icons", async () => {
