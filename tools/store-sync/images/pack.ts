@@ -12,7 +12,7 @@ const BACKGROUND = join(import.meta.dir, "..", "..", "..", "..", "teachers", "pq
 const PREVIEW = /^English\/printables\/preview[^/]*\.png$/;
 const SMALL_WORDS = new Set(["a", "an", "and", "as", "at", "by", "for", "from", "in", "of", "on", "or", "the", "to", "with"]);
 const SHEET = { left: 363, top: 49, width: 354, height: 500 };
-const TITLE = { centre: 540, middle: 480, width: 580, size: 150, twoLines: 108, threeLines: 118, smallest: 72, step: 4, leading: 0.72 };
+const TITLE = { centre: 540, middle: 480, width: 580, size: 150, twoLines: 108, threeLines: 118, fourLines: 90, smallest: 64, step: 2, leading: 0.72 };
 
 export const titleCased = (name: string) =>
 	name
@@ -60,7 +60,7 @@ export const placeName = async ({ name, title }: { name: string; title: typeof T
 			: words.slice(from + 1).flatMap((_, at) => splits(count - 1, from + at + 1).map((rest) => [words.slice(from, from + at + 1).join(" "), ...rest]));
 	const widest = (lines: string[]) => Math.max(...lines.map((line) => context.measureText(line).width));
 	const sizes = Array.from({ length: (title.size - title.smallest) / title.step + 1 }, (_, at) => title.size - at * title.step);
-	const tries = [...sizes.filter((size) => size >= title.twoLines).map((size) => ({ size, most: 2 })), ...sizes.filter((size) => size <= title.threeLines).map((size) => ({ size, most: 3 }))];
+	const tries = [...sizes.filter((size) => size >= title.twoLines).map((size) => ({ size, most: 2 })), ...sizes.filter((size) => size <= title.threeLines).map((size) => ({ size, most: 3 })), ...sizes.filter((size) => size <= title.fourLines).map((size) => ({ size, most: 4 }))];
 	const linesAt = ({ size, most }: { size: number; most: number }) =>
 		Array.from({ length: most }, (_, at) => splits(at + 1).sort((a, b) => widest(a) - widest(b))[0])
 			.find((lines) => lines !== undefined && (widest(lines) * size) / 100 <= title.width);

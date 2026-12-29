@@ -45,8 +45,12 @@ describe("the picture of a worksheet pack", () => {
 		expect(inside(box)).toBe(true);
 	}, 60_000);
 
-	test("a long name stays inside the picture", async () => {
-		const { box } = await maker.pack(await item("long-worksheet", "Sexual health and respectful relationships"));
+	test.each([
+		"Sexual health and respectful relationships",
+		"National symbols and civic commemorations",
+		"Organic chemistry: structure and naming",
+	])("the long name %s stays inside the picture", async (topic) => {
+		const { box } = await maker.pack(await item("long-worksheet", topic));
 		expect(inside(box)).toBe(true);
 		expect(box.right - box.left).toBeLessThanOrEqual(600);
 	}, 60_000);
