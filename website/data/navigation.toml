@@ -66,6 +66,11 @@
   icon = "metadata-icon-age"
 
 [[footer.store]]
+  key = "footer_help"
+  path = "/info/help/"
+  icon = "faction-icon-info"
+
+[[footer.store]]
   key = "nav_catalogue"
   path = "/catalogue/"
   icon = "metadata-icon-categories"

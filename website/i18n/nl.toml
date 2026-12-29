@@ -1081,3 +1081,9 @@ other = "€10–€19,99"
 
 [catalogue_price_20_plus]
 other = "€20 en meer"
+
+[footer_help]
+other = "Hulp"
+
+[product_help]
+other = "Gaat er iets mis? Hulp"

@@ -1,0 +1,8 @@
+{{- $subject := replace (urlquery (.Get "subject")) "+" "%20" -}}
+{{- $body := replace (urlquery (.Get "body")) "+" "%20" -}}
+{{- $href := printf "mailto:%s?subject=%s&body=%s" (.Get "to") $subject $body -}}
+<p><a data-report-mistake href="{{ $href | safeURL }}">{{ .Get "label" }}</a></p>
+{{- with resources.Get "js/help.ts" -}}
+    {{- $script := . | js.Build (dict "minify" true "targetPath" "js/help.js" "target" "es2019" "format" "esm") | fingerprint -}}
+    <script type="module" src="{{ $script.RelPermalink }}"></script>
+{{- end -}}

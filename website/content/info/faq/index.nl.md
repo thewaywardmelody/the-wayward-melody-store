@@ -112,6 +112,8 @@ Probeer eerst de gebruikelijke tips. Wacht iets langer, controleer het e-mailadr
 
 Als dat allemaal niet werkt, neem contact op met je account (e-mailadres) en je bestelling. We sturen je de gekochte digitale bestanden waarschijnlijk gewoon zelf, zonder vragen.
 
+Andere manieren om je bestanden terug te krijgen staan op de [hulppagina](/nl/info/help/).
+
 _Waarom gebeurt dit?_ Het is uiterst zeldzaam dat een bestelling volledig mislukt. Op onze backend lukt het altijd, wat betekent dat we met jouw gegevens het bewijs kunnen vinden dat je dit hebt besteld. Wat gebeurt er dan? _Het versturen van de e-mail_ (met de link/factuur) kan helaas onbetrouwbaar zijn. Dat ligt buiten onze invloed tot we kunnen overstappen naar een betrouwbaarder mailplatform.
 
 {{% /section-foldable %}}

@@ -1,0 +1,3 @@
+{{- $url := "info/help/" | relLangURL -}}
+{{- with .Params.id }}{{ $url = printf "%s?id=%s" $url (urlquery .) }}{{ end -}}
+<p class="product-help font-size-s"><a href="{{ $url }}">{{ i18n "product_help" }}</a></p>

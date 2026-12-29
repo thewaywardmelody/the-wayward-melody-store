@@ -112,6 +112,8 @@ First, try the usual tips. Wait a little longer, double-check the email address 
 
 If none of that works, contact us with your account (email) and order placed. We will likely just send you the purchased digital files ourselves, no questions asked.
 
+Other ways to get your files back are on the [help page](/info/help/).
+
 _Why does this happen?_ It's incredibly rare for an order to completely fail. It always succeeds on our backend, meaning that, with your information, we can find the proof that you ordered this. So what happens? _Sending out the email_ (with the link/invoice) can be unreliable, unfortunately. This is out of our hands until we can switch to a more trustworthy mail server platform.
 
 {{% /section-foldable %}}
