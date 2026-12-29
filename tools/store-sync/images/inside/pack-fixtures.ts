@@ -1,8 +1,8 @@
 import { join } from "node:path";
-import { tempDir } from "../test/helpers.ts";
-import { zipOf } from "../test/zip-helpers.ts";
+import { tempDir } from "../../test/helpers.ts";
+import { zipOf } from "../../test/zip-helpers.ts";
 
-const STAND_IN = join(import.meta.dir, "..", "..", "..", "..", "teachers", "pq-teachers", "worksheet-pipeline", "marketing-images", "worksheet-background.webp");
+const STAND_IN = join(import.meta.dir, "..", "..", "..", "..", "..", "teachers", "pq-teachers", "worksheet-pipeline", "marketing-images", "worksheet-background.webp");
 
 export const PREVIEW = "English/printables/preview-1.png";
 

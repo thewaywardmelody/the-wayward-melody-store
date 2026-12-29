@@ -5,12 +5,13 @@ import { run } from "../src/core/run.ts";
 import type { Item } from "../src/core/types.ts";
 import { hugoPages } from "../src/ports/page.ts";
 import { fakeStore, sourceOf, tempDir } from "../test/helpers.ts";
-import { packZip } from "./pack-fixtures.ts";
+import { fullZip } from "./inside/tool-fixtures.ts";
 import { pictureMaker } from "./pictures.ts";
 import { wordsOf } from "./words.ts";
 
 const LIMIT = 40_000;
 const PACK_LIMIT = 150_000;
+const WORKSHEET = ["header", "worksheet", "tool", "play", "language"].map((part) => `math-7-percent-worksheet-${part}.webp`);
 const PAGE = join(import.meta.dir, "..", "..", "..", "website/content/puzzlepages/level-1/language/crossyllabi-pre-reader/crossyllabi-pre-reader-screenshot-1.webp");
 
 const item = async (more: Partial<Item> = {}): Promise<Item> => ({
@@ -27,7 +28,7 @@ const item = async (more: Partial<Item> = {}): Promise<Item> => ({
 	ai: [],
 	languages: ["en"],
 	charm: "lesson-material",
-	file: await packZip(),
+	file: await fullZip(),
 	...more,
 });
 
@@ -48,7 +49,7 @@ const sizeOf = async (path: string) => {
 };
 
 const fits = async (path: string) => {
-	const pack = path.endsWith("-header.webp");
+	const pack = !path.endsWith("-contents.webp") && !path.endsWith("-page.webp");
 	const [width, height, length] = await sizeOf(path);
 	expect([width, height]).toEqual(pack ? [1080, 825] : [720, 550]);
 	expect(length).toBeLessThanOrEqual(pack ? PACK_LIMIT : LIMIT);
@@ -72,10 +73,18 @@ describe("words on a picture", () => {
 });
 
 describe("pictures", () => {
-	test("a worksheet gets a cover and a what-you-get picture", async () => {
+	test("a worksheet gets its banner and four pictures of what is inside", async () => {
 		const made = await maker.make(await item());
-		expect(made.map((path) => basename(path))).toEqual(["math-7-percent-worksheet-header.webp", "math-7-percent-worksheet-contents.webp"]);
+		expect(made.map((path) => basename(path))).toEqual(WORKSHEET);
 		for (const path of made) await fits(path);
+	}, 60_000);
+
+	test("another product keeps its cover and what-you-get picture", async () => {
+		const made = await maker.make(await item({ charm: "educational-puzzle" }));
+		expect(made.map((path) => basename(path))).toEqual(["math-7-percent-worksheet-header.webp", "math-7-percent-worksheet-contents.webp"]);
+		const [width, height, length] = await sizeOf(made[0]!);
+		expect([width, height]).toEqual([720, 550]);
+		expect(length).toBeLessThanOrEqual(LIMIT);
 	}, 60_000);
 
 	test("a real page becomes a picture", async () => {
@@ -95,12 +104,12 @@ describe("pictures", () => {
 		["a single word", { title: "Pneumonoultramicroscopicsilicovolcanoconiosis" }],
 		["a contents list", { contents: Array.from({ length: 9 }, (_, n) => `Another thing in the box, number ${n}`) }],
 	])("%s that is too long fails instead of being cut off", async (_, more) => {
-		const message = await failureOf(maker.make(await item(more)));
+		const message = await failureOf(maker.make(await item(more), ["worksheet", "contents"]));
 		expect(message).toContain("math-7-percent-worksheet");
 		for (const part of ["WHAT:", "WHY:", "HOW:"]) expect(message).toContain(part);
 	}, 60_000);
 
-	test("a sync puts both pictures on the page", async () => {
+	test("a sync puts the pictures on the page", async () => {
 		const dir = await tempDir();
 		const result = await run({
 			source: sourceOf([await item()]),
@@ -113,6 +122,6 @@ describe("pictures", () => {
 		});
 		expect(result.failed).toEqual([]);
 		const page = await readFile(join(dir, "content", "teachers", "level-4", "maths", "math-7-percent-worksheet", "index.md"), "utf8");
-		expect(page).toContain('image: ["math-7-percent-worksheet-header.webp","math-7-percent-worksheet-contents.webp"]');
+		expect(page).toContain(`image: ${JSON.stringify(WORKSHEET)}`);
 	}, 60_000);
 });

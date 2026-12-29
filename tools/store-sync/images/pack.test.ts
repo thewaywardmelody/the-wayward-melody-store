@@ -7,7 +7,7 @@ import type { Item } from "../src/core/types.ts";
 import { openZip } from "../src/ports/files.ts";
 import topics from "../src/sources/worksheets/topics.json";
 import { tempDir } from "../test/helpers.ts";
-import { headerOnlyZip, packZip, pdfZip } from "./pack-fixtures.ts";
+import { headerOnlyZip, packZip, pdfZip } from "./inside/pack-fixtures.ts";
 import { pictureMaker } from "./pictures.ts";
 import { PACK_SIZE, titleCased } from "./pack.ts";
 

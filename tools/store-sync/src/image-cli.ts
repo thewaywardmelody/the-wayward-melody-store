@@ -2,6 +2,7 @@ import { mkdir, stat, writeFile } from "node:fs/promises";
 import { constants, setPriority } from "node:os";
 import { join } from "node:path";
 import { parseArgs as parse } from "node:util";
+import { picturesFrom } from "../images/inside/list.ts";
 import { PACK_SOURCES } from "../images/pack.ts";
 import { pictureMaker } from "../images/pictures.ts";
 import type { Item, Source } from "./core/types.ts";
@@ -11,11 +12,15 @@ const STORE = join(import.meta.dir, "..", "..", "..");
 const OUT = join(STORE, "_gen", "worksheet-pictures");
 
 export const parseImageArgs = (args: string[]) => {
-	const { values, positionals } = parse({ args, allowPositionals: true, options: { only: { type: "string" }, limit: { type: "string" } } });
-	if (positionals.length !== 1 || positionals[0] !== "worksheets") throw new Error("use: bun run store:image worksheets [--only id] [--limit n]");
+	const { values, positionals } = parse({ args, allowPositionals: true, options: { only: { type: "string" }, limit: { type: "string" }, pictures: { type: "string" } } });
+	if (positionals.length !== 1 || positionals[0] !== "worksheets") throw new Error("use: bun run store:image worksheets [--only id] [--limit n] [--pictures a,b]");
 	const limit = values.limit === undefined ? undefined : Number(values.limit);
 	if (limit !== undefined && !(Number.isInteger(limit) && limit > 0)) throw new Error("--limit needs a whole number above 0");
-	return { ...(values.only === undefined ? {} : { only: values.only }), ...(limit === undefined ? {} : { limit }) };
+	return {
+		...(values.only === undefined ? {} : { only: values.only }),
+		...(limit === undefined ? {} : { limit }),
+		...(values.pictures === undefined ? {} : { pictures: picturesFrom(values.pictures) }),
+	};
 };
 
 export interface PictureRun {
@@ -78,15 +83,17 @@ export const makePictures = async ({ source, maker, outDir, only, limit = Infini
 };
 
 const main = async () => {
-	const { only, limit } = parseImageArgs(process.argv.slice(2));
+	const { only, limit, pictures } = parseImageArgs(process.argv.slice(2));
 	setPriority(constants.priority.PRIORITY_BELOW_NORMAL);
 	const maker = pictureMaker(OUT);
+	const written: string[] = [];
+	const all = { pack: async (item: Item) => written.push(...(await maker.make(item, pictures))) };
 	try {
-		const { made, kept, waiting, failed } = await makePictures({ source: SOURCES.worksheets!(STORE), maker, outDir: OUT, only, limit, template: PACK_SOURCES });
+		const { made, kept, waiting, failed } = await makePictures({ source: SOURCES.worksheets!(STORE), maker: all, outDir: OUT, only, limit, template: PACK_SOURCES });
 		for (const { id, reason } of failed) console.error(`FAILED ${id}: ${reason}`);
 		console.log(`made: ${made}, already there: ${kept}, still to make: ${waiting}, failed: ${failed.length}`);
 		if (only === undefined) console.log(join(OUT, "index.html"));
-		else if (failed.length === 0) console.log(join(OUT, `${only}-header.webp`));
+		else for (const path of written) console.log(path);
 		if (failed.length > 0) process.exitCode = 1;
 	} finally {
 		await maker.close();
