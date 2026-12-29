@@ -80,6 +80,7 @@ export const fileFingerprint = async (path: string, unstable?: string) => {
 };
 
 export const filePrints = async (item: Item): Promise<FilePrints> => ({
-	file: await fileFingerprint(item.file, item.unstable),
+	file: await (item.print?.() ?? fileFingerprint(item.file, item.unstable)),
+	...(item.art === undefined ? {} : { art: await fileFingerprint(item.art) }),
 	images: await Promise.all((item.images ?? []).map((path) => fileFingerprint(path))),
 });

@@ -1,8 +1,9 @@
-import { mkdtemp, rm } from "node:fs/promises";
+import { mkdtemp, readFile, rm } from "node:fs/promises";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { parseArgs as parse } from "node:util";
 import { pictureMaker } from "../images/pictures.ts";
+import { type Link, writeLinks } from "./core/links.ts";
 import { run, type RunResult } from "./core/run.ts";
 import type { Action } from "./core/types.ts";
 import { httpStore, redact, type StoreApi } from "./ports/api.ts";
@@ -23,17 +24,19 @@ export const parseArgs = (args: string[]) => {
 			publish: { type: "boolean" },
 			only: { type: "string" },
 			limit: { type: "string" },
+			"write-links": { type: "boolean" },
 		},
 	});
 	const limit = values.limit === undefined ? undefined : Number(values.limit);
 	if (limit !== undefined && !(Number.isInteger(limit) && limit > 0)) throw new Error("--limit needs a whole number above 0");
-	if (positionals.length !== 1) throw new Error("use: bun run store:sync <source|all> [--send] [--publish] [--only id] [--limit n]");
+	if (positionals.length !== 1) throw new Error("use: bun run store:sync <source|all> [--send] [--publish] [--only id] [--limit n] [--write-links]");
 	return {
 		source: positionals[0]!,
 		dryRun: values["dry-run"] === true || values.send !== true,
 		publish: values.publish === true,
 		only: values.only,
 		limit,
+		writeLinks: values["write-links"] === true,
 	};
 };
 
@@ -60,11 +63,35 @@ const report = ({ actions, failed, gone }: RunResult, dryRun: boolean) => [
 	...(dryRun ? ["dry run: nothing was changed; add --send to do it"] : []),
 ];
 
+const linkLines = (links: Link[], dryRun: boolean) => [
+	...links.map((l) => `${l.id}: ${l.url} (${l.state})`),
+	`published packs with a link: ${links.length}`,
+	...(dryRun ? ["dry run: nothing was changed; add --send to do it"] : []),
+];
+
+const siteUrl = async () => {
+	const found = (await readFile(join(STORE, "website", "hugo.toml"), "utf8")).match(/^baseURL = "([^"]+)"/m)?.[1];
+	if (!found) throw new Error("store/website/hugo.toml has no baseURL");
+	return found;
+};
+
+const linkAll = async (names: string[], { dryRun, only }: ReturnType<typeof parseArgs>) => {
+	const linkable = names.map((name) => SOURCES[name]!(STORE)).filter((source) => source.link !== undefined);
+	if (linkable.length === 0) throw new Error("--write-links is for: peerful");
+	for (const source of linkable) {
+		const pages = hugoPages(join(STORE, "website", "content"));
+		const links = await writeLinks({ source, pages, ledgerDir: join(TOOL, "ledger"), siteUrl: await siteUrl(), dryRun, only });
+		for (const line of linkLines(links, dryRun)) console.log(line);
+	}
+};
+
 const main = async () => {
-	const { source, ...options } = parseArgs(process.argv.slice(2));
+	const args = parseArgs(process.argv.slice(2));
+	const { source, writeLinks: linking, ...options } = args;
 	const names = source === "all" ? Object.keys(SOURCES) : [source];
 	if (names.length === 0 || names.some((name) => SOURCES[name] === undefined))
 		throw new Error(`there is no source "${source}"; sources: ${Object.keys(SOURCES).join(", ") || "none yet"}`);
+	if (linking) return linkAll(names, args);
 	const api = options.dryRun ? offline() : connect();
 	const pictureDir = await mkdtemp(join(tmpdir(), "store-sync-pictures-"));
 	const images = pictureMaker(pictureDir);
@@ -76,7 +103,7 @@ const main = async () => {
 	}
 };
 
-const syncAll = async (names: string[], options: Omit<ReturnType<typeof parseArgs>, "source">, api: StoreApi, images: Images) => {
+const syncAll = async (names: string[], options: Omit<ReturnType<typeof parseArgs>, "source" | "writeLinks">, api: StoreApi, images: Images) => {
 	for (const name of names) {
 		const result = await run({
 			...options,

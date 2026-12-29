@@ -1,10 +1,11 @@
 import { copyFile, mkdir, readFile, writeFile } from "node:fs/promises";
-import { basename, join } from "node:path";
+import { basename, extname, join } from "node:path";
 import type { Item } from "../core/types.ts";
 
 export interface Pages {
 	write(item: Item, images: string[], madeBefore: boolean): Promise<"written" | "owner">;
 	publish(item: Item): Promise<void>;
+	isPublished(item: Item): Promise<boolean>;
 }
 
 const FRONTMATTER = /^---\r?\n[\s\S]*?\r?\n---/;
@@ -38,7 +39,7 @@ export const renderPage = (item: Item, images: string[], old: string | null, tod
 		["subject", JSON.stringify(item.subject)],
 		["categories", JSON.stringify(item.topics)],
 		["charm", JSON.stringify(item.charm ?? "")],
-		["file", JSON.stringify(`${item.id}.zip`)],
+		["file", JSON.stringify(`${item.id}${extname(item.file)}`)],
 		["metaTitle", JSON.stringify(item.searchTitle)],
 		["ai", lineOf(head, "ai") ?? "null"],
 		["draft", lineOf(head, "draft") ?? "true"],
@@ -77,5 +78,6 @@ export const hugoPages = (contentDir: string, today: () => string = isoToday): P
 			if (old === null || !GENERATED.test(headOf(old))) return;
 			await save(item, setLine(old, "draft", "false"));
 		},
+		isPublished: async (item) => lineOf(headOf((await read(item)) ?? ""), "draft") === "false",
 	};
 };

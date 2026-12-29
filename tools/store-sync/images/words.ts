@@ -31,6 +31,7 @@ interface Kind {
 	kind: string;
 	theme: string;
 	drop?: RegExp;
+	colon?: string;
 }
 
 const WORKSHEET: Kind = { kind: "Worksheet", theme: "teaching", drop: / worksheet maker$/ };
@@ -38,6 +39,7 @@ const GAME: Kind = { kind: "Game", theme: "games" };
 const PUZZLE: Kind = { kind: "Puzzle", theme: "puzzles" };
 const ESCAPE: Kind = { kind: "Escape", theme: "escape" };
 const QUIZ: Kind = { kind: "Quiz", theme: "quizzes" };
+const PACK: Kind = { kind: "Pack", theme: "games", drop: / pack$/, colon: " for " };
 const OTHER: Kind = { kind: "Activity", theme: "store" };
 
 const KINDS: Record<string, Kind> = {
@@ -48,7 +50,7 @@ const KINDS: Record<string, Kind> = {
 	"one-button-game": GAME,
 	"one-paper-game": GAME,
 	"classroom-game": GAME,
-	"peerful-game": GAME,
+	"peerful-game": PACK,
 	"educational-puzzle": PUZZLE,
 	"logic-puzzle": PUZZLE,
 	"puzzle-pack": PUZZLE,
@@ -63,15 +65,16 @@ const KINDS: Record<string, Kind> = {
 
 const AUDIENCE = /^(.*), ((?:Grades?|Kindergarten|University)\b[^,]*)$/;
 
-export const wordsOf = ({ title, charm = "", level, contents }: Item) => {
+export const wordsOf = ({ title, charm = "", level, contents, tag, accent }: Item) => {
 	const found = title.match(AUDIENCE);
-	const { kind, theme, drop } = KINDS[charm] ?? OTHER;
+	const { kind, theme, drop, colon = ": " } = KINDS[charm] ?? OTHER;
 	const topic = found?.[1] ?? title;
 	return {
-		heading: drop === undefined ? topic : topic.replace(drop, ""),
+		heading: (drop === undefined ? topic : topic.replace(drop, "")).replace(": ", colon),
 		kind,
 		theme,
-		tag: found?.[2] ?? `Level ${level}`,
+		tag: found?.[2] ?? tag ?? `Level ${level}`,
+		accent,
 		level,
 		contents,
 		icon: Math.max(0, CHARMS.indexOf(charm)),

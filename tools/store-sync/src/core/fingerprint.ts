@@ -11,6 +11,7 @@ export interface IndexEntry {
 export interface FilePrints {
 	file: string;
 	images: string[];
+	art?: string;
 }
 
 export const hashText = (text: string) => new Bun.CryptoHasher("sha256").update(text).digest("hex");
@@ -23,11 +24,11 @@ export const zipPrint = (entries: readonly IndexEntry[], unstable?: string) =>
 export const priceText = (price: number) => price.toFixed(2);
 
 export const printsOf = (item: Item, files: FilePrints): Prints => {
-	const { price, file, images, unstable, ...words } = item;
+	const { price, file, images, unstable, art, print, blocked, ...words } = item;
 	const made = images === undefined;
 	return {
 		source: files.file,
-		image: made ? hashText(JSON.stringify([TEMPLATE_VERSION, item.title, item.text, item.contents, item.charm, item.level])) : "",
+		image: made ? hashText(JSON.stringify([TEMPLATE_VERSION, item.title, item.text, item.contents, item.charm, item.level, ...(files.art === undefined ? [] : [files.art, item.accent, item.tag])])) : "",
 		page: hashText(JSON.stringify([TEMPLATE_VERSION, words, files.images])),
 		price: priceText(price),
 	};

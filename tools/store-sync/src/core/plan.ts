@@ -9,6 +9,7 @@ const MINIMUM_PRICE = 10;
 const NAME = /^[a-z0-9]+(-[a-z0-9]+)*$/;
 
 export const refusal = (item: Item): string | null => {
+	if (item.blocked !== undefined) return item.blocked;
 	if (!NAME.test(item.id) || item.id.length > 80) return `the id "${item.id}" must be kebab-case, at most 80 long`;
 	if (!item.shelf.split("/").every((part) => NAME.test(part))) return `the shelf "${item.shelf}" is not a content folder`;
 	if (!Number.isFinite(item.price) || item.price < 0) return `"${item.price}" is not a price`;

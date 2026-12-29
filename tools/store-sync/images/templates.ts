@@ -41,6 +41,7 @@ h1::first-letter{color:var(--initial);font-size:1.18em}
 .emblem::before{content:"";position:absolute;inset:9px;clip-path:var(--shape);background:radial-gradient(circle,var(--cloth),var(--cloth-deep))}
 .emblem .icon{position:relative;width:112px;height:112px;background:var(--foil)}
 .cover .seal{right:38px;top:262px}
+.cover .art{position:absolute;left:135px;top:64px;width:450px;height:248px;object-fit:contain;filter:drop-shadow(0 10px 14px var(--shade-drop))}
 .cover .title{left:34px;right:34px;top:332px;height:166px}
 .cover .rule{left:190px;right:190px;bottom:22px}
 
@@ -71,9 +72,11 @@ const band = ({ kind, tag, level }: Words) =>
 
 const HEADING = { part: "title", fix: "make the title shorter where the source sets it" };
 
-export const cover = (words: Words): Picture => ({
-	fit: { sizes: [88, 76, 66, 56], ...HEADING },
-	body: `<main class="cover">${band(words)}<div class="scene"></div><div class="frame"></div><div class="emblem"><i class="icon"></i></div>
+const EMBLEM = `<div class="frame"></div><div class="emblem"><i class="icon"></i></div>`;
+
+export const cover = (words: Words, art?: string): Picture => ({
+	fit: { sizes: [88, 76, 66, 56, 48], ...HEADING },
+	body: `<main class="cover">${band(words)}<div class="scene"></div>${art === undefined ? EMBLEM : `<img class="art" src="${art}" alt="">`}
 <div class="edge"></div><div class="seal"></div><div class="title"><h1 class="fitted">${escaped(words.heading)}</h1></div>${RULE}</main>`,
 });
 
@@ -89,6 +92,23 @@ export const realPage = (words: Words, image: string): Picture => ({
 <div class="title"><h1 class="fitted">${escaped(words.heading)}</h1></div>${RULE}<div class="seal"></div></main>`,
 });
 
+const ACCENTS: Record<string, string> = {
+	lime: "#a8d64f",
+	sky: "#5cbdf0",
+	violet: "#a78bfa",
+	amber: "#f5b342",
+	teal: "#3cc7b4",
+	blue: "#5b8def",
+	rose: "#f2709c",
+	coral: "#ff7b6b",
+	ice: "#9fe3f0",
+	pink: "#f49ac8",
+	gold: "#e6c04a",
+	red: "#e8564f",
+};
+
+const accented = (accent = "") => (ACCENTS[accent] === undefined ? "" : `;--line:${ACCENTS[accent]}`);
+
 export const documentOf = (style: string, words: Words, { body }: Picture) =>
-	`<!doctype html><html class="theme-${words.theme}" data-theme="dark" style="${iconAt(words.icon)}"><head><meta charset="utf-8"><style>${style}
+	`<!doctype html><html class="theme-${words.theme}" data-theme="dark" style="${iconAt(words.icon)}${accented(words.accent)}"><head><meta charset="utf-8"><style>${style}
 ${STYLE}</style></head><body>${body}</body></html>`;

@@ -18,11 +18,17 @@ export interface Item {
 	contains?: string[];
 	charm?: string;
 	unstable?: string;
+	tag?: string;
+	art?: string;
+	accent?: string;
+	blocked?: string;
+	print?: () => Promise<string>;
 }
 
 export interface Source {
 	id: string;
 	list(): AsyncIterable<Item>;
+	link?(item: Item, url: string, write: boolean): Promise<"written" | "same" | null>;
 }
 
 export interface Prints {

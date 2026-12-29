@@ -133,7 +133,10 @@ export const pictureMaker = (outDir: string) => {
 		return made;
 	};
 
-	const other = async (item: Item, words: Words) => [await render(item, words, cover(words), `${item.id}-header.webp`), await contentsOf(item, words)];
+	const other = async (item: Item, words: Words) => {
+		const art = item.art === undefined ? undefined : await dataUri(item.art);
+		return [await render(item, words, cover(words, art), `${item.id}-header.webp`), await contentsOf(item, words)];
+	};
 
 	return {
 		pack,
