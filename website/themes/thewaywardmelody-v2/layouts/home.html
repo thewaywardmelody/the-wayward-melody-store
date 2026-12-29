@@ -1,30 +1,18 @@
 {{ define "main" }}
 
-{{/* Hero (M06 §3.1). The staff banner carries the page's only h1 and the
-     click-to-play notes; the copy under it carries the promise, the two ways
-     in and the promise strip. Professor Panda's bubble is the owner-approved
-     M05 welcome, so it is the hero character rather than a second figure. */}}
-{{ partial "views/staff-banner.html" (dict
-    "context" .
-    "kicker" "Play games. Learn naturally."
-    "title" "Games that teach"
-    "subtitle" "A curriculum of games, stories, puzzles and quests"
-    "size" "hero"
-    "density" 1.15
-    "class" "home-hero"
-    "seed" (printf "%s#hero" .RelPermalink)
-) }}
-
-<div class="home-hero-intro">
-    <div class="home-hero-copy">
-        <p class="home-hero-subhead">Teaching resources for teachers and homeschooling parents, plus games and stories for curious children. Pick a topic, follow the path and learn by playing.</p>
-        <div class="home-actions">
-            <a class="button button-size-l" href="/info/curriculum/">Find your first lesson</a>
-            <a class="button button-secondary button-size-l" href="/info/free-resources/">Try a free resource</a>
-        </div>
-        <p class="home-trust">Pay once. No subscription. No ads. No tracking.</p>
+{{/* The hero: the sky, the name on the staff, and one gold way in. */}}
+<section class="store-hero theme-store has-sheet-music" data-sky>
+    {{ partial "design/sheet-music.html" (dict "seed" (printf "%s#hero" .RelPermalink) "density" 1.15) }}
+    <p class="kicker">Play games. Learn naturally.</p>
+    <h1><span class="phrase">Games that teach</span></h1>
+    <div class="flourish" aria-hidden="true"><span class="sigil"></span></div>
+    <p class="hero-lede">Teaching resources for teachers and homeschooling parents, plus games and stories for curious children. Pick a topic, follow the path and learn by playing.</p>
+    <div class="hero-actions">
+        <a class="button button-primary" href="/info/curriculum/">Find your first lesson</a>
+        <a class="button button-secondary" href="/info/free-resources/">Try a free resource</a>
     </div>
-</div>
+    <p class="home-trust">Pay once. No subscription. No ads. No tracking.</p>
+</section>
 
 {{ with .Content }}
 <div class="home-welcome">{{ . }}</div>
@@ -120,22 +108,19 @@
 <section class="section home-level-section">
     <h2 class="heading-decorations">Start where they are</h2>
     <p class="home-lede">Six levels, from first steps to independent exploration. Each one lists the ages and the school years it roughly covers.</p>
-    <ul class="home-levels remove-list-styling">
+    <ul class="levels">
         {{ range $index, $level := hugo.Data.levels.levels }}
         {{ if gt $index 0 }}
-        {{/* Levels without products have no term page yet; send those cards to
+        {{/* Levels without products have no term page yet; send those to
              the level's own section on the curriculum page instead of a 404. */}}
         {{ $level_url := printf "/level/%d/" $index }}
         {{ if not (index site.Taxonomies.level (printf "%d" $index)) }}
             {{ $level_url = printf "/info/curriculum/#level-%d-overview" $index }}
         {{ end }}
         <li>
-            <a class="home-level-card" href="{{ $level_url }}">
-                <span class="home-level-index">Level {{ $index }}</span>
-                <h3 class="home-level-label">{{ $level.label }}</h3>
-                <p class="home-level-ages">{{ $level.ages }}</p>
-                <p class="home-level-text">{{ $level.text | markdownify | plainify | truncate 110 }}</p>
-            </a>
+            <div class="card-band level-{{ $index }}"><span>Level {{ $index }}</span><span>{{ $level.ages }}</span></div>
+            <h3><a href="{{ $level_url }}">{{ $level.label }}</a></h3>
+            <p>{{ $level.text | markdownify | plainify | truncate 110 }}</p>
         </li>
         {{ end }}
         {{ end }}
@@ -143,27 +128,23 @@
     <p class="home-lede home-lede-tight">Not sure? <a href="/info/the-helpful-hat/">Ask the Helpful Hat</a>.</p>
 </section>
 
-{{/* Section 5: the promise block that replaces the old joke reviews. */}}
-<section class="section home-promise-section">
-    <h2 class="heading-decorations">Why this store exists</h2>
-    <ul class="home-promises remove-list-styling">
-        <li class="home-promise">
-            <h3>Learning through play</h3>
-            <p>The resources are games and activities first. The learning is built into how they work.</p>
-        </li>
-        <li class="home-promise">
-            <h3>A real path</h3>
-            <p>Every topic connects to the next, from first sounds to full games.</p>
-        </li>
-        <li class="home-promise">
-            <h3>Pay once</h3>
-            <p>No subscription, no ads, no tracking, and no account needed to browse.</p>
-        </li>
-        <li class="home-promise">
-            <h3>{{ i18n "sources_title" }}</h3>
-            <p>{{ i18n "sources_note" }}</p>
-        </li>
-    </ul>
+{{/* Section 5: why, on the store's own cloth. */}}
+<section class="cloth-band theme-store">
+    <h2 class="section-title"><span>Why this store exists</span></h2>
+    <div class="promises">
+        {{ range slice
+            (dict "place" "games" "title" "Learning through play" "text" "The resources are games and activities first. The learning is built into how they work.")
+            (dict "place" "stories" "title" "A real path" "text" "Every topic connects to the next, from first sounds to full games.")
+            (dict "place" "store" "title" "Pay once" "text" "No subscription, no ads, no tracking, and no account needed to browse.")
+            (dict "place" "teaching" "title" (i18n "sources_title") "text" (i18n "sources_note"))
+        }}
+        <div class="theme-{{ .place }}">
+            <span class="sigil" aria-hidden="true"></span>
+            <h3>{{ .title }}</h3>
+            <p>{{ .text }}</p>
+        </div>
+        {{ end }}
+    </div>
 </section>
 
 {{/* Section 6: three real free products, newest first. */}}
@@ -177,21 +158,21 @@
         </div>
         {{ partial "views/character.html" (dict "context" . "id" "activipaca" "size" "m" "decorative" true) }}
     </div>
-    <ul class="product-list remove-list-styling">
+    <ul class="shelf-row remove-list-styling">
         {{ range $free }}
-        <li>{{ partial "products/product-summary.html" . }}</li>
+        <li>{{ partial "products/card.html" (dict "page" . "shape" "shelf") }}</li>
         {{ end }}
     </ul>
     <p class="home-lede home-lede-tight"><a href="/info/free-resources/">Browse all free resources</a></p>
 </section>
 
 {{/* Section 7: the Helpful Hat. A link, not the tool itself. */}}
-<section class="section home-hat-section">
+<section class="cloth-band theme-teaching home-hat-section">
     <div class="home-hat">
-        <div class="home-hat-panel card card-raised">
-            <h2 class="heading-decorations">The Helpful Hat</h2>
+        <div class="home-hat-panel">
+            <h2 class="section-title"><span>The Helpful Hat</span></h2>
             <p>The Helpful Hat takes a topic and picks a varied bundle of resources for it, in the order we recommend teaching them. Useful when you do not know where to start.</p>
-            <a class="button button-size-l" href="/info/the-helpful-hat/">Ask the Helpful Hat</a>
+            <a class="button" href="/info/the-helpful-hat/">Ask the Helpful Hat</a>
         </div>
         {{ partial "views/character.html" (dict "context" . "id" "wisdom-witch" "size" "l" "decorative" true) }}
     </div>
@@ -200,12 +181,12 @@
 {{/* Section 8: the latest four paid products. The free ones already have
      their own section, so they are not repeated here. */}}
 {{ $paid_pages := where $products "Params.free" "ne" true }}
-{{ $latest := first 4 $paid_pages.ByDate.Reverse }}
+{{ $latest := first 3 $paid_pages.ByDate.Reverse }}
 <section class="section home-latest-section">
     <h2 class="heading-decorations">Latest resources</h2>
-    <ul class="product-list-small remove-list-styling">
+    <ul class="card-grid remove-list-styling">
         {{ range $latest }}
-        <li>{{ partial "products/product-summary-small.html" . }}</li>
+        <li>{{ partial "products/card.html" . }}</li>
         {{ end }}
     </ul>
     <p class="home-lede home-lede-tight"><a href="/info/curriculum/">Browse the full curriculum</a></p>
@@ -261,12 +242,12 @@
 </section>
 
 {{/* Section 11: the closing call to action. */}}
-<section class="section home-final">
-    <h2>Pick a topic and begin.</h2>
-    <p class="home-final-line">Paid resources are one-time purchases. The free ones stay free.</p>
+<section class="cloth-band theme-quizzes home-final">
+    <h2 class="section-title"><span>Pick a topic and begin</span></h2>
+    <p>Paid resources are one-time purchases. The free ones stay free.</p>
     <div class="home-actions">
-        <a class="button button-size-l" href="/info/curriculum/">Browse the curriculum</a>
-        <a class="button button-secondary button-size-l" href="/info/free-resources/">Try a free resource</a>
+        <a class="button" href="/info/curriculum/">Browse the curriculum</a>
+        <a class="button button-secondary" href="/info/free-resources/">Try a free resource</a>
     </div>
 </section>
 

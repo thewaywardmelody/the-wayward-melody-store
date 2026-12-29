@@ -127,3 +127,24 @@ describe("the sparks are the kit's", () => {
     }, 60_000);
   }
 });
+
+describe("the stars of the hero", () => {
+  for (const width of [360, 1440]) {
+    test(`fill the sky and stay off the words at ${width} px`, async () => {
+      const found = await visit("/", width, () => {
+        const boxes = (names: string) => [...document.querySelectorAll(names)].map((part) => part.getBoundingClientRect());
+        const words = boxes(".store-hero .kicker, .store-hero .phrase, .store-hero .flourish, .store-hero .hero-lede, .store-hero .hero-actions");
+        const stars = boxes(".store-hero .sky .spark");
+        const hero = document.querySelector(".store-hero")!.getBoundingClientRect();
+        return {
+          sky: document.querySelector(".store-hero .sky")!.getBoundingClientRect().height / hero.height,
+          stars: stars.length,
+          across: stars.filter((star) => words.some((word) => star.left < word.right && star.right > word.left && star.top < word.bottom && star.bottom > word.top)).length,
+        };
+      });
+      expect(found.sky).toBeGreaterThan(0.95);
+      expect(found.stars).toBeGreaterThan(3);
+      expect(found.across).toBe(0);
+    }, 20000);
+  }
+});

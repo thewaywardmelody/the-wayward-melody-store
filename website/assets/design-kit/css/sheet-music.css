@@ -15,7 +15,7 @@
     isolation: isolate;
   }
 
-  .has-sheet-music > :not(.sheet-music) {
+  .has-sheet-music > :not(.sheet-music, .sky) {
     position: relative;
     z-index: 1;
   }

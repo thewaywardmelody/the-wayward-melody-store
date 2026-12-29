@@ -5,6 +5,7 @@
 {{ end }}
 {{ if $spell_data_current }}
 <section class="section curriculum-navigation">
+    <div class="cloth-band theme-teaching curriculum-next">
     <h2 class="heading-decorations">{{ i18n "curriculum_next_title" }}</h2>
     <div class="curriculum-step">
         <p class="curriculum-step-intro">{{ i18n "curriculum_next_before" }} <a href="/spell/{{ $curriculum_data.current }}/">{{ $spell_data_current.label }}</a>.</p>
@@ -41,6 +42,7 @@
 
         <p class="curriculum-step-full">{{ i18n "curriculum_next_full_before" }} <a href="{{ partial "func/get-localized-url.html" (dict "context" . "path" "/info/curriculum/") }}">{{ i18n "curriculum_next_full_link" }}</a> {{ i18n "curriculum_next_full_after" }}</p>
     </div>
+    </div>
 
     <h2 class="heading-decorations">{{ i18n "curriculum_other_title" }}</h2>
     <div class="text-reader align-center">
@@ -56,9 +58,9 @@
         {{ $pages = partial "func/pick-seeded.html" (dict "pages" $pages "seed" (printf "%s|other" .RelPermalink) "count" 5) }}
         {{/* The alternatives are products, so they use the same compact card as
              the related shelf and the promo instead of a row of text buttons. */}}
-        <ul class="product-list-small remove-list-styling">
+        <ul class="ticket-list remove-list-styling">
             {{ range $pages }}
-                <li>{{ partial "products/product-summary-small.html" . }}</li>
+                <li>{{ partial "products/card.html" (dict "page" . "shape" "ticket") }}</li>
             {{ end }}
         </ul>
     </nav>

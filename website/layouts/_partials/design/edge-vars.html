@@ -1,0 +1,5 @@
+{{- /* The star edges of cloth bands and cards, drawn once for the page's wildness. */ -}}
+{{- $wild := partial "design/wildness.html" . -}}
+{{- $band := partialCached "design/edge.html" (dict "value" $wild.value "seed" 11 "gap" 24 "depth" 128 "width" 1440) 11 $wild.value -}}
+{{- $small := partialCached "design/edge.html" (dict "value" $wild.value "seed" 31 "gap" 15 "depth" 84 "width" 720 "full" true) 31 $wild.value }}
+<style>{{ printf "html{--edge-band:url(%s);--edge-card:url(%s)}" $band.url $small.url | safeCSS }}</style>

@@ -90,13 +90,11 @@
 {{- $css := $sheets | resources.Concat "css/site.css" | minify | fingerprint -}}
 <link rel="stylesheet" href="{{ $css.RelPermalink }}" integrity="{{ $css.Data.Integrity }}">
 {{- $wild := partial "design/wildness.html" . -}}
-{{- $band := partialCached "design/edge.html" (dict "value" $wild.value "seed" 11 "gap" 24 "depth" 128 "width" 1440) 11 $wild.value -}}
-{{- $small := partialCached "design/edge.html" (dict "value" $wild.value "seed" 31 "gap" 15 "depth" 84 "width" 720 "full" true) 31 $wild.value }}
 {{- if ge $wild.step 2 }}
 {{- $grown := resources.Get "design-kit/css/dial/grown.css" | minify | fingerprint }}
 <link rel="stylesheet" href="{{ $grown.RelPermalink }}" integrity="{{ $grown.Data.Integrity }}">
 {{- end }}
-<style>{{ printf "html{--edge-band:url(%s);--edge-card:url(%s)}" $band.url $small.url | safeCSS }}</style>
+{{ partial "design/edge-vars.html" . }}
 {{- /* Shared header behaviour: theme, disclosures, full-screen menu. The site's
        own script covers only what is unique to the surface. */ -}}
 {{- with resources.Get "design-kit/js/page/chrome.ts" }}

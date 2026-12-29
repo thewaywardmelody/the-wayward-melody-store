@@ -1,0 +1,63 @@
+{{- /*
+    One product card in three shapes. Every shape carries the same words: what
+    it is, its level and topic, the product's own verse and its price.
+
+    Params: page, shape "parcel" (default, or params.card), "shelf" or "ticket".
+    A page alone may be passed too.
+*/ -}}
+{{- $page := . -}}
+{{- $shape := site.Params.card | default "parcel" -}}
+{{- if reflect.IsMap . -}}
+  {{- $page = .page -}}
+  {{- with .shape }}{{ $shape = . }}{{ end -}}
+{{- end -}}
+{{- $data := partialCached "func/get-product-data.html" $page $page.RelPermalink -}}
+{{- $level := partialCached "func/get-level.html" $data.level (printf "%v" $data.level) -}}
+{{- $subject := partialCached "func/get-subject.html" $page $page.RelPermalink -}}
+{{- $place := partial "func/get-place.html" $page.Section -}}
+{{- $topic := "" -}}
+{{- with $page.Params.spell -}}
+  {{- $first := cond (reflect.IsSlice .) (index . 0) . -}}
+  {{- $topic = (index hugo.Data.spells $first).label | default (humanize $first) -}}
+{{- end -}}
+{{- $kind := $page.Params.charm | default $page.Section | humanize -}}
+{{- $number := index (split $level.string "(") 0 -}}
+{{- $source := $data.image -}}
+{{- with $page.Resources.Get (replace $data.image $page.RelPermalink "") -}}
+  {{- $source = (.Process "resize 600x").RelPermalink -}}
+{{- end -}}
+{{- $preview := partialCached "func/get-product-preview.html" $page $page.RelPermalink -}}
+<article class="{{ cond (eq $shape "parcel") "card" $shape }} theme-{{ $place }}" data-section="{{ $page.Section }}"{{ with $preview }} data-preview-src="{{ . }}"{{ end }}>
+  {{- if eq $shape "parcel" }}
+  <div class="card-band level-{{ $number }}">
+    <span class="card-kind"><span class="sigil" aria-hidden="true"></span>{{ $kind }}</span>
+    <span>{{ i18n "product_level_upper" $level.string }}</span>
+  </div>
+  {{- end }}
+  <a class="card-media" href="{{ $page.RelPermalink }}" tabindex="-1" aria-hidden="true">
+    <img class="product-summary-image" src="{{ $source }}" alt="" width="600" height="450" loading="lazy" decoding="async">
+    {{- with $preview }}
+    <video class="product-summary-preview" data-preview-video muted loop playsinline preload="none" poster="{{ $source }}" aria-hidden="true" tabindex="-1" hidden><source src="{{ . }}"></video>
+    {{- end }}
+  </a>
+  {{- if eq $shape "parcel" }}<span class="seal-line" aria-hidden="true"><span class="seal"></span></span>{{ end }}
+  <div class="card-body">
+    {{- if ne $shape "parcel" }}
+    <p class="card-line level-{{ $number }}">
+      <span class="card-kind"><span class="sigil" aria-hidden="true"></span>{{ $kind }}</span>
+      <span>{{ i18n "product_level_upper" $level.string }}</span>
+    </p>
+    {{- end }}
+    <h3 class="card-title"><a href="{{ $page.RelPermalink }}">{{ $page.Params.title }}</a></h3>
+    <p class="card-topic">{{ $subject.single | humanize }}{{ with $topic }} · {{ . }}{{ end }}{{ with $page.Params.age }} · {{ . }}+{{ end }}{{ with $page.Params.duration }} · {{ . }} min{{ end }}</p>
+    <p class="card-verse">{{ $page.Params.description | strings.TrimSpace | markdownify }}</p>
+  </div>
+  <div class="card-buy">
+    <strong class="card-price">{{ $data.price }}</strong>
+    {{- if and (gt (len $data.products) 0) $data.single_button }}
+    {{ partial "products/product-button.html" (merge (index $data.products 0) (dict "images" slice)) }}
+    {{- else }}
+    <a class="button button-secondary" href="{{ $page.RelPermalink }}">{{ i18n "product_explore" $page.Title }}</a>
+    {{- end }}
+  </div>
+</article>

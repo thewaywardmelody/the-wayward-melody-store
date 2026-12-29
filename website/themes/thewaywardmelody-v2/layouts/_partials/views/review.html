@@ -5,7 +5,7 @@
     {{ $symbol := cond (le $i $num_stars) "★" "☆" }}
     {{ $stars = printf "%s%s" $stars $symbol }}
 {{ end }}
-<div class="review card">
+<div class="review">
     <div class="text-style-italic">{{ or .text "A magical review should be here!" }}</div>
     <div class="font-size-s">{{ $stars }} by {{ or .author "Tiamo Pastoor" }}</div>
 </div>

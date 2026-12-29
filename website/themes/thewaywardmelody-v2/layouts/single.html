@@ -35,7 +35,11 @@
 <div class="product-header">
     {{/* The product metadata band below already carries the spell, so a
          breadcrumb above the title only pushed the page further down. */}}
-    {{ partial "views/staff-banner.html" (dict "context" . "size" "m") }}
+    {{ $place := partial "func/get-place.html" .Section }}
+    <div class="cloth-band theme-{{ $place }} product-stage">
+        <span class="crest" data-crest="{{ (index hugo.Data.places $place).shape | default "circle" }}" data-halo aria-hidden="true"><span class="light"></span><span class="sigil"></span></span>
+        {{ partial "views/staff-banner.html" (dict "context" . "size" "m") }}
+    </div>
 
     {{/* A shelf label, not a second banner: the level, subject, Faction and
          Spell in their readable names, so a raw slug never reaches the page. */}}
@@ -184,7 +188,7 @@
         </div>
 
         <div class="product-info-buy">
-            <div class="product-buybox">
+            <div class="product-buybox framed">
                 {{ partial "products/product-button-list.html" . }}
 
                 <ul class="product-promises plain-list font-size-s">
@@ -272,9 +276,9 @@
     {{ if gt (len $related) 0 }}
     <section class="section product-related">
         <h2 class="heading-decorations">{{ i18n "product_more_faction" }}</h2>
-        <ul class="product-list-small remove-list-styling">
+        <ul class="ticket-list remove-list-styling">
             {{ range $related }}
-            <li>{{ partial "products/product-summary-small.html" . }}</li>
+            <li>{{ partial "products/card.html" (dict "page" . "shape" "ticket") }}</li>
             {{ end }}
         </ul>
     </section>

@@ -1,0 +1,72 @@
+@layer components {
+  .home-trust {
+    margin-top: var(--space-l);
+    font-family: var(--font-accent);
+    font-size: var(--text-s);
+    font-weight: 700;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+    color: var(--text-muted);
+  }
+
+  .store-hero .hero-actions {
+    justify-content: center;
+  }
+
+  .store-hero .flourish {
+    width: min(33rem, 86vw);
+  }
+
+  .levels h3 a {
+    color: var(--text-heading);
+  }
+
+  .home-hat-section .home-hat-panel {
+    max-width: 36rem;
+    text-align: center;
+  }
+
+  .cloth-band .home-actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 2.6rem;
+  }
+
+  // Where to go next stands on its own cloth, between the words and the offers.
+  .curriculum-next {
+    padding-block: 9rem;
+
+    .curriculum-step {
+      margin-inline: auto;
+    }
+  }
+
+  // A product's name stands on its Faction's cloth, with the emblem above it.
+  .product-stage {
+    display: grid;
+    justify-items: center;
+    padding-block: 7rem 6rem;
+
+    .crest {
+      --size: 9rem;
+    }
+
+    .staff-banner {
+      width: 100%;
+      margin: 0;
+    }
+  }
+
+  .product-buybox.framed {
+    padding: var(--space-l);
+    border-radius: var(--radius-s);
+    background: radial-gradient(circle at 50% 0, var(--cloth), var(--surface-raised) 75%);
+  }
+
+  .product-price {
+    font-family: var(--font-display);
+    font-size: var(--text-xl);
+    color: var(--star-1);
+  }
+}

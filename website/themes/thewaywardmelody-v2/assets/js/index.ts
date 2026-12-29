@@ -13,11 +13,13 @@ import activateProductPreviews from "./product-preview";
 import applySectionFilter from "./section-filters";
 import initSheetMusic from "../design-kit/js/sheet-music";
 import initNotes from "../design-kit/js/notes";
+import initSky from "../design-kit/js/sky";
 import activateHeadingOrnaments from "./heading-ornaments";
 
 activateProductPreviews();
 initSheetMusic();
 initNotes();
+initSky();
 activateHeadingOrnaments();
 activateCharacterBubbles();
 document.querySelectorAll<HTMLElement>("[data-spark-transition]").forEach(sparkTransition);

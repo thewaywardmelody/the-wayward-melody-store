@@ -27,13 +27,15 @@ export const SHOTS = [
   { name: "long", path: "/puzzlepages/level-1/language/phoneme-home/" },
 ];
 
+export const FREE = ["quizmasters/level-1/language/quiz-of-alliteration"];
+
 export const WIDTHS = [360, 1440];
 
-export const buildFixture = () => {
+export const buildFixture = (extra: string[] = []) => {
   const site = mkdtempSync(join(tmpdir(), "store-look-"));
   const folders = ["assets", "data", "i18n", "layouts", "static", "functions"].filter((name) => existsSync(join(WEBSITE, name)));
   for (const name of [...folders, "hugo.toml"]) cpSync(join(WEBSITE, name), join(site, name), { recursive: true });
-  for (const page of PAGES) {
+  for (const page of [...PAGES, ...extra]) {
     mkdirSync(join(site, "content", page, ".."), { recursive: true });
     cpSync(join(WEBSITE, "content", page), join(site, "content", page), { recursive: true });
   }
@@ -61,7 +63,7 @@ export const serve = (folder: string) =>
   });
 
 const shoot = async (out: string, suffix: string) => {
-  const site = buildFixture();
+  const site = buildFixture(FREE);
   if (!site.ok) throw new Error(site.out);
   const server = serve(site.public);
   const browser = await chromium.launch();

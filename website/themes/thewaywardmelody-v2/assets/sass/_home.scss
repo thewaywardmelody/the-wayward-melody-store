@@ -345,26 +345,6 @@
     color: var(--accent);
   }
 
-  // Closing call to action ---------------------------------------------------
-  .home-final {
-    max-width: 60rem;
-    margin-inline: auto;
-    text-align: center;
-  }
-
-  .home-final h2 {
-    margin-top: 0;
-  }
-
-  .home-final .home-actions {
-    justify-content: center;
-  }
-
-  .home-final-line {
-    margin: var(--space-s) 0 0;
-    color: var(--text-muted);
-  }
-
   @media all and (max-width: $viewport-l) {
     .home-aside-intro,
     .home-hat {

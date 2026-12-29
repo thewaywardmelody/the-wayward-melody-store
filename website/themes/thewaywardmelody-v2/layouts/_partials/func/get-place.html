@@ -1,0 +1,3 @@
+{{/* The kit's place for a Faction: its cloth, shape and hue. */}}
+{{ $places := dict "explorers" "stories" "teachers" "teaching" "quizmasters" "quizzes" "puzzlepages" "puzzles" "runaways" "escape" "gamiverses" "games" }}
+{{ return (index $places . | default "store") }}
