@@ -3,13 +3,14 @@ import { join } from "node:path";
 import { type Browser, chromium, type Page } from "playwright";
 import type { Item } from "../src/core/types.ts";
 import { dataUri, sharedStyle } from "./assets.ts";
-import { PACK_LIMIT_BYTES, PACK_QUALITIES, PACK_SIZE, packDocument, packName, placeName, previewOf } from "./pack.ts";
+import { PACK_LIMIT_BYTES, PACK_QUALITIES, PACK_SIZE, lettering, packDocument, pdfPainter, packName, placeName, previewOf } from "./pack.ts";
 import { contents, cover, documentOf, type Fit, type Picture, realPage, SIZE } from "./templates.ts";
 import { type Words, wordsOf } from "./words.ts";
 
 const LIMIT_BYTES = 40_000;
 const QUALITIES = [0.9, 0.82, 0.72, 0.62, 0.5];
 const CHANNELS = ["msedge", "chrome"];
+const BLANK = "data:image/gif;base64,R0lGODlhAQABAIAAAP///wAAACwAAAAAAQABAAACAkQBADs=";
 
 const open = async (): Promise<Browser> => {
 	const reasons: string[] = [];
@@ -56,6 +57,7 @@ const toWebp = (page: Page, png: string, qualities: number[], limit: number) =>
 
 export const pictureMaker = (outDir: string) => {
 	let started: Promise<{ browser: Browser; page: Page; encoder: Page }> | undefined;
+	const painter = pdfPainter();
 
 	const start = async () => {
 		const browser = await open();
@@ -74,14 +76,17 @@ export const pictureMaker = (outDir: string) => {
 		return path;
 	};
 
-	const pack = async (item: Item) => {
-		const screenshot = await previewOf(item);
+	const letter = async (screenshot: string, names: string[]) => {
 		const { page } = await (started ??= start());
 		await page.setViewportSize(PACK_SIZE);
 		await page.setContent(await packDocument(screenshot));
-		const box = await page.evaluate(placeName, packName(item));
-		if (box === null) throw refusal(item, { sizes: [], part: "title", fix: "make the title shorter where the source sets it" });
-		return { box, path: await save(item, `${item.id}-header.webp`, PACK_QUALITIES, PACK_LIMIT_BYTES) };
+		return page.evaluate(placeName, lettering(names));
+	};
+
+	const pack = async (item: Item) => {
+		const [found] = await letter(await previewOf(item, painter.paint), [packName(item)]);
+		if (!found) throw refusal(item, { sizes: [], part: "title", fix: "make the title shorter where the source sets it" });
+		return { ...found, path: await save(item, `${item.id}-header.webp`, PACK_QUALITIES, PACK_LIMIT_BYTES) };
 	};
 
 	const render = async (item: Item, words: Words, picture: Picture, name: string) => {
@@ -97,6 +102,7 @@ export const pictureMaker = (outDir: string) => {
 
 	return {
 		pack,
+		layout: (names: string[]) => letter(BLANK, names),
 		make: async (item: Item) => {
 			const words = wordsOf(item);
 			return [
@@ -109,6 +115,7 @@ export const pictureMaker = (outDir: string) => {
 			return render(item, words, realPage(words, await dataUri(image)), `${item.id}-page.webp`);
 		},
 		close: async () => {
+			await painter.close();
 			const running = await started?.catch(() => undefined);
 			started = undefined;
 			await running?.browser.close();
