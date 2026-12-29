@@ -48,7 +48,7 @@
     </div>
 </section>
 
-{{ with resources.Get "js/search.js" }}
+{{ with resources.Get "design-kit/js/search.js" }}
     {{ $options := dict "minify" true "targetPath" "js/search.js" "target" "es2019" }}
     {{ $script := . | js.Build $options | fingerprint }}
     <script defer src="{{ $script.RelPermalink }}"></script>

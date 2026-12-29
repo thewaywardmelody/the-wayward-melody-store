@@ -43,3 +43,10 @@ describe("the store takes its look from the kit", () => {
     expect(existsSync(join(THEME, "assets/sass/_themes.scss"))).toBe(false);
   });
 });
+
+test("no script of the store is a copy of a kit script", () => {
+  const plain = (text: string) => text.replaceAll("\r\n", "\n");
+  const kit = new Set(read(join(KIT, "js"), "**/*.{ts,js}").map(({ text }) => plain(text)));
+  const copies = read(join(THEME, "assets/js"), "**/*.{ts,js}").filter(({ text }) => kit.has(plain(text)));
+  expect(copies.map(({ file }) => file)).toEqual([]);
+});
