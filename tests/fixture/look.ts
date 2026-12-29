@@ -14,7 +14,7 @@ export const PAGES = [
   "quizmasters/level-1/language/quiz-of-rhyme",
   "quizmasters/level-1/language/quiz-of-phonemes",
   "puzzlepages/_index.md",
-  "puzzlepages/themed/easter/carrot-code",
+  "puzzlepages/level-1/maths/parking-problems",
   "puzzlepages/level-1/language/phoneme-home",
   "info/help",
   "info/faq",
@@ -23,7 +23,7 @@ export const PAGES = [
 export const SHOTS = [
   { name: "home", path: "/" },
   { name: "shelf", path: "/quizmasters/" },
-  { name: "short", path: "/puzzlepages/themed/easter/carrot-code/" },
+  { name: "short", path: "/puzzlepages/level-1/maths/parking-problems/" },
   { name: "long", path: "/puzzlepages/level-1/language/phoneme-home/" },
 ];
 
@@ -37,7 +37,7 @@ export const buildFixture = () => {
     mkdirSync(join(site, "content", page, ".."), { recursive: true });
     cpSync(join(WEBSITE, "content", page), join(site, "content", page), { recursive: true });
   }
-  const args = ["hugo", "--source", site, "--themesDir", join(WEBSITE, "themes"), "-e", "development"];
+  const args = ["hugo", "--source", site, "--themesDir", process.env.LOOK_THEMES ?? join(WEBSITE, "themes"), "-e", "development"];
   const run = Bun.spawnSync(args, { timeout: HUGO_TIMEOUT });
   return {
     ok: run.exitCode === 0,
@@ -70,7 +70,7 @@ const shoot = async (out: string, suffix: string) => {
       const page = await browser.newPage({ viewport: { width, height: 900 }, reducedMotion: "reduce", colorScheme: "dark" });
       const problems: string[] = [];
       page.on("pageerror", (error) => problems.push(error.message));
-      for (const { name, path } of SHOTS) {
+      for (const { name, path } of SHOTS.filter((shot) => !process.env.LOOK_ONLY || shot.name === process.env.LOOK_ONLY)) {
         await page.goto(`http://localhost:${server.port}${path}`, { waitUntil: "load" });
         await page.evaluate(async () => {
           for (let y = 0; y < document.body.scrollHeight; y += 700) {
