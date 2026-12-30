@@ -38,3 +38,6 @@ website/resources/
 .env
 .env.*
 !.env.example
+
+# exported works waiting for store-sync; publish makes them again
+tools/store-sync/bundles/

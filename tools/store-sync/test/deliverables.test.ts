@@ -7,7 +7,7 @@ import { SOURCES } from "../src/sources/index.ts";
 import type { Item } from "../src/core/types.ts";
 
 const STORE = join(import.meta.dir, "..", "..", "..");
-const FOLDER = join(STORE, "..", "teachers", "pq-teachers", "worksheet-pipeline", "dist", "deliverables");
+const FOLDER = join(STORE, "..", "..", "tools", "play", "pq-teachers", "worksheet-pipeline", "dist", "deliverables");
 
 const all = async () => {
 	const items: Item[] = [];
