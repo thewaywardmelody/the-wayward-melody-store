@@ -15,7 +15,7 @@ description: |
   In Froggy Feast there's much educational fun to be had!
 
 contents:
-- The game for Windows, Mac, Linux (+Chromebook), and Web/Browser. Double-click to execute and play.
+- The game, to play with the free Wayward Player (Windows, Mac or Linux)
 - A PDF file with extra information and explanation if needed (English only)
 
 level: 1

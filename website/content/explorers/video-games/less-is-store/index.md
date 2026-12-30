@@ -11,8 +11,7 @@ description: "People are buying too many products. You don't like it."
 spell: "video-games-pandaqi"
 charm: "video-game"
 contents:
-- The game for Windows operating systems (an `.exe` file).
-- The game for Web (host anywhere and play in browser)
+- The game, to play with the free Wayward Player (Windows, Mac or Linux)
 
 language: "en"
 level: 2

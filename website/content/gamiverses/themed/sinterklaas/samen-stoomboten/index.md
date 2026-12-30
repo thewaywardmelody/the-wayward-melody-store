@@ -17,7 +17,7 @@ description: |
   Met slechts één knopje per persoon
 
 contents:
-- Het spel voor Windows, Mac, en Linux besturingssystemen. Dubbel-klik om uit te voeren en te spelen.
+- The game, to play with the free Wayward Player (Windows, Mac or Linux)
 - Een bestand met extra uitleg en informatie (zo nodig) (Engels)
 
 level: 1

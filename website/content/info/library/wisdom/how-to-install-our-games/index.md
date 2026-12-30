@@ -7,6 +7,18 @@ Most of this webshop contains physical products to print, but we also offer a gr
 
 **Physical products** require less explanation as all you need to do is print them and then use them however you want. We've written a short article with [Printing & Usage Tips](https://thewaywardmelody.com/info/library/wisdom/printing-tips/) in case you've bought a physical product, which should be all you need.
 
+## Games for the Wayward Player
+
+Is there a `.pck` file in your download, without any other program? Then:
+
+1. Download the Wayward Player once. The file "How to play" in your download says which number you need.
+2. Put the `.pck` file next to it.
+3. Start the player and click your game.
+
+The rest of this article is about games that come with a folder per operating system.
+
+## Other digital games
+
 **Digital products**, however, offer different problems. Everyone has a different device, different operating system, different screen, different _version_, and so forth. This article explains, in as much detail as possible, **how to install and use our video games**. 
 
 We work hard to make our games accessible and take as much work as possible out of your hands. For example, we ensure our games run on any screen size or resolution, you should never have to troubleshoot that. As such, the only thing that really matters is **your operating system**! 

@@ -17,7 +17,7 @@ description: |
   Until each one contains only one and the same color!
 
 contents:
-- The puzzle game for Windows, Mac, Linux, and Browsers.
+- The puzzle game, to play with the free Wayward Player (Windows, Mac or Linux)
 
 level: 1
 language: "en"

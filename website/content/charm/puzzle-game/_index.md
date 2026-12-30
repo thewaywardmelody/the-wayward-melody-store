@@ -9,11 +9,7 @@ summary: "These are digital games that offer fun little challenges for Apprentic
 
 Puzzle Games are (educational) **digital games** that contain **puzzles to solve**. These games are highly focused on **practicing specific skills or educational topics**. In practice, this means you should put more weight on the _puzzle_ part of the word than the _game_ part.
 
-These puzzle games are available on all **desktop platforms** (Windows, Mac, Linux) and all **browsers**. Devices such as **Chromebook** are supported too, through installing the Linux-version of the game _or_ loading it in the browser. (If you need help with any of that, don't hesitate to contact us!)
-
-Many them can be played on **Android** mobile phones too (**not Apple**). Unfortunately, we don't currently have the resources to make these games available for all mobile phones, always.
-
-One of the reasons is that the _App Store_ / _Play Store_ are incredibly hostile to developers and encourage terrible practices. We just don't want advertisments or privacy issues or any of that within our educational games meant mostly for kids. We know this is inconvenient. We've been advocating for more (open) app stores and mobile operating systems for a decade. We try to be the change we want to see in the world!
+You play them on **Windows, Mac or Linux** with our free Wayward Player.
 
 {{% /double-view-item %}}
 
@@ -58,16 +54,7 @@ Below are some of the common disadvantages of education through puzzles.
 
 {{% section-foldable header="How is the product delivered?" %}}
 
-You always get a **ZIP** file. When extracted, it contains folders for each different platform, each of which contains the **game file** to execute.
-
-* **Windows**: double-click the `.exe` file.
-* **Mac**: unzip it and double-click the `.app` file. Apple will probably block the app initially, because it's not from a "trusted source" (aka their own store). You can allow it through Settings.
-* **Linux**: double-click the `.x86_64` file. In some cases you need to make the file "executable" first.
-* **Web**: host the web folder on some server (or start a local server) and visit `index.html` in the browser.
-* **Android**: copy the `.aab` file to your device and install it locally.
-* **Chromebook**: 
-  * Active the Linux subsystem and run the Linux build.
-  * OR use the Web version so you can just visit the game in the browser.
+You get a **ZIP** file with the game (a `.pck` file) and three short steps: download the free Wayward Player once, put the game next to it, and start the player.
 
 {{% /section-foldable %}}
 

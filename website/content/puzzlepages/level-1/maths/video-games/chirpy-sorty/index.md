@@ -16,7 +16,7 @@ description: |
   Can you sort them out with some swipes, as you learn and grow? 
 
 contents:
-- The puzzle game for Windows, Mac, Linux (+Chromebook), and Browsers.
+- The puzzle game, to play with the free Wayward Player (Windows, Mac or Linux)
 
 level: 1
 language: "en"

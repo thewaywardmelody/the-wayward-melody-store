@@ -15,7 +15,7 @@ description: |
   But beware special cells like the freezing ice cold
 
 contents:
-- The puzzle game for Windows, Mac, Linux, and Browsers.
+- The puzzle game, to play with the free Wayward Player (Windows, Mac or Linux)
 
 level: [1,2]
 language: "en"

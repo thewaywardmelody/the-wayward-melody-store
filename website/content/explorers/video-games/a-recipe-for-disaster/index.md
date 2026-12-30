@@ -11,8 +11,7 @@ spell: "video-games-pandaqi"
 charm: "video-game"
 topics: [food-and-cooking, cooperative-games]
 contents:
-- The game for Windows, Mac, and Linux operating systems.
-- The game for Android (`.apk` to install on phone)
+- The game, to play with the free Wayward Player (Windows, Mac or Linux)
 
 language: "en"
 level: 1

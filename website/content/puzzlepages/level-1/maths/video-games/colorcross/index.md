@@ -16,7 +16,7 @@ description: |
   And collect all treasures you find there
 
 contents:
-- The puzzle game for Windows, Mac, Linux, and Browsers.
+- The puzzle game, to play with the free Wayward Player (Windows, Mac or Linux)
 
 level: 1
 language: "en"

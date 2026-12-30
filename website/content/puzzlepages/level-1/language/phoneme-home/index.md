@@ -15,7 +15,7 @@ description: |
   Can you put the phonemes in the right order to get a word?
 
 contents:
-- The puzzle game for Windows, Mac, Linux (+Chromebook), and Browsers.
+- The puzzle game, to play with the free Wayward Player (Windows, Mac or Linux)
 
 level: 1
 language: "en"

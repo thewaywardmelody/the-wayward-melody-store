@@ -12,7 +12,7 @@ spell: "video-games-pandaqi"
 charm: "video-game"
 topics: [summer-holiday, action-games]
 contents:
-- The game for Web (host anywhere and play in browser)
+- The game, to play with the free Wayward Player (Windows, Mac or Linux)
 
 language: "en"
 level: 1

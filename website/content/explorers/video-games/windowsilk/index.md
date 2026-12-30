@@ -12,8 +12,7 @@ spell: "video-games-pandaqi"
 charm: "video-game"
 topics: [animals, party-games]
 contents:
-- The game for Windows, Mac, and Linux operating systems.
-- The game for web (host anywhere and play in a browser).
+- The game, to play with the free Wayward Player (Windows, Mac or Linux)
 
 language: "en"
 level: 2

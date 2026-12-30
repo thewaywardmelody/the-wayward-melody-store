@@ -17,7 +17,7 @@ description: |
   In this puzzle about directions, counting, and bowling lanes
 
 contents:
-- The puzzle game for Windows, Mac, Linux, and Browsers.
+- The puzzle game, to play with the free Wayward Player (Windows, Mac or Linux)
 
 level: [1,2]
 language: "en"

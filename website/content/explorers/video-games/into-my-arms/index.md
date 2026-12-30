@@ -11,9 +11,7 @@ spell: "video-games-pandaqi"
 charm: "video-game"
 topics: [logic-puzzles, fantasy]
 contents:
-- The game for Windows, Mac, and Linux operating systems.
-- The game for Web (host anywhere and play in browser)
-- The game for Android (`.apk` to install on phone)
+- The game, to play with the free Wayward Player (Windows, Mac or Linux)
 
 language: "en"
 level: 2

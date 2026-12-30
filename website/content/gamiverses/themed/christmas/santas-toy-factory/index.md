@@ -17,7 +17,7 @@ description: |
   So make sure the toys arrive safe and sound!
 
 contents:
-- The game for Windows, Mac, Linux and Web/Browser. Double-click to execute and play.
+- The game, to play with the free Wayward Player (Windows, Mac or Linux)
 - A PDF file with extra information and explanation if needed (English only)
 
 level: 1
