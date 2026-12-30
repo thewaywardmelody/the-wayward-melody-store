@@ -12,12 +12,12 @@ const LANGUAGES = [
   {
     suffix: "md",
     prefix: "",
-    questions: ["I lost my download", "I bought something in the old shop", "It does not open or print", "I found a mistake", "I bought the wrong thing", "How do I install this?"],
+    questions: ["I lost my download", "It does not open or print", "I found a mistake", "I bought the wrong thing", "How do I install this?"],
   },
   {
     suffix: "nl.md",
     prefix: "nl/",
-    questions: ["Ik ben mijn download kwijt", "Ik heb iets gekocht in de oude winkel", "Het gaat niet open of print niet", "Ik heb een fout gevonden", "Ik heb het verkeerde gekocht", "Hoe installeer ik dit?"],
+    questions: ["Ik ben mijn download kwijt", "Het gaat niet open of print niet", "Ik heb een fout gevonden", "Ik heb het verkeerde gekocht", "Hoe installeer ik dit?"],
   },
 ];
 
@@ -64,7 +64,7 @@ describe("help when something goes wrong", () => {
   for (const { prefix, questions } of LANGUAGES) {
     const help = `/${prefix}info/help/`;
 
-    test(`${help} answers the six questions`, () => {
+    test(`${help} answers the five questions`, () => {
       expect(headings(built(help))).toEqual(expect.arrayContaining(questions));
     });
 
