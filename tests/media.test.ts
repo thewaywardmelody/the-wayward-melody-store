@@ -6,7 +6,7 @@ import { crc32, deflateSync } from "node:zlib";
 
 const WEBSITE = join(import.meta.dir, "..", "website");
 const CONTENT = join(WEBSITE, "content");
-const PRODUCTS = join(import.meta.dir, "../../ecosystem/catalogue/data/products.json");
+const PRODUCTS = join(import.meta.dir, "../../../ecosystem/catalogue/data/products.json");
 const STORE = "https://store.thewaywardmelody.com/";
 const HUGO_TIMEOUT = 120_000;
 

@@ -4,7 +4,7 @@ import { join } from "node:path";
 
 const WEBSITE = join(import.meta.dir, "..", "website");
 const THEME = join(WEBSITE, "themes/thewaywardmelody-v2");
-const KIT = join(import.meta.dir, "../../ecosystem/shared-kit");
+const KIT = join(import.meta.dir, "../../../ecosystem/shared-kit");
 
 const read = (folder: string, pattern: string) =>
   [...new Bun.Glob(pattern).scanSync(folder)].map((file) => ({ file, text: readFileSync(join(folder, file), "utf8") }));

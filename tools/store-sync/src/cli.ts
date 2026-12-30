@@ -71,7 +71,7 @@ const linkLines = (links: Link[], dryRun: boolean) => [
 
 const siteUrl = async () => {
 	const found = (await readFile(join(STORE, "website", "hugo.toml"), "utf8")).match(/^baseURL = "([^"]+)"/m)?.[1];
-	if (!found) throw new Error("store/website/hugo.toml has no baseURL");
+	if (!found) throw new Error("sites/store/website/hugo.toml has no baseURL");
 	return found;
 };
 
