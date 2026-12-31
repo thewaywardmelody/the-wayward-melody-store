@@ -70,17 +70,6 @@ It contains **50 questions** split over **5 rounds**, as follows.
 * 'Tis the Season of Snacks
 * Holly Jolly History
 
-## Quiz System
-
-It uses our **custom quizzing system**, which allows it to be highly interactive and to be **played both digitally and physically**. 
-
-* **No prep needed.** Just unpack the ZIP file, double-click `index.html` to open it in your browser and get started!
-* Want to **play on paper, without a screen?** No problem! Use the PDF files included.
-* **Skip rounds** you don't like or if it takes too long. Or edit the original questions to completely change the quiz.
-* The questions are short, simple, and varied. Almost all of them **include an image, audio, or video**.
-* **Tailored answer forms** and answer sheets are available.
-* Upon revealing the answer, we often include an extra comment or fun fact to make sure you **understand the _why_ of the answer**.
-
 {{% remark %}}
 Je krijgt de quiz ook in het Nederlands! Kies simpelweg je taal voordat je begint. Jammer genoeg zijn veel populaire kerstliedjes en kerstfilms exclusief Engels, dus die vragen kunnen voor (jonge) kinderen nog lastig zijn.
 {{% /remark %}}

@@ -67,17 +67,6 @@ It contains **40 questions** split over **4 rounds**, as follows.
 * New Year Around The World
 * Countdown Questions (a special round where the length of the right answers counts down from 10 to 1!)
 
-## Quiz System
-
-It uses our **custom quizzing system**, which allows it to be highly interactive and to be **played both digitally and physically**. 
-
-* **No prep needed.** Just unpack the ZIP file, double-click `index.html` to open it in your browser and get started!
-* Want to **play on paper, without a screen?** No problem! Use the PDF files included.
-* **Skip rounds** you don't like or if it takes too long. Or edit the original questions to completely change the quiz.
-* The questions are short, simple, and varied. Almost all of them **include an image, audio, or video**.
-* **Tailored answer forms** and answer sheets are available.
-* Upon revealing the answer, we often include an extra comment or fun fact to make sure you **understand the _why_ of the answer**.
-
 {{% remark %}}
 The quiz has some interactive media (audio/video), but those are optional. They're only shown on answers to reinforce them. It can be completely played offline using the PDFs provided, in both English and Dutch.
 {{% /remark %}}

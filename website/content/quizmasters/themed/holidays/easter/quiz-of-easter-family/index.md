@@ -50,7 +50,7 @@ difficulty: 2
 ai: []
 ---
 
-This is a (pub) quiz themed around **Easter**, most suitable to **families** or **casual audiences**. It uses our custom quizzing system, which allows it to be highly interactive and to be played both digitally and physically.
+This is a (pub) quiz themed around **Easter**, most suitable to **families** or **casual audiences**. 
 
 The questions find a balance between the simple and the more obscure. Some questions use other media (such as images and video). Expect the entire quiz experience to take up ~2 hours at most.
 

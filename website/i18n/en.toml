@@ -1088,8 +1088,5 @@ other = "Something wrong? Get help"
 [sources_title]
 other = "Yours to change"
 
-[charm_note_trivia-kit]
-other = "Print it easily on your preferred page size."
-
 [sources_note]
 other = "You also get the editable source files."

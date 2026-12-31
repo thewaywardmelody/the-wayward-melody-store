@@ -51,7 +51,7 @@ interactive-media: true
 ai: []
 ---
 
-This is a short quiz themed around **Easter**, most suitable to **young children**. It uses our custom quizzing system, which allows it to be highly interactive and to be played both digitally and physically.
+This is a short quiz themed around **Easter**, most suitable to **young children**. 
 
 The questions are short and simple. Some questions use images instead of text. 
 

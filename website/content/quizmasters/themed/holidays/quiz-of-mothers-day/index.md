@@ -52,7 +52,7 @@ ai: []
 
 This is a family quiz themed around **Mother's Day**. A perfect activity to play on the day itself! 
 
-It uses our custom quizzing system, which allows it to be highly interactive and to be played both digitally and physically. The questions are short and simple, and almost all of them include an image.
+The questions are short and simple, and almost all of them include an image.
 
 It's divided into 6 rounds, 79 questions total, though you can select which ones to play in the settings.
 

@@ -54,15 +54,6 @@ This is a quiz about **Autumn / Fall** (the season). It contains questions about
 
 It's a perfect activity to play during the fall, especially with **young kids** or in the classroom! For a much more challenging quiz suitable for families/adults, check out the [Quiz of Autumn Pro](/quizmasters/themed/seasons/quiz-of-autumn-pro/) instead.
 
-It uses our **custom quizzing system**, which allows it to be highly interactive and to be **played both digitally and physically**. 
-
-* No prep needed. Just double-click `index.html` to open it in your browser and get started!
-* Want to play on paper, without a screen? No problem! Use the PDF files included.
-* Skip rounds you don't like or if it takes too long.
-* The questions are short, simple, and varied. Almost all of them include an image, audio, or video.
-* Tailored answer forms and answer sheets are available.
-* Upon revealing the answer, we often include an extra comment or fun fact to make sure you understand the _why_ of the answer.
-
 The quiz has 35 questions total, split into 6 rounds.
 
 * General Knowledge

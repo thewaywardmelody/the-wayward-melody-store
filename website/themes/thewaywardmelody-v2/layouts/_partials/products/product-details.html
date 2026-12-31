@@ -13,8 +13,6 @@
                     <li>{{ . | markdownify }}</li>
                 {{ end }}
             </ul>
-            {{/* One text for every product of a charm: i18n key charm_note_<charm>. */}}
-            {{ with $params.charm }}{{ with i18n (printf "charm_note_%s" .) }}<p class="font-size-s">{{ . }}</p>{{ end }}{{ end }}
         </div>
     </div>
     {{ end }}

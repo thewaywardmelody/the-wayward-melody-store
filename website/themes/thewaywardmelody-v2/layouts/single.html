@@ -256,6 +256,9 @@
                 <h2>{{ i18n "product_description" }}</h2>
                 <div>
                     {{ .Content }}
+                    {{/* The charm's standard text (data/charms.toml), in Dutch for a Dutch-only product. */}}
+                    {{ $lang := cond (eq (printf "%v" .Params.language) "[nl]") "nl" .Site.Language.Lang }}
+                    {{ with index (index hugo.Data.charms (.Params.charm | default "")) $lang }}{{ $.RenderString (dict "display" "block") . }}{{ end }}
                 </div>
             </div>
             <div class="double-view-item product-details-column">

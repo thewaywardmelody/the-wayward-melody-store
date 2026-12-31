@@ -55,7 +55,7 @@ This is a family quiz themed around **Holidays & Vacation**. It's mostly focused
 
 It's a perfect activity to play on a summer's night while on vacation! 
 
-It uses our custom quizzing system, which allows it to be highly interactive and to be played both digitally and physically. The questions are short, simple, and varied. Almost all of them include an image. A handful of them use sound.
+The questions are short, simple, and varied. Almost all of them include an image. A handful of them use sound.
 
 It's divided into 7 rounds, 62 questions total. As usual, you can decide which rounds to play in the settings if you want to shorten it.
 

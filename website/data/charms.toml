@@ -1,0 +1,75 @@
+# Text every product of a charm shows under its description. Per charm, per language.
+
+[trivia-kit]
+en = """
+## Quiz System
+
+It uses our **custom quizzing system**, which allows it to be highly interactive and to be **played both digitally and physically**.
+
+* **No prep needed.** Just unpack the ZIP file, double-click `index.html` to open it in your browser and get started!
+* Want to **play on paper, without a screen?** No problem! Easily print the included PDF files in **your preferred page size**.
+* **Skip rounds** you don't like or if it takes too long. Or edit the original questions to completely change the quiz.
+* The questions are short, simple, and varied. Almost all of them **include an image, audio, or video**.
+* **Tailored answer forms** and answer sheets are available.
+* Upon revealing the answer, we often include an extra comment or fun fact to make sure you **understand the _why_ of the answer**.
+"""
+nl = """
+## Quizsysteem
+
+De quiz gebruikt ons zelfgemaakte **quizsysteem**, wat het super interactief maakt en zorgt dat je **digitaal én fysiek kan spelen**.
+
+* **Digitaal?** Geen voorbereiding nodig. Pak het ZIP bestand uit, open het `index.html` bestand in je favoriete browser!
+* **Analoog, zonder scherm?** Geen probleem! Print de bijgeleverde PDF bestanden makkelijk op **jouw eigen papierformaat**.
+* **Iets ertussenin?** Gebruik de digitale versie, maar print de perfect passende **antwoordformulieren** (en evt. antwoordvel) zodat groepjes antwoorden kunnen opschrijven.
+* **Sla rondes over** als het te lang duurt (of als ze niet passen bij je doelgroep). Of pas de originele vragen aan om de quiz helemaal te veranderen.
+* De vragen zijn kort, simpel en afwisselend. Bijna allemaal hebben ze **een plaatje, geluid of video**.
+* Bij het antwoord staat vaak een extra opmerking of weetje, zodat je ook **het _waarom_ van het antwoord** begrijpt.
+"""
+
+[one-button-game]
+en = """
+## What is a One Button Game?
+
+A game where every player gets **only a single button**.
+
+* **Play together.** Multiple people behind one and the same screen, in the same room. Most games go up to 8 players, many can be played alone too.
+* **Anyone can join.** If you have a finger, you can play. Even your grandma who never plays games.
+* **Instant fun.** Rounds are short, reading isn't essential, and the rules are so simple you understand them without explanation.
+* **Join or leave at any time.** Back from a quick 5 minute break? Instantly join your kids.
+* **Use what you have:** keyboard, mouse, gamepad or touchscreen. Several players can even share one keyboard.
+"""
+nl = """
+## Wat is een One Button Game?
+
+Een spel waarin elke speler **maar één knop** krijgt.
+
+* **Speel samen.** Met meerdere mensen achter hetzelfde scherm, in dezelfde kamer. De meeste spellen gaan tot 8 spelers, veel kun je ook alleen spelen.
+* **Iedereen doet mee.** Heb je een vinger, dan kun je spelen. Zelfs je oma die nooit spelletjes speelt.
+* **Meteen plezier.** Rondes zijn kort, lezen is niet nodig en de regels zijn zo simpel dat je ze zonder uitleg snapt.
+* **Doe mee of stop wanneer je wilt.** Even 5 minuten weg geweest? Doe direct weer mee met je kinderen.
+* **Gebruik wat je hebt:** toetsenbord, muis, gamepad of touchscreen. Meerdere spelers kunnen zelfs één toetsenbord delen.
+"""
+
+[digital-escape-kit]
+en = """
+## How does a digital escape room work?
+
+Open it in your browser and you're **ready to play**. No account and nothing to install: gather around the screen and solve it **together**.
+"""
+nl = """
+## Hoe werkt een digitale escaperoom?
+
+Open hem in je browser en je kunt **meteen spelen**. Geen account en niets te installeren: ga samen rond het scherm zitten en los hem **samen** op.
+"""
+
+[digital-puzzle-kit]
+en = """
+## How do our digital puzzles work?
+
+**Play them on screen or print them** for pen and paper. No account and nothing to install.
+"""
+nl = """
+## Hoe werken onze digitale puzzels?
+
+**Speel ze op het scherm of print ze** voor pen en papier. Geen account en niets te installeren.
+"""

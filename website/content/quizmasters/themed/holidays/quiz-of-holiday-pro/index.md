@@ -55,7 +55,7 @@ This is a pub quiz themed around **Holidays & Vacation**. It mostly focuses on t
 
 It's a perfect activity to play on a summer's night while on vacation! 
 
-It uses our custom quizzing system, which allows it to be highly interactive and to be played both digitally and physically. The questions are short, simple, and varied. Almost all of them include an image. One round also includes questions with sound.
+The questions are short, simple, and varied. Almost all of them include an image. One round also includes questions with sound.
 
 It's divided into **8 rounds, 84 questions** total. As usual, each round is self-contained, so you can skip rounds for a **shorter experience**.
 

@@ -54,7 +54,7 @@ This is a quiz about **Spring** (the season). It contains questions about what t
 
 It's a perfect activity to play during the spring, especially with young kids or in the classroom!
 
-It uses our custom quizzing system, which allows it to be highly interactive and to be played both digitally and physically. The questions are short, simple, and varied. Almost all of them include an image, audio, or video.
+The questions are short, simple, and varied. Almost all of them include an image, audio, or video.
 
 It's divided into XX rounds, YY questions total.
 

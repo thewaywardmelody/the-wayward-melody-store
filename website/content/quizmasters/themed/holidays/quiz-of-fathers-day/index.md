@@ -52,7 +52,7 @@ ai: []
 
 This is a family quiz themed around **Father's Day**. A perfect activity to play on the day itself! The questions are family-friendly and of medium difficulty.
 
-It uses our custom quizzing system, which allows it to be highly interactive and to be played both digitally and physically. The questions are short and simple. Almost all of them include one or more images, and some have audio/video.
+The questions are short and simple. Almost all of them include one or more images, and some have audio/video.
 
 It's divided into 7 rounds, 73 questions total, though you can select which ones to play in the settings.
 

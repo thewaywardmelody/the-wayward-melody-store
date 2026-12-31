@@ -54,7 +54,7 @@ This is a quiz about **Summer** (the season). It contains questions about what t
 
 It's a perfect activity to play during the summer, especially with young kids or in the classroom!
 
-It uses our custom quizzing system, which allows it to be highly interactive and to be played both digitally and physically. The questions are short, simple, and varied. Almost all of them include an image. (A single question includes a video, but only as a bonus when the answer is revealed, so it's not crucial to have sound while playing this quiz.)
+The questions are short, simple, and varied. Almost all of them include an image. (A single question includes a video, but only as a bonus when the answer is revealed, so it's not crucial to have sound while playing this quiz.)
 
 It's divided into 8 rounds, 62 questions total.
 

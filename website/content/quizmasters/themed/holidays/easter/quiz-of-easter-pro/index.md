@@ -50,7 +50,7 @@ interactive-media: true
 ai: []
 ---
 
-This is a (pub) quiz themed around **Easter**, most suitable to **experts** or **hardcore quizzers**! Or those who already played our simpler Easter quizzes the previous years. It uses our custom quizzing system, which allows it to be highly interactive and to be played both digitally and physically.
+This is a (pub) quiz themed around **Easter**, most suitable to **experts** or **hardcore quizzers**! Or those who already played our simpler Easter quizzes the previous years. 
 
 The questions cover the widest possible range of topics and can be very tough to answer! Some questions use other media (such as images and video). Expect the entire quiz experience to take up ~2 hours.
 
