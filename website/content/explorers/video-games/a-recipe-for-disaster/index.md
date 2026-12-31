@@ -9,6 +9,7 @@ file: "3910d8ea-b1b9-4389-bacc-ec20c46607ef"
 description: "Baking breads by throwing hats. Chaotic co-op game for 1-4 players trying to run a bakery."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [food-and-cooking, cooperative-games]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -21,5 +22,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/a-recipe-for-disaster/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!

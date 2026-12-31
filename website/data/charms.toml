@@ -52,24 +52,46 @@ Een spel waarin elke speler **maar één knop** krijgt.
 
 [digital-escape-kit]
 en = """
-## How does a digital escape room work?
+## How does our digital escape room work?
 
-Open it in your browser and you're **ready to play**. No account and nothing to install: gather around the screen and solve it **together**.
+Open it in your browser and you're **ready to play**. Solve the puzzles, find the answers and work your way out.
+
+* **No account and nothing to install.** It even works **without internet**.
+* **Play around one screen** with your group, or **play together** over the internet or a local network.
+* **Prefer paper?** Print the puzzles and answer sheets and put them on the table. There's a guide for whoever leads the game, and a large print option.
+* **Your language.** The buttons and instructions come in several languages.
 """
 nl = """
-## Hoe werkt een digitale escaperoom?
+## Hoe werkt onze digitale escaperoom?
 
-Open hem in je browser en je kunt **meteen spelen**. Geen account en niets te installeren: ga samen rond het scherm zitten en los hem **samen** op.
+Open hem in je browser en je kunt **meteen spelen**. Los de puzzels op, vind de antwoorden en ontsnap.
+
+* **Geen account en niets te installeren.** Het werkt zelfs **zonder internet**.
+* **Speel rond één scherm** met je groep, of **speel samen** via internet of een lokaal netwerk.
+* **Liever op papier?** Print de puzzels en antwoordbladen en leg ze op tafel. Er is een handleiding voor de spelleider en een optie voor grote letters.
+* **Jouw taal.** De knoppen en instructies zijn er in meerdere talen.
 """
 
 [digital-puzzle-kit]
 en = """
 ## How do our digital puzzles work?
 
-Play them on screen or **print them** for pen and paper. No account and nothing to install.
+Every puzzle plays **in your browser**, or on paper if you like that better.
+
+* **No account and nothing to install.**
+* **Play on a computer or phone**, with keyboard or touch.
+* **Stop whenever you like:** a half-finished puzzle can be saved.
+* **Print it** for pen and paper, with the rules next to the board.
+* **Checked for you:** every puzzle is made so it has one solution.
 """
 nl = """
 ## Hoe werken onze digitale puzzels?
 
-Speel ze op het scherm of **print ze** voor pen en papier. Geen account en niets te installeren.
+Elke puzzel speel je **in je browser**, of op papier als je dat fijner vindt.
+
+* **Geen account en niets te installeren.**
+* **Speel op computer of telefoon**, met toetsenbord of aanraakscherm.
+* **Stop wanneer je wilt:** een halve puzzel kun je bewaren.
+* **Print hem** voor pen en papier, met de regels naast het bord.
+* **Voor je gecontroleerd:** elke puzzel is zo gemaakt dat er één oplossing is.
 """

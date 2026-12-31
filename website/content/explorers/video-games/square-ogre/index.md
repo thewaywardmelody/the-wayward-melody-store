@@ -9,6 +9,7 @@ file: "ae50e75e-6b94-439a-b480-0fb61effc526"
 description: "Help Ogre improve his eyesight and leave his cave across 500 puzzles."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [logic-puzzles, fantasy]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -21,5 +22,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/square-ogre/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!

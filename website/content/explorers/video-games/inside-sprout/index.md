@@ -10,6 +10,7 @@ file: "beaa92f9-68a0-4a53-af00-03853690010d"
 description: "Defend your treeheart by distracting animals with the right flowers."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [animals, strategy-games]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -22,8 +23,6 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/jam-games/play/inside-sprout/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!
 
 {{% remark %}}
 We hope to also make Windows, Mac, and Linux versions of the game available in the future. This isn't possible right now because of the silly reason that our current devices cannot open this old project and re-export it at the moment. (@TODO)

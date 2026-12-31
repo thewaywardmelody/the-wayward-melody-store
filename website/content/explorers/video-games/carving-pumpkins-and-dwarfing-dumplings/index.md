@@ -10,6 +10,7 @@ file: "70de386a-2f07-4d19-aac9-746f9bba2748"
 description: "A party game for 2-8 players about slicing your friends into smaller pieces, or preventing a huge dumpling from meeting the same fate."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [party-games, action-games]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -22,5 +23,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/carving-pumpkins-and-dwarfing-dumplings/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!

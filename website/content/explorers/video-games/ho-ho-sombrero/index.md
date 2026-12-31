@@ -10,6 +10,7 @@ file: "c50cf35b-3be1-4d6b-b942-23fe271bc7ad"
 description: "Help Santa Claus keep presents in eggcelent condition by catching them on your sombrero before they hit the ground."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [christmas, action-games]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -22,5 +23,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/ho-ho-sombrero/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!

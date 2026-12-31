@@ -258,7 +258,13 @@
                     {{ .Content }}
                     {{/* The charm's standard text (data/charms.toml), in Dutch for a Dutch-only product. */}}
                     {{ $lang := cond (eq (printf "%v" .Params.language) "[nl]") "nl" .Site.Language.Lang }}
-                    {{ with index (index hugo.Data.charms (.Params.charm | default "")) $lang }}{{ $.RenderString (dict "display" "block") . }}{{ end }}
+                    {{ if ne .Params.charm_text false }}
+                        {{ with index (index hugo.Data.charms (.Params.charm | default "")) $lang }}{{ $.RenderString (dict "display" "block") . }}{{ end }}
+                    {{ end }}
+                    {{/* Remarks a page switches on with `notes` (data/notes.toml). */}}
+                    {{ range .Params.notes }}
+                        {{ with index (index hugo.Data.notes .) $lang }}{{ $.RenderString (dict "display" "block") . }}{{ end }}
+                    {{ end }}
                 </div>
             </div>
             <div class="double-view-item product-details-column">

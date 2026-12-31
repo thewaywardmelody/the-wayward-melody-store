@@ -10,6 +10,7 @@ file: "9cecdec5-a757-4032-af38-c0be3e33b43b"
 description: "Brush your friends aside and draw out their defenses in this creative game of air hockey ... with a twist."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [sports]
 contents:
 - The game for Android (`.apk` to install on phone)
@@ -22,5 +23,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/art-hockey/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!

@@ -10,6 +10,7 @@ file: "1649533d-5a28-49a1-9d63-00c2689b08f3"
 description: "Collect resources to build a tower into the sky ... but don't forget the monsters trying to tear down your beautiful creation."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [strategy-games, cooperative-games]
 contents:
 - The game for Windows, Mac, and Linux operating systems.
@@ -22,5 +23,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/tower-of-freedom/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!

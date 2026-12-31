@@ -10,6 +10,7 @@ file: "64ba6435-4820-4d8f-9229-c9b539efb5d7"
 description: "Run a potion shop covered in shadows, where one misstep is fatal."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [fantasy, logic-puzzles]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -22,8 +23,6 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/jam-games/play/druids-in-the-dark/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!
 
 {{% remark %}}
 We hope to also make Mac and Linux versions of the game available in the future. This isn't possible right now because of the silly reason that our current devices cannot open this old project and re-export it at the moment. (@TODO)

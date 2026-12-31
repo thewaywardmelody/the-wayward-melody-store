@@ -9,6 +9,7 @@ file: "4607f857-bada-4f0f-86dc-ef658d91383c"
 description: "1-6 sheep compete to roll to the finish first, with many treacherous obstacles trying to turn them into The Unrollable Triangle."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [sports, animals]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -21,5 +22,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/rolling-in-the-sheepe/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!

@@ -11,6 +11,7 @@ file: "91707f65-2ce0-41da-96dc-760cd3253fae"
 description: "1-6 players play soccer on multiple fields at the same time. Accidentally scoring an own goal somewhere is BAD."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [sports]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -23,5 +24,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/own-goals-not-allowed/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!

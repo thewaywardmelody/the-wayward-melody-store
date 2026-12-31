@@ -9,6 +9,7 @@ file: "1a1f6803-5fab-44a2-a2e4-a39a43e265e9"
 description: "Blackout bunnies chewed through the electric cables. Only one thing can save you now: windup toys."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [logic-puzzles, fantasy]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -21,5 +22,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/windup-wizards/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!

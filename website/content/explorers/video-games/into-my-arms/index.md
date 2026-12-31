@@ -9,6 +9,7 @@ file: "67029264-432a-4ca8-8add-3ec3a9867512"
 description: "A 1-2 player puzzle game about love, faith and a witch who might be the hero of the story."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [logic-puzzles, fantasy]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -21,5 +22,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/into-my-arms/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!

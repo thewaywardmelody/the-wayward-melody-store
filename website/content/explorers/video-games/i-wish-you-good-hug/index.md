@@ -9,6 +9,7 @@ file: "922bc5d5-cd50-403d-bd07-edbf9657de11"
 description: "1-4 players try to deliver teddy bears to a warm bed ... whatever it takes."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [cooperative-games, logic-puzzles]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -21,5 +22,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/i-wish-you-good-hug/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!

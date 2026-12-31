@@ -10,6 +10,7 @@ file: "c98cdea7-b970-43ef-b311-420f11e1b7d3"
 description: "Ward off the evil spirits by looking the right way and wearing the right goggles."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [fantasy]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -22,8 +23,6 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/jam-games/play/boltcorpse-and-sons/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!
 
 {{% remark %}}
 We hope to also make Windows, Mac, and Linux versions of the game available in the future. This isn't possible right now because of the silly reason that our current devices cannot open this old project and re-export it at the moment. (@TODO)

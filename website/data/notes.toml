@@ -1,0 +1,9 @@
+# Standard remarks any product page can switch on with `notes: ["name"]`. Per language.
+
+[hobby-project]
+en = """
+Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!
+"""
+nl = """
+Let op: dit spel is lang geleden gemaakt als "hobbyproject" voor Pandaqi Games. Het is niet ontwikkeld op het niveau van de professionele spellen die voor deze winkel zijn ontworpen, en dat zie je terug in de prijs!
+"""

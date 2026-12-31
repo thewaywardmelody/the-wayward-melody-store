@@ -10,6 +10,7 @@ file: "597ff400-5c9e-4065-aa7d-9d32011e522e"
 description: "It's dodgeball for 2-4 players, but without any of those pesky rules!"
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [sports, action-games]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -22,5 +23,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/totems-of-tag/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!

@@ -9,6 +9,7 @@ image: ""
 file: "@TODO"
 spell: ["my-first-sounds", "word-awareness", "syllable-awareness", "phoneme-awareness", "my-first-letters"]
 charm: "digital-escape-kit"
+charm_text: false
 description: | 
   @TODO
 

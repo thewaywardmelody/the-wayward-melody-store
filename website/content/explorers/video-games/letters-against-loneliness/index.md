@@ -9,6 +9,7 @@ file: "2952156b-72b4-40ce-8844-6c392ce337ca"
 description: "Place post offices to send letters to the people. A simple puzzle to bring people together."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [logic-puzzles]
 contents:
 - The game for Windows operating systems.
@@ -22,5 +23,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/letters-against-loneliness/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!

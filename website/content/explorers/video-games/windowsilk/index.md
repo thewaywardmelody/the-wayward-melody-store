@@ -10,6 +10,7 @@ file: "ba914ee1-a086-43db-a962-bf00a8948ef8"
 description: "1-6 spiders compete to eat more bugs than the others, growing and changing their spider web as they go."
 spell: "video-games-pandaqi"
 charm: "video-game"
+notes: ["hobby-project"]
 topics: [animals, party-games]
 contents:
 - The game, to play with the free Wayward Player (Windows, Mac or Linux)
@@ -22,5 +23,3 @@ ai: []
 ---
 
 For more information about this video game, visit [its official page](https://pandaqi.com/windowsilk/).
-
-Please note that this game was made long ago as a "hobby project" for Pandaqi Games. It was not developed to the same standard as all the professional games designed for this online store, and the price tag reflects that!
