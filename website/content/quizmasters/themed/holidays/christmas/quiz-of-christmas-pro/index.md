@@ -18,7 +18,7 @@ contents:
 - Instructions PDF
 - Digital Quiz (open in any browser); 70 questions
 - Special Physical Material (Advent Calendar); use once per team
-- Printable Quiz PDF
+- Printable Quiz PDF (easily print it in your preferred page size)
 - Printable Answer Sheet + Forms PDF
 
 level: 3

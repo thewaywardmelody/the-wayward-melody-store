@@ -18,7 +18,7 @@ description: |
 
 contents:
 - Digitale quiz (open in browser naar keuze); 31 vragen, 5 rondes
-- Printbare quiz (PDF)
+- Printbare quiz (PDF), makkelijk te printen op jouw eigen papierformaat
 - Printbaar antwoordvel + antwoordformulier (PDF)
 - (PDF met instructies voor digitale systeem voor de zekerheid; wel in het Engels)
 

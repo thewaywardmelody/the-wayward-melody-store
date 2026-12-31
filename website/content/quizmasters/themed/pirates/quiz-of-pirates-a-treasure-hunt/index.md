@@ -17,7 +17,7 @@ description: |
 
 contents:                     
 - Digital Quiz with 40 questions over 5 rounds
-- Printable version
+- Printable version (easily print it in your preferred page size)
 - Tailored Answer Sheet and Answer Form
 - The raw files (media + questions) to modify/reuse the quiz yourself
 - Bonus PDF with material + instructions to play the "treasure hunt" version

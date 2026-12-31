@@ -16,7 +16,7 @@ description: |
 
 contents:
 - Digital Quiz with 42 questions over 6 rounds
-- Printable version
+- Printable version (easily print it in your preferred page size)
 - Tailored Answer Sheet and Answer Form
 - The raw files (media + questions) to modify/reuse the quiz yourself
 

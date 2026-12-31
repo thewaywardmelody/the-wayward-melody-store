@@ -19,7 +19,7 @@ contents:
 - Digital Quiz (open in any browser); 70 questions
 - Special Physical Material (Santa Map; color, inkfriendly, grayscale); use once per player/team
 - Original/Source File for Santa Map (an `.af` file to open/edit in the free Affinity software!)
-- Printable Quiz PDF
+- Printable Quiz PDF (easily print it in your preferred page size)
 - Printable Answer Sheet + Forms PDF
 
 level: 2
