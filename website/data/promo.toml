@@ -1,81 +1,78 @@
-# @TODO: Need something more for January/February/March?
+# Made from ecosystem/shared-kit/data/calendar.json by `bun run marketing store`. Edit that file, not this one.
+
 [valentine]
-    spell = "valentine"
-    dateStart = "02-04"
-    dateEnd = "02-18"
-    title = "Valentine's Day"
-    desc = "Want to surprise someone with a lovely gift? Or teach about love and relationships in the classroom? Check out some of our Valentine spells below."
+spell = "valentine"
+dateStart = "02-04"
+dateEnd = "02-18"
+title = "Valentine's Day"
+desc = "Want to surprise someone with a lovely gift? Or teach about love and relationships in the classroom? Check out some of our Valentine spells below."
 
 [easter]
-    spell = "easter"
-    dateStart = "03-22"
-    dateEnd = "04-25"
-    title = "Easter"
-    desc = "The feast of Spring and new beginnings has returned. Pick one of our products to celebrate or teach about Easter!"
+spell = "easter"
+dateStart = "03-22"
+dateEnd = "04-25"
+title = "Easter"
+desc = "The feast of Spring and new beginnings has returned. Pick one of our products to celebrate or teach about Easter!"
 
-# @TODO: Add "Koningsdag (nl)"?
 [mothers-day]
-    spell = "mothers-day"
-    dateStart = "04-05"
-    dateEnd = "04-18"
-    title = "Mother's Day"
-    desc = "Celebrate mothers and all they do for us with our stories, activities, puzzles, games and more!"
+spell = "mothers-day"
+dateStart = "04-05"
+dateEnd = "04-18"
+title = "Mother's Day"
+desc = "Celebrate mothers and all they do for us with our stories, activities, puzzles, games and more!"
 
 [fathers-day]
-    spell = "fathers-day"
-    dateStart = "06-12"
-    dateEnd = "06-25"
-    title = "Father's Day"
-    desc = "Celebrate fathers and all they do for us with our stories, activities, puzzles, games and more!"
+spell = "fathers-day"
+dateStart = "06-12"
+dateEnd = "06-25"
+title = "Father's Day"
+desc = "Celebrate fathers and all they do for us with our stories, activities, puzzles, games and more!"
 
 [summer]
-    spell = "summer-holiday"
-    dateStart = "06-25"
-    dateEnd = "07-31"
-    title = "Summer (Holiday)"
-    desc = "Ah! The sun is shining, the temperature is nice, and maybe you're already on your way to the beach. Browse our abundance of summer stories, games, puzzles, activities, and more to have a fun time!"
+spell = "summer-holiday"
+dateStart = "06-25"
+dateEnd = "07-31"
+title = "Summer (Holiday)"
+desc = "Ah! The sun is shining, the temperature is nice, and maybe you're already on your way to the beach. Browse our abundance of summer stories, games, puzzles, activities, and more to have a fun time!"
 
 [back-to-school]
-    spell = "back-to-school"
-    dateStart = "08-01"
-    dateEnd = "09-20"
-    title = "Back to School"
-    desc = "A new school year is starting. Let's make it your best one ever with our back-to-school stories, puzzles, games, worksheets, and more."
+spell = "back-to-school"
+dateStart = "08-01"
+dateEnd = "09-20"
+title = "Back to School"
+desc = "A new school year is starting. Let's make it your best one ever with our back-to-school stories, puzzles, games, worksheets, and more."
 
 [animals]
-    spell = "animals"
-    dateStart = "09-20"
-    dateEnd = "10-07"
-    title = "World Animal Day"
-    desc = "Let's celebrate animals and nature, and be kind to the world we live in. Try some of our stories, puzzles and games about animals and nature below.!"
+spell = "animals"
+dateStart = "09-20"
+dateEnd = "10-07"
+title = "World Animal Day"
+desc = "Let's celebrate animals and nature, and be kind to the world we live in. Try some of our stories, puzzles and games about animals and nature below.!"
 
 [halloween]
-    spell = "halloween"
-    dateStart = "10-10"
-    dateEnd = "11-03"
-    title = "Halloween"
-    desc = "The days get colder. The nights get darker. The world turns scary ... so why not hole up inside with some Halloween stories, puzzles or games?"
+spell = "halloween"
+dateStart = "10-10"
+dateEnd = "11-03"
+title = "Halloween"
+desc = "The days get colder. The nights get darker. The world turns scary ... so why not hole up inside with some Halloween stories, puzzles or games?"
 
-# @TODO: Thanksgiving? Black Friday?
 [sinterklaas]
-    spell = "sinterklaas"
-    dateStart = "11-11"
-    dateEnd = "12-05"
-    title = "Sinterklaas (nl)"
-    desc = "Het is weer die tijd van het jaar! Bekijk alle leuke Sinterklaasproducten in deze winkel en je zal vast iets vinden dat een kinderhart verblijdt."
+spell = "sinterklaas"
+dateStart = "11-11"
+dateEnd = "12-05"
+title = "Sinterklaas (nl)"
+desc = "Het is weer die tijd van het jaar! Bekijk alle leuke Sinterklaasproducten in deze winkel en je zal vast iets vinden dat een kinderhart verblijdt."
 
 [christmas]
-    spell = "christmas"
-    dateStart = "12-06"
-    dateEnd = "12-26"
-    title = "Christmas"
-    desc = "Christmas songs are everywhere. Santa Claus is coming to town. You can't go outside without wearing gloves and four layers of clothing. So why don't you browse our Christmas products and find something to keep yourself warm?"
+spell = "christmas"
+dateStart = "12-06"
+dateEnd = "12-26"
+title = "Christmas"
+desc = "Christmas songs are everywhere. Santa Claus is coming to town. You can't go outside without wearing gloves and four layers of clothing. So why don't you browse our Christmas products and find something to keep yourself warm?"
 
 [new-ears-eve]
-    spell = "new-years-eve"
-    dateStart = "12-26"
-    dateEnd = "12-31"
-    title = "New Year"
-    desc = "New Year, New You, New Experiences. Why not try some of our New Year's Eve quizzes, games, or other resources?"
-
-
+spell = "new-years-eve"
+dateStart = "12-26"
+dateEnd = "12-31"
+title = "New Year"
+desc = "New Year, New You, New Experiences. Why not try some of our New Year's Eve quizzes, games, or other resources?"
