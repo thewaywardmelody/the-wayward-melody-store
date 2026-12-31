@@ -1091,5 +1091,8 @@ other = "Gaat er iets mis? Hulp"
 [sources_title]
 other = "Pas het zelf aan"
 
+[charm_note_trivia-kit]
+other = "Print het makkelijk op jouw eigen papierformaat."
+
 [sources_note]
 other = "Je krijgt ook de bewerkbare bronbestanden."
