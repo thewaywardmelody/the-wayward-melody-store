@@ -21,7 +21,7 @@ const dataOf = async (source: string, locale: Locale) => {
 };
 
 const blockedBy = (manifest: Manifest, locale: Locale, file: string) => {
-	if (!existsSync(file)) return "its .peerful file is missing: run bun run packs:build in Peerful Project";
+	if (!existsSync(file)) return "its .peerful file is missing: run bun run packs:build in sites/personal/peerful";
 	if (!locale.summary || !locale.description) return "locales/en-us.json needs a summary and a description";
 	if (Number.isNaN(priceOf(manifest))) return 'pack.json has no shop.price like "€12", so it is not sold ("€0" gives it away)';
 	return undefined;

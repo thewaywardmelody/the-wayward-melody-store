@@ -5,6 +5,7 @@ import { dirname, join } from "node:path";
 import { pictureMaker } from "../../../images/pictures.ts";
 import { wordsOf } from "../../../images/words.ts";
 import { fakeStore, tempDir } from "../../../test/helpers.ts";
+import { openZip } from "../../ports/files.ts";
 import { zipOf } from "../../../test/zip-helpers.ts";
 import { parseArgs } from "../../cli.ts";
 import { writeLinks } from "../../core/links.ts";
@@ -122,18 +123,23 @@ describe("the Peerful source", () => {
 		expect(refusal(await byId("peerful-cards-free"))).toContain("no shop.price");
 	});
 
-	test("prices the bundle at half the parts, ending in .95", async () => {
-		const bundle = await byId("peerful-all-packs");
-		expect(bundle.price).toBe(9.95);
+	test("sells all packs together for EUR 100, whatever the parts cost", async () => {
+		expect((await byId("peerful-all-packs")).price).toBe(100);
 		await addPack("cards", manifest("free", "cards", "€30"));
-		await addAll(["big", "small", "free"]);
-		expect((await byId("peerful-all-packs")).price).toBe(24.95);
+		expect((await byId("peerful-all-packs")).price).toBe(100);
 		expect((await byId("peerful-all-packs")).contains).toEqual(["peerful-cards-free", "peerful-soup-big", "peerful-soup-small"]);
 	});
 
-	test("asks to build again when a file or the bundle is missing or old", async () => {
-		await addAll(["big", "small"]);
-		expect(refusal(await byId("peerful-all-packs"))).toContain("packs:build");
+	test("builds the bundle itself, so it follows the packs", async () => {
+		await rm(join(repo, "packs", "deliverables", "peerful-all-packs.zip"));
+		const names = async () => (await openZip((await byId("peerful-all-packs")).file)).names.sort();
+		expect(await names()).toEqual(["big.peerful", "free.peerful", "small.peerful"]);
+		await addPack("soup", manifest("huge", "soup", "€15"));
+		expect(await names()).toEqual(["big.peerful", "free.peerful", "huge.peerful", "small.peerful"]);
+		expect(refusal(await byId("peerful-all-packs"))).toBeNull();
+	});
+
+	test("asks to build again when a pack file is missing", async () => {
 		await rm(join(repo, "packs", "deliverables", "soup", "big.peerful"));
 		expect(refusal(await byId("peerful-soup-big"))).toContain("packs:build");
 	});
@@ -197,7 +203,7 @@ describe("pictures", () => {
 	}, 60_000);
 });
 
-const REAL = join(import.meta.dir, "..", "..", "..", "..", "..", "..", "..", "Peerful Project");
+const REAL = join(import.meta.dir, "..", "..", "..", "..", "..", "..", "personal", "peerful");
 
 test("every real pack has a name, text and game, and is ready or says why not", async () => {
 	const items: Item[] = [];

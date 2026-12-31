@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { extname, join } from "node:path";
 
 const STORE = join(import.meta.dir, "..", "..", "..");
-const KIT = join(STORE, "..", "ecosystem", "shared-kit");
+const KIT = join(STORE, "..", "..", "ecosystem", "shared-kit");
 export const FONTS = join(STORE, "website", "themes", "thewaywardmelody-v2", "static", "css", "fonts");
 
 const TYPES: Record<string, string> = {
