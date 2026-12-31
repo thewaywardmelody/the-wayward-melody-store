@@ -17,7 +17,7 @@ description: |
 
 contents:
 - Digital Quiz with 80 questions over 8 rounds
-- Printable version (easily print it in your preferred page size)
+- Printable version
 - Tailored Answer Sheet and Answer Form
 - The raw files (media + questions) to modify/reuse the quiz yourself
 - 40 Bonus questions that are extra educational (and extra hard!)

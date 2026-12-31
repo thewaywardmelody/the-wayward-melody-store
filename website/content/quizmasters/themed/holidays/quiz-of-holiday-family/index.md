@@ -18,7 +18,7 @@ description: |
 contents:
 - Instructions PDF
 - Digital Quiz (open in any browser); 62 questions
-- Printable Quiz PDF (easily print it in your preferred page size)
+- Printable Quiz PDF
 - Printable Answer Sheet + Forms PDF
 
 level: 2

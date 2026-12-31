@@ -16,7 +16,7 @@ description: |
 
 contents:
 - Digital Quiz with 64 questions over 8 rounds
-- Printable version (easily print it in your preferred page size)
+- Printable version
 - Tailored Answer Sheet and Answer Form
 - The raw files (media + questions) to modify/reuse the quiz yourself
 - A PDF with "physical tokens" that each player needs

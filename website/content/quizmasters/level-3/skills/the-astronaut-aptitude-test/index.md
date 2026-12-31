@@ -16,7 +16,7 @@ description: |
 
 contents:
 - Digital Quiz with 48 questions over 6 rounds
-- Printable version (easily print it in your preferred page size)
+- Printable version
 - Astronaut Certificate (as reward for completion + easy way to keep score during "quiz")
 - Bonus PDF with material + instructions to play a more interactive and collaborative version
 - Tailored Answer Sheet and Answer Form
